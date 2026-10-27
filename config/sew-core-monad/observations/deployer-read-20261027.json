@@ -1,0 +1,32 @@
+{
+  "schema": "protocol-deployments.sew-core-monad-deployer-observation.v1",
+  "classification": "unqualified-read-only-observation",
+  "capturedAt": "2026-10-27",
+  "network": { "name": "Monad Testnet", "chainId": 10143 },
+  "address": "0xE8d7Fbd5Db3ad910370Be315f21D4596ed45122f",
+  "providers": [
+    {
+      "name": "Monad official RPC",
+      "url": "https://testnet-rpc.monad.xyz/",
+      "head": 74775582,
+      "balanceWei": "30000000000000000000",
+      "nonce": 0,
+      "codeBytes": 0
+    },
+    {
+      "name": "Ankr",
+      "url": "https://rpc.ankr.com/monad_testnet",
+      "head": 74775583,
+      "balanceWei": "30000000000000000000",
+      "nonce": 0,
+      "codeBytes": 0
+    }
+  ],
+  "balanceMon": "30",
+  "observationsAgree": true,
+  "limitations": [
+    "Read-only latest-state RPC observations; the providers reported adjacent heads and were not independently authenticated.",
+    "Balance is not a deployment gas-budget qualification; Monad charges fees against transaction gas limit.",
+    "No signing or transaction broadcast occurred."
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "artifacts": {
+   "DefaultReleaseStrategy": {
+    "abiSha256": "eadf8a521eb26b3a1dd0f8d14614538d6788d2ba7e60bd72dd879e4363deba36",
+    "artifactFile": "artifacts/DefaultReleaseStrategy.json",
+    "category": "core",
+    "contractName": "DefaultReleaseStrategy",
+    "creationBytecodeSha256": "a9d3f3324c5c297101718211b1ef97bf3ab8b0d2d2547edc24ae02c2e7686757",
+    "fileSha256": "24651c1fddad13e3514326d67591259640b8291aea9fb4ff3cbdf658cae78eda",
+    "fullyQualifiedName": "contracts/modules/DefaultReleaseStrategy.sol:DefaultReleaseStrategy",
+    "hasDeployedLinkReferences": false,
+    "hasLinkReferences": false,
+    "runtimeBytecodeSha256": "dfa931b9d5652125b1c7abafc0005272e9c7a496a4e0ca1f0bae3bc7db393aa4",
+    "scopeHint": "sew",
+    "sourcePath": "contracts/modules/DefaultReleaseStrategy.sol"
+  },
+   "DefaultResolutionModule": {
+    "abiSha256": "46f76cdcd3531f1a2790da060f3dede20c6ae82c2e8f2c8523fc1ad4fee5848b",
+    "artifactFile": "artifacts/DefaultResolutionModule.json",
+    "category": "resolution",
+    "contractName": "DefaultResolutionModule",
+    "creationBytecodeSha256": "d043159152d0755f5e7c375d71cb4fb84ffd22cd0a855d893e48280dcfd1ce77",
+    "fileSha256": "87b86b6653353d23fa81a5330cc50f22f1b1191d8314b73338e0bb07729594c6",
+    "fullyQualifiedName": "contracts/modules/DefaultResolutionModule.sol:DefaultResolutionModule",
+    "hasDeployedLinkReferences": false,
+    "hasLinkReferences": false,
+    "runtimeBytecodeSha256": "5354c2f673e36cd9c598fd66eb602ccdd134c22ecfa1b6f6822c904eb95871de",
+    "scopeHint": "sew",
+    "sourcePath": "contracts/modules/DefaultResolutionModule.sol"
+  },
+   "EscrowCreationPolicy": {
+    "abiSha256": "cc0f909eb33ae7680f492ce342241dcfab59c1bc01ffb77f21a87f60d9b24989",
+    "artifactFile": "artifacts/EscrowCreationPolicy.json",
+    "category": "core",
+    "contractName": "EscrowCreationPolicy",
+    "creationBytecodeSha256": "8e249cdd5882a401db907d4101bfbb952ed42a908c08c47d4add74edfd6c4964",
+    "fileSha256": "b9641df6e29a0695d3870b68a2656f9ff45199184dac32def50121768d9af14c",
+    "fullyQualifiedName": "contracts/core/EscrowCreationPolicy.sol:EscrowCreationPolicy",
+    "hasDeployedLinkReferences": false,
+    "hasLinkReferences": false,
+    "runtimeBytecodeSha256": "052d7296196f6e6ad5345e416bd963f26e66c1f4429fd1405290f9824e957b51",
+    "scopeHint": "sew",
+    "sourcePath": "contracts/core/EscrowCreationPolicy.sol"
+  },
+   "EscrowVault": {
+    "abiSha256": "9d937fcec274313b13e6c738764dfa7725462a1f95be34f144ed4052ed06b9c2",
+    "artifactFile": "artifacts/EscrowVault.json",
+    "category": "core",
+    "contractName": "EscrowVault",
+    "creationBytecodeSha256": "25f307e344c98ce8093056f4570b2c147a612fdcd50cc34caf3b8b3a4aa8d269",
+    "fileSha256": "a22472792bb8935b25eb9e39a09eafab4e51899a2e428732098561f7cfbd8b36",
+    "fullyQualifiedName": "contracts/core/EscrowVault.sol:EscrowVault",
+    "hasDeployedLinkReferences": true,
+    "hasLinkReferences": true,
+    "runtimeBytecodeSha256": "e99854b68c549dffc8417de1279a24dbb6db4d3177f71cb8e95e2d9482d928de",
+    "scopeHint": "sew",
+    "sourcePath": "contracts/core/EscrowVault.sol"
+  },
+   "EscrowVaultAccountingLibrary": {
+    "abiSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "artifactFile": "artifacts/EscrowVaultAccountingLibrary.json",
+    "category": "library",
+    "contractName": "EscrowVaultAccountingLibrary",
+    "creationBytecodeSha256": "f1678dadef7920d74a569f28939bf0ed56055639216931d06d5e1b0edb1bce3d",
+    "fileSha256": "82cf3aa11b749bb8f14a0c177f0cbca84fe936fdb671ccb6bc171320711d8bcb",
+    "fullyQualifiedName": "contracts/libraries/EscrowVaultAccountingLibrary.sol:EscrowVaultAccountingLibrary",
+    "hasDeployedLinkReferences": false,
+    "hasLinkReferences": false,
+    "runtimeBytecodeSha256": "d5b8f7c8e9779ee9a72096a152c259721d0095e0b431fcef483d3a7f5804bb88",
+    "scopeHint": "sew",
+    "sourcePath": "contracts/libraries/EscrowVaultAccountingLibrary.sol"
+  },
+   "ModuleSnapshotRegistry": {
+    "abiSha256": "59d4ff9eb906aca65422f03576b7f233516228cb00ba783a11109a6aed096a3e",
+    "artifactFile": "artifacts/ModuleSnapshotRegistry.json",
+    "category": "infra",
+    "contractName": "ModuleSnapshotRegistry",
+    "creationBytecodeSha256": "71212c1e12c7cdbdeef91dbd3d62634b42370c30759b85f705298eedf91fc809",
+    "fileSha256": "7d6b0a535cce5a11765c33742abd0d4f6a5695f45cb9e5fa59895f2397d845d3",
+    "fullyQualifiedName": "contracts/core/ModuleSnapshotRegistry.sol:ModuleSnapshotRegistry",
+    "hasDeployedLinkReferences": false,
+    "hasLinkReferences": false,
+    "runtimeBytecodeSha256": "f607269df34e00abd3e4bf4378cfdfc4b4b46d54e7d5ae59cc8f91e7bbf708fb",
+    "scopeHint": "sew",
+    "sourcePath": "contracts/core/ModuleSnapshotRegistry.sol"
+  },
+   "TimelockController": {
+    "abiSha256": "6cf9319d7b33c108ac3333fd60ca093a30b656656b537be2f1e3349d0814eb61",
+    "artifactFile": "artifacts/TimelockController.json",
+    "category": "governance",
+    "contractName": "TimelockController",
+    "creationBytecodeSha256": "8ff9443a9518e77c1567ca9b084a98cd41b296b31820990c1eb594585776f3f8",
+    "fileSha256": "d5063fdfe82102a5d6309d7f26ebc3795e5e17e831a1fdef82ba3910a540974f",
+    "fullyQualifiedName": "node_modules/@openzeppelin/contracts/governance/TimelockController.sol:TimelockController",
+    "hasDeployedLinkReferences": false,
+    "hasLinkReferences": false,
+    "origin": "openzeppelin",
+    "runtimeBytecodeSha256": "c77b0218ed36d32901a05d2dd505117b51634b69c7961df8d6056c3c2bfdde44",
+    "scopeHint": "shared",
+    "sourcePath": "node_modules/@openzeppelin/contracts/governance/TimelockController.sol"
+  }
+ },
+  "build": {
+   "artifactSource": "forge",
+   "compiler": {
+    "name": "solc",
+    "version": "0.8.37+commit.f401782d"
+  },
+   "profile": "sew-core",
+   "settings": {
+    "evmVersion": "osaka",
+    "optimizerRuns": 200,
+    "viaIR": true
+  }
+ },
+  "bundleRoot": "1fc49898a45e82342f0dc9c6d6c41d162e3fa907ae2e1f4557351f31c8a76d50",
+  "bundleVersion": "0.1.1",
+  "packageName": "@sew/deployables",
+  "schemaVersion": 1,
+  "source": {
+   "commit": "6138a9fddf953cd5f651f6367c35cc9410592fd7",
+   "commitOverride": true,
+   "commitSource": "env",
+   "dirty": false,
+   "repository": "sew/sew-protocol"
+ }
+}

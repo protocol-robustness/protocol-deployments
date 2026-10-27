@@ -1,0 +1,49 @@
+{
+  "schema": "protocol-deployments.sew-core-monad-deployment-gas-estimate.v1",
+  "classification": "read-only-eth-estimateGas; illustrative-deployment-only",
+  "network": { "name": "Monad Testnet", "chainId": 10143 },
+  "providers": [
+    {
+      "name": "Monad official RPC",
+      "url": "https://testnet-rpc.monad.xyz/",
+      "block": 74776233,
+      "gasPriceWei": "102000000000",
+      "estimatedDeploymentGasLimitWithExecutorPadding": "12941770",
+      "estimatedDeploymentFeeMon": "1.32006054"
+    },
+    {
+      "name": "Ankr",
+      "url": "https://rpc.ankr.com/monad_testnet",
+      "block": 74776235,
+      "gasPriceWei": "102000000000",
+      "estimatedDeploymentGasLimitWithExecutorPadding": "12941770",
+      "estimatedDeploymentFeeMon": "1.32006054"
+    }
+  ],
+  "contractGasLimitsWithExecutorPadding": {
+    "TimelockController": "1447842",
+    "EscrowVaultAccountingLibrary": "169075",
+    "ModuleSnapshotRegistry": "938652",
+    "EscrowCreationPolicy": "594608",
+    "DefaultResolutionModule": "774728",
+    "DefaultReleaseStrategy": "259660",
+    "EscrowVault": "8757205"
+  },
+  "escrowVaultRuntimeBytes": 38983,
+  "escrowVaultDeploymentSimulation": "eth_estimateGas accepted the linked EscrowVault creation with a state override supplying the predicted ModuleSnapshotRegistry runtime required by the constructor; no transaction was sent",
+  "executorPaddingPerDeploymentGas": "30000",
+  "assumptions": {
+    "deployerAddress": "0xE8d7Fbd5Db3ad910370Be315f21D4596ed45122f",
+    "deployerNonce": 0,
+    "timelockDelaySeconds": 172800,
+    "roles": "illustrative values drawn from the Sew environment configuration; not approved as Monad role assignments",
+    "vaultConstructor": "fee 0; candidate fee recipient; predicted ModuleSnapshotRegistry with read-only state override for its runtime-code check",
+    "sourceBundleRoot": "0x1fc49898a45e82342f0dc9c6d6c41d162e3fa907ae2e1f4557351f31c8a76d50",
+    "included": "seven contract creation transactions only, using the executor's 30000 gas-unit pad per deployment",
+    "excluded": ["bootstrap and role-wiring transactions", "asset funding or transfers", "verification transactions", "gas-price movement", "retry/replacement overhead"]
+  },
+  "observationsAgree": true,
+  "broadcast": false,
+  "signed": false,
+  "qualification": "not a live execution budget; balance sufficiency remains unqualified until all deployment and bootstrap transactions are planned and priced"
+}

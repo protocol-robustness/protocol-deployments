@@ -1,0 +1,7 @@
+;; Monad Testnet runtime. The deploy key is resolved by name at execution time;
+;; this file contains no credential material and does not authorize broadcast.
+{:schemaVersion 1
+ :provider :external
+ :rpcUrlEnv "MONAD_TESTNET_RPC_URL"
+ :signer {:type :private-key-env
+          :env "TESTNET_MONAD_DEPLOY_KEY"}}

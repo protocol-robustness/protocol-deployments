@@ -1,0 +1,17 @@
+{
+  "schema": "protocol-deployments.sew-core-monad-artifact-replay.v1",
+  "sourceRevision": "6138a9fddf953cd5f651f6367c35cc9410592fd7",
+  "sourceDirty": false,
+  "package": "@sew/deployables",
+  "version": "0.1.1",
+  "buildProfile": "sew-core",
+  "compiler": "solc 0.8.37+commit.f401782d",
+  "settings": { "evmVersion": "osaka", "optimizerRuns": 200, "viaIR": true },
+  "builds": [
+    { "outputDirectory": "out", "cacheDirectory": "cache-foundry", "bundleRoot": "1fc49898a45e82342f0dc9c6d6c41d162e3fa907ae2e1f4557351f31c8a76d50" },
+    { "outputDirectory": "out-independent", "cacheDirectory": "cache-independent", "bundleRoot": "1fc49898a45e82342f0dc9c6d6c41d162e3fa907ae2e1f4557351f31c8a76d50" }
+  ],
+  "artifactFileCreationRuntimeHashesMatch": true,
+  "bundleRoot": "1fc49898a45e82342f0dc9c6d6c41d162e3fa907ae2e1f4557351f31c8a76d50",
+  "artifactCount": 7
+}

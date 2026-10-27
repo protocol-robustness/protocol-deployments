@@ -1,0 +1,705 @@
+{
+  "schema": "protocol-deployments.sew-core-monad-local-rehearsal.v1",
+  "result": "passed",
+  "createdAt": "2026-10-27T21:55:02.234Z",
+  "bundleRoot": "1fc49898a45e82342f0dc9c6d6c41d162e3fa907ae2e1f4557351f31c8a76d50",
+  "source": {
+    "repository": "sew/sew-protocol",
+    "commit": "6138a9fddf953cd5f651f6367c35cc9410592fd7",
+    "commitSource": "env",
+    "commitOverride": true,
+    "dirty": false
+  },
+  "chain": {
+    "kind": "fresh-anvil-monad-chainid-rehearsal",
+    "chainId": 10143,
+    "codeSizeLimitDisabled": true,
+    "profileId": "sew/standalone-core/monad-testnet-candidate"
+  },
+  "limitations": [
+    "fresh local Anvil configured with Monad Testnet chain ID 10143; this is not a Monad fork",
+    "Anvil code-size limit disabled; zero-delay Timelock; ephemeral mock ERC-20, not the observed Circle USDC candidate",
+    "no upstream transaction, signing, or Monad deployment qualification"
+  ],
+  "upstreamTransactionsSent": 0,
+  "deployments": [
+    {
+      "logicalId": "shared/timelock",
+      "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "transactionHash": "0xc84d097cd1b4ef6636c5e164b8e760400e0ffa3572736a979b7aa5b391df0017",
+      "blockNumber": "1",
+      "runtimeKeccak256": "0x89c0c46844401dc8593204726c810a058fc38c2b17220a8b43e1b4578cdda70c",
+      "verified": true
+    },
+    {
+      "logicalId": "sew/escrow-vault-accounting-library",
+      "address": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "transactionHash": "0x52ee5d02f2f56c8d81bb91e207357187faba25701395d6fcdcc42ac43cdf71f8",
+      "blockNumber": "2",
+      "runtimeKeccak256": "0x752a868fecd5ea30dc38ed1b6b11d7dbf008b8223206588fc9ab31edc5ae8c0d",
+      "verified": true
+    },
+    {
+      "logicalId": "sew/module-snapshot-registry",
+      "address": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "transactionHash": "0x31f10b849f71ef77008bced9c836c9882c5bf6d495519145e8c2a5a82ea50d8b",
+      "blockNumber": "3",
+      "runtimeKeccak256": "0xd03c8d3e60fdab6eb445e8460c8d2d50ea428a270a4351926ae0df9d75af67e7",
+      "verified": true
+    },
+    {
+      "logicalId": "sew/escrow-creation-policy",
+      "address": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+      "transactionHash": "0xd126eadd6c38a86f1150d6de7529a99b425bb63810c4297f93b431f406d56461",
+      "blockNumber": "4",
+      "runtimeKeccak256": "0x9040e29bf1245ffea8a4e9c073d231c06209ca2d863cde87228d2d00b517b674",
+      "verified": true
+    },
+    {
+      "logicalId": "sew/default-resolution-module",
+      "address": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
+      "transactionHash": "0xc2b261b467bea8c31c1358e9858885a2ace2605871b95c22b2f53f8c41c6a370",
+      "blockNumber": "5",
+      "runtimeKeccak256": "0x1747c81b147e1cb9b6ee2e8e28afbc6cd3d5d6c5518fbe73915e47e8e041bffe",
+      "verified": true
+    },
+    {
+      "logicalId": "sew/default-release-strategy",
+      "address": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+      "transactionHash": "0xa67caf9fae43909429633333fc8d242bb0fae63c01605cb03ce739cbef647f91",
+      "blockNumber": "6",
+      "runtimeKeccak256": "0xb0159a20516e8c934e97dcce6c29662153a65619eb70148d2fe9d4586f844a53",
+      "verified": true
+    },
+    {
+      "logicalId": "sew/escrow-vault",
+      "address": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "transactionHash": "0x60fa6d2e20160cb14ea682a3fbcad798781e50d1afb3f0f65949b0d7da8aa117",
+      "blockNumber": "7",
+      "runtimeKeccak256": "0x0d59e3638796066164ea6c6515350985d1ad567b86aaaf221bb9b4e3c7b33854",
+      "verified": true
+    }
+  ],
+  "activeModules": {
+    "release": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+    "resolution": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9"
+  },
+  "governanceHandoff": {
+    "governor": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+    "governorIsProposer": true,
+    "governorIsExecutor": true,
+    "deployerIsProposer": false,
+    "deployerIsExecutor": false,
+    "deployerIsTimelockAdmin": false,
+    "timelockIsTimelockAdmin": true,
+    "postHandoffAction": {
+      "functionName": "setMinDisputeEscrowValue",
+      "scheduleTransactionHash": "0xd88d5f06d2a63b2cf8eef5604988af32694322322257f6e2dc0bb387bf4a9871",
+      "executeTransactionHash": "0x5f38c3cf2082d0a95f5dfa8dfff4b3c26d47a3663486ad58933e9d055125c692"
+    },
+    "timelockDelaySeconds": 0
+  },
+  "config": {
+    "creationPolicy": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+    "disputeResolutionModule": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
+    "yieldProtocolFeeBps": "0",
+    "appealBondProtocolFeeBps": "0",
+    "minDisputeEscrowValue": "1",
+    "maxDisputesPerSenderPerDay": 10,
+    "escrowFeeBps": "100",
+    "timeoutConfig": [
+      "0",
+      "0",
+      "7776000",
+      "172800"
+    ],
+    "cancellation": "0x0000000000000000000000000000000000000000",
+    "yieldModule": "0x0000000000000000000000000000000000000000"
+  },
+  "states": [
+    2,
+    3,
+    2,
+    3,
+    2
+  ],
+  "accounting": {
+    "escrowHeld": "0",
+    "claimable": "13900",
+    "fees": "100",
+    "claimables": [
+      "1000",
+      "1000",
+      "1000",
+      "1000",
+      "9900"
+    ]
+  },
+  "negativeChecks": {
+    "authorityHandoffGuardPassed": true,
+    "deployerCannotReconfigure": true,
+    "deployerCannotProposeTimelockAction": true,
+    "guardianPauseBlocksIntake": true,
+    "deployerCannotExecuteSettlement": true,
+    "duplicateSettlementRejected": true,
+    "deployerCannotTriggerTimeout": true
+  },
+  "initialTokenBalances": {
+    "buyer": "1000000",
+    "seller": "0",
+    "feeRecipient": "0"
+  },
+  "postWithdrawal": {
+    "escrowHeld": "0",
+    "claimable": "0",
+    "vaultTokenBalance": "0",
+    "sellerBalance": "11900",
+    "buyerBalance": "988000",
+    "feeRecipientBalance": "100"
+  },
+  "testAsset": {
+    "classification": "ephemeral local ERC20Mock fixture; not a selected Base Sepolia dependency",
+    "address": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0"
+  },
+  "addresses": {
+    "shared/timelock": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "sew/escrow-vault-accounting-library": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+    "sew/module-snapshot-registry": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+    "sew/escrow-creation-policy": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+    "sew/default-resolution-module": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
+    "sew/default-release-strategy": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+    "sew/escrow-vault": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+    "local/test-token": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0"
+  },
+  "transactions": [
+    {
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "functionName": "grantRole",
+      "transactionHash": "0xdd3f5baccbcf2a8c67b5cf2757d7d604c4ffc374b69f9495ce389536e4fa9f97",
+      "blockNumber": "8",
+      "status": "success"
+    },
+    {
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "functionName": "grantRole",
+      "transactionHash": "0x330f5ca8dc903735526896283ce4046ee8f2269908229671ed136e96822e16f3",
+      "blockNumber": "9",
+      "status": "success"
+    },
+    {
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "functionName": "grantRole",
+      "transactionHash": "0x004938dfe6320e3c6041d2cd766665d6c1bf680e6696fac62d855c7bbd5ec16e",
+      "blockNumber": "10",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "schedule",
+      "transactionHash": "0xbe4956eb9c82bff3b4d8ee8832766e8beb61762e2b3133ea27cfb6d822c5000c",
+      "blockNumber": "11",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "execute",
+      "transactionHash": "0x4cd2bc715c8bcb74458558955f70a0ce9e86859927f87058e7ad6d1ff72e71e4",
+      "blockNumber": "12",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "schedule",
+      "transactionHash": "0xb88c6e3d2e3e128d3e5c24e017fd4cecd50b95aea78beb219ca8dd8c206cdbde",
+      "blockNumber": "13",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "execute",
+      "transactionHash": "0x7efafdc34ff62acaf2363b2b0103b18d79f3f19408d53585efd6cd7fd49aba1e",
+      "blockNumber": "14",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "schedule",
+      "transactionHash": "0xe7f9e1a6af4c158b61f9ee5dfefe8d740ed27fe90237038fcfe501d3e925e74e",
+      "blockNumber": "15",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "execute",
+      "transactionHash": "0xd0416ffcbd97e71f97fd7ef7a50db8619cdcd41351937bf0da75fc2700274c05",
+      "blockNumber": "16",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "schedule",
+      "transactionHash": "0xe09418220f817a30aa420ae817641baefbd92b5e08fca2a13d83ba3c618a7f48",
+      "blockNumber": "17",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "execute",
+      "transactionHash": "0x442aab6b5a099964c7748d9b9b8acb625740e3043535828f768a6c373e440be6",
+      "blockNumber": "18",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "schedule",
+      "transactionHash": "0x0672dab2d7ac1ccbee388fbb3065c86e7e08a0371379ee4f51ba43780eb8e819",
+      "blockNumber": "19",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "execute",
+      "transactionHash": "0xa55772c0c48885a255f50a0c116dab23bd9b5f2ec7a64108b9ea24b7d8e0d5b6",
+      "blockNumber": "20",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "schedule",
+      "transactionHash": "0x36a71f9c678e54b63917007f4a81b7be92dca1bb5e38b5be5b2cbf8fa8631bd6",
+      "blockNumber": "21",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "execute",
+      "transactionHash": "0xca2841ec1b6d53e0b8a92c92b1cd1a17519f57e23490bf6bd83ecb71bf15597c",
+      "blockNumber": "22",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "schedule",
+      "transactionHash": "0x4ee6b6337ad35fd7d760e581d4041b6a0820979371b85e58a1808bdc1932d745",
+      "blockNumber": "23",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "execute",
+      "transactionHash": "0x456a8f916103a81aecc696f486c0e4d0d34052c596b719a13a341fd4c45cde74",
+      "blockNumber": "24",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "schedule",
+      "transactionHash": "0x06155dbb228d76dbf610a46e2732a3c942a97865f018a62417c9a813cf0e9d6d",
+      "blockNumber": "25",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "execute",
+      "transactionHash": "0x3f9201d1311b77fc0b1edcdfb89e5e56be07c2d6e90db0ec497fa2d66c98f980",
+      "blockNumber": "26",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "schedule",
+      "transactionHash": "0xea3769194cdbea0cb73aa99b091564ee0ae609306ae2d31e1344b59da23cac80",
+      "blockNumber": "27",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "execute",
+      "transactionHash": "0xdc80b2a0e370db3e11f3f78bc5c65a86c9b4e6d170d60eab7531ff52f81b311e",
+      "blockNumber": "28",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "schedule",
+      "transactionHash": "0x91cef793131aff954b8e539e2f8fbafc42d3984aabe8aed0cd89e27fc80f40b1",
+      "blockNumber": "29",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "execute",
+      "transactionHash": "0xf51a65c6b40c615710468dc6ba67a8e8f3dad1c4e32e835605a8e4f234b7be29",
+      "blockNumber": "30",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "schedule",
+      "transactionHash": "0x5554709914625c4f8241cfc25f039e05827eaf1a53d9cba046943cdfb49c511a",
+      "blockNumber": "31",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "execute",
+      "transactionHash": "0xf5c8b0bc80f8b9a2033c492590ae2b1d44a9e044816e9950632fc29e449a2eb4",
+      "blockNumber": "32",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "schedule",
+      "transactionHash": "0x782120f8c92c861bc583a50f83fe4ef68d0391ef90b0681b3523ebe950780537",
+      "blockNumber": "33",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "execute",
+      "transactionHash": "0x013504f258565a9dcdbd13e3874a0c0441a7de57f9f8d95644d8a51783728f91",
+      "blockNumber": "34",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "schedule",
+      "transactionHash": "0xaef3fb0c6d49dde90b30ffae2f0eadd9b1be3bd3dd06a2b5e2fffe27b382bdf2",
+      "blockNumber": "36",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "execute",
+      "transactionHash": "0x3b69e6690b587bb097f95377e2c80619e76e3f51fa455bc1914d4218c64e401c",
+      "blockNumber": "37",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "schedule",
+      "transactionHash": "0xdf551efd328f3352b2d167619906d47279273450a6d0c49533216d48ef7bdbd5",
+      "blockNumber": "38",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "execute",
+      "transactionHash": "0x53e769e47e5144cb12d694724054f4030758d13733fda1404e19051e8f084d91",
+      "blockNumber": "39",
+      "status": "success"
+    },
+    {
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "functionName": "revokeRole",
+      "transactionHash": "0x14d7d7b56622b5fe8ac40cb50ce31b598cdbfac9fd84faf8c38506638e7b5e27",
+      "blockNumber": "40",
+      "status": "success"
+    },
+    {
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "functionName": "revokeRole",
+      "transactionHash": "0x077330a6b58ceda2eca2e802d5085373751b2f8e5c7ddca5dc6cc6d0a403a23a",
+      "blockNumber": "41",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "schedule",
+      "transactionHash": "0xd88d5f06d2a63b2cf8eef5604988af32694322322257f6e2dc0bb387bf4a9871",
+      "blockNumber": "42",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "execute",
+      "transactionHash": "0x5f38c3cf2082d0a95f5dfa8dfff4b3c26d47a3663486ad58933e9d055125c692",
+      "blockNumber": "43",
+      "status": "success"
+    },
+    {
+      "from": "0xC6BF90BF7F8D2d010DCc56FefF696E284c5da483",
+      "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "functionName": "pause",
+      "transactionHash": "0x0fa89def6ee4a6381cb7a64efd9a601442abac2079566dd9b2b424299a44dc3c",
+      "blockNumber": "45",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "schedule",
+      "transactionHash": "0xe38fd3cf10c32fe761355c6473deb70b84a3320295b7142e6c4cedbd510fd575",
+      "blockNumber": "46",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "execute",
+      "transactionHash": "0x55e5a20c94e925e256a1ef7773b488d9ec213cbaac8daeb3baf5a604d4554311",
+      "blockNumber": "47",
+      "status": "success"
+    },
+    {
+      "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "to": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0",
+      "functionName": "approve",
+      "transactionHash": "0x8054173a5c30d06ad00165d3bcb59ecb05736770ea6b33c4ba834dae487593fd",
+      "blockNumber": "48",
+      "status": "success"
+    },
+    {
+      "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "functionName": "createEscrow",
+      "transactionHash": "0x14854477c48b3f19f80fe50f808f43b13a18ff7684e2fd8415f893237b262c60",
+      "blockNumber": "49",
+      "status": "success"
+    },
+    {
+      "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "functionName": "release",
+      "transactionHash": "0x26fbd7e0ab433bf8eac18d9691f493d4e4f3c70a8f1e7928882830d0b1c80c21",
+      "blockNumber": "50",
+      "status": "success"
+    },
+    {
+      "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "functionName": "createEscrow",
+      "transactionHash": "0x5d059094d180dadd0ddd6e5040b273f0c0bf211501e11e5b1d03e0ce04c17f4d",
+      "blockNumber": "51",
+      "status": "success"
+    },
+    {
+      "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "functionName": "senderCancel",
+      "transactionHash": "0x543d0b7bdda1890841d38876891ec1e5281a763e938823f4acf315069da7bb57",
+      "blockNumber": "52",
+      "status": "success"
+    },
+    {
+      "from": "0xC6BF90BF7F8D2d010DCc56FefF696E284c5da483",
+      "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "functionName": "recipientCancel",
+      "transactionHash": "0x0fa17a0bfc03af50093d18217c99a44614cbd58dd08f943697ec78a1ad5e7b13",
+      "blockNumber": "53",
+      "status": "success"
+    },
+    {
+      "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "functionName": "createEscrow",
+      "transactionHash": "0x018b22b866c923f55237c8d5f664cb34d9bf7a7154d53326ab97e9ede576608f",
+      "blockNumber": "54",
+      "status": "success"
+    },
+    {
+      "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "functionName": "raiseDispute",
+      "transactionHash": "0x61371a646071ca5cb03330f28f9bc389ee2b404e267f45f315335d22e3fa8d53",
+      "blockNumber": "55",
+      "status": "success"
+    },
+    {
+      "from": "0x0927B555B674FB8ccDb62d361f5872f6CD12B746",
+      "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "functionName": "releaseAsDisputeResolver",
+      "transactionHash": "0xd29521e33a95a58d1e58cb165c2369da772bf9d1d8c874b508957f9fdab46831",
+      "blockNumber": "56",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "schedule",
+      "transactionHash": "0x73013b0c2cf2b1f4288b57988e3eb82f0cc2432530fa3354a0e2b7d2a9670f6c",
+      "blockNumber": "58",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "execute",
+      "transactionHash": "0x7ffe765534a2202a6b16c1965592eba43c91d568e5b3c2c31d7a83f88f64b192",
+      "blockNumber": "59",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "schedule",
+      "transactionHash": "0x293811e70a8a18f1655cfb69b2907c619c1ff535ae8e512b677c387c10641772",
+      "blockNumber": "60",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "cancel",
+      "transactionHash": "0x44ca0d165acaa13339373ae7723661671b34f7f0f1cdb5dbe48c860049aa5e81",
+      "blockNumber": "61",
+      "status": "success"
+    },
+    {
+      "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "functionName": "createEscrow",
+      "transactionHash": "0x6f7f85d0172833aabb07fff07281a959018d7630c8f89ab379aa6c91ae24451c",
+      "blockNumber": "62",
+      "status": "success"
+    },
+    {
+      "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "functionName": "raiseDispute",
+      "transactionHash": "0xe067bfe9d03fbc6c0fa63b498ea0c3715e0db25dcbcf91ff5d88248acab37fe9",
+      "blockNumber": "63",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "schedule",
+      "transactionHash": "0x922ce39198c770b1f201aa6018157ba1e192276120df354804058fe17c531eb2",
+      "blockNumber": "65",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "execute",
+      "transactionHash": "0x58f95595b7eeb02f6d02f61f454e8d1c756292838d8d2a77576e34ebbee5d5e2",
+      "blockNumber": "66",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "schedule",
+      "transactionHash": "0x06a31d8eb9e9e00bc0759b996e6abcecc41d6a752206d500e20d54387031a815",
+      "blockNumber": "67",
+      "status": "success"
+    },
+    {
+      "from": "0x9d84b178bcb215a665C13eB67BAa78Ac3FE758F7",
+      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "functionName": "execute",
+      "transactionHash": "0x82ed4b410826c866f4a3afe6ce72ea0bd6c9717f85ea742247f18297e1694731",
+      "blockNumber": "68",
+      "status": "success"
+    },
+    {
+      "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "to": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0",
+      "functionName": "approve",
+      "transactionHash": "0x0ebb8e1a99e909d80e09c295673d0d67ce334e71a7b14bf91edcbff579c81f5d",
+      "blockNumber": "69",
+      "status": "success"
+    },
+    {
+      "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "functionName": "createEscrow",
+      "transactionHash": "0xdf2315acba6f969ba5f430afd8f20341de47d1cc537d987ca0bf2eeac5d85ae3",
+      "blockNumber": "70",
+      "status": "success"
+    },
+    {
+      "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "functionName": "release",
+      "transactionHash": "0xa9fb66499ce4c16ff7573da50fd7dfad289a4a5744228aad1678c334be306bc5",
+      "blockNumber": "71",
+      "status": "success"
+    },
+    {
+      "from": "0x0927B555B674FB8ccDb62d361f5872f6CD12B746",
+      "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "functionName": "withdrawFees",
+      "transactionHash": "0x4a32c751e9d77078dd89a4b1bb8247390141ea66278d3bb1fd420f7b278552f4",
+      "blockNumber": "72",
+      "status": "success"
+    },
+    {
+      "from": "0xC6BF90BF7F8D2d010DCc56FefF696E284c5da483",
+      "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "functionName": "withdrawEscrow",
+      "transactionHash": "0xddbfd70db75bea6543eb49cfef9478f8e64f71caf55132f84a355733e0815280",
+      "blockNumber": "73",
+      "status": "success"
+    },
+    {
+      "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "functionName": "withdrawEscrow",
+      "transactionHash": "0x81eca406cf75c037108a8dc0aeeaf12614717ce772db4a91f45918b8c162f5ff",
+      "blockNumber": "74",
+      "status": "success"
+    },
+    {
+      "from": "0xC6BF90BF7F8D2d010DCc56FefF696E284c5da483",
+      "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "functionName": "withdrawEscrow",
+      "transactionHash": "0x72b2068efb06db2467ec4c181745af3a5b418a6d39526eba12a4779d861b5c47",
+      "blockNumber": "75",
+      "status": "success"
+    },
+    {
+      "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "functionName": "withdrawEscrow",
+      "transactionHash": "0x520efebc6b8d5a60564b1ddc92e02a53cbd4098f1ce755c3271bfc4179d4d5e4",
+      "blockNumber": "76",
+      "status": "success"
+    },
+    {
+      "from": "0xC6BF90BF7F8D2d010DCc56FefF696E284c5da483",
+      "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "functionName": "withdrawEscrow",
+      "transactionHash": "0xd4c088bf7f17657e280e7c97102c9fb3ce61e73edcc2f27d1140421b839c431a",
+      "blockNumber": "77",
+      "status": "success"
+    }
+  ],
+  "externalTestAssetStatus": "ephemeral local mock only; Circle USDC remains unapproved"
+}

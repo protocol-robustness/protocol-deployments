@@ -1,0 +1,26 @@
+{
+  "schema": "protocol-deployments.sew-core-monad-source-env-compatibility.v1",
+  "classification": "local-config-review-plus-read-only-monad-code-check",
+  "capturedAt": "2026-10-27",
+  "source": "sew-protocol working-copy .env; only non-secret governance and test-asset variable names were read",
+  "governance": {
+    "safeOwnerSlots": 5,
+    "distinctConfiguredSafeOwners": 1,
+    "configuredThreshold": 3,
+    "guardianMatchesFeeRecipient": true,
+    "qualification": "not reusable as a 3-of-5 Safe configuration; Safe setup rejects duplicate owners (GS204)"
+  },
+  "testEscrowToken": {
+    "monadTestnetCodeBytes": 0,
+    "qualification": "source environment token address is not a deployed ERC-20 on Monad Testnet and must not be carried over"
+  },
+  "testInitialResolver": {
+    "monadTestnetCodeBytes": 0,
+    "qualification": "EOA-shaped candidate; address existence does not establish owner approval or liveness"
+  },
+  "limitations": [
+    "The source .env values are not a Monad-specific authority decision.",
+    "No private key or credential value was read or recorded.",
+    "Circle USDC remains an observed Monad candidate, not an approved/funded dependency."
+  ]
+}

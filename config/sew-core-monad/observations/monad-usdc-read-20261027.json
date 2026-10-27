@@ -1,0 +1,26 @@
+{
+  "schema": "protocol-deployments.sew-core-monad-usdc-observation.v1",
+  "classification": "unqualified-read-only-observation",
+  "capturedAt": "2026-10-27",
+  "network": { "name": "Monad Testnet", "chainId": 10143 },
+  "observationBlock": 74774056,
+  "observationBlockHex": "0x474f628",
+  "observationBlockHash": "0xc6ae883c744122c98b214f8ebe499773e073b1962f0acda0b13fc6701cbddb7c",
+  "providers": [
+    { "name": "Monad official RPC", "url": "https://testnet-rpc.monad.xyz/", "chainId": 10143, "blockHash": "0xc6ae883c744122c98b214f8ebe499773e073b1962f0acda0b13fc6701cbddb7c" },
+    { "name": "Ankr", "url": "https://rpc.ankr.com/monad_testnet", "chainId": 10143, "blockHash": "0xc6ae883c744122c98b214f8ebe499773e073b1962f0acda0b13fc6701cbddb7c" }
+  ],
+  "observationsAgree": true,
+  "token": {
+    "address": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+    "codeBytes": 1798,
+    "codeKeccak256": "0x96215e6049ed615cdc22fea7701e85458a8e51a2df3e7d45e8f9fa1d521b5a78",
+    "symbol": "USDC",
+    "decimals": 6
+  },
+  "limitations": [
+    "Read-only observation only; provider agreement does not establish finality, source authentication, or independent infrastructure.",
+    "Does not establish selected actor balances or allowances and does not approve the asset for deployment use.",
+    "No transaction was signed or broadcast."
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "schema": "protocol-deployments.sew-core-monad-standalone-profile.v1",
+  "profileId": "sew/standalone-core/monad-testnet-candidate",
+  "version": 1,
+  "status": "blocked",
+  "network": {
+    "name": "Monad Testnet",
+    "id": "monad-testnet",
+    "chainId": 10143,
+    "rpcUrl": "https://testnet-rpc.monad.xyz/",
+    "currencySymbol": "MON",
+    "explorerUrl": "https://testnet.monadexplorer.com/",
+    "contractRuntimeLimitBytes": 131072,
+    "runtimeFeeBasis": "gas-limit"
+  },
+  "deployerObservationFile": "observations/deployer-read-20261027.json",
+  "deploymentGasEstimateFile": "observations/deployment-gas-estimate-20261027.json",
+  "sourceEnvironmentCompatibilityFile": "observations/source-env-compatibility-20261027.json",
+  "runtimeCredentialCheckFile": "observations/runtime-credential-check-20261027.json",
+  "deployer": {
+    "address": "0xE8d7Fbd5Db3ad910370Be315f21D4596ed45122f",
+    "observedBalanceMon": "30",
+    "observedNonce": 0,
+    "status": "read-only-observation; gas budget not yet qualified"
+  },
+  "scope": {
+    "decision": "Standalone SEW escrow core only. Exclude PRF, pro-rata, yield, DR3, Kleros/appeals, Aave, and SEW voting token/Governor.",
+    "governance": "New OpenZeppelin TimelockController as sole ongoing SEW core authority.",
+    "governanceStatus": "topology selected; proposer, executor, admin, threshold, initial delay, and signer identities unresolved",
+    "testAsset": "Circle USDC on Monad Testnet, observed candidate only; approval and funded actors unresolved",
+    "operations": ["create-fund", "release", "cancel-refund", "dispute", "resolve-settle", "dispute-timeout", "intake-pause"],
+    "excluded": ["appeal-escalation", "yield", "Aave", "DR3", "Kleros"]
+  },
+  "artifacts": {
+    "package": "@sew/deployables",
+    "version": "0.1.1",
+    "buildProfile": "sew-core",
+    "bundleRoot": "0x1fc49898a45e82342f0dc9c6d6c41d162e3fa907ae2e1f4557351f31c8a76d50",
+    "sourceRevision": "6138a9fddf953cd5f651f6367c35cc9410592fd7",
+    "sourceDirty": false,
+    "independentBuilds": 2,
+    "replayRootsMatched": true,
+    "buildEvidenceFile": "observations/artifact-replay-20261027.json",
+    "escrowVaultRuntimeBytes": 38983,
+    "targetRuntimeLimitBytes": 131072,
+    "entries": [
+      "node_modules/@openzeppelin/contracts/governance/TimelockController.sol:TimelockController",
+      "contracts/libraries/EscrowVaultAccountingLibrary.sol:EscrowVaultAccountingLibrary",
+      "contracts/core/ModuleSnapshotRegistry.sol:ModuleSnapshotRegistry",
+      "contracts/core/EscrowCreationPolicy.sol:EscrowCreationPolicy",
+      "contracts/modules/DefaultResolutionModule.sol:DefaultResolutionModule",
+      "contracts/modules/DefaultReleaseStrategy.sol:DefaultReleaseStrategy",
+      "contracts/core/EscrowVault.sol:EscrowVault"
+    ]
+  },
+  "deploymentOrder": [
+    "shared/timelock",
+    "sew/escrow-vault-accounting-library",
+    "sew/module-snapshot-registry",
+    "sew/escrow-creation-policy",
+    "sew/default-resolution-module",
+    "sew/default-release-strategy",
+    "sew/escrow-vault"
+  ],
+  "rehearsal": {
+    "observationFile": "observations/local-rehearsal-20261027.json",
+    "result": "passed-local-only",
+    "localChainId": 10143,
+    "externalTransactions": 0
+  },
+  "externalDependencies": [
+    {
+      "id": "monad-testnet/circle-usdc",
+      "type": "erc20",
+      "chainId": 10143,
+      "address": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+      "symbol": "USDC",
+      "decimals": 6,
+      "status": "observed-candidate-not-approved",
+      "observationFile": "observations/monad-usdc-read-20261027.json"
+    }
+  ],
+  "authorityMatrix": [
+    { "role": "timelock-proposer", "address": null, "status": "unresolved" },
+    { "role": "timelock-executor", "address": null, "status": "unresolved" },
+    { "role": "timelock-admin", "address": null, "status": "unresolved" },
+    { "role": "guardian", "address": null, "status": "unresolved" },
+    { "role": "resolver", "address": null, "status": "unresolved" },
+    { "role": "fee-recipient", "address": null, "status": "unresolved" }
+  ],
+  "statusGates": {
+    "profileExecutable": false,
+    "testnetBroadcastAuthorized": false,
+    "blockingDecisions": [
+      "Approve the observed USDC dependency and define test balances/allowances for the selected actors.",
+      "Approve governance, guardian, resolver, fee recipient, timelock delay, and signer identities.",
+      "Make the authorized TESTNET_MONAD_DEPLOY_KEY available in the runner; its envsec context is currently absent.",
+      "Complete independent reviewer sign-off and a live execution preflight, including the full bootstrap MON gas budget under Monad gas-limit fee accounting."
+    ]
+  }
+}
