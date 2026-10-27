@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
-import { emptyRecord, loadRecord, recordPathFor, saveRecord } from '../src/deployment/record';
+import { applyTransactionAttemptTransition, emptyRecord, loadRecord, recordPathFor, saveRecord } from '../src/deployment/record';
 import { ConfigError } from '../src/errors';
 
 function expectCode(fn: () => unknown, code: string): void {
@@ -35,6 +35,34 @@ describe('deployment record loading', () => {
     const record = emptyRecord({ specHash: '0xspec', environment: 'local', chainId: 31337 });
     saveRecord(recordPath, record);
     expect(loadRecord(recordPath)).toEqual(record);
+  });
+
+  it('retains each signed fee attempt across lifecycle transitions and reload', () => {
+    const recordPath = recordPathFor(dir, 'local');
+    const record = emptyRecord({ specHash: '0xspec', environment: 'local', chainId: 31337 });
+    const firstHash = `0x${'11'.repeat(32)}` as `0x${string}`;
+    const secondHash = `0x${'22'.repeat(32)}` as `0x${string}`;
+    const firstRaw = '0x0101' as `0x${string}`;
+    const secondRaw = '0x0202' as `0x${string}`;
+    const first = { status: 'prepared' as const, transactionHash: firstHash, signedTransaction: firstRaw,
+      preparedAtBlock: 10n, fees: { maxFeePerGas: 100n, maxPriorityFeePerGas: 10n } };
+    record.execution['contract-a'] = applyTransactionAttemptTransition(undefined, {}, first);
+    record.execution['contract-a'] = applyTransactionAttemptTransition(record.execution['contract-a'], {}, {
+      status: 'submitted', transactionHash: firstHash, signedTransaction: firstRaw, preparedAtBlock: 10n, fees: first.fees,
+    });
+    record.execution['contract-a'] = applyTransactionAttemptTransition(record.execution['contract-a'], {}, {
+      status: 'prepared', transactionHash: secondHash, signedTransaction: secondRaw, preparedAtBlock: 12n,
+      fees: { maxFeePerGas: 200n, maxPriorityFeePerGas: 20n }, replacesTransactionHash: firstHash,
+    });
+    record.execution['contract-a'] = applyTransactionAttemptTransition(record.execution['contract-a'], {}, {
+      status: 'verified', transactionHash: secondHash, signedTransaction: secondRaw, preparedAtBlock: 12n,
+      fees: { maxFeePerGas: 200n, maxPriorityFeePerGas: 20n }, blockNumber: 15n,
+    });
+    saveRecord(recordPath, record);
+    const attempts = loadRecord(recordPath)!.execution['contract-a']!.attempts!;
+    expect(attempts).toHaveLength(2);
+    expect(attempts[0]).toMatchObject({ transactionHash: firstHash, status: 'submitted', maxFeePerGas: '100' });
+    expect(attempts[1]).toMatchObject({ transactionHash: secondHash, status: 'verified', replacesTransactionHash: firstHash, blockNumber: '15' });
   });
 
   it('fails closed on unparseable JSON', () => {

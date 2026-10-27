@@ -3,7 +3,7 @@ import { canonicalJson } from '../canonical-json';
 import { ConfigError } from '../errors';
 import type { BundleConsumer } from '../artifacts/bundle';
 import { artifactIdentityOf, type ArtifactIdentity } from './record';
-import { runtimeMatches } from './engine';
+import { assertLibraryBindingIntegrity, libraryReferenceIds, runtimeMatchesLinked, verifyBoundLibraries } from './engine';
 import type { ResolvedContract } from '../canonical';
 import type { RpcTransport } from '../runtime/transport';
 import type { SuccessorDeploymentPlanV1 } from './successor-plan';
@@ -60,6 +60,7 @@ export async function verifyStageOutputContractFact(input: {
   bundle: BundleConsumer;
   transport: RpcTransport;
   expectedChainId: number;
+  resolvedAddresses?: Record<string, `0x${string}`>;
 }): Promise<{ logicalId: string; address: string; selectedStageOutput: boolean } | undefined> {
   const parsed = stageOutputDeploymentFactV1Schema.safeParse(input.value);
   if (!parsed.success) return undefined;
@@ -80,6 +81,8 @@ export async function verifyStageOutputContractFact(input: {
     bundle: input.bundle,
     transport: input.transport,
     expectedChainId: input.expectedChainId,
+    resolvedAddresses: input.resolvedAddresses,
+    allContracts: input.contracts,
   })) return undefined;
   return { logicalId: fact.logicalId, address: fact.address, selectedStageOutput };
 }
@@ -93,6 +96,8 @@ export async function verifyStageOutputDeploymentFact(input: {
   bundle: BundleConsumer;
   transport: RpcTransport;
   expectedChainId: number;
+  resolvedAddresses?: Record<string, `0x${string}`>;
+  allContracts?: Readonly<Record<string, ResolvedContract>>;
 }): Promise<boolean> {
   const parsed = stageOutputDeploymentFactV1Schema.safeParse(input.value);
   if (!parsed.success || parsed.data.logicalId !== input.logicalId ||
@@ -115,15 +120,20 @@ export async function verifyStageOutputDeploymentFact(input: {
     input.contract.artifact.version,
     input.contract.artifactName,
   ).artifact;
-  const variableRanges = [
-    ...Object.values(artifact.deployedLinkReferences ?? {}).flatMap((byName) => Object.values(byName).flat()),
-    ...Object.values(artifact.immutableReferences ?? {}).flat(),
-  ];
+  const resolvedAddresses = input.resolvedAddresses ?? {};
+  const spec = { contracts: input.allContracts ?? { [input.logicalId]: input.contract } } as import('../canonical').ResolvedSpec;
+  assertLibraryBindingIntegrity(input.contract, artifact.linkReferences, artifact.deployedLinkReferences,
+    spec, input.bundle);
+  await verifyBoundLibraries(input.contract, spec, input.bundle, input.transport, resolvedAddresses);
   const historicalCode = await input.transport.getCode(fact.address as `0x${string}`, receipt.blockNumber);
   const currentCode = await input.transport.getCode(fact.address as `0x${string}`);
   return Boolean(historicalCode && currentCode &&
-    runtimeMatches(artifact.deployedBytecode, historicalCode, variableRanges) &&
-    runtimeMatches(artifact.deployedBytecode, currentCode, variableRanges));
+    runtimeMatchesLinked(artifact.deployedBytecode, historicalCode, artifact.deployedLinkReferences,
+      artifact.immutableReferences, input.contract.libraryBindings, resolvedAddresses,
+      libraryReferenceIds(artifact.linkReferences, artifact.deployedLinkReferences)) &&
+    runtimeMatchesLinked(artifact.deployedBytecode, currentCode, artifact.deployedLinkReferences,
+      artifact.immutableReferences, input.contract.libraryBindings, resolvedAddresses,
+      libraryReferenceIds(artifact.linkReferences, artifact.deployedLinkReferences)));
 }
 
 /** Throwing wrapper for callers that need a clear authority-boundary failure. */

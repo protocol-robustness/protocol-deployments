@@ -40,20 +40,42 @@ export interface ContractDeploymentFact {
   deployedParameters: Record<string, string | number | boolean>;
 }
 
+export interface TransactionAttemptRecord {
+  status: 'prepared' | 'submitted' | 'confirmed' | 'verified';
+  transactionHash: Hex;
+  signedTransaction: Hex;
+  preparedAtBlock: string;
+  maxFeePerGas: string;
+  maxPriorityFeePerGas: string;
+  replacesTransactionHash?: Hex;
+  blockNumber?: string;
+}
+
 export interface ExecutionStepRecord {
-  status: 'planned' | 'submitted' | 'confirmed' | 'verified' | 'failed';
+  status: 'planned' | 'prepared' | 'submitted' | 'confirmed' | 'verified' | 'failed';
   transactionHash?: Hex;
+  /** Exact signed bytes, persisted before broadcast so resume never re-signs an uncertain nonce. */
+  signedTransaction?: Hex;
+  /** Head block when the signed intent was journaled; bounds replacement discovery. */
+  preparedAtBlock?: string;
   blockNumber?: string;
   address?: Address;
   error?: string;
+  /** Append-only signed attempts. Top-level fields continue to identify the latest attempt. */
+  attempts?: TransactionAttemptRecord[];
 }
 
 export interface BootstrapActionRecord {
   id: string;
-  status: 'planned' | 'submitted' | 'confirmed' | 'verified' | 'failed';
+  status: 'planned' | 'prepared' | 'submitted' | 'confirmed' | 'verified' | 'failed';
   transactionHash?: Hex;
+  /** Exact signed bootstrap bytes, persisted before broadcast for safe resume. */
+  signedTransaction?: Hex;
+  preparedAtBlock?: string;
   blockNumber?: string;
   verification?: string;
+  /** Append-only signed attempts. Top-level fields continue to identify the latest attempt. */
+  attempts?: TransactionAttemptRecord[];
 }
 
 export interface FinalAssertionRecord {
@@ -120,20 +142,93 @@ const externalContractObservationSchema = z.object({
 });
 
 const executionStepSchema = z.object({
-  status: z.enum(['planned', 'submitted', 'confirmed', 'verified', 'failed']),
+  status: z.enum(['planned', 'prepared', 'submitted', 'confirmed', 'verified', 'failed']),
   transactionHash: hex.optional(),
+  signedTransaction: hex.optional(),
+  preparedAtBlock: uintString.optional(),
   blockNumber: uintString.optional(),
   address: address.optional(),
   error: z.string().optional(),
+  attempts: z.array(z.object({
+    status: z.enum(['prepared', 'submitted', 'confirmed', 'verified']),
+    transactionHash: hex,
+    signedTransaction: hex,
+    preparedAtBlock: uintString,
+    maxFeePerGas: uintString,
+    maxPriorityFeePerGas: uintString,
+    replacesTransactionHash: hex.optional(),
+    blockNumber: uintString.optional(),
+  })).optional(),
 });
 
 const bootstrapActionSchema = z.object({
   id: z.string(),
-  status: z.enum(['planned', 'submitted', 'confirmed', 'verified', 'failed']),
+  status: z.enum(['planned', 'prepared', 'submitted', 'confirmed', 'verified', 'failed']),
   transactionHash: hex.optional(),
+  signedTransaction: hex.optional(),
+  preparedAtBlock: uintString.optional(),
   blockNumber: uintString.optional(),
   verification: z.string().optional(),
+  attempts: z.array(z.object({
+    status: z.enum(['prepared', 'submitted', 'confirmed', 'verified']),
+    transactionHash: hex,
+    signedTransaction: hex,
+    preparedAtBlock: uintString,
+    maxFeePerGas: uintString,
+    maxPriorityFeePerGas: uintString,
+    replacesTransactionHash: hex.optional(),
+    blockNumber: uintString.optional(),
+  })).optional(),
 });
+
+export function applyTransactionAttemptTransition<T extends {
+  status: 'planned' | 'prepared' | 'submitted' | 'confirmed' | 'verified' | 'failed';
+  transactionHash?: Hex;
+  signedTransaction?: Hex;
+  preparedAtBlock?: string;
+  blockNumber?: string;
+  attempts?: TransactionAttemptRecord[];
+}>(previous: T | undefined, idFields: Record<string, unknown>, transition: {
+  status: TransactionAttemptRecord['status'];
+  transactionHash: Hex;
+  signedTransaction?: Hex;
+  preparedAtBlock?: bigint;
+  blockNumber?: bigint;
+  fees?: { maxFeePerGas: bigint; maxPriorityFeePerGas: bigint };
+  replacesTransactionHash?: Hex;
+}): T {
+  const attempts = [...(previous?.attempts ?? [])];
+  const index = attempts.findIndex((attempt) => attempt.transactionHash.toLowerCase() === transition.transactionHash.toLowerCase());
+  const prior = index >= 0 ? attempts[index]! : undefined;
+  const nextAttempt: TransactionAttemptRecord | undefined = transition.signedTransaction && transition.preparedAtBlock !== undefined && transition.fees
+    ? {
+        status: transition.status,
+        transactionHash: transition.transactionHash,
+        signedTransaction: transition.signedTransaction,
+        preparedAtBlock: transition.preparedAtBlock.toString(),
+        maxFeePerGas: transition.fees.maxFeePerGas.toString(),
+        maxPriorityFeePerGas: transition.fees.maxPriorityFeePerGas.toString(),
+        ...(transition.replacesTransactionHash ?? prior?.replacesTransactionHash
+          ? { replacesTransactionHash: transition.replacesTransactionHash ?? prior?.replacesTransactionHash }
+          : {}),
+        ...(transition.blockNumber !== undefined ? { blockNumber: transition.blockNumber.toString() } : {}),
+      }
+    : prior ? { ...prior, status: transition.status, ...(transition.blockNumber !== undefined ? { blockNumber: transition.blockNumber.toString() } : {}) } : undefined;
+  if (nextAttempt) {
+    if (index >= 0) attempts[index] = nextAttempt;
+    else attempts.push(nextAttempt);
+  }
+  return {
+    ...(previous ?? {} as T),
+    ...idFields,
+    status: transition.status,
+    transactionHash: transition.transactionHash,
+    signedTransaction: transition.signedTransaction,
+    ...(transition.preparedAtBlock !== undefined ? { preparedAtBlock: transition.preparedAtBlock.toString() } : {}),
+    ...(transition.blockNumber !== undefined ? { blockNumber: transition.blockNumber.toString() } : {}),
+    attempts,
+  } as T;
+}
 
 const finalAssertionSchema = z.object({
   id: z.string(),

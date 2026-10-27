@@ -22,12 +22,13 @@ import { loadDefaultEnvFile } from '../config/env-file';
 import { createBundleConsumer, type BundleConsumer } from '../artifacts/bundle';
 import { bindRuntime } from '../runtime/bind';
 import type { TxFees } from '../runtime/transport';
-import { deployContract, verifyRecordedDeployment, type DeployContractResult } from '../deployment/engine';
-import { emptyRecord, loadRecord, saveRecord, recordPathFor, artifactIdentityOf, type DeploymentRecord, type FinalAssertionRecord } from '../deployment/record';
+import { deployContract, recoverDeploymentAttempt, verifyRecordedDeployment, type DeployContractResult } from '../deployment/engine';
+import { emptyRecord, loadRecord, saveRecord, recordPathFor, artifactIdentityOf, applyTransactionAttemptTransition, type BootstrapActionRecord, type DeploymentRecord, type FinalAssertionRecord } from '../deployment/record';
 import { materializeExecutionSpec } from '../deployment/execution-spec';
 import { computeManifestRoot, registryBindingCandidate, type DeploymentManifest, type DeploymentManifestV2 } from '../deployment/manifest';
 import { verifyExternalContracts } from '../deployment/external-contracts';
 import { executeBootstrapAction, assertBootstrap } from '../deployment/bootstrap';
+import { verifyBootstrapAuthorityHandoff } from '../deployment/bootstrap-handoff';
 import { preflightDeployment, assertSufficientBalance } from '../deployment/preflight';
 import { assertChainIdMatches } from '../validate/checks';
 import { ConfigError } from '../errors';
@@ -74,6 +75,19 @@ function bootstrapBindingAvailable(binding: ResolvedBinding, addresses: Record<s
   return true;
 }
 
+function resumableBootstrapAttempt(action: BootstrapActionRecord | undefined): { transactionHash: Hex; signedTransaction?: Hex; preparedAtBlock?: bigint } | undefined {
+  if (!action?.transactionHash || !['prepared', 'submitted', 'confirmed', 'failed'].includes(action.status)) return undefined;
+  return { transactionHash: action.transactionHash, signedTransaction: action.signedTransaction,
+    preparedAtBlock: action.preparedAtBlock ? BigInt(action.preparedAtBlock) : undefined };
+}
+
+function recordBootstrapTransition(record: DeploymentRecord, index: number, id: string, transition: {
+  status: 'prepared' | 'submitted' | 'confirmed' | 'verified'; transactionHash: Hex; signedTransaction?: Hex;
+  preparedAtBlock?: bigint; blockNumber?: bigint; fees?: TxFees; replacesTransactionHash?: Hex;
+}): void {
+  record.bootstrapActions[index] = applyTransactionAttemptTransition(record.bootstrapActions[index], { id }, transition);
+}
+
 /** Record an assertion exactly once so a resumed run cannot duplicate ids. */
 function recordFinalAssertion(record: DeploymentRecord, entry: FinalAssertionRecord): void {
   const existing = record.finalAssertions.findIndex((assertion) => assertion.id === entry.id);
@@ -104,6 +118,9 @@ async function verifyPlanStageOutputDependencies(input: {
     }
   }
   const observed: Array<{ logicalId: string; stage: string; output: string; address: string }> = [];
+  const verifiedStageAddresses: Record<string, `0x${string}`> = Object.fromEntries(
+    Object.entries(input.resolved.spec.externalContracts ?? {}).map(([id, dependency]) => [id, dependency.address as `0x${string}`]),
+  );
   const verifiedClosures = new Set<string>();
   const verified = await verifyStageOutputReceiptGraph({
     receipts: input.receipts,
@@ -122,10 +139,12 @@ async function verifyPlanStageOutputDependencies(input: {
         bundle: input.bundle,
         transport: input.transport,
         expectedChainId: input.chainId,
+        resolvedAddresses: verifiedStageAddresses,
       });
       if (authenticated?.selectedStageOutput) {
         observed.push({ logicalId: authenticated.logicalId, stage: stageId, output: outputName, address: authenticated.address });
       }
+      if (authenticated) verifiedStageAddresses[authenticated.logicalId] = authenticated.address as `0x${string}`;
       for (const closure of input.plan.verifierClosures) {
         if (closure.adapterStage !== stageId || !authenticated || authenticated.logicalId !== closure.adapterLogicalId) continue;
         const verifierStage = input.receipts[closure.verifierStage];
@@ -190,9 +209,17 @@ async function main(): Promise<void> {
     console.error('--priority-fee requires --max-fee');
     process.exit(2);
   }
+  if (resume && maxFeeArg !== undefined && priorityFeeArg === undefined) {
+    console.error('A fixed-fee replacement with --resume requires both --max-fee and --priority-fee');
+    process.exit(2);
+  }
   const fees: TxFees | undefined = maxFeeArg === undefined
     ? undefined
     : { maxFeePerGas: BigInt(maxFeeArg), maxPriorityFeePerGas: BigInt(priorityFeeArg ?? '0') };
+  if (fees && (fees.maxFeePerGas < 0n || fees.maxPriorityFeePerGas < 0n || fees.maxFeePerGas < fees.maxPriorityFeePerGas)) {
+    console.error('--max-fee and --priority-fee must be non-negative, with --max-fee at least --priority-fee');
+    process.exit(2);
+  }
   const receiptTimeoutMs = timeoutArg === undefined ? undefined : Number(timeoutArg);
   if (receiptTimeoutMs !== undefined && (!Number.isInteger(receiptTimeoutMs) || receiptTimeoutMs <= 0)) {
     console.error('--receipt-timeout-ms must be a positive integer');
@@ -331,6 +358,9 @@ async function run(
   const chainId = await bound.transport.getChainId();
   assertChainIdMatches({ chainId: resolved.spec.chain.chainId, environment }, chainId);
   const deployer = await bound.signer.getAddress();
+  const resolvedAddresses: Record<string, `0x${string}`> = Object.fromEntries(
+    Object.entries(resolved.spec.externalContracts ?? {}).map(([logicalId, dependency]) => [logicalId, dependency.address as `0x${string}`]),
+  );
   const stageOutputSources = Object.entries(plan?.contracts ?? {}).filter(([, source]) => source.kind === 'stage-output');
   let stageOutputBindings: Array<{ logicalId: string; stage: string; output: string; receiptRoot?: string; evidenceRoot?: string; outputRoot: string; address: string }> = [];
   if (stageOutputSources.length > 0) {
@@ -353,6 +383,7 @@ async function run(
       const contractOutput = await verifyStageOutputContractFact({
         plan, stageId: source.stage, outputName: source.output, value: authenticated.value,
         contracts: resolved.spec.contracts, bundle, transport: bound.transport, expectedChainId: chainId,
+        resolvedAddresses,
       });
       if (!contractOutput?.selectedStageOutput || contractOutput.address.toLowerCase() !== source.producer.address.toLowerCase()) {
         throw new ConfigError('CROSS_PLAN_STAGE_OUTPUT_LIVE_VERIFICATION_FAILED', `Producer contract '${logicalId}' failed live receipt/runtime verification`);
@@ -419,9 +450,6 @@ async function run(
   saveRecord(recordPath, record);
 
   const results: DeployContractResult[] = [];
-  const resolvedAddresses: Record<string, `0x${string}`> = Object.fromEntries(
-    Object.entries(resolved.spec.externalContracts ?? {}).map(([logicalId, dependency]) => [logicalId, dependency.address as `0x${string}`]),
-  );
   const executedBootstrapActions = new Set<string>(record.bootstrapActions.filter((action) => action.status === 'verified').map((action) => action.id));
   const selectedDeploymentSteps = resolved.spec.deployment.steps.filter((step) => !planPrefix || planPrefix.contractIds.has(step.logicalId));
   const c1StageIndex = plan?.stages.findIndex((stage) => stage.id === 'apply-successor-configuration') ?? -1;
@@ -446,12 +474,18 @@ async function run(
         spec: resolved.spec,
         bundle,
         transport: bound.transport,
+        resolvedAddresses,
       });
       resolvedAddresses[step.logicalId] = prior.address;
       results.push({ logicalId: step.logicalId, artifactName: prior.artifact.artifactName, address: prior.address, transactionHash: prior.transactionHash, blockNumber: BigInt(prior.blockNumber), mode: prior.mode, deployedParameters: prior.deployedParameters });
       console.log(`  ↻ ${step.logicalId} already verified at ${prior.address}`);
     } else {
-      const res = await deployContract({
+      const attempt = record.execution[step.logicalId];
+      const transition = async (value: { status: 'prepared' | 'submitted' | 'confirmed' | 'verified'; transactionHash: Hex; signedTransaction?: Hex; preparedAtBlock?: bigint; blockNumber?: bigint; address?: Address; fees?: TxFees; replacesTransactionHash?: Hex }) => {
+        record.execution[step.logicalId] = applyTransactionAttemptTransition(record.execution[step.logicalId] ?? attempt, { address: value.address }, value);
+        saveRecord(recordPath, record);
+      };
+      const deploymentInput = {
         spec: resolved.spec,
         logicalId: step.logicalId,
         bundle,
@@ -461,16 +495,12 @@ async function run(
         externalAddresses,
         fees,
         receiptTimeoutMs,
-        onTransition: async (transition) => {
-          record.execution[step.logicalId] = {
-            status: transition.status,
-            transactionHash: transition.transactionHash,
-            blockNumber: transition.blockNumber?.toString(),
-            address: transition.address,
-          };
-          saveRecord(recordPath, record);
-        },
-      });
+        onTransition: transition,
+      };
+      const res = resume && attempt?.transactionHash && ['prepared', 'submitted', 'confirmed', 'verified'].includes(attempt.status)
+        ? await recoverDeploymentAttempt({ ...deploymentInput, transactionHash: attempt.transactionHash, signedTransaction: attempt.signedTransaction,
+          preparedAtBlock: attempt.preparedAtBlock ? BigInt(attempt.preparedAtBlock) : undefined })
+        : await deployContract(deploymentInput);
       results.push(res);
       resolvedAddresses[step.logicalId] = res.address;
       const contract = resolved.spec.contracts[step.logicalId]!;
@@ -496,16 +526,31 @@ async function run(
     // state (for example, sealing genesis before constructing the configuration
     // executor), and it means a resumed run still completes pending bootstrap.
     for (const action of (resolved.spec.deployment.bootstrapActions ?? []).filter((candidate) =>
-      !executedBootstrapActions.has(candidate.id) &&
+      (!executedBootstrapActions.has(candidate.id) || candidate.function === 'revokeRole' || candidate.function === 'renounceRole') &&
       resolvedAddresses[candidate.target] && candidate.args.every((arg) => bootstrapBindingAvailable(arg, resolvedAddresses)))) {
       // Reuse any existing entry for this id: a retry must replace a failed
       // attempt rather than append a duplicate the manifest gate would reject.
       const existingIndex = record.bootstrapActions.findIndex((candidate) => candidate.id === action.id);
-      if (existingIndex >= 0) record.bootstrapActions[existingIndex] = { id: action.id, status: 'planned' };
-      else record.bootstrapActions.push({ id: action.id, status: 'planned' });
+      if (existingIndex < 0) record.bootstrapActions.push({ id: action.id, status: 'planned' });
+      else if (!executedBootstrapActions.has(action.id) && !resumableBootstrapAttempt(record.bootstrapActions[existingIndex])) {
+        record.bootstrapActions[existingIndex] = { id: action.id, status: 'planned' };
+      }
       const actionIndex = existingIndex >= 0 ? existingIndex : record.bootstrapActions.length - 1;
+      const resumeAttempt = resumableBootstrapAttempt(record.bootstrapActions[actionIndex]);
       saveRecord(recordPath, record);
       try {
+        await verifyBootstrapAuthorityHandoff({
+          action,
+          actions: resolved.spec.deployment.bootstrapActions ?? [],
+          assertions: resolved.spec.deployment.bootstrapAssertions ?? [],
+          contracts: resolved.spec.contracts,
+          addresses: resolvedAddresses,
+          externalAddresses,
+          records: record.bootstrapActions,
+          transport: bound.transport,
+          signer: bound.signer,
+        });
+        if (executedBootstrapActions.has(action.id)) continue;
         let sealPreflightEvidence: PrfGenesisSealPreflightEvidence | undefined;
         let transitionEnableEvidence: Record<string, unknown> | undefined;
         const verifyTransitionEnableBindings = async (enabled: boolean): Promise<void> => {
@@ -558,6 +603,7 @@ async function run(
           signer: bound.signer,
           fees,
           receiptTimeoutMs,
+          resumeAttempt,
           beforeSubmit: action.function === 'enableAuthorityTransitions' ? async (call) => {
             const approved = initialApprovalEvidence?.approvedRootBindings;
             const validatorAddress = resolvedAddresses['prf/authority-transition-validator'];
@@ -607,13 +653,7 @@ async function run(
             return { args: [sealPreflightEvidence.derivedArguments[0], ...call.args.slice(1)], evidence: sealPreflightEvidence };
           } : undefined,
           onTransition: async (transition) => {
-            record.bootstrapActions[actionIndex] = {
-              ...record.bootstrapActions[actionIndex],
-              id: action.id,
-              status: transition.status,
-              transactionHash: transition.transactionHash,
-              blockNumber: transition.blockNumber?.toString(),
-            };
+            recordBootstrapTransition(record, actionIndex, action.id, transition);
             saveRecord(recordPath, record);
           },
         });
@@ -728,7 +768,7 @@ async function run(
     await verifyRecordedDeployment({
       logicalId: 'prf/verifier-registry', address: registryDeployment.address,
       transactionHash: registryDeployment.transactionHash, blockNumber: registryDeployment.blockNumber,
-      spec: resolved.spec, bundle, transport: bound.transport,
+      spec: resolved.spec, bundle, transport: bound.transport, resolvedAddresses,
     });
     const block = await bound.transport.getBlock();
     const entry = {
@@ -780,6 +820,9 @@ async function run(
     }
     if (!genesisSealResult) throw new ConfigError('PRF_EMPTY_REGISTRY_GENESIS_NOT_SEALED', 'The empty registry cannot be sealed until the chain-instance genesis result is verified');
     const existingSeal = record.bootstrapActions.find((candidate) => candidate.id === 'prf/seal-empty-verifier-registry' && candidate.status === 'verified');
+    const sealEntry = record.bootstrapActions.findIndex((candidate) => candidate.id === 'prf/seal-empty-verifier-registry');
+    const sealActionIndex = sealEntry >= 0 ? sealEntry : record.bootstrapActions.push({ id: 'prf/seal-empty-verifier-registry', status: 'planned' }) - 1;
+    const resumeSealAttempt = resumableBootstrapAttempt(record.bootstrapActions[sealActionIndex]);
     if (!existingSeal) {
       const governor = await bound.signer.getAddress();
       await assertBootstrap({ contract: registryContract, address: registryAddress, function: 'governor', args: [], expected: governor, addresses: resolvedAddresses, externalAddresses, transport: bound.transport, signer: bound.signer });
@@ -797,28 +840,30 @@ async function run(
           details: { approved: registryRoot, solidity: computedEmptyRoot, blockNumber: block.number.toString(), blockHash: block.hash },
         });
       }
-      await assertBootstrap({ contract: registryContract, address: registryAddress, function: 'verifierCount', args: [{ kind: 'literal', value: registryRoot }], expected: 0, addresses: resolvedAddresses, externalAddresses, transport: bound.transport, signer: bound.signer });
-      await assertBootstrap({ contract: registryContract, address: registryAddress, function: 'isSealed', args: [{ kind: 'literal', value: registryRoot }], expected: false, addresses: resolvedAddresses, externalAddresses, transport: bound.transport, signer: bound.signer });
-      const entry = record.bootstrapActions.findIndex((candidate) => candidate.id === 'prf/seal-empty-verifier-registry');
-      const actionIndex = entry >= 0 ? entry : record.bootstrapActions.push({ id: 'prf/seal-empty-verifier-registry', status: 'planned' }) - 1;
+      if (!resumeSealAttempt) {
+        await assertBootstrap({ contract: registryContract, address: registryAddress, function: 'verifierCount', args: [{ kind: 'literal', value: registryRoot }], expected: 0, addresses: resolvedAddresses, externalAddresses, transport: bound.transport, signer: bound.signer });
+        await assertBootstrap({ contract: registryContract, address: registryAddress, function: 'isSealed', args: [{ kind: 'literal', value: registryRoot }], expected: false, addresses: resolvedAddresses, externalAddresses, transport: bound.transport, signer: bound.signer });
+      }
+      const actionIndex = sealActionIndex;
+      const resumeAttempt = resumeSealAttempt;
       saveRecord(recordPath, record);
       const sealed = await executeBootstrapAction({
         contract: registryContract, address: registryAddress, function: action.function,
         args: [{ kind: 'literal', value: registryRoot }], addresses: resolvedAddresses, externalAddresses,
         transport: bound.transport, signer: bound.signer, fees, receiptTimeoutMs,
+        resumeAttempt,
         beforeSubmit: async (call) => {
           if (call.from.toLowerCase() !== governor.toLowerCase() || call.args[0] !== registryRoot) {
             throw new ConfigError('PRF_EMPTY_REGISTRY_SEAL_CALL_MISMATCH', 'Empty-registry seal call differs from the verified governor and approved root');
           }
         },
         onTransition: async (transition) => {
-          record.bootstrapActions[actionIndex] = { id: 'prf/seal-empty-verifier-registry', status: transition.status,
-            transactionHash: transition.transactionHash, blockNumber: transition.blockNumber?.toString() };
+          recordBootstrapTransition(record, actionIndex, 'prf/seal-empty-verifier-registry', transition);
           saveRecord(recordPath, record);
         },
       });
       await assertBootstrap({ contract: registryContract, address: registryAddress, function: 'isSealed', args: [{ kind: 'literal', value: registryRoot }], expected: true, addresses: resolvedAddresses, externalAddresses, transport: bound.transport, signer: bound.signer });
-      record.bootstrapActions[actionIndex] = { id: 'prf/seal-empty-verifier-registry', status: 'verified', transactionHash: sealed.transactionHash,
+      record.bootstrapActions[actionIndex] = { ...record.bootstrapActions[actionIndex], id: 'prf/seal-empty-verifier-registry', status: 'verified', transactionHash: sealed.transactionHash,
         blockNumber: sealed.blockNumber.toString(), verification: 'receipt-success-and-sealed-readback' };
       recordFinalAssertion(record, { id: 'prf-empty-registry-seal-result', status: 'passed', verifiedAt: new Date().toISOString(),
         detail: JSON.stringify({ schema: 'prf-empty-registry-seal-result.v1', root: registryRoot, computedEmptyRoot,
@@ -840,20 +885,24 @@ async function run(
     const prior = record.contracts[step.logicalId];
     if (resume && prior && record.execution[step.logicalId]?.status === 'verified') {
       await verifyRecordedDeployment({ logicalId: step.logicalId, address: prior.address, transactionHash: prior.transactionHash,
-        blockNumber: prior.blockNumber, spec: resolved.spec, bundle, transport: bound.transport });
+        blockNumber: prior.blockNumber, spec: resolved.spec, bundle, transport: bound.transport, resolvedAddresses });
       resolvedAddresses[step.logicalId] = prior.address;
       results.push({ logicalId: step.logicalId, artifactName: prior.artifact.artifactName, address: prior.address,
         transactionHash: prior.transactionHash, blockNumber: BigInt(prior.blockNumber), mode: prior.mode, deployedParameters: prior.deployedParameters });
       console.log(`  ↻ ${step.logicalId} already verified at ${prior.address}`);
     } else {
-      const deployed = await deployContract({ spec: resolved.spec, logicalId: step.logicalId, bundle, transport: bound.transport,
+      const attempt = record.execution[step.logicalId];
+      const transition = async (value: { status: 'prepared' | 'submitted' | 'confirmed' | 'verified'; transactionHash: Hex; signedTransaction?: Hex; preparedAtBlock?: bigint; blockNumber?: bigint; address?: Address; fees?: TxFees; replacesTransactionHash?: Hex }) => {
+        record.execution[step.logicalId] = applyTransactionAttemptTransition(record.execution[step.logicalId] ?? attempt, { address: value.address }, value);
+        saveRecord(recordPath, record);
+      };
+      const deploymentInput = { spec: resolved.spec, logicalId: step.logicalId, bundle, transport: bound.transport,
         signer: bound.signer, resolvedAddresses, externalAddresses, fees, receiptTimeoutMs,
-        onTransition: async (transition) => {
-          record.execution[step.logicalId] = { status: transition.status, transactionHash: transition.transactionHash,
-            blockNumber: transition.blockNumber?.toString(), address: transition.address };
-          saveRecord(recordPath, record);
-        },
-      });
+        onTransition: transition };
+      const deployed = resume && attempt?.transactionHash && ['prepared', 'submitted', 'confirmed', 'verified'].includes(attempt.status)
+        ? await recoverDeploymentAttempt({ ...deploymentInput, transactionHash: attempt.transactionHash, signedTransaction: attempt.signedTransaction,
+          preparedAtBlock: attempt.preparedAtBlock ? BigInt(attempt.preparedAtBlock) : undefined })
+        : await deployContract(deploymentInput);
       results.push(deployed);
       resolvedAddresses[step.logicalId] = deployed.address;
       const contract = resolved.spec.contracts[step.logicalId]!;
@@ -992,14 +1041,16 @@ async function run(
     const registrationId = 'prf/register-successor-verifier';
     const priorRegistration = record.bootstrapActions.find((candidate) => candidate.id === registrationId && candidate.status === 'verified');
     if (!priorRegistration) {
-      if (count !== 0 || isSealed) throw new ConfigError('PRF_SUCCESSOR_REGISTRY_UNRECORDED_STATE', 'Successor registry is already mutated without a retained verified registration receipt');
       const actionIndex = record.bootstrapActions.findIndex((candidate) => candidate.id === registrationId);
       const index = actionIndex >= 0 ? actionIndex : record.bootstrapActions.push({ id: registrationId, status: 'planned' }) - 1;
+      const resumeAttempt = resumableBootstrapAttempt(record.bootstrapActions[index]);
+      if (!resumeAttempt && (count !== 0 || isSealed)) throw new ConfigError('PRF_SUCCESSOR_REGISTRY_UNRECORDED_STATE', 'Successor registry is already mutated without a retained verified registration receipt');
       saveRecord(recordPath, record);
       const result = await executeBootstrapAction({ contract: registryContract, address: registryAddress, function: registerAction.function,
         args: [registryRoot, entry.id, entry.adapter, entry.programVKey, entry.programElfSha256, entry.programId,
           entry.statementSchemaVersionHash, entry.publicValuesSchema].map((value) => ({ kind: 'literal', value })) as ResolvedBinding[],
         addresses: resolvedAddresses, externalAddresses, transport: bound.transport, signer: bound.signer, fees, receiptTimeoutMs,
+        resumeAttempt,
         beforeSubmit: (call) => {
           if (call.from.toLowerCase() !== governor.toLowerCase() || call.args[0] !== registryRoot || call.args[1] !== entry.id ||
               call.args[2] !== entry.adapter || call.args[7] !== entry.publicValuesSchema) {
@@ -1007,14 +1058,13 @@ async function run(
           }
         },
         onTransition: async (transition) => {
-          record.bootstrapActions[index] = { id: registrationId, status: transition.status, transactionHash: transition.transactionHash,
-            blockNumber: transition.blockNumber?.toString() };
+          recordBootstrapTransition(record, index, registrationId, transition);
           saveRecord(recordPath, record);
         },
       });
       if (Number(await read('verifierCount', [registryRoot])) !== 1) throw new ConfigError('PRF_SUCCESSOR_REGISTRY_READBACK_FAILED', 'Successor verifier registration did not produce exactly one entry');
       await verifyRegisteredEntry();
-      record.bootstrapActions[index] = { id: registrationId, status: 'verified', transactionHash: result.transactionHash,
+      record.bootstrapActions[index] = { ...record.bootstrapActions[index], id: registrationId, status: 'verified', transactionHash: result.transactionHash,
         blockNumber: result.blockNumber.toString(), verification: 'receipt-success-and-entry-readback' };
       recordFinalAssertion(record, { id: 'prf-successor-verifier-registration', status: 'passed', verifiedAt: new Date().toISOString(),
         detail: JSON.stringify({ registryRoot, entry, transactionHash: result.transactionHash, blockNumber: result.blockNumber.toString(), approvalManifestRoot: approvalEvidence.manifestRoot }) });
@@ -1031,28 +1081,29 @@ async function run(
       const sealId = 'prf/seal-successor-verifier-registry';
       const priorSeal = record.bootstrapActions.find((candidate) => candidate.id === sealId && candidate.status === 'verified');
       if (!priorSeal) {
-        if (Number(await read('verifierCount', [registryRoot])) !== 1 || Boolean(await read('isSealed', [registryRoot]))) {
-          throw new ConfigError('PRF_SUCCESSOR_REGISTRY_STATE_INVALID', 'Successor registry must contain its one approved verifier and remain unsealed before sealing');
-        }
         const actionIndex = record.bootstrapActions.findIndex((candidate) => candidate.id === sealId);
         const index = actionIndex >= 0 ? actionIndex : record.bootstrapActions.push({ id: sealId, status: 'planned' }) - 1;
+        const resumeAttempt = resumableBootstrapAttempt(record.bootstrapActions[index]);
+        if (!resumeAttempt && (Number(await read('verifierCount', [registryRoot])) !== 1 || Boolean(await read('isSealed', [registryRoot])))) {
+          throw new ConfigError('PRF_SUCCESSOR_REGISTRY_STATE_INVALID', 'Successor registry must contain its one approved verifier and remain unsealed before sealing');
+        }
         saveRecord(recordPath, record);
         const sealed = await executeBootstrapAction({ contract: registryContract, address: registryAddress, function: sealAction.function,
           args: [{ kind: 'literal', value: registryRoot }], addresses: resolvedAddresses, externalAddresses, transport: bound.transport,
           signer: bound.signer, fees, receiptTimeoutMs,
+          resumeAttempt,
           beforeSubmit: (call) => {
             if (call.from.toLowerCase() !== governor.toLowerCase() || call.args[0] !== registryRoot) {
               throw new ConfigError('PRF_SUCCESSOR_REGISTRY_SEAL_CALL_MISMATCH', 'Registry seal call differs from approved root and governor');
             }
           },
           onTransition: async (transition) => {
-            record.bootstrapActions[index] = { id: sealId, status: transition.status, transactionHash: transition.transactionHash,
-              blockNumber: transition.blockNumber?.toString() };
+            recordBootstrapTransition(record, index, sealId, transition);
             saveRecord(recordPath, record);
           },
         });
         if (!Boolean(await read('isSealed', [registryRoot]))) throw new ConfigError('PRF_SUCCESSOR_REGISTRY_SEAL_READBACK_FAILED', 'Successor registry seal was not visible after the successful transaction');
-        record.bootstrapActions[index] = { id: sealId, status: 'verified', transactionHash: sealed.transactionHash,
+        record.bootstrapActions[index] = { ...record.bootstrapActions[index], id: sealId, status: 'verified', transactionHash: sealed.transactionHash,
           blockNumber: sealed.blockNumber.toString(), verification: 'receipt-success-and-sealed-readback' };
         recordFinalAssertion(record, { id: 'prf-successor-verifier-registry-seal', status: 'passed', verifiedAt: new Date().toISOString(),
           detail: JSON.stringify({ registryRoot, transactionHash: sealed.transactionHash, blockNumber: sealed.blockNumber.toString(), approvalManifestRoot: approvalEvidence.manifestRoot }) });
@@ -1151,17 +1202,19 @@ async function run(
     }
     const priorTransition = record.bootstrapActions.find((candidate) => candidate.id === transitionId && candidate.status === 'verified');
     if (!priorTransition) {
-      if (currentAuthorityRoot.toLowerCase() !== initialAuthorityRoot.toLowerCase() || currentAuthorityRevision !== 0) {
-        throw new ConfigError('PRF_AUTHORITY_TRANSITION_UNRECORDED_STATE', 'Authority state already advanced without a retained, verified transition receipt');
-      }
       const transitionIndex = record.bootstrapActions.findIndex((candidate) => candidate.id === transitionId);
       const transitionActionIndex = transitionIndex >= 0 ? transitionIndex : record.bootstrapActions.push({ id: transitionId, status: 'planned' }) - 1;
+      const resumeAttempt = resumableBootstrapAttempt(record.bootstrapActions[transitionActionIndex]);
+      if (!resumeAttempt && (currentAuthorityRoot.toLowerCase() !== initialAuthorityRoot.toLowerCase() || currentAuthorityRevision !== 0)) {
+        throw new ConfigError('PRF_AUTHORITY_TRANSITION_UNRECORDED_STATE', 'Authority state already advanced without a retained, verified transition receipt');
+      }
       saveRecord(recordPath, record);
       const transitioned = await executeBootstrapAction({
         contract: authorityContract, address: authorityAddress, function: transitionAction.function,
         rawArgs: [initialAuthorityRoot, successorRoot, 0, 1,
           authorityEvidence.decisionPreimagesRoot, mutations, authorityEvidence.attestation],
         addresses: resolvedAddresses, externalAddresses, transport: bound.transport, signer: bound.signer, fees, receiptTimeoutMs,
+        resumeAttempt,
         beforeSubmit: (call) => {
           if (call.from.toLowerCase() !== signerAddress.toLowerCase() || call.target.toLowerCase() !== authorityAddress.toLowerCase() ||
               call.args[0] !== initialAuthorityRoot || call.args[1] !== successorRoot ||
@@ -1171,8 +1224,7 @@ async function run(
           }
         },
         onTransition: async (transition) => {
-          record.bootstrapActions[transitionActionIndex] = { id: transitionId, status: transition.status,
-            transactionHash: transition.transactionHash, blockNumber: transition.blockNumber?.toString() };
+          recordBootstrapTransition(record, transitionActionIndex, transitionId, transition);
           saveRecord(recordPath, record);
         },
       });
@@ -1181,7 +1233,7 @@ async function run(
       if (postRoot.toLowerCase() !== successorRoot.toLowerCase() || postRevision !== 1) {
         throw new ConfigError('PRF_AUTHORITY_TRANSITION_READBACK_FAILED', 'Successful transition receipt did not produce the approved successor root and revision');
       }
-      record.bootstrapActions[transitionActionIndex] = { id: transitionId, status: 'verified', transactionHash: transitioned.transactionHash,
+      record.bootstrapActions[transitionActionIndex] = { ...record.bootstrapActions[transitionActionIndex], id: transitionId, status: 'verified', transactionHash: transitioned.transactionHash,
         blockNumber: transitioned.blockNumber.toString(), verification: 'receipt-success-and-successor-root-revision-readback' };
       recordFinalAssertion(record, { id: 'prf-authority-transition-application', status: 'passed', verifiedAt: new Date().toISOString(),
         detail: JSON.stringify({ authorityEvidence, transactionHash: transitioned.transactionHash, blockNumber: transitioned.blockNumber.toString(),
@@ -1245,7 +1297,10 @@ async function run(
       executorEpoch === 0 && !consumed;
     const atC1 = executorRoot.toLowerCase() === c1.toLowerCase() && executorRegistry.toLowerCase() === registryRoot.toLowerCase() &&
       executorEpoch === 1 && executorProofMode === plan.successorProofMode && consumed;
-    if ((!priorApplication && !atC0) || (priorApplication && !atC1) || !registrySealed) {
+    const applicationIndexExisting = record.bootstrapActions.findIndex((candidate) => candidate.id === applicationId);
+    const applicationIndex = applicationIndexExisting >= 0 ? applicationIndexExisting : record.bootstrapActions.push({ id: applicationId, status: 'planned' }) - 1;
+    const applicationAttempt = resumableBootstrapAttempt(record.bootstrapActions[applicationIndex]);
+    if ((!priorApplication && !atC0 && !applicationAttempt) || (priorApplication && !atC1) || !registrySealed) {
       throw new ConfigError('PRF_SUCCESSOR_CONFIGURATION_PRESTATE_MISMATCH', 'Configuration executor is not at approved C0 epoch 0 or the C1 registry is not sealed');
     }
     const authorityAbi = bundle.loadArtifact(authorityContract.artifactSource, authorityContract.artifact.package,
@@ -1256,13 +1311,14 @@ async function run(
       data: await bound.transport.call({ to: authorityAddress, data: authorityCheck }) } as never));
     if (!decisionAuthorized) throw new ConfigError('PRF_SUCCESSOR_CONFIGURATION_NOT_AUTHORIZED', 'Authority adapter does not expose the approved decision and proof-mode authorization');
     if (!priorApplication) {
-      const indexExisting = record.bootstrapActions.findIndex((candidate) => candidate.id === applicationId);
-      const index = indexExisting >= 0 ? indexExisting : record.bootstrapActions.push({ id: applicationId, status: 'planned' }) - 1;
+      const index = applicationIndex;
+      const resumeAttempt = applicationAttempt;
       saveRecord(recordPath, record);
       const applied = await executeBootstrapAction({
         contract: executorContract, address: executorAddress, function: action.function,
         rawArgs: [decision, c1, registryRoot, 1, 0, instanceRoot, [], plan.successorProofMode],
         addresses: resolvedAddresses, externalAddresses, transport: bound.transport, signer: bound.signer, fees, receiptTimeoutMs,
+        resumeAttempt,
         beforeSubmit: (call) => {
           if (call.target.toLowerCase() !== executorAddress.toLowerCase() || call.args.length !== 8 ||
               String(call.args[0]).toLowerCase() !== decision.toLowerCase() || String(call.args[1]).toLowerCase() !== c1.toLowerCase() ||
@@ -1273,8 +1329,7 @@ async function run(
           }
         },
         onTransition: async (transitionState) => {
-          record.bootstrapActions[index] = { id: applicationId, status: transitionState.status,
-            transactionHash: transitionState.transactionHash, blockNumber: transitionState.blockNumber?.toString() };
+          recordBootstrapTransition(record, index, applicationId, transitionState);
           saveRecord(recordPath, record);
         },
       });
@@ -1287,7 +1342,7 @@ async function run(
           postEpoch !== 1 || postProofMode !== plan.successorProofMode || !postConsumed) {
         throw new ConfigError('PRF_SUCCESSOR_CONFIGURATION_READBACK_FAILED', 'Successful C1 receipt did not update and consume the approved transition exactly once');
       }
-      record.bootstrapActions[index] = { id: applicationId, status: 'verified', transactionHash: applied.transactionHash,
+      record.bootstrapActions[index] = { ...record.bootstrapActions[index], id: applicationId, status: 'verified', transactionHash: applied.transactionHash,
         blockNumber: applied.blockNumber.toString(), verification: 'receipt-success-and-C1-epoch-registry-proof-mode-readback' };
       recordFinalAssertion(record, { id: 'prf-successor-configuration-application', status: 'passed', verifiedAt: new Date().toISOString(),
         detail: JSON.stringify({ decisionRoot: decision, configurationRoot: postRoot, verifierRegistryRoot: postRegistry,
@@ -1314,13 +1369,27 @@ async function run(
     for (const step of postC1DeploymentSteps) await deployStep(step);
     const postC1Targets = new Set(postC1DeploymentSteps.map((step) => step.logicalId));
     for (const action of (resolved.spec.deployment.bootstrapActions ?? []).filter((candidate) =>
-      postC1Targets.has(candidate.target) && !executedBootstrapActions.has(candidate.id) &&
+      postC1Targets.has(candidate.target) &&
+      (!executedBootstrapActions.has(candidate.id) || candidate.function === 'revokeRole' || candidate.function === 'renounceRole') &&
       resolvedAddresses[candidate.target] && candidate.args.every((arg) => bootstrapBindingAvailable(arg, resolvedAddresses)))) {
       const existingIndex = record.bootstrapActions.findIndex((candidate) => candidate.id === action.id);
       const actionIndex = existingIndex >= 0 ? existingIndex : record.bootstrapActions.push({ id: action.id, status: 'planned' }) - 1;
-      record.bootstrapActions[actionIndex] = { id: action.id, status: 'planned' };
+      const resumeAttempt = resumableBootstrapAttempt(record.bootstrapActions[actionIndex]);
+      if (!executedBootstrapActions.has(action.id) && !resumeAttempt) record.bootstrapActions[actionIndex] = { id: action.id, status: 'planned' };
       saveRecord(recordPath, record);
       try {
+        await verifyBootstrapAuthorityHandoff({
+          action,
+          actions: resolved.spec.deployment.bootstrapActions ?? [],
+          assertions: resolved.spec.deployment.bootstrapAssertions ?? [],
+          contracts: resolved.spec.contracts,
+          addresses: resolvedAddresses,
+          externalAddresses,
+          records: record.bootstrapActions,
+          transport: bound.transport,
+          signer: bound.signer,
+        });
+        if (executedBootstrapActions.has(action.id)) continue;
         const result = await executeBootstrapAction({
           ...action,
           contract: resolved.spec.contracts[action.target]!,
@@ -1331,18 +1400,18 @@ async function run(
           signer: bound.signer,
           fees,
           receiptTimeoutMs,
+          resumeAttempt,
           onTransition: async (transition) => {
-            record.bootstrapActions[actionIndex] = { id: action.id, status: transition.status,
-              transactionHash: transition.transactionHash, blockNumber: transition.blockNumber?.toString() };
+            recordBootstrapTransition(record, actionIndex, action.id, transition);
             saveRecord(recordPath, record);
           },
         });
-        record.bootstrapActions[actionIndex] = { id: action.id, status: 'verified', transactionHash: result.transactionHash,
+        record.bootstrapActions[actionIndex] = { ...record.bootstrapActions[actionIndex], id: action.id, status: 'verified', transactionHash: result.transactionHash,
           blockNumber: result.blockNumber.toString(), verification: 'receipt-success' };
         executedBootstrapActions.add(action.id);
         saveRecord(recordPath, record);
       } catch (error) {
-        record.bootstrapActions[actionIndex] = { id: action.id, status: 'failed',
+        record.bootstrapActions[actionIndex] = { ...record.bootstrapActions[actionIndex], id: action.id, status: 'failed',
           verification: error instanceof Error ? error.message : String(error) };
         saveRecord(recordPath, record);
         throw error;

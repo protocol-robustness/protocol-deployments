@@ -1,4 +1,5 @@
 import type { Address, Hex, Transaction } from 'viem';
+import { keccak256 } from 'viem';
 import type { TransactionReceipt } from 'viem';
 import { RpcTransport, type CallRequest, type TxFees } from '../src/runtime/transport';
 import type { UnsignedTransaction } from '../src/runtime/signer';
@@ -9,6 +10,8 @@ export interface FakeChainOptions {
   blockHashes?: Record<string, Hex>;
   /** Block returned when `getBlock()` is called without a number (latest). */
   latest?: { number: bigint; hash: Hex };
+  blockNumber?: bigint;
+  transactionCount?: number;
   /** Runtime code per address. Defaults to a stable non-empty blob. */
   code?: (address: Address, blockNumber?: bigint) => Hex | undefined;
   /** `eth_call` response. */
@@ -43,6 +46,8 @@ export class FakeTransport extends RpcTransport {
     return this.opts.chainId ?? 31337;
   }
 
+  override async getBlockNumber(): Promise<bigint> { return this.opts.blockNumber ?? this.opts.latest?.number ?? 12n; }
+
   override async getBlock(blockNumber?: bigint): Promise<{ number: bigint; hash: Hex }> {
     if (blockNumber === undefined) {
       return this.opts.latest ?? { number: 12n, hash: ('0x' + 'e'.repeat(64)) as Hex };
@@ -61,7 +66,7 @@ export class FakeTransport extends RpcTransport {
   }
 
   override async getTransactionCount(): Promise<number> {
-    return 0;
+    return this.opts.transactionCount ?? 0;
   }
 
   override async estimateGas(_req: CallRequest): Promise<bigint> {
@@ -76,8 +81,8 @@ export class FakeTransport extends RpcTransport {
     return this.opts.balance ?? 0n;
   }
 
-  override async sendRawTransaction(_raw: Hex): Promise<Hex> {
-    return ('0x' + '1'.repeat(64)) as Hex;
+  override async sendRawTransaction(raw: Hex): Promise<Hex> {
+    return keccak256(raw);
   }
 
   override async getTransactionReceipt(hash: Hex): Promise<TransactionReceipt | null> {
@@ -90,6 +95,9 @@ export class FakeTransport extends RpcTransport {
     if (this.opts.transactionFor) return this.opts.transactionFor(hash);
     return this.opts.transaction ?? null;
   }
+
+  override async getPendingTransactionByNonce(): Promise<Transaction | null> { return null; }
+  override async findTransactionByNonce(): Promise<Transaction | null> { return null; }
 
   override async call(_req: CallRequest, _blockNumber?: bigint): Promise<Hex> {
     if (this.opts.callFor) return this.opts.callFor(_req, _blockNumber);

@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { keccak256, parseTransaction, type Hex, type Transaction } from 'viem';
+import { privateKeyToAccount } from 'viem/accounts';
 import { executeBootstrapAction, assertBootstrap } from '../src/deployment/bootstrap';
 import type { ResolvedBinding, ResolvedContract } from '../src/canonical';
 import { ConfigError } from '../src/errors';
@@ -6,6 +8,44 @@ import { FakeTransport, abiWord, fakeSigner } from './fake-chain';
 
 const ADMIN = '0x00000000000000000000000000000000000000aa' as const;
 const DEPLOYER = '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266' as const;
+const DEV_KEY = '0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80' as const;
+
+class BootstrapRecoveryTransport extends FakeTransport {
+  sentHash?: Hex;
+  includedBlockHash?: Hex;
+  loseResponse = false;
+  nonceCount = 0;
+  canonicalHash = `0x${'f'.repeat(64)}` as Hex;
+  includeBlockHash = true;
+  replacement?: Transaction;
+  receiptStatus: 'success' | 'reverted' = 'success';
+  sendCount = 0;
+  override async getTransactionCount(): Promise<number> { return this.nonceCount; }
+  override async getBlock(blockNumber?: bigint) { return { number: blockNumber ?? 5n, hash: this.canonicalHash }; }
+  override async sendRawTransaction(raw: Hex): Promise<Hex> {
+    this.sendCount += 1;
+    this.sentHash = keccak256(raw);
+    this.includedBlockHash = this.canonicalHash;
+    if (this.loseResponse) throw new Error('simulated lost response');
+    return this.sentHash;
+  }
+  override async getTransactionReceipt(hash: Hex) {
+    if (this.sentHash !== hash) return null;
+    return { status: this.receiptStatus, blockNumber: 5n, ...(this.includeBlockHash ? { blockHash: this.includedBlockHash } : {}) } as never;
+  }
+  override async getTransaction() { return null; }
+  override async findTransactionByNonce() { return this.replacement ?? null; }
+}
+
+function validSigner() {
+  const account = privateKeyToAccount(DEV_KEY);
+  return {
+    kind: 'test-private-key',
+    getAddress: async () => account.address,
+    signTransaction: async (tx: { chainId: number; to?: `0x${string}`; data?: Hex; nonce: number; gas: bigint; maxFeePerGas: bigint; maxPriorityFeePerGas: bigint }) =>
+      account.signTransaction({ ...tx, type: 'eip1559' }),
+  };
+}
 
 const abi = [
   {
@@ -88,7 +128,7 @@ describe('bootstrap actions', () => {
     });
     expect(result.transactionHash).toMatch(/^0x[0-9a-f]{64}$/);
     expect(result.blockNumber).toBe(5n);
-    expect(transitions).toEqual(['submitted', 'confirmed']);
+    expect(transitions).toEqual(['prepared', 'submitted', 'confirmed']);
   });
 
   it('runs a signer preflight after calldata resolution and before signing or submission', async () => {
@@ -164,6 +204,219 @@ describe('bootstrap actions', () => {
   it('times out waiting for a bootstrap receipt', async () => {
     const input = { ...baseInput(new FakeTransport({ receipt: null })), receiptTimeoutMs: 40 };
     await expectCode(() => executeBootstrapAction(input), 'BOOTSTRAP_RECEIPT_TIMEOUT');
+  });
+
+  it('recovers a crash before broadcast using the persisted signed bootstrap call', async () => {
+    const transport = new BootstrapRecoveryTransport();
+    const signer = validSigner();
+    let prepared: { transactionHash: Hex; signedTransaction: Hex } | undefined;
+    await expect(executeBootstrapAction({ ...baseInput(transport), signer,
+      onTransition: (transition) => {
+        if (transition.status === 'prepared') {
+          prepared = { transactionHash: transition.transactionHash, signedTransaction: transition.signedTransaction! };
+          throw new Error('simulated process interruption');
+        }
+      },
+    })).rejects.toThrow('simulated process interruption');
+    expect(transport.sentHash).toBeUndefined();
+    const result = await executeBootstrapAction({ ...baseInput(transport), signer,
+      resumeAttempt: prepared!,
+    });
+    expect(result.transactionHash).toBe(prepared!.transactionHash);
+    expect(transport.sentHash).toBe(prepared!.transactionHash);
+  });
+
+  it('replaces a saved bootstrap call with one explicit fee pair and preserves its guarded operation', async () => {
+    const transport = new BootstrapRecoveryTransport();
+    const signer = validSigner();
+    let prepared: { transactionHash: Hex; signedTransaction: Hex; preparedAtBlock?: bigint } | undefined;
+    await expect(executeBootstrapAction({ ...baseInput(transport), signer,
+      onTransition: (transition) => {
+        if (transition.status === 'prepared') { prepared = { transactionHash: transition.transactionHash, signedTransaction: transition.signedTransaction!, preparedAtBlock: transition.preparedAtBlock }; throw new Error('stop'); }
+      },
+    })).rejects.toThrow('stop');
+    const original = parseTransaction(prepared!.signedTransaction);
+    const fees = { maxFeePerGas: original.maxFeePerGas! + 2_000_000_000n,
+      maxPriorityFeePerGas: original.maxPriorityFeePerGas! + 200_000_000n };
+    const events: Array<{ status: string; transactionHash: Hex; signedTransaction?: Hex; replacesTransactionHash?: Hex }> = [];
+    const result = await executeBootstrapAction({ ...baseInput(transport), signer, fees, resumeAttempt: prepared!,
+      onTransition: (transition) => { events.push(transition); },
+    });
+    const replacement = events[0]!;
+    expect(replacement.status).toBe('prepared');
+    expect(replacement.replacesTransactionHash).toBe(prepared!.transactionHash);
+    const parsedReplacement = parseTransaction(replacement.signedTransaction!);
+    expect(parsedReplacement.nonce).toBe(original.nonce);
+    expect(parsedReplacement.gas).toBe(original.gas);
+    expect(parsedReplacement.to).toBe(original.to);
+    expect(parsedReplacement.data).toBe(original.data);
+    expect(parsedReplacement.maxFeePerGas).toBe(fees.maxFeePerGas);
+    expect(parsedReplacement.maxPriorityFeePerGas).toBe(fees.maxPriorityFeePerGas);
+    expect(result.transactionHash).toBe(replacement.transactionHash);
+    expect(transport.sendCount).toBe(1);
+  });
+
+  it('rejects bootstrap fee overrides that do not increase both EIP-1559 fields', async () => {
+    const transport = new BootstrapRecoveryTransport();
+    const signer = validSigner();
+    let prepared: { transactionHash: Hex; signedTransaction: Hex } | undefined;
+    await expect(executeBootstrapAction({ ...baseInput(transport), signer,
+      onTransition: (transition) => {
+        if (transition.status === 'prepared') { prepared = { transactionHash: transition.transactionHash, signedTransaction: transition.signedTransaction! }; throw new Error('stop'); }
+      },
+    })).rejects.toThrow('stop');
+    const original = parseTransaction(prepared!.signedTransaction);
+    await expectCode(() => executeBootstrapAction({ ...baseInput(transport), signer, resumeAttempt: prepared!,
+      fees: { maxFeePerGas: original.maxFeePerGas!, maxPriorityFeePerGas: original.maxPriorityFeePerGas! },
+    }), 'BOOTSTRAP_REPLACEMENT_FEE_INVALID');
+    expect(transport.sendCount).toBe(0);
+  });
+
+  it('fails closed on an included reverted bootstrap attempt without rebroadcasting', async () => {
+    const transport = new BootstrapRecoveryTransport();
+    const signer = validSigner();
+    let prepared: { transactionHash: Hex; signedTransaction: Hex } | undefined;
+    await expect(executeBootstrapAction({ ...baseInput(transport), signer,
+      onTransition: (transition) => {
+        if (transition.status === 'prepared') {
+          prepared = { transactionHash: transition.transactionHash, signedTransaction: transition.signedTransaction! };
+          throw new Error('simulated interruption before send');
+        }
+      },
+    })).rejects.toThrow('simulated interruption before send');
+    expect(transport.sendCount).toBe(0);
+
+    transport.sentHash = prepared!.transactionHash;
+    transport.receiptStatus = 'reverted';
+    await expect(executeBootstrapAction({ ...baseInput(transport), signer, resumeAttempt: prepared! }))
+      .rejects.toMatchObject({ code: 'BOOTSTRAP_REVERTED' });
+    expect(transport.sendCount).toBe(0);
+  });
+
+  it('reconciles a bootstrap submission whose RPC response was lost', async () => {
+    const transport = new BootstrapRecoveryTransport();
+    transport.loseResponse = true;
+    const result = await executeBootstrapAction({ ...baseInput(transport),
+      signer: validSigner(),
+    });
+    expect(result.transactionHash).toBe(transport.sentHash);
+  });
+
+  it('rejects resuming a saved bootstrap attempt after the guarded call changes', async () => {
+    const transport = new BootstrapRecoveryTransport();
+    const signer = validSigner();
+    let prepared: { transactionHash: Hex; signedTransaction: Hex } | undefined;
+    await expect(executeBootstrapAction({ ...baseInput(transport), signer,
+      onTransition: (transition) => {
+        if (transition.status === 'prepared') {
+          prepared = { transactionHash: transition.transactionHash, signedTransaction: transition.signedTransaction! };
+          throw new Error('stop before send');
+        }
+      },
+    })).rejects.toThrow('stop before send');
+    await expect(executeBootstrapAction({ ...baseInput(transport), signer,
+      address: '0x00000000000000000000000000000000000000bb', resumeAttempt: prepared!,
+    })).rejects.toMatchObject({ code: 'BOOTSTRAP_ATTEMPT_CALL_MISMATCH' });
+    expect(transport.sentHash).toBeUndefined();
+  });
+
+  it('rejects bootstrap recovery when another transaction consumed the saved nonce', async () => {
+    const transport = new BootstrapRecoveryTransport();
+    const signer = validSigner();
+    let prepared: { transactionHash: Hex; signedTransaction: Hex } | undefined;
+    await expect(executeBootstrapAction({ ...baseInput(transport), signer,
+      onTransition: (transition) => {
+        if (transition.status === 'prepared') {
+          prepared = { transactionHash: transition.transactionHash, signedTransaction: transition.signedTransaction! };
+          throw new Error('stop before broadcast');
+        }
+      },
+    })).rejects.toThrow('stop before broadcast');
+    const conflictTransport = new BootstrapRecoveryTransport();
+    conflictTransport.nonceCount = 1;
+    await expect(executeBootstrapAction({ ...baseInput(conflictTransport), signer, resumeAttempt: prepared! }))
+      .rejects.toMatchObject({ code: 'BOOTSTRAP_ATTEMPT_NONCE_CONFLICT' });
+    expect(conflictTransport.sentHash).toBeUndefined();
+  });
+
+  it('recognizes an included same-call bootstrap replacement and checks its receipt', async () => {
+    const transport = new BootstrapRecoveryTransport();
+    const signer = validSigner();
+    let prepared: { transactionHash: Hex; signedTransaction: Hex; preparedAtBlock?: bigint } | undefined;
+    await expect(executeBootstrapAction({ ...baseInput(transport), signer,
+      onTransition: (transition) => {
+        if (transition.status === 'prepared') {
+          prepared = { transactionHash: transition.transactionHash, signedTransaction: transition.signedTransaction!, preparedAtBlock: transition.preparedAtBlock };
+          throw new Error('stop before broadcast');
+        }
+      },
+    })).rejects.toThrow('stop before broadcast');
+    const parsed = parseTransaction(prepared!.signedTransaction);
+    const account = privateKeyToAccount(DEV_KEY);
+    const replacementRaw = await account.signTransaction({ type: 'eip1559', chainId: parsed.chainId!, to: parsed.to!, data: parsed.data!,
+      nonce: parsed.nonce!, gas: parsed.gas!, value: parsed.value!, maxFeePerGas: (parsed.maxFeePerGas ?? 1_000_000_000n) + 1_000_000_000n,
+      maxPriorityFeePerGas: (parsed.maxPriorityFeePerGas ?? 100_000_000n) + 100_000_000n });
+    const replacementHash = keccak256(replacementRaw);
+    const replacement = parseTransaction(replacementRaw);
+    transport.replacement = { ...replacement, value: replacement.value ?? 0n, hash: replacementHash, input: replacement.data!, from: account.address, blockNumber: 5n,
+      blockHash: transport.canonicalHash, transactionIndex: 0 } as Transaction;
+    transport.sentHash = replacementHash;
+    transport.includedBlockHash = transport.canonicalHash;
+    transport.nonceCount = 1;
+    const result = await executeBootstrapAction({ ...baseInput(transport), signer, resumeAttempt: prepared! });
+    expect(result.transactionHash).toBe(replacementHash);
+  });
+
+  it('rejects bootstrap attempts with mismatched hashes, signers, or undecodable bytes', async () => {
+    const transport = new BootstrapRecoveryTransport();
+    const signer = validSigner();
+    const raw = '0xab' as Hex;
+    await expect(executeBootstrapAction({ ...baseInput(transport), signer,
+      resumeAttempt: { transactionHash: `0x${'11'.repeat(32)}`, signedTransaction: raw },
+    })).rejects.toMatchObject({ code: 'BOOTSTRAP_ATTEMPT_HASH_MISMATCH' });
+    await expect(executeBootstrapAction({ ...baseInput(transport), signer,
+      resumeAttempt: { transactionHash: keccak256(raw), signedTransaction: raw },
+    })).rejects.toMatchObject({ code: 'BOOTSTRAP_ATTEMPT_UNDECODABLE' });
+    const other = privateKeyToAccount(`0x${'12'.repeat(32)}`);
+    const signedTransaction = await other.signTransaction({ chainId: 31337, type: 'eip1559', to: ADMIN,
+      data: '0x1234', nonce: 0, gas: 50000n, maxFeePerGas: 1_000_000_000n, maxPriorityFeePerGas: 100_000_000n });
+    await expect(executeBootstrapAction({ ...baseInput(transport), signer,
+      resumeAttempt: { transactionHash: keccak256(signedTransaction), signedTransaction },
+    })).rejects.toMatchObject({ code: 'BOOTSTRAP_ATTEMPT_SENDER_MISMATCH' });
+  });
+
+  it('rejects an older invisible bootstrap attempt without saved signed bytes', async () => {
+    const transport = new BootstrapRecoveryTransport();
+    await expect(executeBootstrapAction({ ...baseInput(transport), signer: validSigner(),
+      resumeAttempt: { transactionHash: `0x${'33'.repeat(32)}` },
+    })).rejects.toMatchObject({ code: 'BOOTSTRAP_ATTEMPT_RAW_MISSING' });
+  });
+
+  it('checks canonical inclusion when resuming a bootstrap receipt', async () => {
+    const transport = new BootstrapRecoveryTransport();
+    const signer = validSigner();
+    let prepared: { transactionHash: Hex; signedTransaction: Hex } | undefined;
+    const completed = await executeBootstrapAction({ ...baseInput(transport), signer,
+      onTransition: (transition) => {
+        if (transition.status === 'prepared') prepared = { transactionHash: transition.transactionHash, signedTransaction: transition.signedTransaction! };
+      },
+    });
+    expect(transport.sentHash).toBe(completed.transactionHash);
+    transport.canonicalHash = `0x${'9'.repeat(64)}`;
+    await expect(executeBootstrapAction({ ...baseInput(transport), signer, resumeAttempt: prepared! }))
+      .rejects.toMatchObject({ code: 'BOOTSTRAP_REORGED_BLOCK' });
+  });
+
+  it('rejects a resumed bootstrap receipt without a block identity', async () => {
+    const transport = new BootstrapRecoveryTransport();
+    const signer = validSigner();
+    let callAttempt: { transactionHash: Hex; signedTransaction: Hex } | undefined;
+    await executeBootstrapAction({ ...baseInput(transport), signer, onTransition: (transition) => {
+      if (transition.status === 'prepared') callAttempt = { transactionHash: transition.transactionHash, signedTransaction: transition.signedTransaction! };
+    } });
+    transport.includeBlockHash = false;
+    await expect(executeBootstrapAction({ ...baseInput(transport), signer, resumeAttempt: callAttempt! }))
+      .rejects.toMatchObject({ code: 'BOOTSTRAP_RECEIPT_BLOCK_IDENTITY_MISSING' });
   });
 });
 

@@ -31,14 +31,48 @@ normalization) — never for orchestration.
 ```
 load artifact → verify identity/hashes → resolve constructor args → encode init code
 → read chain id → read signer nonce → construct unsigned tx
-→ estimate/determine gas → sign → eth_sendRawTransaction
+→ estimate/determine gas → sign → persist signed intent → eth_sendRawTransaction
 → wait receipt → verify success → eth_getCode → verify runtime bytecode → write deployment fact
 ```
 
-Deployment is deliberately serial and nonce-boring (one tx, wait, next). No
-parallel deployments, no speculative nonces, no tx replacement. CREATE2 is
-disabled until a concrete factory protocol is implemented end-to-end, so there
-is no address derivation step.
+Deployment is deliberately serial and nonce-boring (one tx, wait, next). Before
+broadcast, the deployment record stores the signed transaction hash, exact
+signed bytes, and preparation block. Resume checks receipt and pending
+transaction visibility by hash. If the attempt is absent, it rebroadcasts only
+the same bytes. If another transaction used that nonce, the engine searches
+pending transactions and up to 10,000 blocks from the preparation point. It
+accepts a replacement only when sender, chain, target, calldata, and value
+match the saved call; otherwise it fails closed. Bootstrap actions use the
+same rule and re-run their guarded calldata checks before resume. The engine
+does not choose or create fee replacements automatically. Signed bytes are replayable public
+transaction data, not a private key, but deployment records should still be
+access-controlled. CREATE2 remains disabled until a concrete factory protocol
+is implemented end-to-end.
+
+### Operator-selected replacement fees
+
+An unresolved deployment or bootstrap attempt can be resumed with the exact
+saved bytes by omitting fee overrides. To request one fixed EIP-1559 replacement,
+provide both fee fields, for example:
+
+```sh
+npm run deploy -- base-sepolia --plan <plan.json> --resume \
+  --max-fee <max-fee-per-gas-wei> --priority-fee <priority-fee-per-gas-wei>
+```
+
+The replacement keeps the saved sender, chain, nonce, target, calldata, value,
+and gas limit. Both fee fields must be strictly greater than the saved attempt;
+the max fee must cover the priority fee. Its signed bytes and `replaces` hash
+are durably recorded before broadcast, while prior signed attempts remain in
+the deployment record's `attempts` history. If a matching replacement is
+already observed, resume without overrides first to verify it. If the RPC
+reports the selected pair as underpriced, the operator must review the journal
+and explicitly select a new pair. A selected fee pair does not guarantee
+inclusion or finality.
+
+Confirmed deployment and bootstrap receipts are checked against the current
+canonical block hash on resume. A missing or changed block invalidates the
+resume; it does not imply rollback of any included on-chain effects.
 
 ## Resolved vs deployment record
 

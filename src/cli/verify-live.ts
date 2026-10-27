@@ -61,7 +61,7 @@ const manifestCoreSchema = z.object({
   contracts: z.array(deploymentContractSchema).min(1),
   bootstrapActions: z.array(z.object({
     id: z.string().min(1),
-    status: z.enum(['planned', 'submitted', 'confirmed', 'verified', 'failed']),
+    status: z.enum(['planned', 'prepared', 'submitted', 'confirmed', 'verified', 'failed']),
     transactionHash: hex.optional(),
     blockNumber: uintString.optional(),
     verification: z.string().optional(),

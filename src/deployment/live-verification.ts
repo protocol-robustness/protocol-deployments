@@ -6,7 +6,7 @@ import { assertManifestVerified, computeManifestRoot, type DeploymentManifest, t
 import type { RpcTransport } from '../runtime/transport';
 import type { ResolvedSpec } from '../canonical';
 import type { BundleConsumer } from '../artifacts/bundle';
-import { runtimeMatches } from './engine';
+import { assertLibraryBindingIntegrity, libraryReferenceIds, runtimeMatchesLinked, verifyBoundLibraries } from './engine';
 import { assertChainIdMatches } from '../validate/checks';
 import { resolveBindingValueAsync, type BindingScope } from './bindings';
 import { artifactIdentityOf, type ExternalContractObservationV1 } from './record';
@@ -118,6 +118,12 @@ export async function verifyLiveDeployment(
     );
   }
 
+  const addresses: Record<string, Address> = Object.fromEntries(
+    manifest.contracts.map((contract) => [contract.logicalId, contract.address]),
+  );
+  if (manifest.type === 'protocol-deployment-manifest/v2') {
+    for (const dependency of manifest.externalContracts) addresses[dependency.logicalId] = dependency.address;
+  }
   const contracts = [];
   for (const contract of manifest.contracts) {
     const code = normalizeCode(await transport.getCode(contract.address, block.number), contract.logicalId);
@@ -127,12 +133,14 @@ export async function verifyLiveDeployment(
       contract.artifact.version,
       contract.artifact.artifactName,
     );
-    const expectedRuntime = loaded.artifact.deployedBytecode;
-    const variableRanges = [
-      ...Object.values(loaded.artifact.deployedLinkReferences ?? {}).flatMap((byName) => Object.values(byName).flat()),
-      ...Object.values(loaded.artifact.immutableReferences ?? {}).flat(),
-    ];
-    if (!runtimeMatches(expectedRuntime, code, variableRanges)) {
+    const resolvedContract = spec.contracts[contract.logicalId];
+    if (resolvedContract) {
+      assertLibraryBindingIntegrity(resolvedContract, loaded.artifact.linkReferences, loaded.artifact.deployedLinkReferences, spec, bundle);
+      await verifyBoundLibraries(resolvedContract, spec, bundle, transport, addresses);
+    }
+    if (!resolvedContract || !runtimeMatchesLinked(loaded.artifact.deployedBytecode, code,
+      loaded.artifact.deployedLinkReferences, loaded.artifact.immutableReferences, resolvedContract.libraryBindings,
+      addresses, libraryReferenceIds(loaded.artifact.linkReferences, loaded.artifact.deployedLinkReferences))) {
       throw new ConfigError(
         'RUNTIME_CODE_MISMATCH',
         `Runtime bytecode mismatch for '${contract.logicalId}': observed code does not match the pinned artifact`,
@@ -162,21 +170,24 @@ export async function verifyLiveDeployment(
         throw new ConfigError('EXTERNAL_CONTRACT_SPEC_MISMATCH', `Manifest artifact identity for external dependency '${dependency.logicalId}' differs from the pinned specification`);
       }
       const loaded = bundle.loadArtifact(contract.artifactSource, contract.artifact.package, contract.artifact.version, contract.artifactName);
-      const variableRanges = [
-        ...Object.values(loaded.artifact.deployedLinkReferences ?? {}).flatMap((byName) => Object.values(byName).flat()),
-        ...Object.values(loaded.artifact.immutableReferences ?? {}).flat(),
-      ];
+      const resolvedContract = spec.contracts[dependency.logicalId]!;
       const observationBlock = await transport.getBlock(BigInt(dependency.observedAt.blockNumber));
       if (observationBlock.hash.toLowerCase() !== dependency.observedAt.blockHash.toLowerCase()) {
         throw new ConfigError('EXTERNAL_CONTRACT_OBSERVATION_BLOCK_MISMATCH', `Recorded observation block for '${dependency.logicalId}' has changed`);
       }
       const observedCode = normalizeCode(await transport.getCode(dependency.address, observationBlock.number), dependency.logicalId);
       const observedHash = `0x${keccak256Hex(hexToBytes(observedCode as Hex))}`;
-      if (observedHash.toLowerCase() !== dependency.observedRuntimeCodeKeccak256.toLowerCase() || !runtimeMatches(loaded.artifact.deployedBytecode, observedCode, variableRanges)) {
+      if (observedHash.toLowerCase() !== dependency.observedRuntimeCodeKeccak256.toLowerCase() || !runtimeMatchesLinked(
+        loaded.artifact.deployedBytecode, observedCode, loaded.artifact.deployedLinkReferences,
+        loaded.artifact.immutableReferences, resolvedContract.libraryBindings, addresses,
+        libraryReferenceIds(loaded.artifact.linkReferences, loaded.artifact.deployedLinkReferences))) {
         throw new ConfigError('EXTERNAL_CONTRACT_OBSERVATION_MISMATCH', `Recorded external contract code observation for '${dependency.logicalId}' does not match the chain`);
       }
       const liveCode = normalizeCode(await transport.getCode(dependency.address, block.number), dependency.logicalId);
-      if (`0x${keccak256Hex(hexToBytes(liveCode as Hex))}`.toLowerCase() !== dependency.observedRuntimeCodeKeccak256.toLowerCase() || !runtimeMatches(loaded.artifact.deployedBytecode, liveCode, variableRanges)) {
+      if (`0x${keccak256Hex(hexToBytes(liveCode as Hex))}`.toLowerCase() !== dependency.observedRuntimeCodeKeccak256.toLowerCase() || !runtimeMatchesLinked(
+        loaded.artifact.deployedBytecode, liveCode, loaded.artifact.deployedLinkReferences,
+        loaded.artifact.immutableReferences, resolvedContract.libraryBindings, addresses,
+        libraryReferenceIds(loaded.artifact.linkReferences, loaded.artifact.deployedLinkReferences))) {
         throw new ConfigError('EXTERNAL_CONTRACT_CODE_MISMATCH', `Current runtime bytecode for external contract '${dependency.logicalId}' differs from the verified observation`);
       }
       externalContracts.push({ logicalId: dependency.logicalId, address: dependency.address, observedRuntimeCodeKeccak256: observedHash, observedAt: dependency.observedAt, result: 'passed' });
@@ -185,10 +196,6 @@ export async function verifyLiveDeployment(
     throw new ConfigError('EXTERNAL_CONTRACT_MANIFEST_REQUIRED', 'Resolved specification has external dependencies but manifest is V1');
   }
 
-  const addresses: Record<string, Address> = Object.fromEntries(
-    manifest.contracts.map((contract) => [contract.logicalId, contract.address]),
-  );
-  for (const dependency of externalContracts) addresses[dependency.logicalId] = dependency.address;
   const scope: BindingScope = {
     addresses,
     externalAddresses: (spec.externalAddresses ?? {}) as Record<string, Address>,
