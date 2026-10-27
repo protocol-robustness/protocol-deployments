@@ -1,0 +1,327 @@
+{
+  "schema": "protocol-deployments.pro-95-usdc-funding-preflight.v1",
+  "classification": "unqualified-read-only-observation",
+  "capturedAt": "2026-10-25T21:33:33.730920+00:00",
+  "network": {
+    "name": "Base Sepolia",
+    "chainId": 84532
+  },
+  "observationBlock": "50204763",
+  "observationBlockHash": "0x0472d6d8d50c6e5b6f9370340ec2c0a197c154df69165a0238a97bd387e2d4c8",
+  "signer": "0xdd82cceb1d515f2e4fb0432fb5d53138813945d4",
+  "asset": {
+    "address": "0x036cbd53842c5426634e7929541ec2318f3dcf7e",
+    "symbol": "USDC",
+    "decimals": 6
+  },
+  "observations": [
+    {
+      "provider": "base-public-rpc",
+      "endpoint": "https://sepolia.base.org",
+      "calls": {
+        "chainId": {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "eth_chainId",
+            "params": []
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": "0x14a34"
+          }
+        },
+        "head": {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "eth_blockNumber",
+            "params": []
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result": "0x2fe279a"
+          }
+        },
+        "block": {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "eth_getBlockByNumber",
+            "params": [
+              "0x2fe105b",
+              false
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "result": {
+              "hash": "0x0472d6d8d50c6e5b6f9370340ec2c0a197c154df69165a0238a97bd387e2d4c8",
+              "parentHash": "0x0de4f48669dc55833e20d7c7a89686539ecdcb731c342188516ef76d81c9d778",
+              "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+              "miner": "0x4200000000000000000000000000000000000011",
+              "stateRoot": "0xd4d013f4755c95866767ca33c6388b2390e495f110e5644c3d44969c2be36d05",
+              "transactionsRoot": "0x835c4d33a1afb169c448b128e985daacf9bc2fbb7beea083633a88d705d42295",
+              "receiptsRoot": "0xeaa108afca63f4d99317d5e726ebf3219046837814718854594a1f1aecbe6736",
+              "logsBloom": "0x80000000000100000004000000000000000000000000000000000000500008800208000000003100000000101000000000000000000020000020000000200010800000000000000c0480200800000000000000000000010010000804000000000100c0000a0000400100040000000800000000000000010000000010000c40008000000000000002040000000004000000000000002000200000000000001001028200000000020000100400000000000000004000000020090000000200010000000002010800020000100000000000000000100000820000080000000022000010000000002000880020040002000100000000000000000000000008008200",
+              "difficulty": "0x0",
+              "number": "0x2fe105b",
+              "gasLimit": "0x7270e00",
+              "gasUsed": "0x1069a7",
+              "timestamp": "0x6ade7105",
+              "extraData": "0x01000003e80000000f00000000004c4b40",
+              "mixHash": "0x0c232e0c7b9663a11a1dce76d2ce0819f0ad986a7d8f7c10bdaba4eec97b2609",
+              "nonce": "0x0000000000000000",
+              "baseFeePerGas": "0x4c4b40",
+              "withdrawalsRoot": "0x24cbfdd583687a4e6199c2fde5fd5010c92e3719e2373ade54379d89fc44ca62",
+              "blobGasUsed": "0xb662a",
+              "excessBlobGas": "0x0",
+              "parentBeaconBlockRoot": "0xac76d41acc271333fb94c9941dcb63fc39518f94a5e8eeb1a4971446c331502a",
+              "requestsHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "size": "0x1226",
+              "timestampMs": "0x1a174e97d18",
+              "uncles": [],
+              "transactions": [
+                "0x2553bc4f1d376d477dd3ee30862e94f7256afb1250648f80accd792cc19bd33c",
+                "0x28028310ff434723ca3a745232353f44135d88de604cccfd8207d331ffb49370",
+                "0x3d27bdbaeb6bdff3510d6c3ba660e4001f220b1b049990411dd6f32bf3a9d84d",
+                "0xb9fa9f7a7b31823a7d9caa7778f05dfdea67b1a64471362939a000c12002e09f",
+                "0xf2af727efa825f755f47a7e12a47fb2fc927b6fa4a0464d212b0cc91098683d3",
+                "0x3ad185a1a5bf18e96b6a86e3600cb0216f7437fad75cc9986721b8de5053559f",
+                "0x2f029a156adf2781a0f9cf186f2d976ef22c5b4e76b530c99c9f079337edeec3",
+                "0x6db1ca9209c4aa2ef99002d19b00a720e1eafa4b5399aae60f0e82659f099014",
+                "0xccbff0a3b80efecc96b32d8214ef64dae747d52d812ef6153453152cda599f5a",
+                "0x3b6100be5b982ebbe4af0eb93c4d1f5f09a72d8e5c65aaf33c7a7053939e5af8",
+                "0x64141b180434418bb26c2f83487bbe51c2f5d9eaaace3889eba20c095ac83b2d",
+                "0xa16d7b8ae494d0d55956ab94ce4d15f731d40fc92d93bbc3b8e23e545f693e7e",
+                "0x9a3e92f0957a10452a86c1f4e9b5b07e8697c07a5514f7925ddef1dbb7fff577",
+                "0x5931a5762092c3f1dc8ea8a8ced128639e244cbfa6ebce2bb2b0c87e108a6797",
+                "0x8104c633ec429cdbb4bc24fd7ec73b4be1cd389ed079610e62ec55086f62f4a9",
+                "0x36f6985af24c0d17159e3119f1f6f3905878f0981499a44d55c6648d44ad8a76"
+              ],
+              "withdrawals": []
+            }
+          }
+        },
+        "ethBalance": {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "method": "eth_getBalance",
+            "params": [
+              "0xdd82cceb1d515f2e4fb0432fb5d53138813945d4",
+              "0x2fe105b"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "result": "0x0"
+          }
+        },
+        "nonce": {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 5,
+            "method": "eth_getTransactionCount",
+            "params": [
+              "0xdd82cceb1d515f2e4fb0432fb5d53138813945d4",
+              "0x2fe105b"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 5,
+            "result": "0x0"
+          }
+        },
+        "usdcBalance": {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 6,
+            "method": "eth_call",
+            "params": [
+              {
+                "to": "0x036cbd53842c5426634e7929541ec2318f3dcf7e",
+                "data": "0x70a08231000000000000000000000000dd82cceb1d515f2e4fb0432fb5d53138813945d4"
+              },
+              "0x2fe105b"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 6,
+            "result": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    },
+    {
+      "provider": "publicnode",
+      "endpoint": "https://base-sepolia-rpc.publicnode.com",
+      "calls": {
+        "chainId": {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "eth_chainId",
+            "params": []
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "result": "0x14a34",
+            "id": 1
+          }
+        },
+        "head": {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "eth_blockNumber",
+            "params": []
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "result": "0x2fe27a1",
+            "id": 2
+          }
+        },
+        "block": {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "eth_getBlockByNumber",
+            "params": [
+              "0x2fe105b",
+              false
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "result": {
+              "baseFeePerGas": "0x4c4b40",
+              "blobGasUsed": "0xb662a",
+              "difficulty": "0x0",
+              "excessBlobGas": "0x0",
+              "extraData": "0x01000003e80000000f00000000004c4b40",
+              "gasLimit": "0x7270e00",
+              "gasUsed": "0x1069a7",
+              "hash": "0x0472d6d8d50c6e5b6f9370340ec2c0a197c154df69165a0238a97bd387e2d4c8",
+              "logsBloom": "0x80000000000100000004000000000000000000000000000000000000500008800208000000003100000000101000000000000000000020000020000000200010800000000000000c0480200800000000000000000000010010000804000000000100c0000a0000400100040000000800000000000000010000000010000c40008000000000000002040000000004000000000000002000200000000000001001028200000000020000100400000000000000004000000020090000000200010000000002010800020000100000000000000000100000820000080000000022000010000000002000880020040002000100000000000000000000000008008200",
+              "miner": "0x4200000000000000000000000000000000000011",
+              "mixHash": "0x0c232e0c7b9663a11a1dce76d2ce0819f0ad986a7d8f7c10bdaba4eec97b2609",
+              "nonce": "0x0000000000000000",
+              "number": "0x2fe105b",
+              "parentBeaconBlockRoot": "0xac76d41acc271333fb94c9941dcb63fc39518f94a5e8eeb1a4971446c331502a",
+              "parentHash": "0x0de4f48669dc55833e20d7c7a89686539ecdcb731c342188516ef76d81c9d778",
+              "receiptsRoot": "0xeaa108afca63f4d99317d5e726ebf3219046837814718854594a1f1aecbe6736",
+              "requestsHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+              "size": "0x1226",
+              "stateRoot": "0xd4d013f4755c95866767ca33c6388b2390e495f110e5644c3d44969c2be36d05",
+              "timestamp": "0x6ade7105",
+              "timestampMs": "0x1a174e97d18",
+              "transactions": [
+                "0x2553bc4f1d376d477dd3ee30862e94f7256afb1250648f80accd792cc19bd33c",
+                "0x28028310ff434723ca3a745232353f44135d88de604cccfd8207d331ffb49370",
+                "0x3d27bdbaeb6bdff3510d6c3ba660e4001f220b1b049990411dd6f32bf3a9d84d",
+                "0xb9fa9f7a7b31823a7d9caa7778f05dfdea67b1a64471362939a000c12002e09f",
+                "0xf2af727efa825f755f47a7e12a47fb2fc927b6fa4a0464d212b0cc91098683d3",
+                "0x3ad185a1a5bf18e96b6a86e3600cb0216f7437fad75cc9986721b8de5053559f",
+                "0x2f029a156adf2781a0f9cf186f2d976ef22c5b4e76b530c99c9f079337edeec3",
+                "0x6db1ca9209c4aa2ef99002d19b00a720e1eafa4b5399aae60f0e82659f099014",
+                "0xccbff0a3b80efecc96b32d8214ef64dae747d52d812ef6153453152cda599f5a",
+                "0x3b6100be5b982ebbe4af0eb93c4d1f5f09a72d8e5c65aaf33c7a7053939e5af8",
+                "0x64141b180434418bb26c2f83487bbe51c2f5d9eaaace3889eba20c095ac83b2d",
+                "0xa16d7b8ae494d0d55956ab94ce4d15f731d40fc92d93bbc3b8e23e545f693e7e",
+                "0x9a3e92f0957a10452a86c1f4e9b5b07e8697c07a5514f7925ddef1dbb7fff577",
+                "0x5931a5762092c3f1dc8ea8a8ced128639e244cbfa6ebce2bb2b0c87e108a6797",
+                "0x8104c633ec429cdbb4bc24fd7ec73b4be1cd389ed079610e62ec55086f62f4a9",
+                "0x36f6985af24c0d17159e3119f1f6f3905878f0981499a44d55c6648d44ad8a76"
+              ],
+              "transactionsRoot": "0x835c4d33a1afb169c448b128e985daacf9bc2fbb7beea083633a88d705d42295",
+              "uncles": [],
+              "withdrawals": [],
+              "withdrawalsRoot": "0x24cbfdd583687a4e6199c2fde5fd5010c92e3719e2373ade54379d89fc44ca62"
+            },
+            "id": 3
+          }
+        },
+        "ethBalance": {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "method": "eth_getBalance",
+            "params": [
+              "0xdd82cceb1d515f2e4fb0432fb5d53138813945d4",
+              "0x2fe105b"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "result": "0x0"
+          }
+        },
+        "nonce": {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 5,
+            "method": "eth_getTransactionCount",
+            "params": [
+              "0xdd82cceb1d515f2e4fb0432fb5d53138813945d4",
+              "0x2fe105b"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 5,
+            "result": "0x0"
+          }
+        },
+        "usdcBalance": {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 6,
+            "method": "eth_call",
+            "params": [
+              {
+                "to": "0x036cbd53842c5426634e7929541ec2318f3dcf7e",
+                "data": "0x70a08231000000000000000000000000dd82cceb1d515f2e4fb0432fb5d53138813945d4"
+              },
+              "0x2fe105b"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 6,
+            "result": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    }
+  ],
+  "derivedResults": {
+    "blockHashesMatch": true,
+    "ethBalanceWei": [
+      "0x0",
+      "0x0"
+    ],
+    "usdcBalanceCallResult": [
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "0x0000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "nonce": [
+      "0x0",
+      "0x0"
+    ]
+  },
+  "limitations": [
+    "RPC responses are observations and do not establish provider independence or an independently selected trust anchor.",
+    "No consensus finality, receipt inclusion, source authentication, transfer behavior, allowance, deployment, or transaction authorization is established.",
+    "Balances are observed only at the stated block and do not authorize or fund a later run."
+  ]
+}
