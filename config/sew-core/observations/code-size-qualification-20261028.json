@@ -1,0 +1,78 @@
+{
+  "schema": "protocol-deployments.sew-core-code-size-qualification.v1",
+  "observedAt": "2026-10-28T15:43:33Z",
+  "result": "blocked-by-runtime-size-limit",
+  "baseSepolia": {
+    "endpointIdentity": "base-public-rpc",
+    "chainId": 84532,
+    "blockNumber": 51401233,
+    "method": "eth_call",
+    "signed": false,
+    "broadcast": false,
+    "simulatedCreationFrom": "0x000000000000000000000000000000000000dead",
+    "gas": "0xe4e1c0",
+    "probes": [
+      {
+        "runtimeBytes": 24576,
+        "outcome": "accepted",
+        "returnedRuntimeBytes": 24576
+      },
+      {
+        "runtimeBytes": 38983,
+        "outcome": "rejected",
+        "error": {
+          "code": -32003,
+          "message": "EVM error: CreateContractSizeLimit"
+        }
+      }
+    ]
+  },
+  "exactBaseBundleRebuild": {
+    "isolatedSewWorkspace": "/home/user/Code/.workspaces/agent-c-3/sew-pro-87-source",
+    "sourceRevision": "6138a9fddf953cd5f651f6367c35cc9410592fd7",
+    "buildProfile": "sew-core",
+    "compiler": "solc 0.8.37+commit.f401782d",
+    "evmVersion": "osaka",
+    "optimizerRuns": 200,
+    "viaIR": true,
+    "exportedBundleRoot": "e40550c65fad0007b303384c9b1a592f88d1dfcd7a1c12c3cb9d64e168666507",
+    "matchesBaseStandaloneProfileRoot": true,
+    "temporaryForgeOutput": "/tmp/sew-pro87-rebuild-out",
+    "temporaryBundle": "/tmp/sew-pro87-bundle"
+  },
+  "localAnvil": {
+    "version": "1.7.1",
+    "chainId": 31337,
+    "defaultCodeSizeLimit": true,
+    "publicTransactionsSent": 0,
+    "testedBundleRoot": "e40550c65fad0007b303384c9b1a592f88d1dfcd7a1c12c3cb9d64e168666507",
+    "artifact": {
+      "fullyQualifiedName": "contracts/core/EscrowVault.sol:EscrowVault",
+      "runtimeBytesAfterLibraryLinking": 38983,
+      "runtimeBytecodeSha256": "e99854b68c549dffc8417de1279a24dbb6db4d3177f71cb8e95e2d9482d928de",
+      "libraryFullyQualifiedName": "contracts/libraries/EscrowVaultAccountingLibrary.sol:EscrowVaultAccountingLibrary",
+      "libraryRuntimeBytes": 391,
+      "libraryDeploymentStatus": "success"
+    },
+    "escrowVaultCreation": {
+      "receiptStatus": "reverted",
+      "transactionHash": "0xc95fd85bdc5b88bf6af765574619dd58f0e6426246deabc58a98880d3666c707",
+      "codeBytesAfterFailure": 0,
+      "constructorArguments": {
+        "escrowFeeBps": 0,
+        "feeAddress": "0x000000000000000000000000000000000000dEaD",
+        "moduleManagementAddress": "0x000000000000000000000000000000000000bEEF"
+      }
+    }
+  },
+  "limits": {
+    "standardEip170RuntimeBytes": 24576,
+    "candidateRuntimeBytes": 38983,
+    "excessBytes": 14407,
+    "eip170": "https://eips.ethereum.org/EIPS/eip-170",
+    "eip7954": {
+      "url": "https://eips.ethereum.org/EIPS/eip-7954",
+      "statusAtObservation": "peer review; not evidence of Base Sepolia activation"
+    }
+  }
+}

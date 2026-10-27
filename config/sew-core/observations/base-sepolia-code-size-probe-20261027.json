@@ -1,0 +1,30 @@
+{
+  "schema": "protocol-deployments.sew-code-size-probe.v1",
+  "endpointIdentity": "base-public-rpc",
+  "chainId": 84532,
+  "blockNumber": 50980475,
+  "method": "eth_call",
+  "signed": false,
+  "broadcast": false,
+  "simulatedCreationFrom": "0x000000000000000000000000000000000000dead",
+  "gas": "0xe4e1c0",
+  "probes": [
+    {
+      "runtimeBytes": 24576,
+      "initcodeBytes": 24591,
+      "outcome": "accepted",
+      "rpcResultBytes": 24576,
+      "rpcError": null
+    },
+    {
+      "runtimeBytes": 38983,
+      "initcodeBytes": 38998,
+      "outcome": "rejected",
+      "rpcResultBytes": null,
+      "rpcError": {
+        "code": -32003,
+        "message": "EVM error: CreateContractSizeLimit"
+      }
+    }
+  ]
+}

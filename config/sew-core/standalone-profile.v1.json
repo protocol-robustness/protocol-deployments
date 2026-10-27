@@ -1,0 +1,445 @@
+{
+  "schema": "protocol-deployments.sew-core-standalone-profile.v1",
+  "profileId": "sew/standalone-core/base-sepolia-candidate",
+  "version": 1,
+  "status": "blocked",
+  "network": {
+    "id": "base-sepolia",
+    "chainId": 84532,
+    "rpcIdentity": "must be read and recorded at execution; no endpoint or signer is selected"
+  },
+  "scope": {
+    "decision": "Standalone SEW escrow core only. Exclude PRF, pro-rata, yield, DR3, Kleros/appeals, Aave, and the SEW voting token/Governor.",
+    "governance": "Deploy a new OpenZeppelin TimelockController as the sole ongoing SEW core authority; no SEW token or Governor in this profile.",
+    "governanceStatus": "topology selected; proposer, executor, admin, threshold, initial delay, and signer identities require approval",
+    "testAsset": "Circle Base Sepolia testnet USDC candidate 0x036CbD53842c5426634e7929541eC2318f3dCF7e (6 decimals); dependency observed at block 50988572, not yet approved or execution-ready",
+    "operations": [
+      {
+        "id": "create-fund",
+        "selected": true,
+        "entrypoint": "EscrowVault.createEscrow",
+        "requirements": [
+          "approved ERC-20",
+          "allowance and balance",
+          "installed EscrowCreationPolicy",
+          "active resolution module"
+        ]
+      },
+      {
+        "id": "release",
+        "selected": true,
+        "entrypoint": "EscrowVault.release",
+        "requirements": [
+          "active DefaultReleaseStrategy",
+          "sender or authorized delegated release address"
+        ]
+      },
+      {
+        "id": "cancel-refund",
+        "selected": true,
+        "entrypoint": "senderCancel + recipientCancel",
+        "requirements": [
+          "bilateral participant consent; no cancellation strategy selected"
+        ]
+      },
+      {
+        "id": "dispute",
+        "selected": true,
+        "entrypoint": "EscrowVault.raiseDispute",
+        "requirements": [
+          "approved resolver identity",
+          "selected test token and minimum-value policy"
+        ]
+      },
+      {
+        "id": "resolve-settle",
+        "selected": true,
+        "entrypoint": "cancelAsDisputeResolver / releaseAsDisputeResolver, then executePendingSettlement",
+        "requirements": [
+          "DefaultResolutionModule",
+          "configured resolver",
+          "settlement delay/readback"
+        ]
+      },
+      {
+        "id": "dispute-timeout",
+        "selected": true,
+        "entrypoint": "resolveDisputeByTimeout",
+        "requirements": [
+          "90-day maximum dispute duration readback"
+        ]
+      },
+      {
+        "id": "intake-pause",
+        "selected": true,
+        "entrypoint": "pause / unpause",
+        "requirements": [
+          "guardian may stop new escrow intake; Timelock alone may resume; existing settlement stays available"
+        ]
+      },
+      {
+        "id": "appeal-escalation",
+        "selected": false,
+        "reason": "Outside the single-resolver v1 profile; DefaultResolutionModule does not support escalation or appeal."
+      },
+      {
+        "id": "yield",
+        "selected": false,
+        "reason": "No yield module, external yield dependency, or yield operation is in the selected deployment graph."
+      }
+    ]
+  },
+  "artifacts": {
+    "package": "@sew/deployables",
+    "version": "0.1.1",
+    "buildProfile": "sew-core",
+    "bundleRoot": "0xe40550c65fad0007b303384c9b1a592f88d1dfcd7a1c12c3cb9d64e168666507",
+    "sourceRevision": "6138a9fddf953cd5f651f6367c35cc9410592fd7",
+    "sourceDirty": false,
+    "observedReplay": {
+      "bundleRoot": "0xe40550c65fad0007b303384c9b1a592f88d1dfcd7a1c12c3cb9d64e168666507",
+      "sourceChangeId": "tynloxvuonktmowouxnzlyqrvkkwwvyq",
+      "sourceCommitId": "6138a9fddf953cd5f651f6367c35cc9410592fd7",
+      "sourceDirty": false,
+      "independentBuilds": 2,
+      "replayRootsMatched": true,
+      "escrowVaultRuntimeSize": {
+        "bytes": 38983,
+        "standardEip170LimitBytes": 24576,
+        "exceedsLimitByBytes": 14407,
+        "standardLocalDeploymentResult": "CreateContractSizeLimit before EscrowVault transaction estimation",
+        "permissiveLocalResult": "library, registry, and 38,983-byte linked EscrowVault deployed and runtime-verified with Anvil code-size limit disabled",
+        "targetNetworkPlan": "deploy only after the planned network upgrade removes the limit",
+        "baseSepoliaUpgradeActivation": "must be independently confirmed before live execution"
+      },
+      "baseSepoliaCodeSizeProbe": {
+        "evidenceFile": "config/sew-core/observations/base-sepolia-code-size-probe-20261027.json",
+        "chainId": 84532,
+        "blockNumber": 50980475,
+        "result": "Base Sepolia eth_call at block 50980475 accepted a 24,576-byte runtime and rejected the 38,983-byte Sew EscrowVault-sized runtime with CreateContractSizeLimit",
+        "liveDeploymentReady": false
+      },
+      "forkedUsdcRehearsal": {
+        "evidenceFile": "config/sew-core/observations/local-fork-usdc-rehearsal-20261027.json",
+        "result": "passed",
+        "chainId": 84532,
+        "forkBlockNumber": 50973336,
+        "forkBlockHash": "0x24cb0984c74cf0e9497507667d65a13c8991930093e3b357ecb3b6b2e683c71e",
+        "codeSizeLimitDisabledInLocalAnvil": true,
+        "contractsDeployedAndVerified": 7,
+        "successfulLocalTransactions": 67,
+        "testAsset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+        "testAssetStatus": "unapproved candidate; fork-only test",
+        "realTokenTransferAndPullWithdrawals": true,
+        "localTokenHolderImpersonationOnly": true,
+        "upstreamTransactionsSent": 0
+      },
+      "focusedFoundryTests": {
+        "EscrowLifecycle.t.sol": "3 passed, 1 skipped",
+        "EscrowVaultCoverage.t.sol": "30 passed",
+        "GuardianPause.t.sol": "18 passed",
+        "AppealAuthoritativePath.t.sol": "30 passed",
+        "DefaultCancellationStrategy.t.sol": "13 passed",
+        "CancellationStrategyIntegrationTest.sol": "6 passed",
+        "ResolutionHashNonBinding.t.sol": "3 passed",
+        "EscrowDispute.t.sol": "5 passed",
+        "DisputeTimeoutRefund.t.sol": "2 passed",
+        "ReleaseFlexibility.t.sol": "14 passed"
+      },
+      "localRehearsal": {
+        "result": "passed",
+        "chainId": 31337,
+        "freshAnvil": true,
+        "codeSizeLimitDisabled": true,
+        "deployedAllowlistedArtifacts": 7,
+        "confirmedTransactions": 66,
+        "authorityHandoffGuardPassed": true,
+        "evidenceFile": "config/sew-core/observations/local-rehearsal-20261027.json",
+        "timelockDelaySeconds": 0,
+        "registrySlowLaneSeconds": 604800,
+        "selectedOperations": [
+          "create-fund",
+          "release",
+          "bilateral-cancel-refund",
+          "dispute",
+          "single-resolver-settlement",
+          "dispute-timeout",
+          "guardian-pause-and-timelock-resume"
+        ],
+        "moduleActivationReadback": {
+          "release": "DefaultReleaseStrategy active",
+          "resolution": "DefaultResolutionModule active",
+          "cancellation": "unset",
+          "yield": "unset"
+        },
+        "configurationReadback": {
+          "yieldProtocolFeeBps": 0,
+          "appealBondProtocolFeeBps": 0,
+          "escrowFeeBpsAfterPositiveFeeRehearsal": 100,
+          "minDisputeEscrowValue": 1,
+          "maxDisputesPerSenderPerDay": 10,
+          "defaultAutoReleaseDelay": 0,
+          "defaultAutoCancelDelay": 0,
+          "maxDisputeDurationSeconds": 7776000,
+          "appealWindowDurationSeconds": 172800
+        },
+        "authorityHandoff": {
+          "timelockDefaultAdminRetained": true,
+          "timelockRoleRetained": true,
+          "deployerDefaultAdminRevoked": true,
+          "deployerTimelockRoleRevoked": true,
+          "distinctGovernorIsProposerAndExecutor": true,
+          "deployerCannotProposeTimelockAction": true,
+          "postHandoffScheduleAndExecuteVerified": true,
+          "timelockDelaySeconds": 0
+        },
+        "terminalStates": [
+          "RELEASED",
+          "REFUNDED",
+          "RELEASED",
+          "REFUNDED",
+          "RELEASED"
+        ],
+        "accounting": {
+          "escrowHeldBeforeWithdrawal": 0,
+          "totalClaimableBeforeWithdrawal": 13900,
+          "totalFeesBeforeWithdrawal": 100,
+          "perWorkflowClaimables": [
+            1000,
+            1000,
+            1000,
+            1000,
+            9900
+          ],
+          "afterWithdrawal": {
+            "escrowHeld": 0,
+            "totalClaimable": 0,
+            "vaultTokenBalance": 0,
+            "sellerReceived": 11900,
+            "buyerReceived": 988000,
+            "feeRecipientReceived": 100
+          }
+        },
+        "negativeChecks": {
+          "deployerCannotReconfigureAfterHandoff": true,
+          "deployerCannotExecuteSettlement": true,
+          "deployerCannotTriggerTimeout": true,
+          "duplicateSettlementRejected": true
+        },
+        "token": "ephemeral local ERC20Mock fixture; not a selected Base Sepolia dependency",
+        "limitations": [
+          "local Timelock delay was zero; production delay and authority addresses remain unresolved",
+          "Anvil code-size limit was disabled; target-network upgrade activation must be confirmed before live deployment",
+          "automatic fee bumping and searches beyond the 10,000-block replacement window are unsupported; uncertain conflicts remain fail-closed for manual reconciliation"
+        ]
+      },
+      "qualification": "clean immutable Jujutsu revision; independently exported from separate Forge output/cache directories with identical artifact hashes and bundle roots",
+      "recoveryQualification": {
+        "result": "local regression and integration coverage passed",
+        "deploymentIncludedRevertedAttempt": "DEPLOY_REVERTED; no rebroadcast",
+        "bootstrapIncludedRevertedAttempt": "BOOTSTRAP_REVERTED; no rebroadcast",
+        "fullSuite": "48 files, 373 tests passed",
+        "automaticFeeBumping": "unsupported; manual repricing only",
+        "replacementSearchBound": 10000
+      }
+    },
+    "compiler": {
+      "name": "solc",
+      "version": "0.8.37",
+      "evmVersion": "osaka",
+      "optimizerRuns": 200,
+      "viaIR": true
+    },
+    "entries": [
+      {
+        "id": "shared/timelock",
+        "fqn": "node_modules/@openzeppelin/contracts/governance/TimelockController.sol:TimelockController",
+        "kind": "deploy",
+        "required": true
+      },
+      {
+        "id": "sew/escrow-vault-accounting-library",
+        "fqn": "contracts/libraries/EscrowVaultAccountingLibrary.sol:EscrowVaultAccountingLibrary",
+        "kind": "deploy-and-link",
+        "required": true
+      },
+      {
+        "id": "sew/module-snapshot-registry",
+        "fqn": "contracts/core/ModuleSnapshotRegistry.sol:ModuleSnapshotRegistry",
+        "kind": "deploy",
+        "required": true
+      },
+      {
+        "id": "sew/escrow-creation-policy",
+        "fqn": "contracts/core/EscrowCreationPolicy.sol:EscrowCreationPolicy",
+        "kind": "deploy",
+        "required": true
+      },
+      {
+        "id": "sew/default-resolution-module",
+        "fqn": "contracts/modules/DefaultResolutionModule.sol:DefaultResolutionModule",
+        "kind": "deploy",
+        "required": true
+      },
+      {
+        "id": "sew/default-release-strategy",
+        "fqn": "contracts/modules/DefaultReleaseStrategy.sol:DefaultReleaseStrategy",
+        "kind": "deploy",
+        "required": true
+      },
+      {
+        "id": "sew/escrow-vault",
+        "fqn": "contracts/core/EscrowVault.sol:EscrowVault",
+        "kind": "deploy-and-link",
+        "required": true,
+        "dependsOn": [
+          "sew/escrow-vault-accounting-library"
+        ],
+        "libraryBindings": {
+          "contracts/libraries/EscrowVaultAccountingLibrary.sol:EscrowVaultAccountingLibrary": "sew/escrow-vault-accounting-library"
+        }
+      }
+    ],
+    "deploymentsFixtureStatus": "The supplied Sew deployables bundle is the broad dirty 0.1.0 fixture (root 0x0896e441ed9fa92763c71fb82fefcc63079f53dee92710a02d32b7b882871a0b); it is not the 0.1.1 sew-core release and cannot qualify this profile."
+  },
+  "configuration": {
+    "escrowVault": {
+      "escrowFeeBps": {
+        "value": 0,
+        "status": "proposed; fee recipient must still be a nonzero approved address"
+      },
+      "feeRecipient": null,
+      "moduleSnapshotRegistry": "deployed ModuleSnapshotRegistry; timelock is initial registry admin and role holder",
+      "yieldProtocolFeeBps": {
+        "value": 0,
+        "requirement": "explicitly set and read back after deployment; constructor default is nonzero"
+      },
+      "appealBondProtocolFeeBps": 0,
+      "defaultAutoReleaseDelay": 0,
+      "defaultAutoCancelDelay": 0,
+      "maxDisputeDurationSeconds": 7776000,
+      "appealWindowDurationSeconds": 172800,
+      "minDisputeEscrowValue": null,
+      "maxDisputesPerSenderPerDay": null,
+      "yieldModule": null,
+      "pauseInitially": false
+    },
+    "moduleSnapshotRegistry": {
+      "initialAdmin": "TimelockController",
+      "initialModules": {
+        "release": "unset until queue/activate",
+        "cancellation": "unset; bilateral consent path",
+        "resolution": "unset until explicitly configured",
+        "yield": "unset"
+      },
+      "slowLaneDelaySeconds": 604800,
+      "registrationRequired": true
+    },
+    "resolution": {
+      "module": "DefaultResolutionModule",
+      "initialOwner": "temporary deployer only for setup; transfer admin and ROLE_TIMELOCK to Timelock before relinquishing deployer roles",
+      "resolver": null,
+      "escalation": false,
+      "appeal": false
+    }
+  },
+  "authorityMatrix": [
+    {
+      "role": "deployer",
+      "address": null,
+      "initialPrivileges": "EscrowVault constructor grants DEFAULT_ADMIN_ROLE and ROLE_TIMELOCK to deployer",
+      "handoff": "grant and verify Timelock authority before deployer renunciation",
+      "status": "unresolved"
+    },
+    {
+      "role": "governance-timelock",
+      "address": null,
+      "scope": "ongoing config, module, resolver and recovery actions",
+      "status": "unresolved"
+    },
+    {
+      "role": "proposer",
+      "address": null,
+      "scope": "submit Timelock operations",
+      "status": "unresolved"
+    },
+    {
+      "role": "executor",
+      "address": null,
+      "scope": "execute ready Timelock operations",
+      "status": "unresolved"
+    },
+    {
+      "role": "guardian",
+      "address": null,
+      "scope": "pause new escrow intake only; cannot unpause",
+      "status": "unresolved"
+    },
+    {
+      "role": "resolver",
+      "address": null,
+      "scope": "single-resolver dispute outcomes",
+      "status": "unresolved"
+    },
+    {
+      "role": "fee-recipient",
+      "address": null,
+      "scope": "receive protocol fees; zero escrow fee is proposed for the test profile",
+      "status": "unresolved"
+    },
+    {
+      "role": "reviewer",
+      "address": null,
+      "scope": "independent artifact, role, configuration and economic-state review",
+      "status": "unresolved"
+    }
+  ],
+  "statusGates": {
+    "profileExecutable": false,
+    "testnetBroadcastAuthorized": false,
+    "blockingDecisions": [
+      "planned Base Sepolia network upgrade removing the runtime-size limit must be independently confirmed active before live execution",
+      "approve the observed Circle Base Sepolia test-USDC candidate and confirm execution-ready balances/allowance for approved accounts",
+      "Timelock owners/roles/delay/proposer/executor policy",
+      "deployer, resolver, guardian, fee recipient and independent reviewer addresses",
+      "approval of live dispute-value and dispute-frequency bounds",
+      "independent review of the local lifecycle and governance handoff evidence"
+    ]
+  },
+  "knownLimitations": [
+    "The observed EscrowVault runtime exceeds the standard local EIP-170 limit; the planned network upgrade must be confirmed active on Base Sepolia before live deployment.",
+    "The pinned Sew bundle is reproducible from a clean immutable source revision; independent reviewer sign-off is still required.",
+    "The Circle Base Sepolia USDC candidate is identified and fork-tested but not approved; authority addresses remain unresolved, so no execution should be generated from placeholders.",
+    "This standalone scope does not qualify token economics, yield, appeals, Kleros, DR3, PRF, or mainnet launch."
+  ],
+  "externalDependencies": [
+    {
+      "id": "base-sepolia/circle-testnet-usdc",
+      "type": "erc20-proxy",
+      "chainId": 84532,
+      "address": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+      "symbol": "USDC",
+      "decimals": 6,
+      "status": "observed-candidate-not-approved",
+      "observation": {
+        "artifact": "observations/base-sepolia-usdc-read-20261027.json",
+        "classification": "unqualified-read-only-observation",
+        "blockNumber": "50988572",
+        "blockHash": "0x2a22a93f477b9b29b9cb439aebf706c2f2c38b664a2abd5b40f7c7efdf61e9c6",
+        "providers": [
+          "base-public-rpc",
+          "publicnode"
+        ],
+        "proxyCodeKeccak256": "0xedc5281a85c0efecd49999a1ef668390c59b88702f2d4a07029d7f5d63059d6c",
+        "implementation": "0xd74cc5d436923b8ba2c179b4bca2841d8a52c5b5",
+        "implementationCodeKeccak256": "0x1254951e5483b882fd5def9452f58fe786eb3380c0bf9bb2744fa21a0a97a16c"
+      },
+      "limitations": [
+        "Historical read-only observation only; refresh code and implementation pointer at a newly selected block before any execution.",
+        "The observation does not establish source authentication, provider independence, consensus finality, future balance, or approval to transact.",
+        "Transfer behavior is exercised in the local fork rehearsal at a pinned Base Sepolia block; the asset remains unapproved and the vault was deployed with code-size enforcement disabled locally.",
+        "Testnet-only USDC; not mainnet redeemable and not to be minted by this plan."
+      ]
+    }
+  ]
+}
