@@ -147,6 +147,16 @@ Vector A proof is not reusable for it.
 
 ## Authority matrix
 
+The policy record at
+[`base-sepolia-authority-policy.v1.json`](../config/pro-rata-v2-entitlement/base-sepolia-authority-policy.v1.json)
+defines signer separation, test versus production scope, key-custody fields,
+recovery/revocation expectations, and the evidence required for replay. Validate
+it with `npm run validate:base-sepolia-authority-policy`. All identities and
+custody decisions remain unresolved; the policy is intentionally blocked and
+does not authorize signing or broadcast. It prohibits developer, workstation,
+CI, fixture, and local-Anvil keys from production authority. No private keys
+belong in the policy or evidence package.
+
 | Role | Current binding | Required authority | State |
 |---|---|---|---|
 | Deployer | None selected | Deploy only; no implicit governance power | Pending signer reference |

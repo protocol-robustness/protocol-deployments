@@ -1,0 +1,57 @@
+{
+  "schema": "protocol-deployments.base-sepolia-authority-policy.v1",
+  "policyId": "prf/pro-rata-v2-entitlement/base-sepolia-authority-segregation",
+  "status": "blocked",
+  "chain": {
+    "id": "base-sepolia",
+    "chainId": 84532,
+    "scope": "testnet only; this policy grants no production authority"
+  },
+  "production": {
+    "enabled": false,
+    "deployerAddress": null,
+    "authorities": [],
+    "developerKeyPolicy": "No developer, workstation, CI, fixture, or local-Anvil key may be a production authority. Production needs a separately approved authority policy and independently controlled signer set."
+  },
+  "developerKeyPolicy": {
+    "productionAuthorityAllowed": false,
+    "check": "Before signing, compare every proposed production authority and signer custody record with the approved production key inventory; reject any developer/workstation/CI/local-Anvil key. Retain the comparison result without key material."
+  },
+  "principals": {
+    "deployer": { "address": null, "signerSetId": null, "custodyLocation": null, "recovery": null, "revocation": null, "status": "unresolved", "scope": "testnet deployment only; no governance privilege" },
+    "governanceAdministrator": { "address": null, "signerSetId": null, "custodyLocation": null, "recovery": null, "revocation": null, "status": "unresolved", "scope": "approved bootstrap/configuration authority only" },
+    "registryGovernor": { "address": null, "signerSetId": null, "custodyLocation": null, "recovery": null, "revocation": null, "status": "unresolved", "scope": "registry registration/sealing and governed selection only" },
+    "operator": { "address": null, "signerSetId": null, "custodyLocation": null, "recovery": null, "revocation": null, "status": "unresolved", "scope": "operation-bound preparation and withdrawal only" },
+    "reviewer": { "address": null, "signerSetId": null, "custodyLocation": null, "recovery": null, "revocation": null, "status": "unresolved", "scope": "independent evidence review; no contract privilege" },
+    "fundingAuthority": { "address": null, "signerSetId": null, "custodyLocation": null, "recovery": null, "revocation": null, "status": "unresolved", "scope": "funding and exact token allowance only" },
+    "beneficiaries": { "address": null, "signerSetId": null, "custodyLocation": null, "recovery": null, "revocation": null, "status": "unresolved", "scope": "fixed approved recipients; no payout substitution" }
+  },
+  "separation": {
+    "reviewerMustDifferFrom": ["deployer", "governanceAdministrator", "registryGovernor", "operator", "fundingAuthority"],
+    "operatorMustDifferFrom": ["governanceAdministrator", "registryGovernor", "reviewer"],
+    "noSharedSignerSets": [["deployer", "governanceAdministrator"], ["operator", "reviewer"], ["fundingAuthority", "reviewer"]],
+    "rule": "A person may hold multiple roles only where the listed separation rules permit it; privileged contract authority and independent review must never share a person or signer set. Any exception requires a recorded governance decision before use."
+  },
+  "testScope": {
+    "allowed": "Base Sepolia test assets and explicitly approved demonstration operations only",
+    "productionUse": false,
+    "localKeys": "Local-Anvil keys are disposable test identities and must not be promoted or reused as Base Sepolia or production authorities."
+  },
+  "recoveryAndRevocation": {
+    "status": "unresolved",
+    "requirements": ["document signer loss and compromise recovery", "document Safe owner replacement and threshold-change process", "identify on-chain role revocation or authority rotation calls", "verify replacement authority and revoke compromised authority", "retain transaction and post-state evidence"],
+    "noEmergencyOverride": true
+  },
+  "evidence": {
+    "required": ["approved role-to-address and role-to-signer-set mapping", "custody location and recovery/revocation record without private keys", "deployer-versus-authority segregation check", "reviewer identity and independent review record", "transaction hashes and block-hash-pinned role/readback evidence", "artifact bundle identity and source revisions", "replay output and command"],
+    "replayCommand": "npm run validate:base-sepolia-authority-policy && npm test -- --run test/authority-policy.test.ts",
+    "pinnedProtocolDeploymentsCommit": "d7b11e43f57bd17e8ec5f8df5df0ace7bf6d5eff",
+    "pinnedArtifact": {
+      "package": "@protocol-robustness/prf-evm-deployables",
+      "version": "0.4.0",
+      "bundleRoot": "0x566c4d62b254af86a687116faa50614b301065d3eef1052b3985418be54eb0ff"
+    },
+    "onchainEvidence": "not available: no Base Sepolia deployment or authority transaction has been made"
+  },
+  "limitations": ["No operator, reviewer, Safe, signer set, custody location, recovery path, or revocation transaction is approved or identified.", "This is a blocked testnet policy record, not evidence of deployed roles or an approval to sign or broadcast.", "No independent economic or chain-outcome review is claimed."]
+}
