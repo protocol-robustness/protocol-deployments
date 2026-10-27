@@ -55,6 +55,8 @@ export interface ResolvedContract {
   parameters: ResolvedParameter[];
   /** Explicit ABI-input bindings. Absence preserves legacy parameter-name binding. */
   constructorBindings?: Record<string, ResolvedBinding>;
+  /** Exact Solidity link-reference FQN -> logical contract providing the library. */
+  libraryBindings?: Record<string, string>;
   relationships: ResolvedRelationship[];
   deploymentOrder: number;
   deploymentKind: 'deployment' | 'external';

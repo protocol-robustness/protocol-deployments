@@ -2,7 +2,7 @@ import { decodeFunctionResult, encodeFunctionData, keccak256, type Abi, type Add
 import type { BundleConsumer } from '../artifacts/bundle';
 import type { ResolvedContract } from '../canonical';
 import { artifactIdentityOf, type ContractDeploymentFact } from './record';
-import { runtimeMatches } from './engine';
+import { libraryReferenceIds, runtimeMatchesLinked } from './engine';
 import type { RpcTransport } from '../runtime/transport';
 import type { StageOutputDeploymentFactV1 } from './stage-output-live';
 import { verifyStageOutputDeploymentFact } from './stage-output-live';
@@ -53,12 +53,16 @@ export async function inspectEffectiveVerifierClosure(input: {
   const verifier = input.contracts[input.closure.verifierLogicalId];
   if (!adapter || !verifier || input.adapterFact.logicalId !== input.closure.adapterLogicalId ||
       input.verifierFact.logicalId !== input.closure.verifierLogicalId) return undefined;
+  const resolvedAddresses = Object.fromEntries([
+    [input.adapterFact.logicalId, input.adapterFact.address as Address],
+    [input.verifierFact.logicalId, input.verifierFact.address as Address],
+  ]);
   if (!await verifyStageOutputDeploymentFact({ logicalId: input.closure.adapterLogicalId, value: input.adapterFact,
     contract: adapter, expectedArtifact: artifactIdentityOf(adapter), bundle: input.bundle,
-    transport: input.transport, expectedChainId: input.expectedChainId }) ||
+    transport: input.transport, expectedChainId: input.expectedChainId, resolvedAddresses, allContracts: input.contracts }) ||
       !await verifyStageOutputDeploymentFact({ logicalId: input.closure.verifierLogicalId, value: input.verifierFact,
         contract: verifier, expectedArtifact: artifactIdentityOf(verifier), bundle: input.bundle,
-        transport: input.transport, expectedChainId: input.expectedChainId })) return undefined;
+        transport: input.transport, expectedChainId: input.expectedChainId, resolvedAddresses, allContracts: input.contracts })) return undefined;
 
   const adapterArtifact = input.bundle.loadArtifact(adapter.artifactSource, adapter.artifact.package,
     adapter.artifact.version, adapter.artifactName).artifact;
@@ -90,17 +94,25 @@ export async function inspectEffectiveVerifierClosure(input: {
   }
   const verifierArtifact = input.bundle.loadArtifact(verifier.artifactSource, verifier.artifact.package,
     verifier.artifact.version, verifier.artifactName).artifact;
-  const ranges = [
-    ...Object.values(verifierArtifact.deployedLinkReferences ?? {}).flatMap((byName) => Object.values(byName).flat()),
-    ...Object.values(verifierArtifact.immutableReferences ?? {}).flat(),
-  ];
+  const adapterRuntimeArtifact = input.bundle.loadArtifact(adapter.artifactSource, adapter.artifact.package,
+    adapter.artifact.version, adapter.artifactName).artifact;
   const historical = await input.transport.getCode(input.verifierFact.address as Address, receipt.blockNumber);
   const current = await input.transport.getCode(input.verifierFact.address as Address);
   const adapterHistorical = await input.transport.getCode(input.adapterFact.address as Address, receipt.blockNumber);
   const adapterCurrent = await input.transport.getCode(input.adapterFact.address as Address);
   if (!historical || !current || !adapterHistorical || !adapterCurrent ||
-      !runtimeMatches(verifierArtifact.deployedBytecode, historical, ranges) ||
-      !runtimeMatches(verifierArtifact.deployedBytecode, current, ranges)) return undefined;
+      !runtimeMatchesLinked(verifierArtifact.deployedBytecode, historical, verifierArtifact.deployedLinkReferences,
+        verifierArtifact.immutableReferences, verifier.libraryBindings, resolvedAddresses,
+        libraryReferenceIds(verifierArtifact.linkReferences, verifierArtifact.deployedLinkReferences)) ||
+      !runtimeMatchesLinked(verifierArtifact.deployedBytecode, current, verifierArtifact.deployedLinkReferences,
+        verifierArtifact.immutableReferences, verifier.libraryBindings, resolvedAddresses,
+        libraryReferenceIds(verifierArtifact.linkReferences, verifierArtifact.deployedLinkReferences)) ||
+      !runtimeMatchesLinked(adapterRuntimeArtifact.deployedBytecode, adapterHistorical, adapterRuntimeArtifact.deployedLinkReferences,
+        adapterRuntimeArtifact.immutableReferences, adapter.libraryBindings, resolvedAddresses,
+        libraryReferenceIds(adapterRuntimeArtifact.linkReferences, adapterRuntimeArtifact.deployedLinkReferences)) ||
+      !runtimeMatchesLinked(adapterRuntimeArtifact.deployedBytecode, adapterCurrent, adapterRuntimeArtifact.deployedLinkReferences,
+        adapterRuntimeArtifact.immutableReferences, adapter.libraryBindings, resolvedAddresses,
+        libraryReferenceIds(adapterRuntimeArtifact.linkReferences, adapterRuntimeArtifact.deployedLinkReferences))) return undefined;
   const adapterReceipt = await input.transport.getTransactionReceipt(input.adapterFact.transactionHash as `0x${string}`);
   const adapterBlock = BigInt(input.adapterFact.blockNumber);
   if (!adapterReceipt || adapterReceipt.blockNumber !== adapterBlock) return undefined;

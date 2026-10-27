@@ -12,7 +12,7 @@ export interface ExecutionSpecV1 {
   chainId: number;
   deployer: Address;
   externalAddresses: Record<string, Address>;
-  contracts: Record<string, { constructorBindings?: Record<string, MaterializedBinding> }>;
+  contracts: Record<string, { constructorBindings?: Record<string, MaterializedBinding>; libraryBindings?: Record<string, string> }>;
 }
 
 export type MaterializedBinding = string | number | boolean | MaterializedBinding[];
@@ -37,6 +37,7 @@ export function materializeExecutionSpec(
             materializeBinding(binding, parameters, addresses, deployer, externalAddresses),
           ]))
         : undefined,
+      libraryBindings: contract.libraryBindings,
     };
     // Deployment addresses are intentionally not materialized here for CREATE:
     // they are observed facts. A later contract-address binding remains symbolic.

@@ -205,6 +205,13 @@ export class BundleConsumer {
         { path: filePath },
       );
     }
+    if (entry.fullyQualifiedName !== a.fullyQualifiedName) {
+      throw new ConfigError(
+        'ARTIFACT_FQN_MISMATCH',
+        `Artifact FQN for '${artifactName}' does not match its manifest entry`,
+        { path: filePath },
+      );
+    }
 
     // Validate bytecode/abi integrity against manifest hashes.
     if (!isBytecode(a.bytecode) || !isBytecode(a.deployedBytecode)) {
@@ -253,6 +260,7 @@ export class BundleConsumer {
       sourceRepo: manifest.source.repository,
       sourceCommit: manifest.source.commit,
       artifactName,
+      fullyQualifiedName: entry.fullyQualifiedName ?? `${entry.sourcePath}:${entry.contractName}`,
       artifactPath: entry.artifactFile,
       fileSha256: loaded.fileSha256,
       abiSha256: entry.abiSha256,
@@ -260,6 +268,9 @@ export class BundleConsumer {
       deployedBytecodeSha256: entry.runtimeBytecodeSha256,
       compiler: { name: manifest.build.compiler.name, version: manifest.build.compiler.version },
       abi: loaded.artifact.abi,
+      linkReferences: loaded.artifact.linkReferences,
+      deployedLinkReferences: loaded.artifact.deployedLinkReferences,
+      immutableReferences: loaded.artifact.immutableReferences,
       verifier: entry.verifier
         ? { family: entry.verifier.family, configMechanism: entry.verifier.configMechanism }
         : undefined,

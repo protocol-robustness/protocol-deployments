@@ -7,7 +7,7 @@ import type { RpcTransport } from '../runtime/transport';
 import { assertChainIdMatches } from '../validate/checks';
 import { canonicalJson } from '../canonical-json';
 import { resolveBindingValueAsync, type BindingScope } from './bindings';
-import { runtimeMatches } from './engine';
+import { assertLibraryBindingIntegrity, libraryReferenceIds, runtimeMatchesLinked, verifyBoundLibraries } from './engine';
 import { artifactIdentityOf, type ExternalContractObservationV1 } from './record';
 
 /** Verify external contract dependencies before any deployment transaction is sent. */
@@ -32,13 +32,13 @@ export async function verifyExternalContracts(
       throw new ConfigError('EXTERNAL_CONTRACT_SPEC_MISMATCH', `External dependency '${logicalId}' is not consistently declared in the resolved spec`);
     }
     const loaded = bundle.loadArtifact(contract.artifactSource, contract.artifact.package, contract.artifact.version, contract.artifactName);
+    assertLibraryBindingIntegrity(contract, loaded.artifact.linkReferences, loaded.artifact.deployedLinkReferences, spec, bundle);
+    await verifyBoundLibraries(contract, spec, bundle, transport, addresses);
     const code = await transport.getCode(dependency.address as Address, block.number);
     if (!code || code === '0x') throw new ConfigError('EXTERNAL_CONTRACT_CODE_MISSING', `No runtime code at external contract '${logicalId}' (${dependency.address})`);
-    const variableRanges = [
-      ...Object.values(loaded.artifact.deployedLinkReferences ?? {}).flatMap((byName) => Object.values(byName).flat()),
-      ...Object.values(loaded.artifact.immutableReferences ?? {}).flat(),
-    ];
-    if (!runtimeMatches(loaded.artifact.deployedBytecode, code, variableRanges)) {
+    if (!runtimeMatchesLinked(loaded.artifact.deployedBytecode, code,
+      loaded.artifact.deployedLinkReferences, loaded.artifact.immutableReferences, contract.libraryBindings,
+      addresses, libraryReferenceIds(loaded.artifact.linkReferences, loaded.artifact.deployedLinkReferences))) {
       throw new ConfigError('EXTERNAL_CONTRACT_CODE_MISMATCH', `Runtime bytecode at external contract '${logicalId}' does not match the pinned artifact`);
     }
     observations.push({

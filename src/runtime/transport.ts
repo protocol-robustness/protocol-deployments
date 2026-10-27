@@ -50,7 +50,7 @@ export class RpcTransport {
   }
 
   async getBlockNumber(): Promise<bigint> {
-    return this.publicClient.getBlockNumber();
+    return this.publicClient.getBlockNumber({ cacheTime: 0 });
   }
 
   async getBlock(blockNumber?: bigint): Promise<{ number: bigint; hash: Hex }> {
@@ -62,6 +62,32 @@ export class RpcTransport {
   async getBlockTransactionHashes(blockNumber: bigint): Promise<Hex[]> {
     const block = await this.publicClient.getBlock({ blockNumber, includeTransactions: true });
     return block.transactions.map((transaction) => typeof transaction === 'string' ? transaction : transaction.hash);
+  }
+
+  /** Find a visible pending transaction with a sender/nonce pair. Providers may not expose their txpool. */
+  async getPendingTransactionByNonce(address: Address, nonce: number): Promise<Transaction | null> {
+    try {
+      const block = await this.publicClient.getBlock({ blockTag: 'pending', includeTransactions: true });
+      const transaction = block.transactions.find((candidate) => typeof candidate !== 'string' &&
+        candidate.from.toLowerCase() === address.toLowerCase() && candidate.nonce === nonce);
+      return transaction && typeof transaction !== 'string' ? transaction : null;
+    } catch {
+      return null;
+    }
+  }
+
+  /** Find an included transaction by sender/nonce from a known intent block onward. */
+  async findTransactionByNonce(input: { address: Address; nonce: number; fromBlock: bigint; maxBlocks?: bigint }): Promise<Transaction | null> {
+    const latest = await this.getBlockNumber();
+    const maxBlocks = input.maxBlocks ?? 10_000n;
+    const start = latest - input.fromBlock + 1n > maxBlocks ? latest - maxBlocks + 1n : input.fromBlock;
+    for (let blockNumber = start; blockNumber <= latest; blockNumber++) {
+      for (const hash of await this.getBlockTransactionHashes(blockNumber)) {
+        const transaction = await this.getTransaction(hash);
+        if (transaction && transaction.from.toLowerCase() === input.address.toLowerCase() && transaction.nonce === input.nonce) return transaction;
+      }
+    }
+    return null;
   }
 
   async getCode(address: Address, blockNumber?: bigint): Promise<Hex | undefined> {

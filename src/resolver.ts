@@ -207,6 +207,9 @@ export function resolve(input: ResolveInput, options: ResolveOptions = {}): Reso
   const externalContractIds = new Set(Object.keys(environment.externalContracts ?? {}));
   const deployment = resolveDeploymentOrder(environment, contractIds, rawContracts, externalContractIds);
   validateConstructorBindings(rawContracts, artifacts, deployment, externalContractIds);
+  if (environment.chain.kind === 'testnet' || environment.chain.kind === 'mainnet') {
+    validateLibraryBindings(rawContracts, artifacts, deployment, externalContractIds);
+  }
 
   // ---------------------------------------------------------------------
   // 9. Assemble resolved contracts.
@@ -259,6 +262,7 @@ export function resolve(input: ResolveInput, options: ResolveOptions = {}): Reso
             resolveBinding(binding, logicalId, params, contractIds, environment.externalAddresses),
           ]))
         : undefined,
+      libraryBindings: rc.libraryBindings,
       relationships,
       deploymentOrder: orderOf[logicalId] ?? -1,
       deploymentKind: externalContractIds.has(logicalId) ? 'external' : 'deployment',
@@ -379,6 +383,54 @@ function validateConstructorBindings(
       if ('array' in binding) binding.array.forEach(checkOrder);
     };
     Object.values(contract.constructorBindings).forEach(checkOrder);
+  }
+}
+
+function libraryReferenceIds(...referenceSets: Array<ResolvedArtifact['linkReferences']>): string[] {
+  return [...new Set(referenceSets.flatMap((refs) => Object.entries(refs ?? {}).flatMap(([sourcePath, libraries]) =>
+    Object.keys(libraries).map((name) => `${sourcePath}:${name}`))))].sort();
+}
+
+export function validateLibraryBindings(
+  contracts: Record<string, RawLogicalContract>,
+  artifacts: Record<string, ResolvedArtifact>,
+  deployment: ResolvedDeploymentPlan,
+  externalContractIds: ReadonlySet<string>,
+): void {
+  const order = Object.fromEntries(deployment.steps.map((step) => [step.logicalId, step.order]));
+  for (const [logicalId, contract] of Object.entries(contracts)) {
+    const artifact = artifacts[`${contract.artifactSource}/${contract.artifact}`];
+    const refs = libraryReferenceIds(artifact?.linkReferences, artifact?.deployedLinkReferences);
+    const bindings = contract.libraryBindings ?? {};
+    const expected = [...refs].sort();
+    const provided = Object.keys(bindings).sort();
+    if (expected.length !== provided.length || expected.some((id, index) => id !== provided[index])) {
+      if (expected.length > 0 || provided.length > 0) {
+        throw new ConfigError('LIBRARY_BINDING_SET_MISMATCH', `Library bindings for '${logicalId}' must exactly match artifact link references`, {
+          details: { expected, provided },
+        });
+      }
+    }
+    for (const [reference, libraryId] of Object.entries(bindings)) {
+      if (!Object.hasOwn(contracts, libraryId)) {
+        throw new ConfigError('UNKNOWN_LIBRARY_CONTRACT', `Library binding '${logicalId}.${reference}' targets unknown contract '${libraryId}'`);
+      }
+      const libraryContract = contracts[libraryId]!;
+      const libraryArtifact = artifacts[`${libraryContract.artifactSource}/${libraryContract.artifact}`];
+      if (libraryArtifact?.fullyQualifiedName !== reference) {
+        throw new ConfigError('LIBRARY_ARTIFACT_IDENTITY_MISMATCH', `Library binding '${logicalId}.${reference}' targets '${libraryId}' with artifact FQN '${libraryArtifact?.fullyQualifiedName ?? 'missing'}'`);
+      }
+      if (libraryId === logicalId) {
+        throw new ConfigError('LIBRARY_BINDING_CYCLE', `Contract '${logicalId}' cannot link itself`);
+      }
+      if (!(contract.relationships?.dependsOn ?? []).includes(libraryId)) {
+        throw new ConfigError('LIBRARY_DEPENDENCY_UNDECLARED', `Library '${libraryId}' linked by '${logicalId}' must also be declared in its dependsOn relationships`);
+      }
+      if (!externalContractIds.has(libraryId) &&
+          (order[libraryId] === undefined || order[logicalId] === undefined || order[libraryId]! >= order[logicalId]!)) {
+        throw new ConfigError('LIBRARY_BINDING_ORDER', `Library '${libraryId}' must be deployed before '${logicalId}'`);
+      }
+    }
   }
 }
 

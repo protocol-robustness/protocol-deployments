@@ -19,6 +19,7 @@ export const verifierMetaSchema = z
 export const manifestArtifactEntrySchema = z
   .object({
     contractName: z.string(),
+    fullyQualifiedName: z.string().optional(),
     sourcePath: z.string(),
     origin: z.string().optional(),
     scopeHint: z.enum(['sew', 'shared', 'prf']).optional(),
@@ -72,6 +73,7 @@ export const deployableArtifactSchema = z
   .object({
     name: z.string(),
     contractName: z.string(),
+    fullyQualifiedName: z.string().optional(),
     sourcePath: z.string(),
     origin: z.string().optional(),
     scopeHint: z.enum(['sew', 'shared', 'prf']).optional(),
@@ -102,6 +104,7 @@ export interface ResolvedArtifact {
   sourceRepo: string;
   sourceCommit: string;
   artifactName: string;
+  fullyQualifiedName?: string;
   artifactPath: string;
   fileSha256: string;
   abiSha256: string;
@@ -112,6 +115,10 @@ export interface ResolvedArtifact {
   abi: unknown[];
   /** Manifest-provided verifier implementation metadata (PRF verifier adapters). */
   verifier?: { family: string; configMechanism: string };
+  /** Compiler-declared link locations, retained for typed deploy-time linking. */
+  linkReferences?: Record<string, Record<string, Array<{ start: number; length: number }>>>;
+  deployedLinkReferences?: Record<string, Record<string, Array<{ start: number; length: number }>>>;
+  immutableReferences?: Record<string, Array<{ start: number; length: number }>>;
   /** Full spec hash is derived from canonical JSON, not from these fields alone. */
 }
 

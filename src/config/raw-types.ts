@@ -96,6 +96,8 @@ export const logicalContractSchema = z
     parameters: parameterMapSchema.optional(),
     /** ABI input name -> a typed, declarative constructor binding. */
     constructorBindings: constructorBindingMapSchema.optional(),
+    /** Solidity link-reference FQN -> logical deployed library contract. */
+    libraryBindings: z.record(z.string().min(1), z.string().min(1)).optional(),
     relationships: relationshipMapSchema.optional(),
   })
   .strict();

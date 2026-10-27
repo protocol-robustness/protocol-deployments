@@ -23,6 +23,8 @@ interface Overrides {
   version?: string;
   artifactFile?: string;
   artifactOverride?: Record<string, unknown>;
+  manifestFqn?: string;
+  artifactFqn?: string;
   source?: { repository: string; commit: string; commitSource: string; commitOverride: boolean; dirty: boolean };
 }
 
@@ -74,6 +76,7 @@ describe('BundleConsumer (Phase 2 boundary, exercised on exporter-format bundles
       name: 'Foo',
       contractName: 'Foo',
       sourcePath: 'src/Foo.sol',
+      fullyQualifiedName: overrides.artifactFqn,
       scopeHint: 'sew',
       category: 'core',
       abi,
@@ -102,6 +105,7 @@ describe('BundleConsumer (Phase 2 boundary, exercised on exporter-format bundles
         Foo: {
           contractName: 'Foo',
           sourcePath: 'src/Foo.sol',
+          fullyQualifiedName: overrides.manifestFqn,
           scopeHint: 'sew',
           category: 'core',
           artifactFile: overrides.artifactFile ?? 'artifacts/Foo.json',
@@ -123,6 +127,17 @@ describe('BundleConsumer (Phase 2 boundary, exercised on exporter-format bundles
     const a = consumer.bindArtifact('src', '@test/pkg', '1.0.0', 'Foo');
     expect(a.artifactName).toBe('Foo');
     expect(a.fileSha256).toMatch(/^[0-9a-f]{64}$/);
+  });
+
+  it('binds a fully qualified artifact identity when present in both manifest and artifact', () => {
+    writeBundle({ manifestFqn: 'src/Foo.sol:Foo', artifactFqn: 'src/Foo.sol:Foo' });
+    const loaded = consumer.loadArtifact('src', '@test/pkg', '1.0.0', 'Foo');
+    expect(loaded.artifact.fullyQualifiedName).toBe('src/Foo.sol:Foo');
+  });
+
+  it('rejects a manifest FQN that differs from the artifact FQN', () => {
+    writeBundle({ manifestFqn: 'src/Other.sol:Foo', artifactFqn: 'src/Foo.sol:Foo' });
+    expectBundleCode(() => consumer.loadArtifact('src', '@test/pkg', '1.0.0', 'Foo'), 'ARTIFACT_FQN_MISMATCH');
   });
 
   it('rejects artifact file hash mismatch (tampered artifact)', () => {
