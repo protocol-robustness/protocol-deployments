@@ -23,7 +23,20 @@
       "solc": "0.8.37+commit.f401782d",
       "openzeppelinContracts": "5.4.0",
       "openzeppelinSymlinkRealpath": "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts"
-    }
+    },
+    "checkoutCommands": [
+      "jj git clone git@github.com:Sew-Protocol/sew-protocol.git <checkout>",
+      "cd <checkout> && jj git fetch origin",
+      "jj edit 17bf2f0693367bfa3909a5aa186f4e806a76a5ea",
+      "jj status  # must report no working-copy changes"
+    ],
+    "toolchainSetupCommands": [
+      "nvm install 24.18.0 && nvm use 24.18.0",
+      "npm install --global pnpm@11.9.0",
+      "pnpm install --frozen-lockfile",
+      "foundryup --install v1.7.1",
+      "forge --version  # verify 1.7.1 / 4072e48705af9d93e3c0f6e29e93b5e9a40caed8"
+    ]
   },
   "buildInputs": {
     "profile": "sew-core",
@@ -112,7 +125,9 @@
       "export": "pnpm exec ts-node scripts/export-deployables.ts -- config/deployable-allowlist.sew-core.json <EXPORT_DIR> --out-dir <OUT>",
       "comparison": "node scripts/verify-sew-artifact-rebuild.mjs"
     },
-    "cleanProcedure": "Each build used a new, empty output directory and cache directory with --no-cache. No existing Foundry out/ or cache-foundry/ contents were inputs. Each context was built twice independently; its second export is retained as the *-b set."
+    "cleanProcedure": "For each context, execute the recorded forge build command twice with distinct new OUT and CACHE directories. --no-cache is set; output and cache directories must not preexist. Export each output with the recorded exporter command. The four exported outputs are retained. No repository out/ or cache-foundry/ contents were inputs.",
+    "foundryProfile": "default (Foundry profile.default in foundry.toml; exporter package profile is sew-core)",
+    "sourceTargetPathsAre": "The 13 paths in the allow-list; in the OpenZeppelin context, replace the logical Timelock source path with the recorded physical pnpm-store path."
   },
   "retainedOutputs": {
     "root": "config/sew-core/observations/artifact-rebuild-20261030/",
