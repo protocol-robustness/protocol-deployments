@@ -1,0 +1,63 @@
+{
+  "schema": "sew-clean-artifact-rebuild-observation.v1",
+  "observedAt": "2026-10-30",
+  "qualification": {
+    "localRehearsalUsesSameBundleRoot": true,
+    "baseSepoliaBroadcast": false,
+    "independentReviewerStillRequired": true
+  },
+  "source": {
+    "repository": "sew/sew-protocol",
+    "commit": "17bf2f0693367bfa3909a5aa186f4e806a76a5ea",
+    "dirty": false
+  },
+  "toolchain": {
+    "forge": "1.7.1",
+    "forgeCommit": "4072e48705af9d93e3c0f6e29e93b5e9a40caed8",
+    "node": "v24.18.0",
+    "pnpm": "11.9.0",
+    "solc": "0.8.37+commit.f401782d"
+  },
+  "build": {
+    "profile": "sew-core",
+    "sourceFiles": 13,
+    "compiledFiles": 73,
+    "contexts": [
+      {
+        "id": "generic-remappings",
+        "cleanBuilds": 2,
+        "repeatedBuildArtifactsByteIdentical": true,
+        "remappings": [
+          "@openzeppelin/=node_modules/@openzeppelin/",
+          "forge-std/=lib/forge-std/src/",
+          "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+        ]
+      },
+      {
+        "id": "pinned-openzeppelin-timelock",
+        "cleanBuilds": 2,
+        "repeatedBuildArtifactsByteIdentical": true,
+        "remappings": [
+          "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+          "forge-std/=lib/forge-std/src/",
+          "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+        ],
+        "artifact": "TimelockController"
+      }
+    ],
+    "assembly": "Use generic-remappings output for all allow-listed artifacts and replace only TimelockController.sol/TimelockController.json with the artifact from pinned-openzeppelin-timelock output."
+  },
+  "comparison": {
+    "artifactCount": 13,
+    "artifactFilesExact": 13,
+    "abiCreationRuntimeAndFileDigestsExact": true,
+    "reconstructedBundleRoot": "b7c2b93d1d4913425792d6e8cbb663824d672137d0ba5744c5d103bb718ef6a9",
+    "pinnedBundleRoot": "b7c2b93d1d4913425792d6e8cbb663824d672137d0ba5744c5d103bb718ef6a9",
+    "rootsExact": true
+  },
+  "validation": {
+    "command": "SEW_FORGE_OUT_DIR=/tmp/sew-core-closure-combined pnpm exec ts-node scripts/test-sew-core-deployables.ts",
+    "result": "passed",
+    "bundleRoot": "b7c2b93d1d4913425792d6e8cbb663824d672137d0ba5744c5d103bb718ef6a9"
+  }
+}

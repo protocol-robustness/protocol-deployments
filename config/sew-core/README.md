@@ -167,29 +167,22 @@ preserved and explicitly marked partial in
 `observations/local-misrouted-attempts-20261030.json`. They are not qualification
 evidence.
 
-**Artifact qualification remains blocked.** An independent clean rebuild from
-the pinned source revision reproduced 11 of 13 deployable artifact files
-exactly. `SewCoreVault` has matching ABI and creation/runtime bytecode hashes,
-but a different artifact file digest. `TimelockController` has matching ABI
-and bytecode lengths but different creation/runtime hashes. The executable
-Timelock bytes are identical after removing Solidity's CBOR metadata trailer;
-the differing hashes come from different OpenZeppelin source paths in compiler
-metadata (`node_modules/@openzeppelin/...` versus
-`node_modules/.pnpm/@openzeppelin+contracts@5.4.0/...`). The vault artifact
-bytecode is identical, but its `immutableReferences` AST identifier differs,
-so its full artifact-file digest differs. Two isolated targeted clean compiles
-of those contracts were byte-for-byte stable with each other, but that does
-not establish full-bundle reproducibility. A second full clean build was
-stopped after more than 15 minutes without output; it wrote no artifacts.
-The pinned provenance does not record the Foundry version or a normalized
-dependency source layout. Exact artifact qualification therefore remains
-blocked: pin and document the complete build environment, generate a fresh
-release bundle from a clean full build, and independently reproduce the whole
-bundle before qualification. The local deployment evidence proves rehearsal
-behavior for the deployed bundle, not independent artifact equivalence.
+**Artifact reproducibility passed.** Two independent clean builds of the
+73-file Sew profile closure were byte-for-byte identical within each of its
+two recorded remapping contexts. Combining the generic-remapping profile
+artifacts with the Timelock artifact compiled under the pinned OpenZeppelin
+remapping reproduced all 13 pinned artifact files, all ABI and creation/runtime
+bytecode hashes, and the original bundle root exactly. This explains the
+previous mismatch: the release contains one dependency artifact compiled with
+a different remapping context, and a single homogeneous rebuild cannot
+reproduce that bundle. The complete toolchain, remappings, comparison, and
+root are recorded in
+`observations/clean-artifact-rebuild-20261030.json`. The independently
+reconstructed root matches the bundle used by the fresh local rehearsal, so a
+new deployment rehearsal is not needed for this artifact-only check.
 
-Base Sepolia execution remains blocked pending exact artifact reproducibility,
-approval of the ERC-20 dependency, confirmation that the target network accepts
+Base Sepolia execution remains blocked pending approval of the ERC-20
+dependency, confirmation that the target network accepts
 the vault runtime size, independently approved public authority identities,
 independent review, and explicit broadcast authorization. This local result
 must not be described as live testnet qualification.
