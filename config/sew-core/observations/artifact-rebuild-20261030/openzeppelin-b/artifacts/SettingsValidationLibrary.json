@@ -1,0 +1,498 @@
+{
+  "abi": [
+   {
+    "inputs": [],
+    "name": "BPS_DENOMINATOR",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+    }
+   ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+   {
+    "inputs": [],
+    "name": "MAX_ATTACHMENTS",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+    }
+   ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+   {
+    "inputs": [],
+    "name": "MAX_AUTO_TIME_DAYS",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+    }
+   ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+   {
+    "inputs": [],
+    "name": "MAX_ESCROW_DURATION",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+    }
+   ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+   {
+    "inputs": [],
+    "name": "MAX_FEE_BPS",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+    }
+   ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+   {
+    "inputs": [],
+    "name": "MAX_RESOLUTION_DELAY",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+    }
+   ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+   {
+    "inputs": [],
+    "name": "MAX_YIELD_RECIPIENTS",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+    }
+   ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+   {
+    "inputs": [],
+    "name": "MIN_ESCROW_AMOUNT",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+    }
+   ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+   {
+    "inputs": [],
+    "name": "MIN_RESOLUTION_DELAY",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+    }
+   ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+   {
+    "inputs": [],
+    "name": "MIN_YIELD_RECIPIENTS",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+    }
+   ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+   {
+    "inputs": [],
+    "name": "getDefaultSettings",
+    "outputs": [
+     {
+      "components": [
+       {
+        "internalType": "address",
+        "name": "customResolver",
+        "type": "address"
+      },
+       {
+        "internalType": "address",
+        "name": "releaseAddress",
+        "type": "address"
+      },
+       {
+        "internalType": "enum YieldPreset",
+        "name": "yieldPreset",
+        "type": "YieldPreset"
+      },
+       {
+        "internalType": "uint256",
+        "name": "autoReleaseTime",
+        "type": "uint256"
+      },
+       {
+        "internalType": "uint256",
+        "name": "autoCancelTime",
+        "type": "uint256"
+      }
+     ],
+      "internalType": "struct EscrowSettings",
+      "name": "",
+      "type": "tuple"
+    }
+   ],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "d",
+      "type": "uint256"
+    }
+   ],
+    "name": "validateAutoCancel",
+    "outputs": [],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "d",
+      "type": "uint256"
+    }
+   ],
+    "name": "validateAutoRelease",
+    "outputs": [],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "autoTime",
+      "type": "uint256"
+    },
+     {
+      "internalType": "uint256",
+      "name": "currentTime",
+      "type": "uint256"
+    }
+   ],
+    "name": "validateAutoTime",
+    "outputs": [],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "amount",
+      "type": "uint256"
+    }
+   ],
+    "name": "validateEscrowAmount",
+    "outputs": [],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+   {
+    "inputs": [
+     {
+      "components": [
+       {
+        "internalType": "address",
+        "name": "customResolver",
+        "type": "address"
+      },
+       {
+        "internalType": "address",
+        "name": "releaseAddress",
+        "type": "address"
+      },
+       {
+        "internalType": "enum YieldPreset",
+        "name": "yieldPreset",
+        "type": "YieldPreset"
+      },
+       {
+        "internalType": "uint256",
+        "name": "autoReleaseTime",
+        "type": "uint256"
+      },
+       {
+        "internalType": "uint256",
+        "name": "autoCancelTime",
+        "type": "uint256"
+      }
+     ],
+      "internalType": "struct EscrowSettings",
+      "name": "settings",
+      "type": "tuple"
+    },
+     {
+      "internalType": "uint256",
+      "name": "currentTime",
+      "type": "uint256"
+    },
+     {
+      "internalType": "bool",
+      "name": "resolverMustBeContract",
+      "type": "bool"
+    }
+   ],
+    "name": "validateEscrowSettings",
+    "outputs": [],
+    "stateMutability": "view",
+    "type": "function"
+  },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "bps",
+      "type": "uint256"
+    }
+   ],
+    "name": "validateFeeBps",
+    "outputs": [],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "n",
+      "type": "uint256"
+    }
+   ],
+    "name": "validateMaxAttachments",
+    "outputs": [],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "a",
+      "type": "address"
+    },
+     {
+      "internalType": "uint8",
+      "name": "which",
+      "type": "uint8"
+    }
+   ],
+    "name": "validateNonZero",
+    "outputs": [],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "recipient",
+      "type": "address"
+    },
+     {
+      "internalType": "address",
+      "name": "sender",
+      "type": "address"
+    },
+     {
+      "internalType": "address",
+      "name": "releaseAddress",
+      "type": "address"
+    }
+   ],
+    "name": "validateRecipient",
+    "outputs": [],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "d",
+      "type": "uint256"
+    }
+   ],
+    "name": "validateResolutionDelay",
+    "outputs": [],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "amount",
+      "type": "uint256"
+    },
+     {
+      "internalType": "bool",
+      "name": "yieldEnabled",
+      "type": "bool"
+    }
+   ],
+    "name": "validateYieldOptIn",
+    "outputs": [
+     {
+      "internalType": "bool",
+      "name": "shouldEnableYield",
+      "type": "bool"
+    }
+   ],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "providedTime",
+      "type": "uint256"
+    },
+     {
+      "internalType": "uint256",
+      "name": "maxTime",
+      "type": "uint256"
+    }
+   ],
+    "name": "AutoTimeExceedsMaxLimit",
+    "type": "error"
+  },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "autoReleaseTime",
+      "type": "uint256"
+    },
+     {
+      "internalType": "uint256",
+      "name": "autoCancelTime",
+      "type": "uint256"
+    }
+   ],
+    "name": "CannotSetBothAutoTimes",
+    "type": "error"
+  },
+   {
+    "inputs": [],
+    "name": "FeeOverflow",
+    "type": "error"
+  },
+   {
+    "inputs": [
+     {
+      "internalType": "uint8",
+      "name": "which",
+      "type": "uint8"
+    },
+     {
+      "internalType": "address",
+      "name": "addr",
+      "type": "address"
+    }
+   ],
+    "name": "InvalidAddress",
+    "type": "error"
+  },
+   {
+    "inputs": [
+     {
+      "internalType": "uint8",
+      "name": "code",
+      "type": "uint8"
+    }
+   ],
+    "name": "InvalidAmount",
+    "type": "error"
+  },
+   {
+    "inputs": [
+     {
+      "internalType": "uint8",
+      "name": "code",
+      "type": "uint8"
+    },
+     {
+      "internalType": "uint256",
+      "name": "providedTime",
+      "type": "uint256"
+    },
+     {
+      "internalType": "uint256",
+      "name": "currentTime",
+      "type": "uint256"
+    }
+   ],
+    "name": "InvalidAutoTime",
+    "type": "error"
+  },
+   {
+    "inputs": [
+     {
+      "internalType": "uint8",
+      "name": "which",
+      "type": "uint8"
+    },
+     {
+      "internalType": "address",
+      "name": "addr",
+      "type": "address"
+    }
+   ],
+    "name": "NotAContract",
+    "type": "error"
+  }
+ ],
+  "bytecode": "0x608080604052346019576106f1908161001e823930815050f35b5f80fdfe60806040526004361015610011575f80fd5b5f3560e01c8062d04976146104c05780630794305e146104a75780630ea1f370146104805780632867ab45146103ce57806343e48747146103b25780635416953d1461038557806356956a6f1461036f5780636222795414610357578063673fc37e14610341578063708b24d8146102f857806388e07b051461016c5780638e9856f9146102e15780638ee97092146101f45780639c06a0e0146101d05780639f8a23e3146101ba578063c47670b114610171578063c9ba63651461010a578063cbfe6dc41461016c578063d407717914610140578063d55be8c61461012a578063e1a452181461010f5763f78fb56a1461010a575f80fd5b6105db565b5f3660031901126101265760206040516127108152f35b5f80fd5b5f36600319011261012657602060405160c88152f35b60203660031901126101265760146004351161015857005b636fe1760b60e11b5f52600160045260245ffd5b610590565b6020366003190112610126576004356202a300811080156101ae575b61019357005b631a4f855f60e01b5f5260026004526024525f60445260645ffd5b5062278d00811161018d565b5f366003190112610126576020604051600a8152f35b60403660031901126101265760243580151580910361012657602090604051908152f35b366003190160e081126101265760a013610126576102106105a7565b610218610564565b815261022261057a565b60208201526044356002811015610126576040820152606435906060810182815260843590608083019082825260a4359260c43595861515870361012657801515806102d8575b6102c35750509061027f836102859493516105f3565b516105f3565b516001600160a01b0316908161029757005b806102ba575b6102a357005b638ead59cd60e01b5f52600a60045260245260445ffd5b50803b1561029d565b635dfc665360e11b5f5260045260245260445ffd5b50811515610269565b5f3660031901126101265760206040516103e88152f35b60403660031901126101265761030c610564565b6024359060ff8216809203610126576001600160a01b03161561032b57005b630589d61560e21b5f526004525f60245260445ffd5b5f36600319011261012657602060405160148152f35b5f3660031901126101265760206040516202a3008152f35b5f36600319011261012657602060405160018152f35b6020366003190112610126576103e86004351061039e57005b636fe1760b60e11b5f52600360045260245ffd5b6040366003190112610126576103cc6024356004356105f3565b005b6060366003190112610126576103e2610564565b6103ea61057a565b906044356001600160a01b0381169190829003610126576001600160a01b0316918215610469576001600160a01b03168214610451578015159081610447575b5061043157005b630589d61560e21b5f526004805260245260445ffd5b905081148261042a565b50630589d61560e21b5f52600160045260245260445ffd5b630589d61560e21b5f52600480525f60245260445ffd5b60203660031901126101265760c86004351161049857005b6340c0d6e560e11b5f5260045ffd5b5f3660031901126101265760206040516301e133808152f35b5f366003190112610126575f60806104d66105a7565b82815282602082015282604082015282606082015201526104f56105a7565b5f80825260208083018281526040808501848152606086018581526080909601858152915194855291516001600160a01b031692840192909252519260028410156105505760a0936040840152516060830152516080820152f35b634e487b7160e01b5f52602160045260245ffd5b600435906001600160a01b038216820361012657565b602435906001600160a01b038216820361012657565b6020366003190112610126576103cc60043561068c565b6040519060a0820182811067ffffffffffffffff8211176105c757604052565b634e487b7160e01b5f52604160045260245ffd5b5f36600319011261012657602060405162278d008152f35b8015610688578181111561066e576301e13380820180831161065a57808211610644575067ffffffffffffffff811161062a575050565b631a4f855f60e01b5f52600260045260245260445260645ffd5b9063a3bd8d6160e01b5f5260045260245260445ffd5b634e487b7160e01b5f52601160045260245ffd5b631a4f855f60e01b5f52600160045260245260445260645ffd5b5050565b80156106b85762278d00811161069f5750565b63a3bd8d6160e01b5f5260045262278d0060245260445ffd5b5056fea264697066735822122057faf9b88b7c10476951411b9db8043f6e654ba0c78b5d4cf14450f70352668164736f6c63430008250033",
+  "category": "library",
+  "contractName": "SettingsValidationLibrary",
+  "deployedBytecode": "0x60806040526004361015610011575f80fd5b5f3560e01c8062d04976146104c05780630794305e146104a75780630ea1f370146104805780632867ab45146103ce57806343e48747146103b25780635416953d1461038557806356956a6f1461036f5780636222795414610357578063673fc37e14610341578063708b24d8146102f857806388e07b051461016c5780638e9856f9146102e15780638ee97092146101f45780639c06a0e0146101d05780639f8a23e3146101ba578063c47670b114610171578063c9ba63651461010a578063cbfe6dc41461016c578063d407717914610140578063d55be8c61461012a578063e1a452181461010f5763f78fb56a1461010a575f80fd5b6105db565b5f3660031901126101265760206040516127108152f35b5f80fd5b5f36600319011261012657602060405160c88152f35b60203660031901126101265760146004351161015857005b636fe1760b60e11b5f52600160045260245ffd5b610590565b6020366003190112610126576004356202a300811080156101ae575b61019357005b631a4f855f60e01b5f5260026004526024525f60445260645ffd5b5062278d00811161018d565b5f366003190112610126576020604051600a8152f35b60403660031901126101265760243580151580910361012657602090604051908152f35b366003190160e081126101265760a013610126576102106105a7565b610218610564565b815261022261057a565b60208201526044356002811015610126576040820152606435906060810182815260843590608083019082825260a4359260c43595861515870361012657801515806102d8575b6102c35750509061027f836102859493516105f3565b516105f3565b516001600160a01b0316908161029757005b806102ba575b6102a357005b638ead59cd60e01b5f52600a60045260245260445ffd5b50803b1561029d565b635dfc665360e11b5f5260045260245260445ffd5b50811515610269565b5f3660031901126101265760206040516103e88152f35b60403660031901126101265761030c610564565b6024359060ff8216809203610126576001600160a01b03161561032b57005b630589d61560e21b5f526004525f60245260445ffd5b5f36600319011261012657602060405160148152f35b5f3660031901126101265760206040516202a3008152f35b5f36600319011261012657602060405160018152f35b6020366003190112610126576103e86004351061039e57005b636fe1760b60e11b5f52600360045260245ffd5b6040366003190112610126576103cc6024356004356105f3565b005b6060366003190112610126576103e2610564565b6103ea61057a565b906044356001600160a01b0381169190829003610126576001600160a01b0316918215610469576001600160a01b03168214610451578015159081610447575b5061043157005b630589d61560e21b5f526004805260245260445ffd5b905081148261042a565b50630589d61560e21b5f52600160045260245260445ffd5b630589d61560e21b5f52600480525f60245260445ffd5b60203660031901126101265760c86004351161049857005b6340c0d6e560e11b5f5260045ffd5b5f3660031901126101265760206040516301e133808152f35b5f366003190112610126575f60806104d66105a7565b82815282602082015282604082015282606082015201526104f56105a7565b5f80825260208083018281526040808501848152606086018581526080909601858152915194855291516001600160a01b031692840192909252519260028410156105505760a0936040840152516060830152516080820152f35b634e487b7160e01b5f52602160045260245ffd5b600435906001600160a01b038216820361012657565b602435906001600160a01b038216820361012657565b6020366003190112610126576103cc60043561068c565b6040519060a0820182811067ffffffffffffffff8211176105c757604052565b634e487b7160e01b5f52604160045260245ffd5b5f36600319011261012657602060405162278d008152f35b8015610688578181111561066e576301e13380820180831161065a57808211610644575067ffffffffffffffff811161062a575050565b631a4f855f60e01b5f52600260045260245260445260645ffd5b9063a3bd8d6160e01b5f5260045260245260445ffd5b634e487b7160e01b5f52601160045260245ffd5b631a4f855f60e01b5f52600160045260245260445260645ffd5b5050565b80156106b85762278d00811161069f5750565b63a3bd8d6160e01b5f5260045262278d0060245260445ffd5b5056fea264697066735822122057faf9b88b7c10476951411b9db8043f6e654ba0c78b5d4cf14450f70352668164736f6c63430008250033",
+  "deployedLinkReferences": {},
+  "fullyQualifiedName": "contracts/libraries/SettingsValidationLibrary.sol:SettingsValidationLibrary",
+  "immutableReferences": {},
+  "linkReferences": {},
+  "metadata": "eyJjb21waWxlciI6eyJ2ZXJzaW9uIjoiMC44LjM3K2NvbW1pdC5mNDAxNzgyZCJ9LCJsYW5ndWFnZSI6IlNvbGlkaXR5Iiwib3V0cHV0Ijp7ImFiaSI6W3siaW5wdXRzIjpbeyJpbnRlcm5hbFR5cGUiOiJ1aW50MjU2IiwibmFtZSI6InByb3ZpZGVkVGltZSIsInR5cGUiOiJ1aW50MjU2In0seyJpbnRlcm5hbFR5cGUiOiJ1aW50MjU2IiwibmFtZSI6Im1heFRpbWUiLCJ0eXBlIjoidWludDI1NiJ9XSwidHlwZSI6ImVycm9yIiwibmFtZSI6IkF1dG9UaW1lRXhjZWVkc01heExpbWl0In0seyJpbnB1dHMiOlt7ImludGVybmFsVHlwZSI6InVpbnQyNTYiLCJuYW1lIjoiYXV0b1JlbGVhc2VUaW1lIiwidHlwZSI6InVpbnQyNTYifSx7ImludGVybmFsVHlwZSI6InVpbnQyNTYiLCJuYW1lIjoiYXV0b0NhbmNlbFRpbWUiLCJ0eXBlIjoidWludDI1NiJ9XSwidHlwZSI6ImVycm9yIiwibmFtZSI6IkNhbm5vdFNldEJvdGhBdXRvVGltZXMifSx7ImlucHV0cyI6W10sInR5cGUiOiJlcnJvciIsIm5hbWUiOiJGZWVPdmVyZmxvdyJ9LHsiaW5wdXRzIjpbeyJpbnRlcm5hbFR5cGUiOiJ1aW50OCIsIm5hbWUiOiJ3aGljaCIsInR5cGUiOiJ1aW50OCJ9LHsiaW50ZXJuYWxUeXBlIjoiYWRkcmVzcyIsIm5hbWUiOiJhZGRyIiwidHlwZSI6ImFkZHJlc3MifV0sInR5cGUiOiJlcnJvciIsIm5hbWUiOiJJbnZhbGlkQWRkcmVzcyJ9LHsiaW5wdXRzIjpbeyJpbnRlcm5hbFR5cGUiOiJ1aW50OCIsIm5hbWUiOiJjb2RlIiwidHlwZSI6InVpbnQ4In1dLCJ0eXBlIjoiZXJyb3IiLCJuYW1lIjoiSW52YWxpZEFtb3VudCJ9LHsiaW5wdXRzIjpbeyJpbnRlcm5hbFR5cGUiOiJ1aW50OCIsIm5hbWUiOiJjb2RlIiwidHlwZSI6InVpbnQ4In0seyJpbnRlcm5hbFR5cGUiOiJ1aW50MjU2IiwibmFtZSI6InByb3ZpZGVkVGltZSIsInR5cGUiOiJ1aW50MjU2In0seyJpbnRlcm5hbFR5cGUiOiJ1aW50MjU2IiwibmFtZSI6ImN1cnJlbnRUaW1lIiwidHlwZSI6InVpbnQyNTYifV0sInR5cGUiOiJlcnJvciIsIm5hbWUiOiJJbnZhbGlkQXV0b1RpbWUifSx7ImlucHV0cyI6W3siaW50ZXJuYWxUeXBlIjoidWludDgiLCJuYW1lIjoid2hpY2giLCJ0eXBlIjoidWludDgifSx7ImludGVybmFsVHlwZSI6ImFkZHJlc3MiLCJuYW1lIjoiYWRkciIsInR5cGUiOiJhZGRyZXNzIn1dLCJ0eXBlIjoiZXJyb3IiLCJuYW1lIjoiTm90QUNvbnRyYWN0In0seyJpbnB1dHMiOltdLCJzdGF0ZU11dGFiaWxpdHkiOiJ2aWV3IiwidHlwZSI6ImZ1bmN0aW9uIiwibmFtZSI6IkJQU19ERU5PTUlOQVRPUiIsIm91dHB1dHMiOlt7ImludGVybmFsVHlwZSI6InVpbnQyNTYiLCJuYW1lIjoiIiwidHlwZSI6InVpbnQyNTYifV19LHsiaW5wdXRzIjpbXSwic3RhdGVNdXRhYmlsaXR5IjoidmlldyIsInR5cGUiOiJmdW5jdGlvbiIsIm5hbWUiOiJNQVhfQVRUQUNITUVOVFMiLCJvdXRwdXRzIjpbeyJpbnRlcm5hbFR5cGUiOiJ1aW50MjU2IiwibmFtZSI6IiIsInR5cGUiOiJ1aW50MjU2In1dfSx7ImlucHV0cyI6W10sInN0YXRlTXV0YWJpbGl0eSI6InZpZXciLCJ0eXBlIjoiZnVuY3Rpb24iLCJuYW1lIjoiTUFYX0FVVE9fVElNRV9EQVlTIiwib3V0cHV0cyI6W3siaW50ZXJuYWxUeXBlIjoidWludDI1NiIsIm5hbWUiOiIiLCJ0eXBlIjoidWludDI1NiJ9XX0seyJpbnB1dHMiOltdLCJzdGF0ZU11dGFiaWxpdHkiOiJ2aWV3IiwidHlwZSI6ImZ1bmN0aW9uIiwibmFtZSI6Ik1BWF9FU0NST1dfRFVSQVRJT04iLCJvdXRwdXRzIjpbeyJpbnRlcm5hbFR5cGUiOiJ1aW50MjU2IiwibmFtZSI6IiIsInR5cGUiOiJ1aW50MjU2In1dfSx7ImlucHV0cyI6W10sInN0YXRlTXV0YWJpbGl0eSI6InZpZXciLCJ0eXBlIjoiZnVuY3Rpb24iLCJuYW1lIjoiTUFYX0ZFRV9CUFMiLCJvdXRwdXRzIjpbeyJpbnRlcm5hbFR5cGUiOiJ1aW50MjU2IiwibmFtZSI6IiIsInR5cGUiOiJ1aW50MjU2In1dfSx7ImlucHV0cyI6W10sInN0YXRlTXV0YWJpbGl0eSI6InZpZXciLCJ0eXBlIjoiZnVuY3Rpb24iLCJuYW1lIjoiTUFYX1JFU09MVVRJT05fREVMQVkiLCJvdXRwdXRzIjpbeyJpbnRlcm5hbFR5cGUiOiJ1aW50MjU2IiwibmFtZSI6IiIsInR5cGUiOiJ1aW50MjU2In1dfSx7ImlucHV0cyI6W10sInN0YXRlTXV0YWJpbGl0eSI6InZpZXciLCJ0eXBlIjoiZnVuY3Rpb24iLCJuYW1lIjoiTUFYX1lJRUxEX1JFQ0lQSUVOVFMiLCJvdXRwdXRzIjpbeyJpbnRlcm5hbFR5cGUiOiJ1aW50MjU2IiwibmFtZSI6IiIsInR5cGUiOiJ1aW50MjU2In1dfSx7ImlucHV0cyI6W10sInN0YXRlTXV0YWJpbGl0eSI6InZpZXciLCJ0eXBlIjoiZnVuY3Rpb24iLCJuYW1lIjoiTUlOX0VTQ1JPV19BTU9VTlQiLCJvdXRwdXRzIjpbeyJpbnRlcm5hbFR5cGUiOiJ1aW50MjU2IiwibmFtZSI6IiIsInR5cGUiOiJ1aW50MjU2In1dfSx7ImlucHV0cyI6W10sInN0YXRlTXV0YWJpbGl0eSI6InZpZXciLCJ0eXBlIjoiZnVuY3Rpb24iLCJuYW1lIjoiTUlOX1JFU09MVVRJT05fREVMQVkiLCJvdXRwdXRzIjpbeyJpbnRlcm5hbFR5cGUiOiJ1aW50MjU2IiwibmFtZSI6IiIsInR5cGUiOiJ1aW50MjU2In1dfSx7ImlucHV0cyI6W10sInN0YXRlTXV0YWJpbGl0eSI6InZpZXciLCJ0eXBlIjoiZnVuY3Rpb24iLCJuYW1lIjoiTUlOX1lJRUxEX1JFQ0lQSUVOVFMiLCJvdXRwdXRzIjpbeyJpbnRlcm5hbFR5cGUiOiJ1aW50MjU2IiwibmFtZSI6IiIsInR5cGUiOiJ1aW50MjU2In1dfSx7ImlucHV0cyI6W10sInN0YXRlTXV0YWJpbGl0eSI6InB1cmUiLCJ0eXBlIjoiZnVuY3Rpb24iLCJuYW1lIjoiZ2V0RGVmYXVsdFNldHRpbmdzIiwib3V0cHV0cyI6W3siaW50ZXJuYWxUeXBlIjoic3RydWN0IEVzY3Jvd1NldHRpbmdzIiwibmFtZSI6IiIsInR5cGUiOiJ0dXBsZSIsImNvbXBvbmVudHMiOlt7ImludGVybmFsVHlwZSI6ImFkZHJlc3MiLCJuYW1lIjoiY3VzdG9tUmVzb2x2ZXIiLCJ0eXBlIjoiYWRkcmVzcyJ9LHsiaW50ZXJuYWxUeXBlIjoiYWRkcmVzcyIsIm5hbWUiOiJyZWxlYXNlQWRkcmVzcyIsInR5cGUiOiJhZGRyZXNzIn0seyJpbnRlcm5hbFR5cGUiOiJlbnVtIFlpZWxkUHJlc2V0IiwibmFtZSI6InlpZWxkUHJlc2V0IiwidHlwZSI6IllpZWxkUHJlc2V0In0seyJpbnRlcm5hbFR5cGUiOiJ1aW50MjU2IiwibmFtZSI6ImF1dG9SZWxlYXNlVGltZSIsInR5cGUiOiJ1aW50MjU2In0seyJpbnRlcm5hbFR5cGUiOiJ1aW50MjU2IiwibmFtZSI6ImF1dG9DYW5jZWxUaW1lIiwidHlwZSI6InVpbnQyNTYifV19XX0seyJpbnB1dHMiOlt7ImludGVybmFsVHlwZSI6InVpbnQyNTYiLCJuYW1lIjoiZCIsInR5cGUiOiJ1aW50MjU2In1dLCJzdGF0ZU11dGFiaWxpdHkiOiJwdXJlIiwidHlwZSI6ImZ1bmN0aW9uIiwibmFtZSI6InZhbGlkYXRlQXV0b0NhbmNlbCJ9LHsiaW5wdXRzIjpbeyJpbnRlcm5hbFR5cGUiOiJ1aW50MjU2IiwibmFtZSI6ImQiLCJ0eXBlIjoidWludDI1NiJ9XSwic3RhdGVNdXRhYmlsaXR5IjoicHVyZSIsInR5cGUiOiJmdW5jdGlvbiIsIm5hbWUiOiJ2YWxpZGF0ZUF1dG9SZWxlYXNlIn0seyJpbnB1dHMiOlt7ImludGVybmFsVHlwZSI6InVpbnQyNTYiLCJuYW1lIjoiYXV0b1RpbWUiLCJ0eXBlIjoidWludDI1NiJ9LHsiaW50ZXJuYWxUeXBlIjoidWludDI1NiIsIm5hbWUiOiJjdXJyZW50VGltZSIsInR5cGUiOiJ1aW50MjU2In1dLCJzdGF0ZU11dGFiaWxpdHkiOiJwdXJlIiwidHlwZSI6ImZ1bmN0aW9uIiwibmFtZSI6InZhbGlkYXRlQXV0b1RpbWUifSx7ImlucHV0cyI6W3siaW50ZXJuYWxUeXBlIjoidWludDI1NiIsIm5hbWUiOiJhbW91bnQiLCJ0eXBlIjoidWludDI1NiJ9XSwic3RhdGVNdXRhYmlsaXR5IjoicHVyZSIsInR5cGUiOiJmdW5jdGlvbiIsIm5hbWUiOiJ2YWxpZGF0ZUVzY3Jvd0Ftb3VudCJ9LHsiaW5wdXRzIjpbeyJpbnRlcm5hbFR5cGUiOiJzdHJ1Y3QgRXNjcm93U2V0dGluZ3MiLCJuYW1lIjoic2V0dGluZ3MiLCJ0eXBlIjoidHVwbGUiLCJjb21wb25lbnRzIjpbeyJpbnRlcm5hbFR5cGUiOiJhZGRyZXNzIiwibmFtZSI6ImN1c3RvbVJlc29sdmVyIiwidHlwZSI6ImFkZHJlc3MifSx7ImludGVybmFsVHlwZSI6ImFkZHJlc3MiLCJuYW1lIjoicmVsZWFzZUFkZHJlc3MiLCJ0eXBlIjoiYWRkcmVzcyJ9LHsiaW50ZXJuYWxUeXBlIjoiZW51bSBZaWVsZFByZXNldCIsIm5hbWUiOiJ5aWVsZFByZXNldCIsInR5cGUiOiJZaWVsZFByZXNldCJ9LHsiaW50ZXJuYWxUeXBlIjoidWludDI1NiIsIm5hbWUiOiJhdXRvUmVsZWFzZVRpbWUiLCJ0eXBlIjoidWludDI1NiJ9LHsiaW50ZXJuYWxUeXBlIjoidWludDI1NiIsIm5hbWUiOiJhdXRvQ2FuY2VsVGltZSIsInR5cGUiOiJ1aW50MjU2In1dfSx7ImludGVybmFsVHlwZSI6InVpbnQyNTYiLCJuYW1lIjoiY3VycmVudFRpbWUiLCJ0eXBlIjoidWludDI1NiJ9LHsiaW50ZXJuYWxUeXBlIjoiYm9vbCIsIm5hbWUiOiJyZXNvbHZlck11c3RCZUNvbnRyYWN0IiwidHlwZSI6ImJvb2wifV0sInN0YXRlTXV0YWJpbGl0eSI6InZpZXciLCJ0eXBlIjoiZnVuY3Rpb24iLCJuYW1lIjoidmFsaWRhdGVFc2Nyb3dTZXR0aW5ncyJ9LHsiaW5wdXRzIjpbeyJpbnRlcm5hbFR5cGUiOiJ1aW50MjU2IiwibmFtZSI6ImJwcyIsInR5cGUiOiJ1aW50MjU2In1dLCJzdGF0ZU11dGFiaWxpdHkiOiJwdXJlIiwidHlwZSI6ImZ1bmN0aW9uIiwibmFtZSI6InZhbGlkYXRlRmVlQnBzIn0seyJpbnB1dHMiOlt7ImludGVybmFsVHlwZSI6InVpbnQyNTYiLCJuYW1lIjoibiIsInR5cGUiOiJ1aW50MjU2In1dLCJzdGF0ZU11dGFiaWxpdHkiOiJwdXJlIiwidHlwZSI6ImZ1bmN0aW9uIiwibmFtZSI6InZhbGlkYXRlTWF4QXR0YWNobWVudHMifSx7ImlucHV0cyI6W3siaW50ZXJuYWxUeXBlIjoiYWRkcmVzcyIsIm5hbWUiOiJhIiwidHlwZSI6ImFkZHJlc3MifSx7ImludGVybmFsVHlwZSI6InVpbnQ4IiwibmFtZSI6IndoaWNoIiwidHlwZSI6InVpbnQ4In1dLCJzdGF0ZU11dGFiaWxpdHkiOiJwdXJlIiwidHlwZSI6ImZ1bmN0aW9uIiwibmFtZSI6InZhbGlkYXRlTm9uWmVybyJ9LHsiaW5wdXRzIjpbeyJpbnRlcm5hbFR5cGUiOiJhZGRyZXNzIiwibmFtZSI6InJlY2lwaWVudCIsInR5cGUiOiJhZGRyZXNzIn0seyJpbnRlcm5hbFR5cGUiOiJhZGRyZXNzIiwibmFtZSI6InNlbmRlciIsInR5cGUiOiJhZGRyZXNzIn0seyJpbnRlcm5hbFR5cGUiOiJhZGRyZXNzIiwibmFtZSI6InJlbGVhc2VBZGRyZXNzIiwidHlwZSI6ImFkZHJlc3MifV0sInN0YXRlTXV0YWJpbGl0eSI6InB1cmUiLCJ0eXBlIjoiZnVuY3Rpb24iLCJuYW1lIjoidmFsaWRhdGVSZWNpcGllbnQifSx7ImlucHV0cyI6W3siaW50ZXJuYWxUeXBlIjoidWludDI1NiIsIm5hbWUiOiJkIiwidHlwZSI6InVpbnQyNTYifV0sInN0YXRlTXV0YWJpbGl0eSI6InB1cmUiLCJ0eXBlIjoiZnVuY3Rpb24iLCJuYW1lIjoidmFsaWRhdGVSZXNvbHV0aW9uRGVsYXkifSx7ImlucHV0cyI6W3siaW50ZXJuYWxUeXBlIjoidWludDI1NiIsIm5hbWUiOiJhbW91bnQiLCJ0eXBlIjoidWludDI1NiJ9LHsiaW50ZXJuYWxUeXBlIjoiYm9vbCIsIm5hbWUiOiJ5aWVsZEVuYWJsZWQiLCJ0eXBlIjoiYm9vbCJ9XSwic3RhdGVNdXRhYmlsaXR5IjoicHVyZSIsInR5cGUiOiJmdW5jdGlvbiIsIm5hbWUiOiJ2YWxpZGF0ZVlpZWxkT3B0SW4iLCJvdXRwdXRzIjpbeyJpbnRlcm5hbFR5cGUiOiJib29sIiwibmFtZSI6InNob3VsZEVuYWJsZVlpZWxkIiwidHlwZSI6ImJvb2wifV19XSwiZGV2ZG9jIjp7ImtpbmQiOiJkZXYiLCJtZXRob2RzIjp7ImdldERlZmF1bHRTZXR0aW5ncygpIjp7ImRldGFpbHMiOiJHZXQgZGVmYXVsdCBlc2Nyb3cgc2V0dGluZ3MiLCJyZXR1cm5zIjp7Il8wIjoiRGVmYXVsdCBzZXR0aW5ncyBzdHJ1Y3Qgd2l0aCBhbGwgZmllbGRzIHNldCB0byBkZWZhdWx0IHZhbHVlcyJ9fSwidmFsaWRhdGVBdXRvQ2FuY2VsKHVpbnQyNTYpIjp7ImRldGFpbHMiOiJCb3VuZHM6IGQgbXVzdCBiZSA8PSBNQVhfQVVUT19USU1FX0RBWVMiLCJwYXJhbXMiOnsiZCI6IkRlbGF5IGluIHNlY29uZHMgKDAgbWVhbnMgZGlzYWJsZWQsIHdoaWNoIGlzIHZhbGlkKSJ9fSwidmFsaWRhdGVBdXRvUmVsZWFzZSh1aW50MjU2KSI6eyJkZXRhaWxzIjoiQm91bmRzOiBkIG11c3QgYmUgPD0gTUFYX0FVVE9fVElNRV9EQVlTIiwicGFyYW1zIjp7ImQiOiJEZWxheSBpbiBzZWNvbmRzICgwIG1lYW5zIGRpc2FibGVkLCB3aGljaCBpcyB2YWxpZCkifX0sInZhbGlkYXRlQXV0b1RpbWUodWludDI1Nix1aW50MjU2KSI6eyJkZXRhaWxzIjoiVmFsaWRhdGUgYSBzaW5nbGUgYXV0byB0aW1lIHZhbHVlUmV2ZXJ0cyBpZiBhdXRvVGltZSBpcyBpbiB0aGUgcGFzdCBvciBleGNlZWRzIE1BWF9FU0NST1dfRFVSQVRJT04gKDEgeWVhcikgZnJvbSAgICAgIGN1cnJlbnQgYmxvY2sgdGltZXN0YW1wLiBBIHNpbmdsZSBjYW5vbmljYWwgbGltaXQgYXZvaWRzIHRoZSBjb25mdXNpb24gb2YgaGF2aW5nICAgICAgYm90aCBhIDEwLXllYXIgY2FwIGhlcmUgYW5kIGEgMS15ZWFyIGNhcCBpbiB2YWxpZGF0ZUVzY3Jvd1NldHRpbmdzLiIsInBhcmFtcyI6eyJhdXRvVGltZSI6IlRoZSBhdXRvIHRpbWUgdG8gdmFsaWRhdGUgKDAgbWVhbnMgbm8gYXV0byB0aW1lLCB3aGljaCBpcyB2YWxpZCkiLCJjdXJyZW50VGltZSI6IkN1cnJlbnQgYmxvY2sgdGltZXN0YW1wIn19LCJ2YWxpZGF0ZUVzY3Jvd0Ftb3VudCh1aW50MjU2KSI6eyJkZXRhaWxzIjoiUmV2ZXJ0cyBpZiBhbW91bnQgaXMgYmVsb3cgbWluaW11bSIsInBhcmFtcyI6eyJhbW91bnQiOiJUaGUgZXNjcm93IGFtb3VudCB0byB2YWxpZGF0ZSJ9fSwidmFsaWRhdGVFc2Nyb3dTZXR0aW5ncyhFc2Nyb3dTZXR0aW5ncyx1aW50MjU2LGJvb2wpIjp7ImRldGFpbHMiOiJWYWxpZGF0ZSBlc2Nyb3cgc2V0dGluZ3NSZXZlcnRzIGlmIHNldHRpbmdzIGFyZSBpbnZhbGlkIChlLmcuLCBib3RoIGF1dG8gdGltZXMgc2V0LCBpbnZhbGlkIHRpbWVzLCBldGMuKSIsInBhcmFtcyI6eyJjdXJyZW50VGltZSI6IkN1cnJlbnQgYmxvY2sgdGltZXN0YW1wIiwicmVzb2x2ZXJNdXN0QmVDb250cmFjdCI6IldoZXRoZXIgY3VzdG9tUmVzb2x2ZXIgbXVzdCBiZSBhIGNvbnRyYWN0Iiwic2V0dGluZ3MiOiJFc2Nyb3dTZXR0aW5ncyBzdHJ1Y3QgdG8gdmFsaWRhdGUifX0sInZhbGlkYXRlRmVlQnBzKHVpbnQyNTYpIjp7ImRldGFpbHMiOiJCb3VuZHM6IDAgPD0gYnBzIDw9IDIwMCAoMCUgdG8gMiUpIiwicGFyYW1zIjp7ImJwcyI6IkZlZSBpbiBiYXNpcyBwb2ludHMgKDEwMCA9IDElKSJ9fSwidmFsaWRhdGVNYXhBdHRhY2htZW50cyh1aW50MjU2KSI6eyJkZXRhaWxzIjoiQm91bmRzOiAwIDw9IG4gPD0gMjAiLCJwYXJhbXMiOnsibiI6Ik1heGltdW0gbnVtYmVyIG9mIGF0dGFjaG1lbnRzIn19LCJ2YWxpZGF0ZU5vblplcm8oYWRkcmVzcyx1aW50OCkiOnsicGFyYW1zIjp7ImEiOiJBZGRyZXNzIHRvIHZhbGlkYXRlIiwid2hpY2giOiJLZXkgZm9yIGVycm9yIG1lc3NhZ2UifX0sInZhbGlkYXRlUmVjaXBpZW50KGFkZHJlc3MsYWRkcmVzcyxhZGRyZXNzKSI6eyJkZXRhaWxzIjoiUmV2ZXJ0cyBpZiByZWNpcGllbnQgaXMgemVybyBhZGRyZXNzLCBzYW1lIGFzIHNlbmRlciwgb3Igc2FtZSBhcyByZWxlYXNlQWRkcmVzcyIsInBhcmFtcyI6eyJyZWNpcGllbnQiOiJUaGUgcmVjaXBpZW50IGFkZHJlc3MiLCJyZWxlYXNlQWRkcmVzcyI6IlRoZSByZWxlYXNlIGFkZHJlc3MgKGlmIGFueSkiLCJzZW5kZXIiOiJUaGUgc2VuZGVyIGFkZHJlc3MifX0sInZhbGlkYXRlUmVzb2x1dGlvbkRlbGF5KHVpbnQyNTYpIjp7ImRldGFpbHMiOiJCb3VuZHM6IDQ4aCA8PSBkIDw9IDMwIGRheXMiLCJwYXJhbXMiOnsiZCI6IkRlbGF5IGluIHNlY29uZHMifX0sInZhbGlkYXRlWWllbGRPcHRJbih1aW50MjU2LGJvb2wpIjp7ImRldGFpbHMiOiJTaW1wbGlmaWVkOiBObyBsb25nZXIgdXNlcyBoYXJkY29kZWQgTUlOX1lJRUxEX0RFUE9TSVQiLCJwYXJhbXMiOnsiYW1vdW50IjoiVGhlIGFtb3VudCB0byB2YWxpZGF0ZSAoYW1vdW50IGFmdGVyIGZlZSkiLCJ5aWVsZEVuYWJsZWQiOiJXaGV0aGVyIHlpZWxkIGlzIGVuYWJsZWQifSwicmV0dXJucyI6eyJzaG91bGRFbmFibGVZaWVsZCI6IldoZXRoZXIgeWllbGQgc2hvdWxkIGFjdHVhbGx5IGJlIGVuYWJsZWQifX19LCJ2ZXJzaW9uIjoxfSwidXNlcmRvYyI6eyJraW5kIjoidXNlciIsIm1ldGhvZHMiOnsidmFsaWRhdGVBdXRvQ2FuY2VsKHVpbnQyNTYpIjp7Im5vdGljZSI6IlZhbGlkYXRlIGF1dG8gY2FuY2VsIGRlbGF5IChkZWZhdWx0IHNldHRpbmcpIn0sInZhbGlkYXRlQXV0b1JlbGVhc2UodWludDI1NikiOnsibm90aWNlIjoiVmFsaWRhdGUgYXV0byByZWxlYXNlIGRlbGF5IChkZWZhdWx0IHNldHRpbmcpIn0sInZhbGlkYXRlRXNjcm93QW1vdW50KHVpbnQyNTYpIjp7Im5vdGljZSI6IlZhbGlkYXRlIGVzY3JvdyBhbW91bnQifSwidmFsaWRhdGVGZWVCcHModWludDI1NikiOnsibm90aWNlIjoiVmFsaWRhdGUgZmVlIGluIGJhc2lzIHBvaW50cyJ9LCJ2YWxpZGF0ZU1heEF0dGFjaG1lbnRzKHVpbnQyNTYpIjp7Im5vdGljZSI6IlZhbGlkYXRlIG1heCBhdHRhY2htZW50cyJ9LCJ2YWxpZGF0ZU5vblplcm8oYWRkcmVzcyx1aW50OCkiOnsibm90aWNlIjoiVmFsaWRhdGUgYWRkcmVzcyBpcyBub24temVybyJ9LCJ2YWxpZGF0ZVJlY2lwaWVudChhZGRyZXNzLGFkZHJlc3MsYWRkcmVzcykiOnsibm90aWNlIjoiVmFsaWRhdGUgcmVjaXBpZW50IGFkZHJlc3MifSwidmFsaWRhdGVSZXNvbHV0aW9uRGVsYXkodWludDI1NikiOnsibm90aWNlIjoiVmFsaWRhdGUgcmVzb2x1dGlvbiBtb2R1bGUgZGVsYXkifSwidmFsaWRhdGVZaWVsZE9wdEluKHVpbnQyNTYsYm9vbCkiOnsibm90aWNlIjoiVmFsaWRhdGUgeWllbGQgb3B0LWluIGFtb3VudCJ9fSwidmVyc2lvbiI6MX19LCJzZXR0aW5ncyI6eyJyZW1hcHBpbmdzIjpbIkBvcGVuemVwcGVsaW4vY29udHJhY3RzLz1ub2RlX21vZHVsZXMvLnBucG0vQG9wZW56ZXBwZWxpbitjb250cmFjdHNANS40LjAvbm9kZV9tb2R1bGVzL0BvcGVuemVwcGVsaW4vY29udHJhY3RzLyIsImZvcmdlLXN0ZC89bGliL2ZvcmdlLXN0ZC9zcmMvIiwiaGFsbW9zLWNoZWF0Y29kZXMvPWxpYi9oYWxtb3MtY2hlYXRjb2Rlcy8iXSwib3B0aW1pemVyIjp7ImVuYWJsZWQiOnRydWUsInJ1bnMiOjIwMH0sIm1ldGFkYXRhIjp7ImJ5dGVjb2RlSGFzaCI6ImlwZnMifSwiY29tcGlsYXRpb25UYXJnZXQiOnsiY29udHJhY3RzL2xpYnJhcmllcy9TZXR0aW5nc1ZhbGlkYXRpb25MaWJyYXJ5LnNvbCI6IlNldHRpbmdzVmFsaWRhdGlvbkxpYnJhcnkifSwiZXZtVmVyc2lvbiI6Im9zYWthIiwibGlicmFyaWVzIjp7fSwidmlhSVIiOnRydWV9LCJzb3VyY2VzIjp7ImNvbnRyYWN0cy9saWJyYXJpZXMvU2V0dGluZ3NWYWxpZGF0aW9uTGlicmFyeS5zb2wiOnsia2VjY2FrMjU2IjoiMHg3ZjQyNWY3Njk5MzBjNzQxMjFkNzc2MjM3MWY0OWFiOTgyNjJlZTU0NWM0ZTUzZDVjYzU5MmYyMDVmNWJhN2YwIiwidXJscyI6WyJienotcmF3Oi8vYzhkZDQxMzkxNTk0MTk1NzU4MzEzMWE0ZDMxMDViZmMzZjFmOTliMThkNDNhMGFlYmE0NGI4MjkzMzg1YjhhNCIsImR3ZWI6L2lwZnMvUW1hSjhwYko1MW1Fdmh4UmdWdWdvRHZTOEZ2ZXZ2WjJrWVhWazFmb0VXdm5rRyJdLCJsaWNlbnNlIjoiQXBhY2hlLTIuMCJ9LCJjb250cmFjdHMvdHlwZXMvRXNjcm93VHlwZXMuc29sIjp7ImtlY2NhazI1NiI6IjB4YWNmN2Q0NjQ1ODI0ODM2M2M4OTUwZThmZjYzNDA2MWQyMmE1ODBkZDVkMGQ2MGVhNDVjYzc3MGE4N2QwZDMwNCIsInVybHMiOlsiYnp6LXJhdzovLzIxNDk3ODY1Mzk3M2ZjN2I4ZTg1ZTIwY2U4NTA2MDMzZWI5NDgwZTdlYTNkM2MxMjk0NDVlYWM5MmZkYTVkMjgiLCJkd2ViOi9pcGZzL1FtZlBvUDV3WGZ4QVVHODI4U2FLcGhLYzNRenhrd1RUODRTUFFMOXhTRVJXZWsiXSwibGljZW5zZSI6IkFwYWNoZS0yLjAifSwiY29udHJhY3RzL3R5cGVzL1lpZWxkUHJlc2V0cy5zb2wiOnsia2VjY2FrMjU2IjoiMHgzZGU3YmM5OTI1M2Y4YTc4ODRiNWRkMzU3NmY3NWRlNmVkMmYzMjIwYjYwOGM1ZWI1MTc2Njg1NDU0NDk0OWEzIiwidXJscyI6WyJienotcmF3Oi8vOTg5MTY2Y2VhZjhlZDAyOWU5ZjZmYTU1MzI3MjNhZjZjYWM0MzU0ZjE1NTgzNGJjZTVhZDZjMzFhZmY4MzdiMSIsImR3ZWI6L2lwZnMvUW1YN0JKQU1uOXVaUDd2ZVRZZ0RmaDRZak5uQjdGS244OG9HUEt5S2tDYlR1RiJdLCJsaWNlbnNlIjoiQXBhY2hlLTIuMCJ9fSwidmVyc2lvbiI6MX0=",
+  "name": "SettingsValidationLibrary",
+  "scopeHint": "sew",
+  "sourcePath": "contracts/libraries/SettingsValidationLibrary.sol"
+}

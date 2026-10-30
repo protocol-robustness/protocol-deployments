@@ -1,0 +1,2079 @@
+{
+  "schema": "sew-artifact-rebuild-verification.v1",
+  "result": "PASS",
+  "sourceCommit": "17bf2f0693367bfa3909a5aa186f4e806a76a5ea",
+  "pinnedBundleRoot": "b7c2b93d1d4913425792d6e8cbb663824d672137d0ba5744c5d103bb718ef6a9",
+  "independentlyReconstructedBundleRoot": "b7c2b93d1d4913425792d6e8cbb663824d672137d0ba5744c5d103bb718ef6a9",
+  "artifactCount": 13,
+  "contexts": {
+    "generic-a": {
+      "bundleRoot": "ab80d6f5e301e07e75681234e7f4c4b88fb53d3b082c1348f2792cf95e1f6b91",
+      "sourceCommit": "17bf2f0693367bfa3909a5aa186f4e806a76a5ea",
+      "sourceDigests": {
+        "contracts/interfaces/IReleaseStrategy.sol": "0xa2674d5d5a2865bf23b57e189dda510c94b7609ee4a71ebb84737b73822b4062",
+        "contracts/modules/DefaultReleaseStrategy.sol": "0xe0952c18f16b720022005d4aa98aecb834e12f27da2c8ced79ca0c98b22f40c5",
+        "node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol": "0x2d9dc2fe26180f74c11c13663647d38e259e45f95eb88f57b61d2160b0109d3e",
+        "node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol": "0x8891738ffe910f0cf2da09566928589bf5d63f4524dd734fd9cedbac3274dd5c",
+        "contracts/modules/DefaultResolutionModule.sol": "0xc3924e8df82bcbc4e7c73bacde7bc1c0d30ad531830cd1dd09190b134215fd72",
+        "contracts/shared/interfaces/IResolutionModule.sol": "0xa54225f0e36e22cd91d726a7c41212a9c5d7002d77054a844ff1633c1f84fbfc",
+        "contracts/types/EscrowTypes.sol": "0xacf7d46458248363c8950e8ff634061d22a580dd5d0d60ea45cc770a87d0d304",
+        "contracts/types/YieldPresets.sol": "0x3de7bc99253f8a7884b5dd3576f75de6ed2f3220b608c5eb51766854544949a3",
+        "node_modules/@openzeppelin/contracts/access/AccessControl.sol": "0x1a6b4f6b7798ab80929d491b89d5427a9b3338c0fd1acd0ba325f69c6f1646af",
+        "node_modules/@openzeppelin/contracts/access/IAccessControl.sol": "0xbff9f59c84e5337689161ce7641c0ef8e872d6a7536fbc1f5133f128887aba3c",
+        "node_modules/@openzeppelin/contracts/utils/Context.sol": "0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2",
+        "contracts/interfaces/IResolver.sol": "0xb8f84908ae0742595ac149fdc606420722fcbe09007a258541afeab00ab8a25e",
+        "contracts/libraries/DisputeInitializationLibrary.sol": "0x599f7e8d54d35ebaf5f1ba56c75641a5e3e84869d73965bcc39e007808f0d3bf",
+        "contracts/arbitration/IKlerosArbitrableProxy.sol": "0x9d4ce37b0f04dd7e0f170a5eb9a48b5dfbf6e3fd24a205d74667eb4ecfaed3ac",
+        "contracts/core/BaseEscrow.sol": "0x9ea0c43972d1dd3a33c48a1d8cac30a3299f786412a6e0b547a8a9ea08cc560c",
+        "contracts/core/BondCollector.sol": "0x0d3765b2e27e39bf50d14daeee1223dc0c93b57cf08e4085e91d4b132aaa1682",
+        "contracts/core/EscrowAccounting.sol": "0x84664c9ed37eae1fb448e07b92e9c49ec36c8660bdf560c31a73b9e76dcf3756",
+        "contracts/core/EscrowAppeals.sol": "0x8af9d17db8f915e9a2326b1022055a098defb4b0c1383b00477295fefbb2d0f7",
+        "contracts/core/EscrowConfiguration.sol": "0x05fb42325e597271262839cdc050eb278c238e281f67b9dc8ebb47d29fc3a53f",
+        "contracts/core/EscrowCreation.sol": "0x542e37b4a8abaa190c118201248202d000ba8882d8b3de4c876e006aca4db41f",
+        "contracts/core/EscrowCreationPolicy.sol": "0xe8362d163f4e045ae76e94c597f34167e6f0e4a27f7d848a46bc87b52043ddba",
+        "contracts/core/EscrowDisputes.sol": "0x7edcf97bf58b4c636b3e274eaaf438416879917a529a6337445a8b31cc04e3f6",
+        "contracts/core/EscrowLifecycle.sol": "0xad3d783050b6c4cfbde4c7b4253d817274399321c8f7dbf2f6367961cfddf6c8",
+        "contracts/core/EscrowSettlement.sol": "0xbd1d23e533f7326727b45a9b7c56862da36c3e76c2fe7b3af2313bbbc97c7102",
+        "contracts/core/EscrowStorage.sol": "0x315ee06764ffb83393fd6b32cb0994186514134c01c8279ee5ab543f88c609f3",
+        "contracts/core/EscrowYield.sol": "0xbbb7feffe72151cf07ae8965da7d9697f44e9e3f189fe87f9bae98adee524c62",
+        "contracts/interfaces/ICancellationStrategy.sol": "0x3b832bbe963e1628d1e1c12dc01df0527105a2ff6b2cd7042979767b4b6624bb",
+        "contracts/interfaces/IEscrowAppeal.sol": "0x09570da0eefa237b5bc9d41ee2a11449cace1c2c164c86c6548df27a256587a5",
+        "contracts/interfaces/IEscrowDispute.sol": "0xbed085234c013ac0a6763cedc0c3e5eb31513cae9d937bd11a041f9ec2ab8b17",
+        "contracts/interfaces/IEscrowLifecycle.sol": "0x4c4db2d586369e7511226fc9325e543f1403952fb31a33c96827635ffd0004cd",
+        "contracts/interfaces/IEscrowSettlement.sol": "0xcf6125d83ab843e72beeae954660580ea47b28c23b9943f3a8b5a6d2cc1a474e",
+        "contracts/interfaces/IEscrowViews.sol": "0xd00b0ae6d076ea552cff1984ec4f116ff3a07cf3121d328597121751b409036d",
+        "contracts/interfaces/IYieldModule.sol": "0x789fb9c9339ba94cc6e8d3899744282cfa62c237723e298b8f944201a8ea1d1e",
+        "contracts/libraries/BondHandlingLibrary.sol": "0x86361e5a14f435de346c48f45434fbfd72e7cf19f10151f4de1cb55e88cacaa7",
+        "contracts/libraries/DisputeEscalationLibrary.sol": "0x7b29b6bf45befaf4c0ce30ad01f170104445c1e20286f2a3b8f038c44aa0c61f",
+        "contracts/libraries/DisputeRaiseLibrary.sol": "0xe5135b77ec880dc253fd764aa77f7700dab3687f9a6f2cfcc9b254c8f598a207",
+        "contracts/libraries/EscrowCreationLogic.sol": "0x596de2cf2fea17d188cc5993bb6c727303dfd6d7feeb74503f94f2ef60287611",
+        "contracts/libraries/EscrowDisputeLogic.sol": "0xaa0539d3486a32ea482ae4234998e032cac190302c4fdca67aae2879bd735008",
+        "contracts/libraries/EscrowEncodingLibrary.sol": "0xbe39d6ea47e5f7ddcee0d10b19ed4404da5c2b061c56845a4880a41688ec3618",
+        "contracts/libraries/EscrowSettlementLogic.sol": "0x4f6f76b39645dc3088b1df1928dcf4b8ae51e97e997c0fab6aa020f8816ed3fc",
+        "contracts/libraries/ModuleSnapshotLibrary.sol": "0xa9ea14b097f1708a90090471e7ed9ee0f6366e04d17f0594fc6af6468555e91b",
+        "contracts/libraries/ProtocolMathLibrary.sol": "0xf52e714817ad311e10b5dac8a972b30061f8c6f78616892c809ffe69f4a83fc9",
+        "contracts/libraries/SettingsValidationLibrary.sol": "0x7f425f769930c74121d7762371f49ab98262ee545c4e53d5cc592f205f5ba7f0",
+        "contracts/libraries/StateManagementLibrary.sol": "0xe4a7022bdd4adda17913509868d5071c2abafe7ab55e7c8274bfd387781a8390",
+        "contracts/libraries/YieldPresetLibrary.sol": "0x209033cf90d17afbbc59a5af96d65e3bf7453ca3c86929fb75839ad06dfbdfa5",
+        "contracts/modules/decentralized-resolution-module/DecentralizedResolverStructs.sol": "0x02807b29da02efa09fb6c903e396e316a85552de92fce9cc77de28c7a28c2e1c",
+        "contracts/modules/decentralized-resolution-module/interfaces/IKlerosHandoffResolutionModule.sol": "0x40d4e4636cc8e483a4a386b221ff22d79465f0adfc57227132dde5a793d7d0eb",
+        "contracts/shared/interfaces/IIncentiveModule.sol": "0xb53cdc6ddf2522e2c09b55678c92a9a88c6768c0c596b21a621d329580037947",
+        "node_modules/@openzeppelin/contracts/interfaces/IERC1363.sol": "0xd5ea07362ab630a6a3dee4285a74cf2377044ca2e4be472755ad64d7c5d4b69d",
+        "node_modules/@openzeppelin/contracts/interfaces/IERC165.sol": "0x0afcb7e740d1537b252cb2676f600465ce6938398569f09ba1b9ca240dde2dfc",
+        "node_modules/@openzeppelin/contracts/interfaces/IERC20.sol": "0x1a6221315ce0307746c2c4827c125d821ee796c74a676787762f4778671d4f44",
+        "node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol": "0x74ed01eb66b923d0d0cfe3be84604ac04b76482a55f9dd655e1ef4d367f95bc2",
+        "node_modules/@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol": "0x982c5cb790ab941d1e04f807120a71709d4c313ba0bfc16006447ffbd27fbbd5",
+        "node_modules/@openzeppelin/contracts/utils/Address.sol": "0x6d0ae6e206645341fd122d278c2cb643dea260c190531f2f3f6a0426e77b00c0",
+        "node_modules/@openzeppelin/contracts/utils/Errors.sol": "0x6afa713bfd42cf0f7656efa91201007ac465e42049d7de1d50753a373648c123",
+        "node_modules/@openzeppelin/contracts/utils/Panic.sol": "0xf7fe324703a64fc51702311dc51562d5cb1497734f074e4f483bfb6717572d7a",
+        "node_modules/@openzeppelin/contracts/utils/Pausable.sol": "0xdb484371dfbb848cb6f5d70464e9ac9b2900e4164ead76bbce4fef0b44bcc68f",
+        "node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol": "0x11a5a79827df29e915a12740caf62fe21ebe27c08c9ae3e09abe9ee3ba3866d3",
+        "node_modules/@openzeppelin/contracts/utils/math/Math.sol": "0x1225214420c83ebcca88f2ae2b50f053aaa7df7bd684c3e878d334627f2edfc6",
+        "node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol": "0x195533c86d0ef72bcc06456a4f66a9b941f38eb403739b00f21fd7c1abd1ae54",
+        "contracts/core/ModuleSnapshotRegistry.sol": "0xe32e76523452f7ad6e7f7d0dde1673b5774742054f0d367c7bb3f587d0e28f20",
+        "contracts/governance/SlowLaneQueueActivate.sol": "0xca4f087c5602afef4f4c3f17eb231da01f494f0c29cc99b85d094c9a0b757681",
+        "contracts/core/SewCoreVault.sol": "0xebd158764a3602b5f8cc8ac5d3d5a0c64505a9b40ffa8141653ac931b5a4cee2",
+        "contracts/libraries/BalanceUpdateLibrary.sol": "0xc6a116ee39a1c54627219bc123db831a131c57502475707040a58899a354ef83",
+        "contracts/libraries/EscrowVaultAccountingLibrary.sol": "0x2908c0c459c8c4e5e47210c1d81a38ee26bf42d46f61029960d77f02562df36c",
+        "contracts/libraries/FeeRecordingLibrary.sol": "0x7e132c984dcdfdd9285dcfdca8d14b7e2794d59241164d1118a020f9d78d76ed",
+        "contracts/libraries/FeeWithdrawalLibrary.sol": "0xf8153bee78c1b9be74ae3acd6429ab010d34c68654dad57085f413006149fbe0",
+        "contracts/libraries/ModuleGetterLibrary.sol": "0xb0f850680526255f81cf0966383c74e5f660ff612daa7c6b664abd1d0425485d",
+        "node_modules/@openzeppelin/contracts/governance/TimelockController.sol": "0xa0b43a4e7f6c4e67c518c40e0e75ee66b38a1b077e5f315b0dc7a98d11e778b4",
+        "node_modules/@openzeppelin/contracts/token/ERC1155/IERC1155Receiver.sol": "0x6ec6d7fce29668ede560c7d2e10f9d10de3473f5298e431e70a5767db42fa620",
+        "node_modules/@openzeppelin/contracts/token/ERC1155/utils/ERC1155Holder.sol": "0x845cd93ae5216fb91ab3085c632006cdff95460134dd83f3519c1b08cc3e1b4a",
+        "node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol": "0x88cd5e3bee2e8c36b8d9058fbcaa81ad5704281b25634122234b55ea853d8055",
+        "node_modules/@openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol": "0xaad20f8713b5cd98114278482d5d91b9758f9727048527d582e8e88fd4901fd8"
+      },
+      "compilerSettings": {
+        "DefaultReleaseStrategy": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/modules/DefaultReleaseStrategy.sol": "DefaultReleaseStrategy"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "DefaultResolutionModule": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/modules/DefaultResolutionModule.sol": "DefaultResolutionModule"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "DisputeInitializationLibrary": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/DisputeInitializationLibrary.sol": "DisputeInitializationLibrary"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "DisputeRaiseLibrary": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/DisputeRaiseLibrary.sol": "DisputeRaiseLibrary"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "EscrowCreationLogic": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/EscrowCreationLogic.sol": "EscrowCreationLogic"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "EscrowCreationPolicy": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/core/EscrowCreationPolicy.sol": "EscrowCreationPolicy"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "EscrowDisputeLogic": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/EscrowDisputeLogic.sol": "EscrowDisputeLogic"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "EscrowSettlementLogic": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/EscrowSettlementLogic.sol": "EscrowSettlementLogic"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "ModuleSnapshotRegistry": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/core/ModuleSnapshotRegistry.sol": "ModuleSnapshotRegistry"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "SettingsValidationLibrary": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/SettingsValidationLibrary.sol": "SettingsValidationLibrary"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "SewCoreVault": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/core/SewCoreVault.sol": "SewCoreVault"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "StateManagementLibrary": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/StateManagementLibrary.sol": "StateManagementLibrary"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "TimelockController": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "node_modules/@openzeppelin/contracts/governance/TimelockController.sol": "TimelockController"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        }
+      },
+      "artifactDigests": {
+        "DefaultReleaseStrategy": {
+          "fileSha256": "24651c1fddad13e3514326d67591259640b8291aea9fb4ff3cbdf658cae78eda",
+          "creationBytecodeSha256": "a9d3f3324c5c297101718211b1ef97bf3ab8b0d2d2547edc24ae02c2e7686757",
+          "runtimeBytecodeSha256": "dfa931b9d5652125b1c7abafc0005272e9c7a496a4e0ca1f0bae3bc7db393aa4"
+        },
+        "DefaultResolutionModule": {
+          "fileSha256": "87b86b6653353d23fa81a5330cc50f22f1b1191d8314b73338e0bb07729594c6",
+          "creationBytecodeSha256": "d043159152d0755f5e7c375d71cb4fb84ffd22cd0a855d893e48280dcfd1ce77",
+          "runtimeBytecodeSha256": "5354c2f673e36cd9c598fd66eb602ccdd134c22ecfa1b6f6822c904eb95871de"
+        },
+        "DisputeInitializationLibrary": {
+          "fileSha256": "b78710eb78d09a8c907cdf971f58fc52ab779460850884fd4b010a18ebe8eb3d",
+          "creationBytecodeSha256": "6d407defe2787ecf8f44ee7f692487c62508779c71c7d2b78f52e559e142244b",
+          "runtimeBytecodeSha256": "dfd68aef1a983b885bc75b2b14ad2feebd81bd44286e1396c04872863182020f"
+        },
+        "DisputeRaiseLibrary": {
+          "fileSha256": "1da25892b270f53ba8c06fcb95d8a179370b3df3d46de04c5cbd5082ae8ee9ac",
+          "creationBytecodeSha256": "dcbe0fdacb7607a4806066adc3595f3a41696a33c20fa1ddfaa07db2d2690768",
+          "runtimeBytecodeSha256": "d7481be7d259af537766e0a1388c3e2d1ce81e2379c1f037f8f8b42e9783e015"
+        },
+        "EscrowCreationLogic": {
+          "fileSha256": "4212ed78dc7be2263e80127815f080422bc611bb66a7de805e42b55b9d7a479a",
+          "creationBytecodeSha256": "c31bcbe8ccd78f3e4474baaa54182311d14055e8b15ab59b641d4fb23bc04c85",
+          "runtimeBytecodeSha256": "ecc261e9a8fc6bc55245819ae71c9d8c03e7be6c9cc0ff4154415249e2d043fa"
+        },
+        "EscrowCreationPolicy": {
+          "fileSha256": "b9641df6e29a0695d3870b68a2656f9ff45199184dac32def50121768d9af14c",
+          "creationBytecodeSha256": "8e249cdd5882a401db907d4101bfbb952ed42a908c08c47d4add74edfd6c4964",
+          "runtimeBytecodeSha256": "052d7296196f6e6ad5345e416bd963f26e66c1f4429fd1405290f9824e957b51"
+        },
+        "EscrowDisputeLogic": {
+          "fileSha256": "4ab814c177539261e717362a4d2e80d89df0e646d9b37cc7d6555257393a7e74",
+          "creationBytecodeSha256": "29abd3920ed5435ac3eb28015f3904e4c5af1762dbdc6d4070094a207c18c9cf",
+          "runtimeBytecodeSha256": "2c8ba699cf8cff08ac3a367d344bddfe3938c0696efae7fd26dccad22389a9dc"
+        },
+        "EscrowSettlementLogic": {
+          "fileSha256": "19cd6d3d880af25841cfb4afb406c4d9e037faa1f4eada1173d16f87fa562d67",
+          "creationBytecodeSha256": "7291f365a7dc9fa6467347e3fd4ac7d3131b2b44fcb2be7f3da8ebe2c711c0fb",
+          "runtimeBytecodeSha256": "578e8e5718f0517907795d33ee048ab3eccd71d1721f7d0b9e9c72a2a0943f14"
+        },
+        "ModuleSnapshotRegistry": {
+          "fileSha256": "bafcf91458c3e1092dd34b320a1e13a6b4cd3c8504e9d83543a4a072df5f226d",
+          "creationBytecodeSha256": "c4e5229aa82cf88a92eb246442f27628821cb6e450e688061b725c059e5cb405",
+          "runtimeBytecodeSha256": "2298c454c7227e8add722c3e1daa1269f7d7dc2450e5c91fbd2ef3d930a97d69"
+        },
+        "SettingsValidationLibrary": {
+          "fileSha256": "16222ebc4a3987a4752a602cfb3e8c2b38dcf5a628cee61a92d51ddf380f1f06",
+          "creationBytecodeSha256": "8557183266c45ab5f3d0715d16d83b48e092864adeb297f156844ddb365d6ddb",
+          "runtimeBytecodeSha256": "82993156caefd74db427d1de9f249eb3c2a887efdae9e9db9165e3a3c766041f"
+        },
+        "SewCoreVault": {
+          "fileSha256": "4d099070d989c1d859a8d1047092e4bbb51cde96dfd77ff9a90affe6944b2587",
+          "creationBytecodeSha256": "f4978a92e3cb819170e51e6ea86dfbab15a39e9d44c2512dbda3f4c33143e78b",
+          "runtimeBytecodeSha256": "1d1059b69393a60a7f0c1634aaaea0342a3bbdb135176a8be2be46d40a420c62"
+        },
+        "StateManagementLibrary": {
+          "fileSha256": "bb8da19e8152576d6c4b25751eb316347a0e7def319bbd833248806d23e7fac4",
+          "creationBytecodeSha256": "fb5deeb2b4427f4e067cab2a3c570d5051b052354868924cb7b5bbd14af95970",
+          "runtimeBytecodeSha256": "88311cf99305bd28a814f6709a3f5c9f43a91fe934647fb3b8d01228e8f66fc7"
+        },
+        "TimelockController": {
+          "fileSha256": "d5063fdfe82102a5d6309d7f26ebc3795e5e17e831a1fdef82ba3910a540974f",
+          "creationBytecodeSha256": "8ff9443a9518e77c1567ca9b084a98cd41b296b31820990c1eb594585776f3f8",
+          "runtimeBytecodeSha256": "c77b0218ed36d32901a05d2dd505117b51634b69c7961df8d6056c3c2bfdde44"
+        }
+      }
+    },
+    "generic-b": {
+      "bundleRoot": "ab80d6f5e301e07e75681234e7f4c4b88fb53d3b082c1348f2792cf95e1f6b91",
+      "sourceCommit": "17bf2f0693367bfa3909a5aa186f4e806a76a5ea",
+      "sourceDigests": {
+        "contracts/interfaces/IReleaseStrategy.sol": "0xa2674d5d5a2865bf23b57e189dda510c94b7609ee4a71ebb84737b73822b4062",
+        "contracts/modules/DefaultReleaseStrategy.sol": "0xe0952c18f16b720022005d4aa98aecb834e12f27da2c8ced79ca0c98b22f40c5",
+        "node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol": "0x2d9dc2fe26180f74c11c13663647d38e259e45f95eb88f57b61d2160b0109d3e",
+        "node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol": "0x8891738ffe910f0cf2da09566928589bf5d63f4524dd734fd9cedbac3274dd5c",
+        "contracts/modules/DefaultResolutionModule.sol": "0xc3924e8df82bcbc4e7c73bacde7bc1c0d30ad531830cd1dd09190b134215fd72",
+        "contracts/shared/interfaces/IResolutionModule.sol": "0xa54225f0e36e22cd91d726a7c41212a9c5d7002d77054a844ff1633c1f84fbfc",
+        "contracts/types/EscrowTypes.sol": "0xacf7d46458248363c8950e8ff634061d22a580dd5d0d60ea45cc770a87d0d304",
+        "contracts/types/YieldPresets.sol": "0x3de7bc99253f8a7884b5dd3576f75de6ed2f3220b608c5eb51766854544949a3",
+        "node_modules/@openzeppelin/contracts/access/AccessControl.sol": "0x1a6b4f6b7798ab80929d491b89d5427a9b3338c0fd1acd0ba325f69c6f1646af",
+        "node_modules/@openzeppelin/contracts/access/IAccessControl.sol": "0xbff9f59c84e5337689161ce7641c0ef8e872d6a7536fbc1f5133f128887aba3c",
+        "node_modules/@openzeppelin/contracts/utils/Context.sol": "0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2",
+        "contracts/interfaces/IResolver.sol": "0xb8f84908ae0742595ac149fdc606420722fcbe09007a258541afeab00ab8a25e",
+        "contracts/libraries/DisputeInitializationLibrary.sol": "0x599f7e8d54d35ebaf5f1ba56c75641a5e3e84869d73965bcc39e007808f0d3bf",
+        "contracts/arbitration/IKlerosArbitrableProxy.sol": "0x9d4ce37b0f04dd7e0f170a5eb9a48b5dfbf6e3fd24a205d74667eb4ecfaed3ac",
+        "contracts/core/BaseEscrow.sol": "0x9ea0c43972d1dd3a33c48a1d8cac30a3299f786412a6e0b547a8a9ea08cc560c",
+        "contracts/core/BondCollector.sol": "0x0d3765b2e27e39bf50d14daeee1223dc0c93b57cf08e4085e91d4b132aaa1682",
+        "contracts/core/EscrowAccounting.sol": "0x84664c9ed37eae1fb448e07b92e9c49ec36c8660bdf560c31a73b9e76dcf3756",
+        "contracts/core/EscrowAppeals.sol": "0x8af9d17db8f915e9a2326b1022055a098defb4b0c1383b00477295fefbb2d0f7",
+        "contracts/core/EscrowConfiguration.sol": "0x05fb42325e597271262839cdc050eb278c238e281f67b9dc8ebb47d29fc3a53f",
+        "contracts/core/EscrowCreation.sol": "0x542e37b4a8abaa190c118201248202d000ba8882d8b3de4c876e006aca4db41f",
+        "contracts/core/EscrowCreationPolicy.sol": "0xe8362d163f4e045ae76e94c597f34167e6f0e4a27f7d848a46bc87b52043ddba",
+        "contracts/core/EscrowDisputes.sol": "0x7edcf97bf58b4c636b3e274eaaf438416879917a529a6337445a8b31cc04e3f6",
+        "contracts/core/EscrowLifecycle.sol": "0xad3d783050b6c4cfbde4c7b4253d817274399321c8f7dbf2f6367961cfddf6c8",
+        "contracts/core/EscrowSettlement.sol": "0xbd1d23e533f7326727b45a9b7c56862da36c3e76c2fe7b3af2313bbbc97c7102",
+        "contracts/core/EscrowStorage.sol": "0x315ee06764ffb83393fd6b32cb0994186514134c01c8279ee5ab543f88c609f3",
+        "contracts/core/EscrowYield.sol": "0xbbb7feffe72151cf07ae8965da7d9697f44e9e3f189fe87f9bae98adee524c62",
+        "contracts/interfaces/ICancellationStrategy.sol": "0x3b832bbe963e1628d1e1c12dc01df0527105a2ff6b2cd7042979767b4b6624bb",
+        "contracts/interfaces/IEscrowAppeal.sol": "0x09570da0eefa237b5bc9d41ee2a11449cace1c2c164c86c6548df27a256587a5",
+        "contracts/interfaces/IEscrowDispute.sol": "0xbed085234c013ac0a6763cedc0c3e5eb31513cae9d937bd11a041f9ec2ab8b17",
+        "contracts/interfaces/IEscrowLifecycle.sol": "0x4c4db2d586369e7511226fc9325e543f1403952fb31a33c96827635ffd0004cd",
+        "contracts/interfaces/IEscrowSettlement.sol": "0xcf6125d83ab843e72beeae954660580ea47b28c23b9943f3a8b5a6d2cc1a474e",
+        "contracts/interfaces/IEscrowViews.sol": "0xd00b0ae6d076ea552cff1984ec4f116ff3a07cf3121d328597121751b409036d",
+        "contracts/interfaces/IYieldModule.sol": "0x789fb9c9339ba94cc6e8d3899744282cfa62c237723e298b8f944201a8ea1d1e",
+        "contracts/libraries/BondHandlingLibrary.sol": "0x86361e5a14f435de346c48f45434fbfd72e7cf19f10151f4de1cb55e88cacaa7",
+        "contracts/libraries/DisputeEscalationLibrary.sol": "0x7b29b6bf45befaf4c0ce30ad01f170104445c1e20286f2a3b8f038c44aa0c61f",
+        "contracts/libraries/DisputeRaiseLibrary.sol": "0xe5135b77ec880dc253fd764aa77f7700dab3687f9a6f2cfcc9b254c8f598a207",
+        "contracts/libraries/EscrowCreationLogic.sol": "0x596de2cf2fea17d188cc5993bb6c727303dfd6d7feeb74503f94f2ef60287611",
+        "contracts/libraries/EscrowDisputeLogic.sol": "0xaa0539d3486a32ea482ae4234998e032cac190302c4fdca67aae2879bd735008",
+        "contracts/libraries/EscrowEncodingLibrary.sol": "0xbe39d6ea47e5f7ddcee0d10b19ed4404da5c2b061c56845a4880a41688ec3618",
+        "contracts/libraries/EscrowSettlementLogic.sol": "0x4f6f76b39645dc3088b1df1928dcf4b8ae51e97e997c0fab6aa020f8816ed3fc",
+        "contracts/libraries/ModuleSnapshotLibrary.sol": "0xa9ea14b097f1708a90090471e7ed9ee0f6366e04d17f0594fc6af6468555e91b",
+        "contracts/libraries/ProtocolMathLibrary.sol": "0xf52e714817ad311e10b5dac8a972b30061f8c6f78616892c809ffe69f4a83fc9",
+        "contracts/libraries/SettingsValidationLibrary.sol": "0x7f425f769930c74121d7762371f49ab98262ee545c4e53d5cc592f205f5ba7f0",
+        "contracts/libraries/StateManagementLibrary.sol": "0xe4a7022bdd4adda17913509868d5071c2abafe7ab55e7c8274bfd387781a8390",
+        "contracts/libraries/YieldPresetLibrary.sol": "0x209033cf90d17afbbc59a5af96d65e3bf7453ca3c86929fb75839ad06dfbdfa5",
+        "contracts/modules/decentralized-resolution-module/DecentralizedResolverStructs.sol": "0x02807b29da02efa09fb6c903e396e316a85552de92fce9cc77de28c7a28c2e1c",
+        "contracts/modules/decentralized-resolution-module/interfaces/IKlerosHandoffResolutionModule.sol": "0x40d4e4636cc8e483a4a386b221ff22d79465f0adfc57227132dde5a793d7d0eb",
+        "contracts/shared/interfaces/IIncentiveModule.sol": "0xb53cdc6ddf2522e2c09b55678c92a9a88c6768c0c596b21a621d329580037947",
+        "node_modules/@openzeppelin/contracts/interfaces/IERC1363.sol": "0xd5ea07362ab630a6a3dee4285a74cf2377044ca2e4be472755ad64d7c5d4b69d",
+        "node_modules/@openzeppelin/contracts/interfaces/IERC165.sol": "0x0afcb7e740d1537b252cb2676f600465ce6938398569f09ba1b9ca240dde2dfc",
+        "node_modules/@openzeppelin/contracts/interfaces/IERC20.sol": "0x1a6221315ce0307746c2c4827c125d821ee796c74a676787762f4778671d4f44",
+        "node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol": "0x74ed01eb66b923d0d0cfe3be84604ac04b76482a55f9dd655e1ef4d367f95bc2",
+        "node_modules/@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol": "0x982c5cb790ab941d1e04f807120a71709d4c313ba0bfc16006447ffbd27fbbd5",
+        "node_modules/@openzeppelin/contracts/utils/Address.sol": "0x6d0ae6e206645341fd122d278c2cb643dea260c190531f2f3f6a0426e77b00c0",
+        "node_modules/@openzeppelin/contracts/utils/Errors.sol": "0x6afa713bfd42cf0f7656efa91201007ac465e42049d7de1d50753a373648c123",
+        "node_modules/@openzeppelin/contracts/utils/Panic.sol": "0xf7fe324703a64fc51702311dc51562d5cb1497734f074e4f483bfb6717572d7a",
+        "node_modules/@openzeppelin/contracts/utils/Pausable.sol": "0xdb484371dfbb848cb6f5d70464e9ac9b2900e4164ead76bbce4fef0b44bcc68f",
+        "node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol": "0x11a5a79827df29e915a12740caf62fe21ebe27c08c9ae3e09abe9ee3ba3866d3",
+        "node_modules/@openzeppelin/contracts/utils/math/Math.sol": "0x1225214420c83ebcca88f2ae2b50f053aaa7df7bd684c3e878d334627f2edfc6",
+        "node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol": "0x195533c86d0ef72bcc06456a4f66a9b941f38eb403739b00f21fd7c1abd1ae54",
+        "contracts/core/ModuleSnapshotRegistry.sol": "0xe32e76523452f7ad6e7f7d0dde1673b5774742054f0d367c7bb3f587d0e28f20",
+        "contracts/governance/SlowLaneQueueActivate.sol": "0xca4f087c5602afef4f4c3f17eb231da01f494f0c29cc99b85d094c9a0b757681",
+        "contracts/core/SewCoreVault.sol": "0xebd158764a3602b5f8cc8ac5d3d5a0c64505a9b40ffa8141653ac931b5a4cee2",
+        "contracts/libraries/BalanceUpdateLibrary.sol": "0xc6a116ee39a1c54627219bc123db831a131c57502475707040a58899a354ef83",
+        "contracts/libraries/EscrowVaultAccountingLibrary.sol": "0x2908c0c459c8c4e5e47210c1d81a38ee26bf42d46f61029960d77f02562df36c",
+        "contracts/libraries/FeeRecordingLibrary.sol": "0x7e132c984dcdfdd9285dcfdca8d14b7e2794d59241164d1118a020f9d78d76ed",
+        "contracts/libraries/FeeWithdrawalLibrary.sol": "0xf8153bee78c1b9be74ae3acd6429ab010d34c68654dad57085f413006149fbe0",
+        "contracts/libraries/ModuleGetterLibrary.sol": "0xb0f850680526255f81cf0966383c74e5f660ff612daa7c6b664abd1d0425485d",
+        "node_modules/@openzeppelin/contracts/governance/TimelockController.sol": "0xa0b43a4e7f6c4e67c518c40e0e75ee66b38a1b077e5f315b0dc7a98d11e778b4",
+        "node_modules/@openzeppelin/contracts/token/ERC1155/IERC1155Receiver.sol": "0x6ec6d7fce29668ede560c7d2e10f9d10de3473f5298e431e70a5767db42fa620",
+        "node_modules/@openzeppelin/contracts/token/ERC1155/utils/ERC1155Holder.sol": "0x845cd93ae5216fb91ab3085c632006cdff95460134dd83f3519c1b08cc3e1b4a",
+        "node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol": "0x88cd5e3bee2e8c36b8d9058fbcaa81ad5704281b25634122234b55ea853d8055",
+        "node_modules/@openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol": "0xaad20f8713b5cd98114278482d5d91b9758f9727048527d582e8e88fd4901fd8"
+      },
+      "compilerSettings": {
+        "DefaultReleaseStrategy": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/modules/DefaultReleaseStrategy.sol": "DefaultReleaseStrategy"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "DefaultResolutionModule": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/modules/DefaultResolutionModule.sol": "DefaultResolutionModule"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "DisputeInitializationLibrary": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/DisputeInitializationLibrary.sol": "DisputeInitializationLibrary"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "DisputeRaiseLibrary": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/DisputeRaiseLibrary.sol": "DisputeRaiseLibrary"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "EscrowCreationLogic": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/EscrowCreationLogic.sol": "EscrowCreationLogic"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "EscrowCreationPolicy": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/core/EscrowCreationPolicy.sol": "EscrowCreationPolicy"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "EscrowDisputeLogic": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/EscrowDisputeLogic.sol": "EscrowDisputeLogic"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "EscrowSettlementLogic": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/EscrowSettlementLogic.sol": "EscrowSettlementLogic"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "ModuleSnapshotRegistry": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/core/ModuleSnapshotRegistry.sol": "ModuleSnapshotRegistry"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "SettingsValidationLibrary": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/SettingsValidationLibrary.sol": "SettingsValidationLibrary"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "SewCoreVault": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/core/SewCoreVault.sol": "SewCoreVault"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "StateManagementLibrary": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/StateManagementLibrary.sol": "StateManagementLibrary"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "TimelockController": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/=node_modules/@openzeppelin/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "node_modules/@openzeppelin/contracts/governance/TimelockController.sol": "TimelockController"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        }
+      },
+      "artifactDigests": {
+        "DefaultReleaseStrategy": {
+          "fileSha256": "24651c1fddad13e3514326d67591259640b8291aea9fb4ff3cbdf658cae78eda",
+          "creationBytecodeSha256": "a9d3f3324c5c297101718211b1ef97bf3ab8b0d2d2547edc24ae02c2e7686757",
+          "runtimeBytecodeSha256": "dfa931b9d5652125b1c7abafc0005272e9c7a496a4e0ca1f0bae3bc7db393aa4"
+        },
+        "DefaultResolutionModule": {
+          "fileSha256": "87b86b6653353d23fa81a5330cc50f22f1b1191d8314b73338e0bb07729594c6",
+          "creationBytecodeSha256": "d043159152d0755f5e7c375d71cb4fb84ffd22cd0a855d893e48280dcfd1ce77",
+          "runtimeBytecodeSha256": "5354c2f673e36cd9c598fd66eb602ccdd134c22ecfa1b6f6822c904eb95871de"
+        },
+        "DisputeInitializationLibrary": {
+          "fileSha256": "b78710eb78d09a8c907cdf971f58fc52ab779460850884fd4b010a18ebe8eb3d",
+          "creationBytecodeSha256": "6d407defe2787ecf8f44ee7f692487c62508779c71c7d2b78f52e559e142244b",
+          "runtimeBytecodeSha256": "dfd68aef1a983b885bc75b2b14ad2feebd81bd44286e1396c04872863182020f"
+        },
+        "DisputeRaiseLibrary": {
+          "fileSha256": "1da25892b270f53ba8c06fcb95d8a179370b3df3d46de04c5cbd5082ae8ee9ac",
+          "creationBytecodeSha256": "dcbe0fdacb7607a4806066adc3595f3a41696a33c20fa1ddfaa07db2d2690768",
+          "runtimeBytecodeSha256": "d7481be7d259af537766e0a1388c3e2d1ce81e2379c1f037f8f8b42e9783e015"
+        },
+        "EscrowCreationLogic": {
+          "fileSha256": "4212ed78dc7be2263e80127815f080422bc611bb66a7de805e42b55b9d7a479a",
+          "creationBytecodeSha256": "c31bcbe8ccd78f3e4474baaa54182311d14055e8b15ab59b641d4fb23bc04c85",
+          "runtimeBytecodeSha256": "ecc261e9a8fc6bc55245819ae71c9d8c03e7be6c9cc0ff4154415249e2d043fa"
+        },
+        "EscrowCreationPolicy": {
+          "fileSha256": "b9641df6e29a0695d3870b68a2656f9ff45199184dac32def50121768d9af14c",
+          "creationBytecodeSha256": "8e249cdd5882a401db907d4101bfbb952ed42a908c08c47d4add74edfd6c4964",
+          "runtimeBytecodeSha256": "052d7296196f6e6ad5345e416bd963f26e66c1f4429fd1405290f9824e957b51"
+        },
+        "EscrowDisputeLogic": {
+          "fileSha256": "4ab814c177539261e717362a4d2e80d89df0e646d9b37cc7d6555257393a7e74",
+          "creationBytecodeSha256": "29abd3920ed5435ac3eb28015f3904e4c5af1762dbdc6d4070094a207c18c9cf",
+          "runtimeBytecodeSha256": "2c8ba699cf8cff08ac3a367d344bddfe3938c0696efae7fd26dccad22389a9dc"
+        },
+        "EscrowSettlementLogic": {
+          "fileSha256": "19cd6d3d880af25841cfb4afb406c4d9e037faa1f4eada1173d16f87fa562d67",
+          "creationBytecodeSha256": "7291f365a7dc9fa6467347e3fd4ac7d3131b2b44fcb2be7f3da8ebe2c711c0fb",
+          "runtimeBytecodeSha256": "578e8e5718f0517907795d33ee048ab3eccd71d1721f7d0b9e9c72a2a0943f14"
+        },
+        "ModuleSnapshotRegistry": {
+          "fileSha256": "bafcf91458c3e1092dd34b320a1e13a6b4cd3c8504e9d83543a4a072df5f226d",
+          "creationBytecodeSha256": "c4e5229aa82cf88a92eb246442f27628821cb6e450e688061b725c059e5cb405",
+          "runtimeBytecodeSha256": "2298c454c7227e8add722c3e1daa1269f7d7dc2450e5c91fbd2ef3d930a97d69"
+        },
+        "SettingsValidationLibrary": {
+          "fileSha256": "16222ebc4a3987a4752a602cfb3e8c2b38dcf5a628cee61a92d51ddf380f1f06",
+          "creationBytecodeSha256": "8557183266c45ab5f3d0715d16d83b48e092864adeb297f156844ddb365d6ddb",
+          "runtimeBytecodeSha256": "82993156caefd74db427d1de9f249eb3c2a887efdae9e9db9165e3a3c766041f"
+        },
+        "SewCoreVault": {
+          "fileSha256": "4d099070d989c1d859a8d1047092e4bbb51cde96dfd77ff9a90affe6944b2587",
+          "creationBytecodeSha256": "f4978a92e3cb819170e51e6ea86dfbab15a39e9d44c2512dbda3f4c33143e78b",
+          "runtimeBytecodeSha256": "1d1059b69393a60a7f0c1634aaaea0342a3bbdb135176a8be2be46d40a420c62"
+        },
+        "StateManagementLibrary": {
+          "fileSha256": "bb8da19e8152576d6c4b25751eb316347a0e7def319bbd833248806d23e7fac4",
+          "creationBytecodeSha256": "fb5deeb2b4427f4e067cab2a3c570d5051b052354868924cb7b5bbd14af95970",
+          "runtimeBytecodeSha256": "88311cf99305bd28a814f6709a3f5c9f43a91fe934647fb3b8d01228e8f66fc7"
+        },
+        "TimelockController": {
+          "fileSha256": "d5063fdfe82102a5d6309d7f26ebc3795e5e17e831a1fdef82ba3910a540974f",
+          "creationBytecodeSha256": "8ff9443a9518e77c1567ca9b084a98cd41b296b31820990c1eb594585776f3f8",
+          "runtimeBytecodeSha256": "c77b0218ed36d32901a05d2dd505117b51634b69c7961df8d6056c3c2bfdde44"
+        }
+      }
+    },
+    "openzeppelin-a": {
+      "bundleRoot": "0210254c7a55a241034a3441185c9020d50f87e4f67328c5887bc14b0b437ad7",
+      "sourceCommit": "17bf2f0693367bfa3909a5aa186f4e806a76a5ea",
+      "sourceDigests": {
+        "contracts/interfaces/IReleaseStrategy.sol": "0xa2674d5d5a2865bf23b57e189dda510c94b7609ee4a71ebb84737b73822b4062",
+        "contracts/modules/DefaultReleaseStrategy.sol": "0xe0952c18f16b720022005d4aa98aecb834e12f27da2c8ced79ca0c98b22f40c5",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol": "0x2d9dc2fe26180f74c11c13663647d38e259e45f95eb88f57b61d2160b0109d3e",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol": "0x8891738ffe910f0cf2da09566928589bf5d63f4524dd734fd9cedbac3274dd5c",
+        "contracts/modules/DefaultResolutionModule.sol": "0xc3924e8df82bcbc4e7c73bacde7bc1c0d30ad531830cd1dd09190b134215fd72",
+        "contracts/shared/interfaces/IResolutionModule.sol": "0xa54225f0e36e22cd91d726a7c41212a9c5d7002d77054a844ff1633c1f84fbfc",
+        "contracts/types/EscrowTypes.sol": "0xacf7d46458248363c8950e8ff634061d22a580dd5d0d60ea45cc770a87d0d304",
+        "contracts/types/YieldPresets.sol": "0x3de7bc99253f8a7884b5dd3576f75de6ed2f3220b608c5eb51766854544949a3",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/access/AccessControl.sol": "0x1a6b4f6b7798ab80929d491b89d5427a9b3338c0fd1acd0ba325f69c6f1646af",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/access/IAccessControl.sol": "0xbff9f59c84e5337689161ce7641c0ef8e872d6a7536fbc1f5133f128887aba3c",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/utils/Context.sol": "0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2",
+        "contracts/interfaces/IResolver.sol": "0xb8f84908ae0742595ac149fdc606420722fcbe09007a258541afeab00ab8a25e",
+        "contracts/libraries/DisputeInitializationLibrary.sol": "0x599f7e8d54d35ebaf5f1ba56c75641a5e3e84869d73965bcc39e007808f0d3bf",
+        "contracts/arbitration/IKlerosArbitrableProxy.sol": "0x9d4ce37b0f04dd7e0f170a5eb9a48b5dfbf6e3fd24a205d74667eb4ecfaed3ac",
+        "contracts/core/BaseEscrow.sol": "0x9ea0c43972d1dd3a33c48a1d8cac30a3299f786412a6e0b547a8a9ea08cc560c",
+        "contracts/core/BondCollector.sol": "0x0d3765b2e27e39bf50d14daeee1223dc0c93b57cf08e4085e91d4b132aaa1682",
+        "contracts/core/EscrowAccounting.sol": "0x84664c9ed37eae1fb448e07b92e9c49ec36c8660bdf560c31a73b9e76dcf3756",
+        "contracts/core/EscrowAppeals.sol": "0x8af9d17db8f915e9a2326b1022055a098defb4b0c1383b00477295fefbb2d0f7",
+        "contracts/core/EscrowConfiguration.sol": "0x05fb42325e597271262839cdc050eb278c238e281f67b9dc8ebb47d29fc3a53f",
+        "contracts/core/EscrowCreation.sol": "0x542e37b4a8abaa190c118201248202d000ba8882d8b3de4c876e006aca4db41f",
+        "contracts/core/EscrowCreationPolicy.sol": "0xe8362d163f4e045ae76e94c597f34167e6f0e4a27f7d848a46bc87b52043ddba",
+        "contracts/core/EscrowDisputes.sol": "0x7edcf97bf58b4c636b3e274eaaf438416879917a529a6337445a8b31cc04e3f6",
+        "contracts/core/EscrowLifecycle.sol": "0xad3d783050b6c4cfbde4c7b4253d817274399321c8f7dbf2f6367961cfddf6c8",
+        "contracts/core/EscrowSettlement.sol": "0xbd1d23e533f7326727b45a9b7c56862da36c3e76c2fe7b3af2313bbbc97c7102",
+        "contracts/core/EscrowStorage.sol": "0x315ee06764ffb83393fd6b32cb0994186514134c01c8279ee5ab543f88c609f3",
+        "contracts/core/EscrowYield.sol": "0xbbb7feffe72151cf07ae8965da7d9697f44e9e3f189fe87f9bae98adee524c62",
+        "contracts/interfaces/ICancellationStrategy.sol": "0x3b832bbe963e1628d1e1c12dc01df0527105a2ff6b2cd7042979767b4b6624bb",
+        "contracts/interfaces/IEscrowAppeal.sol": "0x09570da0eefa237b5bc9d41ee2a11449cace1c2c164c86c6548df27a256587a5",
+        "contracts/interfaces/IEscrowDispute.sol": "0xbed085234c013ac0a6763cedc0c3e5eb31513cae9d937bd11a041f9ec2ab8b17",
+        "contracts/interfaces/IEscrowLifecycle.sol": "0x4c4db2d586369e7511226fc9325e543f1403952fb31a33c96827635ffd0004cd",
+        "contracts/interfaces/IEscrowSettlement.sol": "0xcf6125d83ab843e72beeae954660580ea47b28c23b9943f3a8b5a6d2cc1a474e",
+        "contracts/interfaces/IEscrowViews.sol": "0xd00b0ae6d076ea552cff1984ec4f116ff3a07cf3121d328597121751b409036d",
+        "contracts/interfaces/IYieldModule.sol": "0x789fb9c9339ba94cc6e8d3899744282cfa62c237723e298b8f944201a8ea1d1e",
+        "contracts/libraries/BondHandlingLibrary.sol": "0x86361e5a14f435de346c48f45434fbfd72e7cf19f10151f4de1cb55e88cacaa7",
+        "contracts/libraries/DisputeEscalationLibrary.sol": "0x7b29b6bf45befaf4c0ce30ad01f170104445c1e20286f2a3b8f038c44aa0c61f",
+        "contracts/libraries/DisputeRaiseLibrary.sol": "0xe5135b77ec880dc253fd764aa77f7700dab3687f9a6f2cfcc9b254c8f598a207",
+        "contracts/libraries/EscrowCreationLogic.sol": "0x596de2cf2fea17d188cc5993bb6c727303dfd6d7feeb74503f94f2ef60287611",
+        "contracts/libraries/EscrowDisputeLogic.sol": "0xaa0539d3486a32ea482ae4234998e032cac190302c4fdca67aae2879bd735008",
+        "contracts/libraries/EscrowEncodingLibrary.sol": "0xbe39d6ea47e5f7ddcee0d10b19ed4404da5c2b061c56845a4880a41688ec3618",
+        "contracts/libraries/EscrowSettlementLogic.sol": "0x4f6f76b39645dc3088b1df1928dcf4b8ae51e97e997c0fab6aa020f8816ed3fc",
+        "contracts/libraries/ModuleSnapshotLibrary.sol": "0xa9ea14b097f1708a90090471e7ed9ee0f6366e04d17f0594fc6af6468555e91b",
+        "contracts/libraries/ProtocolMathLibrary.sol": "0xf52e714817ad311e10b5dac8a972b30061f8c6f78616892c809ffe69f4a83fc9",
+        "contracts/libraries/SettingsValidationLibrary.sol": "0x7f425f769930c74121d7762371f49ab98262ee545c4e53d5cc592f205f5ba7f0",
+        "contracts/libraries/StateManagementLibrary.sol": "0xe4a7022bdd4adda17913509868d5071c2abafe7ab55e7c8274bfd387781a8390",
+        "contracts/libraries/YieldPresetLibrary.sol": "0x209033cf90d17afbbc59a5af96d65e3bf7453ca3c86929fb75839ad06dfbdfa5",
+        "contracts/modules/decentralized-resolution-module/DecentralizedResolverStructs.sol": "0x02807b29da02efa09fb6c903e396e316a85552de92fce9cc77de28c7a28c2e1c",
+        "contracts/modules/decentralized-resolution-module/interfaces/IKlerosHandoffResolutionModule.sol": "0x40d4e4636cc8e483a4a386b221ff22d79465f0adfc57227132dde5a793d7d0eb",
+        "contracts/shared/interfaces/IIncentiveModule.sol": "0xb53cdc6ddf2522e2c09b55678c92a9a88c6768c0c596b21a621d329580037947",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/interfaces/IERC1363.sol": "0xd5ea07362ab630a6a3dee4285a74cf2377044ca2e4be472755ad64d7c5d4b69d",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/interfaces/IERC165.sol": "0x0afcb7e740d1537b252cb2676f600465ce6938398569f09ba1b9ca240dde2dfc",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/interfaces/IERC20.sol": "0x1a6221315ce0307746c2c4827c125d821ee796c74a676787762f4778671d4f44",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol": "0x74ed01eb66b923d0d0cfe3be84604ac04b76482a55f9dd655e1ef4d367f95bc2",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol": "0x982c5cb790ab941d1e04f807120a71709d4c313ba0bfc16006447ffbd27fbbd5",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/utils/Address.sol": "0x6d0ae6e206645341fd122d278c2cb643dea260c190531f2f3f6a0426e77b00c0",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/utils/Errors.sol": "0x6afa713bfd42cf0f7656efa91201007ac465e42049d7de1d50753a373648c123",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/utils/Panic.sol": "0xf7fe324703a64fc51702311dc51562d5cb1497734f074e4f483bfb6717572d7a",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/utils/Pausable.sol": "0xdb484371dfbb848cb6f5d70464e9ac9b2900e4164ead76bbce4fef0b44bcc68f",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol": "0x11a5a79827df29e915a12740caf62fe21ebe27c08c9ae3e09abe9ee3ba3866d3",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/utils/math/Math.sol": "0x1225214420c83ebcca88f2ae2b50f053aaa7df7bd684c3e878d334627f2edfc6",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol": "0x195533c86d0ef72bcc06456a4f66a9b941f38eb403739b00f21fd7c1abd1ae54",
+        "contracts/core/ModuleSnapshotRegistry.sol": "0xe32e76523452f7ad6e7f7d0dde1673b5774742054f0d367c7bb3f587d0e28f20",
+        "contracts/governance/SlowLaneQueueActivate.sol": "0xca4f087c5602afef4f4c3f17eb231da01f494f0c29cc99b85d094c9a0b757681",
+        "contracts/core/SewCoreVault.sol": "0xebd158764a3602b5f8cc8ac5d3d5a0c64505a9b40ffa8141653ac931b5a4cee2",
+        "contracts/libraries/BalanceUpdateLibrary.sol": "0xc6a116ee39a1c54627219bc123db831a131c57502475707040a58899a354ef83",
+        "contracts/libraries/EscrowVaultAccountingLibrary.sol": "0x2908c0c459c8c4e5e47210c1d81a38ee26bf42d46f61029960d77f02562df36c",
+        "contracts/libraries/FeeRecordingLibrary.sol": "0x7e132c984dcdfdd9285dcfdca8d14b7e2794d59241164d1118a020f9d78d76ed",
+        "contracts/libraries/FeeWithdrawalLibrary.sol": "0xf8153bee78c1b9be74ae3acd6429ab010d34c68654dad57085f413006149fbe0",
+        "contracts/libraries/ModuleGetterLibrary.sol": "0xb0f850680526255f81cf0966383c74e5f660ff612daa7c6b664abd1d0425485d",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/governance/TimelockController.sol": "0xa0b43a4e7f6c4e67c518c40e0e75ee66b38a1b077e5f315b0dc7a98d11e778b4",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/token/ERC1155/IERC1155Receiver.sol": "0x6ec6d7fce29668ede560c7d2e10f9d10de3473f5298e431e70a5767db42fa620",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/token/ERC1155/utils/ERC1155Holder.sol": "0x845cd93ae5216fb91ab3085c632006cdff95460134dd83f3519c1b08cc3e1b4a",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol": "0x88cd5e3bee2e8c36b8d9058fbcaa81ad5704281b25634122234b55ea853d8055",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol": "0xaad20f8713b5cd98114278482d5d91b9758f9727048527d582e8e88fd4901fd8"
+      },
+      "compilerSettings": {
+        "DefaultReleaseStrategy": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/modules/DefaultReleaseStrategy.sol": "DefaultReleaseStrategy"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "DefaultResolutionModule": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/modules/DefaultResolutionModule.sol": "DefaultResolutionModule"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "DisputeInitializationLibrary": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/DisputeInitializationLibrary.sol": "DisputeInitializationLibrary"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "DisputeRaiseLibrary": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/DisputeRaiseLibrary.sol": "DisputeRaiseLibrary"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "EscrowCreationLogic": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/EscrowCreationLogic.sol": "EscrowCreationLogic"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "EscrowCreationPolicy": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/core/EscrowCreationPolicy.sol": "EscrowCreationPolicy"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "EscrowDisputeLogic": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/EscrowDisputeLogic.sol": "EscrowDisputeLogic"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "EscrowSettlementLogic": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/EscrowSettlementLogic.sol": "EscrowSettlementLogic"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "ModuleSnapshotRegistry": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/core/ModuleSnapshotRegistry.sol": "ModuleSnapshotRegistry"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "SettingsValidationLibrary": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/SettingsValidationLibrary.sol": "SettingsValidationLibrary"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "SewCoreVault": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/core/SewCoreVault.sol": "SewCoreVault"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "StateManagementLibrary": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/StateManagementLibrary.sol": "StateManagementLibrary"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "TimelockController": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/governance/TimelockController.sol": "TimelockController"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        }
+      },
+      "artifactDigests": {
+        "DefaultReleaseStrategy": {
+          "fileSha256": "40aae4a9868a4b01e8209b7617b49cb2984d5c24b3b1a90e49a75a0db3e2bbb8",
+          "creationBytecodeSha256": "9225513982c04f08fc5a94ab9e121c27f2086b24518d396c5634e906931e9524",
+          "runtimeBytecodeSha256": "8efa76bc0d226cbc5f22efd5f25c53b338b2bfc68cd93cc6ff25a07e90f2067f"
+        },
+        "DefaultResolutionModule": {
+          "fileSha256": "447ca7b103a69b11b0a02f6f2b6e4ae229ce7467914da4e58e3e03f3049bf81e",
+          "creationBytecodeSha256": "551c648dd2f53af50e6283ec9ce82c545c3860aa20e2e0b9657e10f9e9ac73a6",
+          "runtimeBytecodeSha256": "1e636da6e8de4f151668fce0c924a5c8bea2ca0307136bb6232537251a851db2"
+        },
+        "DisputeInitializationLibrary": {
+          "fileSha256": "c6b9567317f4e80192a8d3ea14e3324d5ca78abd65938d6c48ad8ae7bcc5f55b",
+          "creationBytecodeSha256": "33dcf4e9031975a139e0182b4f0ef5a0683d4f142a4e4bd857df2c6223d6b064",
+          "runtimeBytecodeSha256": "eca7070d0761ff0bb24d563c9895e6023f396cde2d940eb286cdcc26ad91112c"
+        },
+        "DisputeRaiseLibrary": {
+          "fileSha256": "1ccaf130be1b444bf4d6803b253549496120ed7ddf5a8098c3fce294c2089e7b",
+          "creationBytecodeSha256": "bda445bc86f21fbc33c3cd50e672ca868fc898b355236c89052337f1202d25cc",
+          "runtimeBytecodeSha256": "bf86271c27ff9035011b4d80e4baadfdfdfba941d4e163fda759a9cad1153dfb"
+        },
+        "EscrowCreationLogic": {
+          "fileSha256": "e031433c5d27f9ce2b69d3dbd317016d4b85f00cb588763eb15717047abe147a",
+          "creationBytecodeSha256": "2c5c7a060bf192820926ff94284e83983e42106ea39323be2171468802ffa03e",
+          "runtimeBytecodeSha256": "d999a8b6724aa73cec1a1e20654051bb387de87767cc8c90698dbad64f73815b"
+        },
+        "EscrowCreationPolicy": {
+          "fileSha256": "48e964ec79ba5bcf54e90c83ad40f6a265a71ac495a1ad857667e381052b2c54",
+          "creationBytecodeSha256": "3dd753c643906d038b98be6027eced45bdd5a6ab0aae0be6bcb0de51e16ddbb0",
+          "runtimeBytecodeSha256": "2a62ba589581f6f8b79fb0474f8c4da3a71f3314b10e6d16ef47cec1523ccc93"
+        },
+        "EscrowDisputeLogic": {
+          "fileSha256": "2d4beced747487e79235f6d915b7b2a46dac569c90f46316429cd69b52cb5881",
+          "creationBytecodeSha256": "6549f6c6927c4ca8725eaf5b4f1a2beef20f854c9ed5d2e265e7c413a3f85a56",
+          "runtimeBytecodeSha256": "ae2a29017b3c0b25761f14717f5ea82f28aefd772f2b480cdb435c378c2b3e45"
+        },
+        "EscrowSettlementLogic": {
+          "fileSha256": "bb6d71c2794cde4762a32a864f9d3e19ffeb668f263aebf79be8796a0cfad178",
+          "creationBytecodeSha256": "cf127c8c1478dcc5c508b89a4774ebec66aba9ec15aeb9d6ce11eb776036b9a8",
+          "runtimeBytecodeSha256": "300f11a698fa49338a19281b2a7fb4d442f25c72c31963e09beae89ef33a5e19"
+        },
+        "ModuleSnapshotRegistry": {
+          "fileSha256": "871a357e162c467d3b8d6f71d294268773f9f9fae31e90b5629390c4a6b0c250",
+          "creationBytecodeSha256": "8e0e6f3a7b948b7b129f0add2525b6ea4ebf695884c3731b4f3625c703165b05",
+          "runtimeBytecodeSha256": "664d9f9a552050ab78bf27f0212695a38eb215971c7d716f18c6e091646505c7"
+        },
+        "SettingsValidationLibrary": {
+          "fileSha256": "d741cc7a2ec1e561cc9b3c1836f551bbbff424fc5f3df8ae0cc7871e7817f21b",
+          "creationBytecodeSha256": "386fd02794af9d1b556b7bae404bdb951f7f3d0b33cc4d485d91a42c82b97e59",
+          "runtimeBytecodeSha256": "01167ab59215b932a78428c40131eac75aa14de454d80db6aa2881f8093c9d7a"
+        },
+        "SewCoreVault": {
+          "fileSha256": "6063a9727e9cd40cf771af2fad250b7aec9e50cb6746e4f56f7858e9ff750c9e",
+          "creationBytecodeSha256": "d3e65166fe151d4b0b2a8beb84ce52585afd151114b44100dd3c36e7c18488f6",
+          "runtimeBytecodeSha256": "a749523d1c2a8fec4a4d484022dee9dccf8970d6130b583f03f644e8f233869b"
+        },
+        "StateManagementLibrary": {
+          "fileSha256": "e728b172150db29580d9bd7459379f5dd12f949088fa119c0cb7e192a10ebf87",
+          "creationBytecodeSha256": "38a9727aef854079bc67916b80ea5eaf7d5491df819d1273d69bbe7e248227ce",
+          "runtimeBytecodeSha256": "86450dc669f45bca326ea65920640baf651e56aa3298bfb95e1e288f4f0fa1b6"
+        },
+        "TimelockController": {
+          "fileSha256": "0b4061ddcf4b497cf962d81a479e93c401b47c9a4cc36f165c3a335f8111f629",
+          "creationBytecodeSha256": "782770723e8bbc8a2d2c48091d23e4d7b0334ef4e3ca4fb2f6834977e6a05526",
+          "runtimeBytecodeSha256": "a7e05f04df8b978b0c5a30c2386cac329837cbd0b61b709d94351a6e66ff2d1b"
+        }
+      }
+    },
+    "openzeppelin-b": {
+      "bundleRoot": "0210254c7a55a241034a3441185c9020d50f87e4f67328c5887bc14b0b437ad7",
+      "sourceCommit": "17bf2f0693367bfa3909a5aa186f4e806a76a5ea",
+      "sourceDigests": {
+        "contracts/interfaces/IReleaseStrategy.sol": "0xa2674d5d5a2865bf23b57e189dda510c94b7609ee4a71ebb84737b73822b4062",
+        "contracts/modules/DefaultReleaseStrategy.sol": "0xe0952c18f16b720022005d4aa98aecb834e12f27da2c8ced79ca0c98b22f40c5",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol": "0x2d9dc2fe26180f74c11c13663647d38e259e45f95eb88f57b61d2160b0109d3e",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol": "0x8891738ffe910f0cf2da09566928589bf5d63f4524dd734fd9cedbac3274dd5c",
+        "contracts/modules/DefaultResolutionModule.sol": "0xc3924e8df82bcbc4e7c73bacde7bc1c0d30ad531830cd1dd09190b134215fd72",
+        "contracts/shared/interfaces/IResolutionModule.sol": "0xa54225f0e36e22cd91d726a7c41212a9c5d7002d77054a844ff1633c1f84fbfc",
+        "contracts/types/EscrowTypes.sol": "0xacf7d46458248363c8950e8ff634061d22a580dd5d0d60ea45cc770a87d0d304",
+        "contracts/types/YieldPresets.sol": "0x3de7bc99253f8a7884b5dd3576f75de6ed2f3220b608c5eb51766854544949a3",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/access/AccessControl.sol": "0x1a6b4f6b7798ab80929d491b89d5427a9b3338c0fd1acd0ba325f69c6f1646af",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/access/IAccessControl.sol": "0xbff9f59c84e5337689161ce7641c0ef8e872d6a7536fbc1f5133f128887aba3c",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/utils/Context.sol": "0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2",
+        "contracts/interfaces/IResolver.sol": "0xb8f84908ae0742595ac149fdc606420722fcbe09007a258541afeab00ab8a25e",
+        "contracts/libraries/DisputeInitializationLibrary.sol": "0x599f7e8d54d35ebaf5f1ba56c75641a5e3e84869d73965bcc39e007808f0d3bf",
+        "contracts/arbitration/IKlerosArbitrableProxy.sol": "0x9d4ce37b0f04dd7e0f170a5eb9a48b5dfbf6e3fd24a205d74667eb4ecfaed3ac",
+        "contracts/core/BaseEscrow.sol": "0x9ea0c43972d1dd3a33c48a1d8cac30a3299f786412a6e0b547a8a9ea08cc560c",
+        "contracts/core/BondCollector.sol": "0x0d3765b2e27e39bf50d14daeee1223dc0c93b57cf08e4085e91d4b132aaa1682",
+        "contracts/core/EscrowAccounting.sol": "0x84664c9ed37eae1fb448e07b92e9c49ec36c8660bdf560c31a73b9e76dcf3756",
+        "contracts/core/EscrowAppeals.sol": "0x8af9d17db8f915e9a2326b1022055a098defb4b0c1383b00477295fefbb2d0f7",
+        "contracts/core/EscrowConfiguration.sol": "0x05fb42325e597271262839cdc050eb278c238e281f67b9dc8ebb47d29fc3a53f",
+        "contracts/core/EscrowCreation.sol": "0x542e37b4a8abaa190c118201248202d000ba8882d8b3de4c876e006aca4db41f",
+        "contracts/core/EscrowCreationPolicy.sol": "0xe8362d163f4e045ae76e94c597f34167e6f0e4a27f7d848a46bc87b52043ddba",
+        "contracts/core/EscrowDisputes.sol": "0x7edcf97bf58b4c636b3e274eaaf438416879917a529a6337445a8b31cc04e3f6",
+        "contracts/core/EscrowLifecycle.sol": "0xad3d783050b6c4cfbde4c7b4253d817274399321c8f7dbf2f6367961cfddf6c8",
+        "contracts/core/EscrowSettlement.sol": "0xbd1d23e533f7326727b45a9b7c56862da36c3e76c2fe7b3af2313bbbc97c7102",
+        "contracts/core/EscrowStorage.sol": "0x315ee06764ffb83393fd6b32cb0994186514134c01c8279ee5ab543f88c609f3",
+        "contracts/core/EscrowYield.sol": "0xbbb7feffe72151cf07ae8965da7d9697f44e9e3f189fe87f9bae98adee524c62",
+        "contracts/interfaces/ICancellationStrategy.sol": "0x3b832bbe963e1628d1e1c12dc01df0527105a2ff6b2cd7042979767b4b6624bb",
+        "contracts/interfaces/IEscrowAppeal.sol": "0x09570da0eefa237b5bc9d41ee2a11449cace1c2c164c86c6548df27a256587a5",
+        "contracts/interfaces/IEscrowDispute.sol": "0xbed085234c013ac0a6763cedc0c3e5eb31513cae9d937bd11a041f9ec2ab8b17",
+        "contracts/interfaces/IEscrowLifecycle.sol": "0x4c4db2d586369e7511226fc9325e543f1403952fb31a33c96827635ffd0004cd",
+        "contracts/interfaces/IEscrowSettlement.sol": "0xcf6125d83ab843e72beeae954660580ea47b28c23b9943f3a8b5a6d2cc1a474e",
+        "contracts/interfaces/IEscrowViews.sol": "0xd00b0ae6d076ea552cff1984ec4f116ff3a07cf3121d328597121751b409036d",
+        "contracts/interfaces/IYieldModule.sol": "0x789fb9c9339ba94cc6e8d3899744282cfa62c237723e298b8f944201a8ea1d1e",
+        "contracts/libraries/BondHandlingLibrary.sol": "0x86361e5a14f435de346c48f45434fbfd72e7cf19f10151f4de1cb55e88cacaa7",
+        "contracts/libraries/DisputeEscalationLibrary.sol": "0x7b29b6bf45befaf4c0ce30ad01f170104445c1e20286f2a3b8f038c44aa0c61f",
+        "contracts/libraries/DisputeRaiseLibrary.sol": "0xe5135b77ec880dc253fd764aa77f7700dab3687f9a6f2cfcc9b254c8f598a207",
+        "contracts/libraries/EscrowCreationLogic.sol": "0x596de2cf2fea17d188cc5993bb6c727303dfd6d7feeb74503f94f2ef60287611",
+        "contracts/libraries/EscrowDisputeLogic.sol": "0xaa0539d3486a32ea482ae4234998e032cac190302c4fdca67aae2879bd735008",
+        "contracts/libraries/EscrowEncodingLibrary.sol": "0xbe39d6ea47e5f7ddcee0d10b19ed4404da5c2b061c56845a4880a41688ec3618",
+        "contracts/libraries/EscrowSettlementLogic.sol": "0x4f6f76b39645dc3088b1df1928dcf4b8ae51e97e997c0fab6aa020f8816ed3fc",
+        "contracts/libraries/ModuleSnapshotLibrary.sol": "0xa9ea14b097f1708a90090471e7ed9ee0f6366e04d17f0594fc6af6468555e91b",
+        "contracts/libraries/ProtocolMathLibrary.sol": "0xf52e714817ad311e10b5dac8a972b30061f8c6f78616892c809ffe69f4a83fc9",
+        "contracts/libraries/SettingsValidationLibrary.sol": "0x7f425f769930c74121d7762371f49ab98262ee545c4e53d5cc592f205f5ba7f0",
+        "contracts/libraries/StateManagementLibrary.sol": "0xe4a7022bdd4adda17913509868d5071c2abafe7ab55e7c8274bfd387781a8390",
+        "contracts/libraries/YieldPresetLibrary.sol": "0x209033cf90d17afbbc59a5af96d65e3bf7453ca3c86929fb75839ad06dfbdfa5",
+        "contracts/modules/decentralized-resolution-module/DecentralizedResolverStructs.sol": "0x02807b29da02efa09fb6c903e396e316a85552de92fce9cc77de28c7a28c2e1c",
+        "contracts/modules/decentralized-resolution-module/interfaces/IKlerosHandoffResolutionModule.sol": "0x40d4e4636cc8e483a4a386b221ff22d79465f0adfc57227132dde5a793d7d0eb",
+        "contracts/shared/interfaces/IIncentiveModule.sol": "0xb53cdc6ddf2522e2c09b55678c92a9a88c6768c0c596b21a621d329580037947",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/interfaces/IERC1363.sol": "0xd5ea07362ab630a6a3dee4285a74cf2377044ca2e4be472755ad64d7c5d4b69d",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/interfaces/IERC165.sol": "0x0afcb7e740d1537b252cb2676f600465ce6938398569f09ba1b9ca240dde2dfc",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/interfaces/IERC20.sol": "0x1a6221315ce0307746c2c4827c125d821ee796c74a676787762f4778671d4f44",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol": "0x74ed01eb66b923d0d0cfe3be84604ac04b76482a55f9dd655e1ef4d367f95bc2",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol": "0x982c5cb790ab941d1e04f807120a71709d4c313ba0bfc16006447ffbd27fbbd5",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/utils/Address.sol": "0x6d0ae6e206645341fd122d278c2cb643dea260c190531f2f3f6a0426e77b00c0",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/utils/Errors.sol": "0x6afa713bfd42cf0f7656efa91201007ac465e42049d7de1d50753a373648c123",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/utils/Panic.sol": "0xf7fe324703a64fc51702311dc51562d5cb1497734f074e4f483bfb6717572d7a",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/utils/Pausable.sol": "0xdb484371dfbb848cb6f5d70464e9ac9b2900e4164ead76bbce4fef0b44bcc68f",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol": "0x11a5a79827df29e915a12740caf62fe21ebe27c08c9ae3e09abe9ee3ba3866d3",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/utils/math/Math.sol": "0x1225214420c83ebcca88f2ae2b50f053aaa7df7bd684c3e878d334627f2edfc6",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol": "0x195533c86d0ef72bcc06456a4f66a9b941f38eb403739b00f21fd7c1abd1ae54",
+        "contracts/core/ModuleSnapshotRegistry.sol": "0xe32e76523452f7ad6e7f7d0dde1673b5774742054f0d367c7bb3f587d0e28f20",
+        "contracts/governance/SlowLaneQueueActivate.sol": "0xca4f087c5602afef4f4c3f17eb231da01f494f0c29cc99b85d094c9a0b757681",
+        "contracts/core/SewCoreVault.sol": "0xebd158764a3602b5f8cc8ac5d3d5a0c64505a9b40ffa8141653ac931b5a4cee2",
+        "contracts/libraries/BalanceUpdateLibrary.sol": "0xc6a116ee39a1c54627219bc123db831a131c57502475707040a58899a354ef83",
+        "contracts/libraries/EscrowVaultAccountingLibrary.sol": "0x2908c0c459c8c4e5e47210c1d81a38ee26bf42d46f61029960d77f02562df36c",
+        "contracts/libraries/FeeRecordingLibrary.sol": "0x7e132c984dcdfdd9285dcfdca8d14b7e2794d59241164d1118a020f9d78d76ed",
+        "contracts/libraries/FeeWithdrawalLibrary.sol": "0xf8153bee78c1b9be74ae3acd6429ab010d34c68654dad57085f413006149fbe0",
+        "contracts/libraries/ModuleGetterLibrary.sol": "0xb0f850680526255f81cf0966383c74e5f660ff612daa7c6b664abd1d0425485d",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/governance/TimelockController.sol": "0xa0b43a4e7f6c4e67c518c40e0e75ee66b38a1b077e5f315b0dc7a98d11e778b4",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/token/ERC1155/IERC1155Receiver.sol": "0x6ec6d7fce29668ede560c7d2e10f9d10de3473f5298e431e70a5767db42fa620",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/token/ERC1155/utils/ERC1155Holder.sol": "0x845cd93ae5216fb91ab3085c632006cdff95460134dd83f3519c1b08cc3e1b4a",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol": "0x88cd5e3bee2e8c36b8d9058fbcaa81ad5704281b25634122234b55ea853d8055",
+        "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol": "0xaad20f8713b5cd98114278482d5d91b9758f9727048527d582e8e88fd4901fd8"
+      },
+      "compilerSettings": {
+        "DefaultReleaseStrategy": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/modules/DefaultReleaseStrategy.sol": "DefaultReleaseStrategy"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "DefaultResolutionModule": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/modules/DefaultResolutionModule.sol": "DefaultResolutionModule"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "DisputeInitializationLibrary": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/DisputeInitializationLibrary.sol": "DisputeInitializationLibrary"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "DisputeRaiseLibrary": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/DisputeRaiseLibrary.sol": "DisputeRaiseLibrary"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "EscrowCreationLogic": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/EscrowCreationLogic.sol": "EscrowCreationLogic"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "EscrowCreationPolicy": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/core/EscrowCreationPolicy.sol": "EscrowCreationPolicy"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "EscrowDisputeLogic": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/EscrowDisputeLogic.sol": "EscrowDisputeLogic"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "EscrowSettlementLogic": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/EscrowSettlementLogic.sol": "EscrowSettlementLogic"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "ModuleSnapshotRegistry": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/core/ModuleSnapshotRegistry.sol": "ModuleSnapshotRegistry"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "SettingsValidationLibrary": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/SettingsValidationLibrary.sol": "SettingsValidationLibrary"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "SewCoreVault": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/core/SewCoreVault.sol": "SewCoreVault"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "StateManagementLibrary": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "contracts/libraries/StateManagementLibrary.sol": "StateManagementLibrary"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        },
+        "TimelockController": {
+          "compiler": {
+            "version": "0.8.37+commit.f401782d"
+          },
+          "settings": {
+            "remappings": [
+              "@openzeppelin/contracts/=node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/",
+              "forge-std/=lib/forge-std/src/",
+              "halmos-cheatcodes/=lib/halmos-cheatcodes/"
+            ],
+            "optimizer": {
+              "enabled": true,
+              "runs": 200
+            },
+            "metadata": {
+              "bytecodeHash": "ipfs"
+            },
+            "compilationTarget": {
+              "node_modules/.pnpm/@openzeppelin+contracts@5.4.0/node_modules/@openzeppelin/contracts/governance/TimelockController.sol": "TimelockController"
+            },
+            "evmVersion": "osaka",
+            "libraries": {},
+            "viaIR": true
+          }
+        }
+      },
+      "artifactDigests": {
+        "DefaultReleaseStrategy": {
+          "fileSha256": "40aae4a9868a4b01e8209b7617b49cb2984d5c24b3b1a90e49a75a0db3e2bbb8",
+          "creationBytecodeSha256": "9225513982c04f08fc5a94ab9e121c27f2086b24518d396c5634e906931e9524",
+          "runtimeBytecodeSha256": "8efa76bc0d226cbc5f22efd5f25c53b338b2bfc68cd93cc6ff25a07e90f2067f"
+        },
+        "DefaultResolutionModule": {
+          "fileSha256": "447ca7b103a69b11b0a02f6f2b6e4ae229ce7467914da4e58e3e03f3049bf81e",
+          "creationBytecodeSha256": "551c648dd2f53af50e6283ec9ce82c545c3860aa20e2e0b9657e10f9e9ac73a6",
+          "runtimeBytecodeSha256": "1e636da6e8de4f151668fce0c924a5c8bea2ca0307136bb6232537251a851db2"
+        },
+        "DisputeInitializationLibrary": {
+          "fileSha256": "c6b9567317f4e80192a8d3ea14e3324d5ca78abd65938d6c48ad8ae7bcc5f55b",
+          "creationBytecodeSha256": "33dcf4e9031975a139e0182b4f0ef5a0683d4f142a4e4bd857df2c6223d6b064",
+          "runtimeBytecodeSha256": "eca7070d0761ff0bb24d563c9895e6023f396cde2d940eb286cdcc26ad91112c"
+        },
+        "DisputeRaiseLibrary": {
+          "fileSha256": "1ccaf130be1b444bf4d6803b253549496120ed7ddf5a8098c3fce294c2089e7b",
+          "creationBytecodeSha256": "bda445bc86f21fbc33c3cd50e672ca868fc898b355236c89052337f1202d25cc",
+          "runtimeBytecodeSha256": "bf86271c27ff9035011b4d80e4baadfdfdfba941d4e163fda759a9cad1153dfb"
+        },
+        "EscrowCreationLogic": {
+          "fileSha256": "e031433c5d27f9ce2b69d3dbd317016d4b85f00cb588763eb15717047abe147a",
+          "creationBytecodeSha256": "2c5c7a060bf192820926ff94284e83983e42106ea39323be2171468802ffa03e",
+          "runtimeBytecodeSha256": "d999a8b6724aa73cec1a1e20654051bb387de87767cc8c90698dbad64f73815b"
+        },
+        "EscrowCreationPolicy": {
+          "fileSha256": "48e964ec79ba5bcf54e90c83ad40f6a265a71ac495a1ad857667e381052b2c54",
+          "creationBytecodeSha256": "3dd753c643906d038b98be6027eced45bdd5a6ab0aae0be6bcb0de51e16ddbb0",
+          "runtimeBytecodeSha256": "2a62ba589581f6f8b79fb0474f8c4da3a71f3314b10e6d16ef47cec1523ccc93"
+        },
+        "EscrowDisputeLogic": {
+          "fileSha256": "2d4beced747487e79235f6d915b7b2a46dac569c90f46316429cd69b52cb5881",
+          "creationBytecodeSha256": "6549f6c6927c4ca8725eaf5b4f1a2beef20f854c9ed5d2e265e7c413a3f85a56",
+          "runtimeBytecodeSha256": "ae2a29017b3c0b25761f14717f5ea82f28aefd772f2b480cdb435c378c2b3e45"
+        },
+        "EscrowSettlementLogic": {
+          "fileSha256": "bb6d71c2794cde4762a32a864f9d3e19ffeb668f263aebf79be8796a0cfad178",
+          "creationBytecodeSha256": "cf127c8c1478dcc5c508b89a4774ebec66aba9ec15aeb9d6ce11eb776036b9a8",
+          "runtimeBytecodeSha256": "300f11a698fa49338a19281b2a7fb4d442f25c72c31963e09beae89ef33a5e19"
+        },
+        "ModuleSnapshotRegistry": {
+          "fileSha256": "871a357e162c467d3b8d6f71d294268773f9f9fae31e90b5629390c4a6b0c250",
+          "creationBytecodeSha256": "8e0e6f3a7b948b7b129f0add2525b6ea4ebf695884c3731b4f3625c703165b05",
+          "runtimeBytecodeSha256": "664d9f9a552050ab78bf27f0212695a38eb215971c7d716f18c6e091646505c7"
+        },
+        "SettingsValidationLibrary": {
+          "fileSha256": "d741cc7a2ec1e561cc9b3c1836f551bbbff424fc5f3df8ae0cc7871e7817f21b",
+          "creationBytecodeSha256": "386fd02794af9d1b556b7bae404bdb951f7f3d0b33cc4d485d91a42c82b97e59",
+          "runtimeBytecodeSha256": "01167ab59215b932a78428c40131eac75aa14de454d80db6aa2881f8093c9d7a"
+        },
+        "SewCoreVault": {
+          "fileSha256": "6063a9727e9cd40cf771af2fad250b7aec9e50cb6746e4f56f7858e9ff750c9e",
+          "creationBytecodeSha256": "d3e65166fe151d4b0b2a8beb84ce52585afd151114b44100dd3c36e7c18488f6",
+          "runtimeBytecodeSha256": "a749523d1c2a8fec4a4d484022dee9dccf8970d6130b583f03f644e8f233869b"
+        },
+        "StateManagementLibrary": {
+          "fileSha256": "e728b172150db29580d9bd7459379f5dd12f949088fa119c0cb7e192a10ebf87",
+          "creationBytecodeSha256": "38a9727aef854079bc67916b80ea5eaf7d5491df819d1273d69bbe7e248227ce",
+          "runtimeBytecodeSha256": "86450dc669f45bca326ea65920640baf651e56aa3298bfb95e1e288f4f0fa1b6"
+        },
+        "TimelockController": {
+          "fileSha256": "0b4061ddcf4b497cf962d81a479e93c401b47c9a4cc36f165c3a335f8111f629",
+          "creationBytecodeSha256": "782770723e8bbc8a2d2c48091d23e4d7b0334ef4e3ca4fb2f6834977e6a05526",
+          "runtimeBytecodeSha256": "a7e05f04df8b978b0c5a30c2386cac329837cbd0b61b709d94351a6e66ff2d1b"
+        }
+      }
+    }
+  },
+  "repeatedBuildComparisons": {
+    "generic-a==generic-b": {
+      "DefaultReleaseStrategy": {
+        "identical": true,
+        "sha256": "24651c1fddad13e3514326d67591259640b8291aea9fb4ff3cbdf658cae78eda"
+      },
+      "DefaultResolutionModule": {
+        "identical": true,
+        "sha256": "87b86b6653353d23fa81a5330cc50f22f1b1191d8314b73338e0bb07729594c6"
+      },
+      "DisputeInitializationLibrary": {
+        "identical": true,
+        "sha256": "b78710eb78d09a8c907cdf971f58fc52ab779460850884fd4b010a18ebe8eb3d"
+      },
+      "DisputeRaiseLibrary": {
+        "identical": true,
+        "sha256": "1da25892b270f53ba8c06fcb95d8a179370b3df3d46de04c5cbd5082ae8ee9ac"
+      },
+      "EscrowCreationLogic": {
+        "identical": true,
+        "sha256": "4212ed78dc7be2263e80127815f080422bc611bb66a7de805e42b55b9d7a479a"
+      },
+      "EscrowCreationPolicy": {
+        "identical": true,
+        "sha256": "b9641df6e29a0695d3870b68a2656f9ff45199184dac32def50121768d9af14c"
+      },
+      "EscrowDisputeLogic": {
+        "identical": true,
+        "sha256": "4ab814c177539261e717362a4d2e80d89df0e646d9b37cc7d6555257393a7e74"
+      },
+      "EscrowSettlementLogic": {
+        "identical": true,
+        "sha256": "19cd6d3d880af25841cfb4afb406c4d9e037faa1f4eada1173d16f87fa562d67"
+      },
+      "ModuleSnapshotRegistry": {
+        "identical": true,
+        "sha256": "bafcf91458c3e1092dd34b320a1e13a6b4cd3c8504e9d83543a4a072df5f226d"
+      },
+      "SettingsValidationLibrary": {
+        "identical": true,
+        "sha256": "16222ebc4a3987a4752a602cfb3e8c2b38dcf5a628cee61a92d51ddf380f1f06"
+      },
+      "SewCoreVault": {
+        "identical": true,
+        "sha256": "4d099070d989c1d859a8d1047092e4bbb51cde96dfd77ff9a90affe6944b2587"
+      },
+      "StateManagementLibrary": {
+        "identical": true,
+        "sha256": "bb8da19e8152576d6c4b25751eb316347a0e7def319bbd833248806d23e7fac4"
+      },
+      "TimelockController": {
+        "identical": true,
+        "sha256": "d5063fdfe82102a5d6309d7f26ebc3795e5e17e831a1fdef82ba3910a540974f"
+      }
+    },
+    "openzeppelin-a==openzeppelin-b": {
+      "DefaultReleaseStrategy": {
+        "identical": true,
+        "sha256": "40aae4a9868a4b01e8209b7617b49cb2984d5c24b3b1a90e49a75a0db3e2bbb8"
+      },
+      "DefaultResolutionModule": {
+        "identical": true,
+        "sha256": "447ca7b103a69b11b0a02f6f2b6e4ae229ce7467914da4e58e3e03f3049bf81e"
+      },
+      "DisputeInitializationLibrary": {
+        "identical": true,
+        "sha256": "c6b9567317f4e80192a8d3ea14e3324d5ca78abd65938d6c48ad8ae7bcc5f55b"
+      },
+      "DisputeRaiseLibrary": {
+        "identical": true,
+        "sha256": "1ccaf130be1b444bf4d6803b253549496120ed7ddf5a8098c3fce294c2089e7b"
+      },
+      "EscrowCreationLogic": {
+        "identical": true,
+        "sha256": "e031433c5d27f9ce2b69d3dbd317016d4b85f00cb588763eb15717047abe147a"
+      },
+      "EscrowCreationPolicy": {
+        "identical": true,
+        "sha256": "48e964ec79ba5bcf54e90c83ad40f6a265a71ac495a1ad857667e381052b2c54"
+      },
+      "EscrowDisputeLogic": {
+        "identical": true,
+        "sha256": "2d4beced747487e79235f6d915b7b2a46dac569c90f46316429cd69b52cb5881"
+      },
+      "EscrowSettlementLogic": {
+        "identical": true,
+        "sha256": "bb6d71c2794cde4762a32a864f9d3e19ffeb668f263aebf79be8796a0cfad178"
+      },
+      "ModuleSnapshotRegistry": {
+        "identical": true,
+        "sha256": "871a357e162c467d3b8d6f71d294268773f9f9fae31e90b5629390c4a6b0c250"
+      },
+      "SettingsValidationLibrary": {
+        "identical": true,
+        "sha256": "d741cc7a2ec1e561cc9b3c1836f551bbbff424fc5f3df8ae0cc7871e7817f21b"
+      },
+      "SewCoreVault": {
+        "identical": true,
+        "sha256": "6063a9727e9cd40cf771af2fad250b7aec9e50cb6746e4f56f7858e9ff750c9e"
+      },
+      "StateManagementLibrary": {
+        "identical": true,
+        "sha256": "e728b172150db29580d9bd7459379f5dd12f949088fa119c0cb7e192a10ebf87"
+      },
+      "TimelockController": {
+        "identical": true,
+        "sha256": "0b4061ddcf4b497cf962d81a479e93c401b47c9a4cc36f165c3a335f8111f629"
+      }
+    }
+  },
+  "pinnedArtifactSelection": {
+    "DefaultReleaseStrategy": {
+      "build": "generic-a",
+      "exactPinnedFile": true,
+      "sha256": "24651c1fddad13e3514326d67591259640b8291aea9fb4ff3cbdf658cae78eda"
+    },
+    "DefaultResolutionModule": {
+      "build": "generic-a",
+      "exactPinnedFile": true,
+      "sha256": "87b86b6653353d23fa81a5330cc50f22f1b1191d8314b73338e0bb07729594c6"
+    },
+    "DisputeInitializationLibrary": {
+      "build": "generic-a",
+      "exactPinnedFile": true,
+      "sha256": "b78710eb78d09a8c907cdf971f58fc52ab779460850884fd4b010a18ebe8eb3d"
+    },
+    "DisputeRaiseLibrary": {
+      "build": "generic-a",
+      "exactPinnedFile": true,
+      "sha256": "1da25892b270f53ba8c06fcb95d8a179370b3df3d46de04c5cbd5082ae8ee9ac"
+    },
+    "EscrowCreationLogic": {
+      "build": "generic-a",
+      "exactPinnedFile": true,
+      "sha256": "4212ed78dc7be2263e80127815f080422bc611bb66a7de805e42b55b9d7a479a"
+    },
+    "EscrowCreationPolicy": {
+      "build": "generic-a",
+      "exactPinnedFile": true,
+      "sha256": "b9641df6e29a0695d3870b68a2656f9ff45199184dac32def50121768d9af14c"
+    },
+    "EscrowDisputeLogic": {
+      "build": "generic-a",
+      "exactPinnedFile": true,
+      "sha256": "4ab814c177539261e717362a4d2e80d89df0e646d9b37cc7d6555257393a7e74"
+    },
+    "EscrowSettlementLogic": {
+      "build": "generic-a",
+      "exactPinnedFile": true,
+      "sha256": "19cd6d3d880af25841cfb4afb406c4d9e037faa1f4eada1173d16f87fa562d67"
+    },
+    "ModuleSnapshotRegistry": {
+      "build": "generic-a",
+      "exactPinnedFile": true,
+      "sha256": "bafcf91458c3e1092dd34b320a1e13a6b4cd3c8504e9d83543a4a072df5f226d"
+    },
+    "SettingsValidationLibrary": {
+      "build": "generic-a",
+      "exactPinnedFile": true,
+      "sha256": "16222ebc4a3987a4752a602cfb3e8c2b38dcf5a628cee61a92d51ddf380f1f06"
+    },
+    "SewCoreVault": {
+      "build": "generic-a",
+      "exactPinnedFile": true,
+      "sha256": "4d099070d989c1d859a8d1047092e4bbb51cde96dfd77ff9a90affe6944b2587"
+    },
+    "StateManagementLibrary": {
+      "build": "generic-a",
+      "exactPinnedFile": true,
+      "sha256": "bb8da19e8152576d6c4b25751eb316347a0e7def319bbd833248806d23e7fac4"
+    },
+    "TimelockController": {
+      "build": "openzeppelin-a",
+      "exactPinnedFile": true,
+      "sha256": "0b4061ddcf4b497cf962d81a479e93c401b47c9a4cc36f165c3a335f8111f629"
+    }
+  }
+}

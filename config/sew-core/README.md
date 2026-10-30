@@ -177,9 +177,24 @@ previous mismatch: the release contains one dependency artifact compiled with
 a different remapping context, and a single homogeneous rebuild cannot
 reproduce that bundle. The complete toolchain, remappings, comparison, and
 root are recorded in
-`observations/clean-artifact-rebuild-20261030.json`. The independently
-reconstructed root matches the bundle used by the fresh local rehearsal, so a
-new deployment rehearsal is not needed for this artifact-only check.
+`observations/clean-artifact-rebuild-20261030.json`. It records the exact 13
+compiler target paths, build configuration file digests, 73 source path/hash
+inputs per build, per-artifact file and bytecode digests for all four builds,
+and the clean output/cache procedure. The four exported artifact sets are
+retained under `observations/artifact-rebuild-20261030/`. An independent
+reviewer can verify them from this repository alone with:
+
+```sh
+node scripts/verify-sew-artifact-rebuild.mjs
+```
+
+The verifier recomputes all four manifest roots, checks the file and bytecode
+digests, confirms each pair of repeated builds matches, compares the selected
+artifacts byte-for-byte with the pinned package, and reconstructs the pinned
+manifest root. Its full digest output is retained as
+`observations/artifact-rebuild-20261030/verification.json`. The reconstructed
+root matches the bundle used by the fresh local rehearsal, so a new
+deployment rehearsal is not needed for this artifact-only check.
 
 Base Sepolia execution remains blocked pending approval of the ERC-20
 dependency, confirmation that the target network accepts
