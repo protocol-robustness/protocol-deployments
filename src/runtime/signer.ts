@@ -1,6 +1,6 @@
-import { createWalletClient, http, type Address, type Chain, type Hex } from 'viem';
+import { bytesToHex, createWalletClient, http, type Address, type Chain, type Hex } from 'viem';
 import { signTransaction } from 'viem/actions';
-import { privateKeyToAccount } from 'viem/accounts';
+import { mnemonicToAccount, privateKeyToAccount } from 'viem/accounts';
 
 export interface UnsignedTransaction {
   chainId: number;
@@ -73,8 +73,13 @@ export class PrivateKeySigner implements Signer {
 /** Dev-only signer using a well-known deterministic key (never in production). */
 export class DeterministicLocalSigner extends PrivateKeySigner {
   override readonly kind = 'deterministic-local';
-  constructor(rpcUrl: string) {
-    // Standard Anvil/Hardhat dev account #0 — DEV ONLY.
-    super('0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80', rpcUrl);
+  constructor(rpcUrl: string, accountIndex = 0) {
+    if (!Number.isSafeInteger(accountIndex) || accountIndex < 0 || accountIndex > 9) {
+      throw new Error('Deterministic local signer account index must be between 0 and 9');
+    }
+    const account = mnemonicToAccount('test test test test test test test test test test test junk', { addressIndex: accountIndex });
+    const privateKey = account.getHdKey().privateKey;
+    if (!privateKey) throw new Error(`Could not derive deterministic local account ${accountIndex}`);
+    super(bytesToHex(privateKey), rpcUrl);
   }
 }

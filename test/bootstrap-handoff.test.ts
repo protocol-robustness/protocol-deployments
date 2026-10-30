@@ -150,6 +150,22 @@ describe('bootstrap authority handoff guard', () => {
     })).rejects.toMatchObject({ code: 'BOOTSTRAP_HANDOFF_LIVENESS_UNPROVEN' });
   });
 
+  it('skips unrelated Timelock calls whose staged contract bindings are not available yet', async () => {
+    const f = fixture();
+    const unrelated: ResolvedBootstrapAction = {
+      id: 'gov/later-stage-call', target: 'shared/timelock', function: 'execute', args: [
+        { kind: 'contract-address', contract: 'sew/not-deployed-yet' },
+        { kind: 'literal', value: 0 }, { kind: 'literal', value: '0x' },
+        { kind: 'literal', value: PREDECESSOR }, { kind: 'literal', value: SALT },
+      ],
+    };
+    const actions = [f.actions[0]!, f.actions[1]!, f.actions[2]!, unrelated, f.actions[3]!];
+    await expect(verifyBootstrapAuthorityHandoff({ action: f.actions[3]!, actions, assertions: f.assertions,
+      contracts: f.contracts, addresses: { 'sew/vault': VAULT, 'shared/timelock': TIMELOCK }, records: f.records,
+      transport: f.transport, signer: fakeSigner(DEPLOYER),
+    })).resolves.toBeUndefined();
+  });
+
   it('reports a reorged Timelock liveness receipt instead of accepting stale proof', async () => {
     const f = fixture();
     f.transport.currentCanonicalHash = `0x${'99'.repeat(32)}` as Hex;

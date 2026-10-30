@@ -21,20 +21,21 @@ import { loadConfig, loadEnvironment, loadRuntime } from '../config/load';
 import { loadDefaultEnvFile } from '../config/env-file';
 import { createBundleConsumer, type BundleConsumer } from '../artifacts/bundle';
 import { bindRuntime } from '../runtime/bind';
-import type { TxFees } from '../runtime/transport';
+import type { TxFees, RpcTransport } from '../runtime/transport';
+import { DeterministicLocalSigner, PrivateKeySigner, type Signer } from '../runtime/signer';
 import { deployContract, recoverDeploymentAttempt, verifyRecordedDeployment, type DeployContractResult } from '../deployment/engine';
 import { emptyRecord, loadRecord, saveRecord, recordPathFor, artifactIdentityOf, applyTransactionAttemptTransition, type BootstrapActionRecord, type DeploymentRecord, type FinalAssertionRecord } from '../deployment/record';
 import { materializeExecutionSpec } from '../deployment/execution-spec';
 import { computeManifestRoot, registryBindingCandidate, type DeploymentManifest, type DeploymentManifestV2 } from '../deployment/manifest';
 import { verifyExternalContracts } from '../deployment/external-contracts';
-import { executeBootstrapAction, assertBootstrap } from '../deployment/bootstrap';
+import { executeBootstrapAction, assertBootstrap, bootstrapActionDelayReadiness, observeBootstrapRoleRevocation } from '../deployment/bootstrap';
 import { verifyBootstrapAuthorityHandoff } from '../deployment/bootstrap-handoff';
 import { preflightDeployment, assertSufficientBalance } from '../deployment/preflight';
 import { assertChainIdMatches } from '../validate/checks';
 import { ConfigError } from '../errors';
-import type { ResolvedBinding } from '../canonical';
+import type { ResolvedBinding, ResolvedBootstrapAction } from '../canonical';
 import { deploymentPlanHash, planExecutionRoot } from '../deployment/plan-execution';
-import { bindStatementAdmissionSnapshot, executableDeploymentPrefix } from '../deployment/successor-plan';
+import { bindStatementAdmissionSnapshot, executableDeploymentPrefix, planRequiresPrfInitialApproval, readSuccessorDeploymentPlan } from '../deployment/successor-plan';
 import { verifyStageOutputReceiptGraph } from '../deployment/stage-output';
 import { mayRetainCommittedAuxiliaryOutput, verifyStageOutputContractFact } from '../deployment/stage-output-live';
 import { assertSourceRevisionMatchesCheckout } from '../deployment/source-revision';
@@ -81,11 +82,26 @@ function resumableBootstrapAttempt(action: BootstrapActionRecord | undefined): {
     preparedAtBlock: action.preparedAtBlock ? BigInt(action.preparedAtBlock) : undefined };
 }
 
+async function bootstrapActionSigner(action: ResolvedBootstrapAction, chainKind: string | undefined, transport: RpcTransport, fallback: Signer): Promise<Signer> {
+  if (!action.signer) return fallback;
+  if (action.signer.type === 'deterministic-local') {
+    if (chainKind !== 'local') throw new ConfigError('LOCAL_BOOTSTRAP_SIGNER_FORBIDDEN', `Bootstrap action '${action.id}' selects a deterministic signer outside a local chain`);
+    return new DeterministicLocalSigner(transport.rpcUrl, action.signer.accountIndex);
+  }
+  const privateKey = process.env[action.signer.env];
+  if (!privateKey || !/^0x[0-9a-fA-F]{64}$/.test(privateKey)) throw new ConfigError('BOOTSTRAP_SIGNER_ENV_INVALID', `Bootstrap action '${action.id}' requires a valid private key in environment variable '${action.signer.env}'`);
+  const signer = new PrivateKeySigner(privateKey as Hex, transport.rpcUrl);
+  const address = await signer.getAddress();
+  if (address.toLowerCase() !== action.signer.address.toLowerCase()) throw new ConfigError('BOOTSTRAP_SIGNER_ADDRESS_MISMATCH', `Bootstrap action '${action.id}' signer does not match its declared address`);
+  return signer;
+}
+
 function recordBootstrapTransition(record: DeploymentRecord, index: number, id: string, transition: {
   status: 'prepared' | 'submitted' | 'confirmed' | 'verified'; transactionHash: Hex; signedTransaction?: Hex;
   preparedAtBlock?: bigint; blockNumber?: bigint; fees?: TxFees; replacesTransactionHash?: Hex;
 }): void {
-  record.bootstrapActions[index] = applyTransactionAttemptTransition(record.bootstrapActions[index], { id }, transition);
+  const previous = record.bootstrapActions[index];
+  record.bootstrapActions[index] = applyTransactionAttemptTransition(previous ? { ...previous, status: 'planned' } : undefined, { id }, transition);
 }
 
 /** Record an assertion exactly once so a resumed run cannot duplicate ids. */
@@ -189,6 +205,9 @@ async function main(): Promise<void> {
   const priorityFeeArg = flagValue('priority-fee');
   const timeoutArg = flagValue('receipt-timeout-ms');
   const planArg = flagValue('plan');
+  const planRequiresPrfApproval = planArg
+    ? planRequiresPrfInitialApproval(readSuccessorDeploymentPlan(path.resolve(process.cwd(), planArg)))
+    : false;
   const stageOutputReceiptsDirArg = flagValue('stage-output-receipts');
   const crossPlanStageOutputEvidenceDirArg = flagValue('cross-plan-stage-output-evidence');
   const genesisSealRequestArg = flagValue('genesis-seal-request');
@@ -243,7 +262,7 @@ async function main(): Promise<void> {
   });
 
   let initialApprovalEvidence: PrfInitialApprovalEvidence | undefined;
-  if (planArg && !dryRun) {
+  if (planArg && !dryRun && planRequiresPrfApproval) {
     const required = {
       prfRoot: flagValue('prf-root'),
       manifestPath: flagValue('initial-input-manifest'),
@@ -424,7 +443,7 @@ async function run(
     throw new ConfigError('RESUME_MISMATCH', 'Cannot resume deployment: existing record does not match the resolved spec or deployer');
   }
   const planPrefix = plan ? executableDeploymentPrefix(plan, { authorityTransitionInput: Boolean(successorTransitionApproval && authorityTransitionRequest) }) : undefined;
-  if (plan && (!initialApprovalEvidence || !planPrefix || planPrefix.contractIds.size === 0)) {
+  if (plan && ((planRequiresPrfInitialApproval(plan) && !initialApprovalEvidence) || !planPrefix || planPrefix.contractIds.size === 0)) {
     throw new ConfigError('PLAN_EXECUTABLE_PREFIX_UNAVAILABLE', 'Bounded deployment has no authenticated, executable deployment prefix');
   }
   const record: DeploymentRecord = existing ?? emptyRecord({
@@ -450,6 +469,7 @@ async function run(
   saveRecord(recordPath, record);
 
   const results: DeployContractResult[] = [];
+  let bootstrapDeferred = false;
   const executedBootstrapActions = new Set<string>(record.bootstrapActions.filter((action) => action.status === 'verified').map((action) => action.id));
   const selectedDeploymentSteps = resolved.spec.deployment.steps.filter((step) => !planPrefix || planPrefix.contractIds.has(step.logicalId));
   const c1StageIndex = plan?.stages.findIndex((stage) => stage.id === 'apply-successor-configuration') ?? -1;
@@ -526,6 +546,7 @@ async function run(
     // state (for example, sealing genesis before constructing the configuration
     // executor), and it means a resumed run still completes pending bootstrap.
     for (const action of (resolved.spec.deployment.bootstrapActions ?? []).filter((candidate) =>
+      !bootstrapDeferred &&
       (!executedBootstrapActions.has(candidate.id) || candidate.function === 'revokeRole' || candidate.function === 'renounceRole') &&
       resolvedAddresses[candidate.target] && candidate.args.every((arg) => bootstrapBindingAvailable(arg, resolvedAddresses)))) {
       // Reuse any existing entry for this id: a retry must replace a failed
@@ -538,6 +559,16 @@ async function run(
       const actionIndex = existingIndex >= 0 ? existingIndex : record.bootstrapActions.length - 1;
       const resumeAttempt = resumableBootstrapAttempt(record.bootstrapActions[actionIndex]);
       saveRecord(recordPath, record);
+      const readiness = await bootstrapActionDelayReadiness({ action, records: record.bootstrapActions, transport: bound.transport });
+      if (!readiness.ready) {
+        record.bootstrapActions[actionIndex] = { ...record.bootstrapActions[actionIndex], id: action.id, status: 'pending',
+          verification: readiness.waitingForPredecessor ? `waiting-for-predecessor:${action.afterAction?.id}`
+            : `waiting-until-chain-timestamp:${readiness.requiredAt?.toString()};observed:${readiness.observedAt.toString()}` };
+        bootstrapDeferred = !readiness.waitingForPredecessor;
+        saveRecord(recordPath, record);
+        if (bootstrapDeferred) break;
+        continue;
+      }
       try {
         await verifyBootstrapAuthorityHandoff({
           action,
@@ -551,6 +582,16 @@ async function run(
           signer: bound.signer,
         });
         if (executedBootstrapActions.has(action.id)) continue;
+        const observedRevocation = await observeBootstrapRoleRevocation({ action, contract: resolved.spec.contracts[action.target]!,
+          address: resolvedAddresses[action.target]!, addresses: resolvedAddresses, externalAddresses, transport: bound.transport, signer: bound.signer });
+        if (observedRevocation?.satisfied) {
+          record.bootstrapActions[actionIndex] = { ...record.bootstrapActions[actionIndex], id: action.id, status: 'verified',
+            observedAtBlock: observedRevocation.blockNumber.toString(), observedAtBlockHash: observedRevocation.blockHash,
+            verification: 'canonical-role-absence-observation' };
+          executedBootstrapActions.add(action.id);
+          saveRecord(recordPath, record);
+          continue;
+        }
         let sealPreflightEvidence: PrfGenesisSealPreflightEvidence | undefined;
         let transitionEnableEvidence: Record<string, unknown> | undefined;
         const verifyTransitionEnableBindings = async (enabled: boolean): Promise<void> => {
@@ -600,7 +641,7 @@ async function run(
           addresses: resolvedAddresses,
           externalAddresses,
           transport: bound.transport,
-          signer: bound.signer,
+          signer: await bootstrapActionSigner(action, resolved.spec.chain.kind, bound.transport, bound.signer),
           fees,
           receiptTimeoutMs,
           resumeAttempt,
@@ -706,10 +747,12 @@ async function run(
       }
     }
   }
-  const partialPlanExecution = !!plan && (
+  const bootstrapIncomplete = (resolved.spec.deployment.bootstrapActions ?? []).some((action) =>
+    record.bootstrapActions.find((candidate) => candidate.id === action.id)?.status !== 'verified');
+  const partialPlanExecution = bootstrapDeferred || bootstrapIncomplete || (!!plan && (
     selectedDeploymentSteps.length < resolved.spec.deployment.steps.length ||
     plan.stages.some((stage) => !planPrefix?.stageIds.has(stage.id))
-  );
+  ));
   if (partialPlanExecution) {
     record.status = 'partial';
     recordFinalAssertion(record, {
@@ -720,6 +763,15 @@ async function run(
     });
     saveRecord(recordPath, record);
     console.log(`\n⏸ Executed verified plan prefix (${selectedDeploymentSteps.length}/${resolved.spec.deployment.steps.length} deployments). Remaining stages require an evidence-producing executor: ${planPrefix?.blockedStageIds.join(', ')}`);
+  } else if (plan) {
+    // A previous interrupted run may have recorded a partial-prefix assertion.
+    // Replace it after the selected plan and all of its bootstrap actions pass.
+    recordFinalAssertion(record, {
+      id: 'plan-execution-prefix',
+      status: 'passed',
+      verifiedAt: new Date().toISOString(),
+      detail: JSON.stringify({ executionStatus: 'complete', blockedStages: [] }),
+    });
   }
   const verifierClosureEvidenceByAdapter = new Map<string, NonNullable<Awaited<ReturnType<typeof inspectEffectiveVerifierClosure>>>>();
   for (const closure of plan?.verifierClosures ?? []) {
@@ -1369,7 +1421,7 @@ async function run(
     for (const step of postC1DeploymentSteps) await deployStep(step);
     const postC1Targets = new Set(postC1DeploymentSteps.map((step) => step.logicalId));
     for (const action of (resolved.spec.deployment.bootstrapActions ?? []).filter((candidate) =>
-      postC1Targets.has(candidate.target) &&
+      !bootstrapDeferred && postC1Targets.has(candidate.target) &&
       (!executedBootstrapActions.has(candidate.id) || candidate.function === 'revokeRole' || candidate.function === 'renounceRole') &&
       resolvedAddresses[candidate.target] && candidate.args.every((arg) => bootstrapBindingAvailable(arg, resolvedAddresses)))) {
       const existingIndex = record.bootstrapActions.findIndex((candidate) => candidate.id === action.id);
@@ -1377,6 +1429,16 @@ async function run(
       const resumeAttempt = resumableBootstrapAttempt(record.bootstrapActions[actionIndex]);
       if (!executedBootstrapActions.has(action.id) && !resumeAttempt) record.bootstrapActions[actionIndex] = { id: action.id, status: 'planned' };
       saveRecord(recordPath, record);
+      const readiness = await bootstrapActionDelayReadiness({ action, records: record.bootstrapActions, transport: bound.transport });
+      if (!readiness.ready) {
+        record.bootstrapActions[actionIndex] = { ...record.bootstrapActions[actionIndex], id: action.id, status: 'pending',
+          verification: readiness.waitingForPredecessor ? `waiting-for-predecessor:${action.afterAction?.id}`
+            : `waiting-until-chain-timestamp:${readiness.requiredAt?.toString()};observed:${readiness.observedAt.toString()}` };
+        bootstrapDeferred = !readiness.waitingForPredecessor;
+        saveRecord(recordPath, record);
+        if (bootstrapDeferred) break;
+        continue;
+      }
       try {
         await verifyBootstrapAuthorityHandoff({
           action,
@@ -1390,6 +1452,16 @@ async function run(
           signer: bound.signer,
         });
         if (executedBootstrapActions.has(action.id)) continue;
+        const observedRevocation = await observeBootstrapRoleRevocation({ action, contract: resolved.spec.contracts[action.target]!,
+          address: resolvedAddresses[action.target]!, addresses: resolvedAddresses, externalAddresses, transport: bound.transport, signer: bound.signer });
+        if (observedRevocation?.satisfied) {
+          record.bootstrapActions[actionIndex] = { ...record.bootstrapActions[actionIndex], id: action.id, status: 'verified',
+            observedAtBlock: observedRevocation.blockNumber.toString(), observedAtBlockHash: observedRevocation.blockHash,
+            verification: 'canonical-role-absence-observation' };
+          executedBootstrapActions.add(action.id);
+          saveRecord(recordPath, record);
+          continue;
+        }
         const result = await executeBootstrapAction({
           ...action,
           contract: resolved.spec.contracts[action.target]!,
@@ -1397,7 +1469,7 @@ async function run(
           addresses: resolvedAddresses,
           externalAddresses,
           transport: bound.transport,
-          signer: bound.signer,
+          signer: await bootstrapActionSigner(action, resolved.spec.chain.kind, bound.transport, bound.signer),
           fees,
           receiptTimeoutMs,
           resumeAttempt,
@@ -1418,7 +1490,7 @@ async function run(
       }
     }
   }
-  for (const assertion of (resolved.spec.deployment.bootstrapAssertions ?? []).filter((candidate) => resolvedAddresses[candidate.target])) {
+  for (const assertion of (resolved.spec.deployment.bootstrapAssertions ?? []).filter((candidate) => !partialPlanExecution && resolvedAddresses[candidate.target])) {
     try {
       await assertBootstrap({
         ...assertion,

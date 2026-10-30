@@ -53,10 +53,10 @@ export class RpcTransport {
     return this.publicClient.getBlockNumber({ cacheTime: 0 });
   }
 
-  async getBlock(blockNumber?: bigint): Promise<{ number: bigint; hash: Hex }> {
+  async getBlock(blockNumber?: bigint): Promise<{ number: bigint; hash: Hex; timestamp?: bigint }> {
     const block = await this.publicClient.getBlock(blockNumber === undefined ? {} : { blockNumber });
     if (block.number === null || block.hash === null) throw new Error('RPC returned an incomplete block identity');
-    return { number: block.number, hash: block.hash };
+    return { number: block.number, hash: block.hash, timestamp: block.timestamp };
   }
 
   async getBlockTransactionHashes(blockNumber: bigint): Promise<Hex[]> {

@@ -1,0 +1,188 @@
+# Standalone Sew core deployment package
+
+This package describes and rehearses the minimum local Sew escrow core through
+the existing `protocol-deployments` plan executor. It is independent of PRF and
+pro-rata deployment units. The local rehearsal is not a Base Sepolia release or
+live-chain qualification.
+
+## Resolved topology
+
+`config/sew-core/local.plan.v1.json` selects the standalone core and excludes
+PRF assurance, protected operations, and pro-rata successor entitlements. Its
+14 contracts comprise the pinned Sew bundle's 13 deployable artifacts plus a
+local-only ERC-20 fixture:
+
+| Order | Contract | Purpose / binding |
+| --- | --- | --- |
+| 1 | `sew/test-token` | Local ERC-20 fixture; not a production dependency |
+| 2 | `shared/timelock` | Timelock governance and configuration authority |
+| 3 | `sew/settings-validation-library` | Linked by creation logic |
+| 4 | `sew/escrow-creation-logic` | Linked to settings validation; creation path |
+| 5 | `sew/escrow-dispute-logic` | Dispute lifecycle logic linked into the vault |
+| 6 | `sew/escrow-settlement-logic` | Settlement and accounting logic linked into the vault |
+| 7 | `sew/dispute-initialization-library` | Resolver initialization linked into the vault |
+| 8 | `sew/dispute-raise-library` | Dispute opening linked into the vault |
+| 9 | `sew/state-management-library` | Escrow state transitions linked into the vault |
+| 10 | `sew/module-snapshot-registry` | Slow-lane registry for selected runtime modules |
+| 11 | `sew/escrow-creation-policy` | Vault creation policy |
+| 12 | `sew/default-resolution-module` | Single approved resolver; no appeals/escalation |
+| 13 | `sew/default-release-strategy` | Default release rules |
+| 14 | `sew/sew-core-vault` | Core custody, escrow lifecycle, configuration and accounting |
+
+The vault is the concrete `SewCoreVault` inheriting the abstract lifecycle
+components. `EscrowCreation`, `EscrowDisputes`, `EscrowSettlement`,
+`EscrowAccounting`, `EscrowConfiguration`, and related abstract bases are not
+separate deployment targets. Their behavior is composed into the vault and its
+linked libraries. `EscrowVault` is the appeal-enabled alternative; it is not
+the selected minimal core. The standalone profile does not deploy a separate
+cancellation strategy: bilateral `senderCancel` / `recipientCancel` uses the
+core refund accounting. The zero cancellation module is intentional.
+
+## Selected operation dependency closure
+
+| Operation | Selected call path and configuration | Rehearsal result |
+| --- | --- | --- |
+| Create and fund | ERC-20 `approve`; `SewCoreVault.createEscrow`; installed creation policy; active registry snapshots | Passed with non-deployer sender |
+| Release and pay | Sender-authorized `release`; recipient `withdrawEscrow` pulls the credited claim | Passed; custody and claim totals reconciled |
+| Cancel and refund | Sender and recipient consent through `senderCancel` / `recipientCancel`; sender withdraws refund claim | Passed |
+| Open dispute | Participant calls `raiseDispute`; vault snapshots the active `DefaultResolutionModule` | Passed |
+| Resolve and settle | Configured resolver calls `releaseAsDisputeResolver`; recipient withdraws settlement claim | Passed; unauthorized resolver rejected |
+| Dispute timeout | Snapshotted maximum duration is 7,776,000 seconds; participant or authorized keeper/governance triggers `resolveDisputeByTimeout`; sender withdraws refund | Passed by sender after advancing local time; unrelated account rejected |
+| Pause and recover | Guardian may pause intake; guardian cannot unpause; Timelock can restore operation | Passed |
+
+Bonded disputes, appeals, Kleros, Aave/yield, staking/slashing, incentives,
+multi-L2 aggregation, EAE assurance, and a Sew Governor/token are outside this
+profile. No PRF or pro-rata contract is a dependency.
+
+## Artifact and external dependency register
+
+The included `@sew/deployables@0.1.2` package has 13 fully qualified artifacts
+and bundle root
+`b7c2b93d1d4913425792d6e8cbb663824d672137d0ba5744c5d103bb718ef6a9`. Provenance
+pins clean Sew source revision
+`17bf2f0693367bfa3909a5aa186f4e806a76a5ea`, solc
+`0.8.37+commit.f401782d`, Osaka EVM, optimizer 200, and `viaIR: true`. The
+separate `@sew/local-fixtures@0.1.0` bundle contains only `ERC20Mock` and is
+explicitly local-only. Bundle manifests carry source paths, fully qualified
+names, ABI, creation-bytecode, runtime-bytecode, and artifact-file digests.
+
+| Dependency | Local rehearsal | Public testnet status |
+| --- | --- | --- |
+| ERC-20 | Pinned `@sew/local-fixtures` mock | Candidate Base Sepolia USDC is recorded in `standalone-profile.v1.json`; still requires approval and live verification |
+| Timelock | Pinned OpenZeppelin-derived artifact in `@sew/deployables` | No external deployed Timelock address |
+| PRF / pro-rata | Excluded | Not required |
+| Yield, Kleros, staking/slashing, multi-L2 | Excluded | Not required for this topology |
+
+Every artifact in the pinned Sew bundle is used in the 14-contract local graph.
+Alternative or optional concrete implementations are not unresolved library
+dependencies. In particular, this profile uses `SewCoreVault`, not the
+appeal-enabled `EscrowVault`, and the single-resolver module, not the
+decentralized/Kleros resolution stack.
+
+## Authority and handoff
+
+The local governance profile uses an OpenZeppelin Timelock directly; it does
+not deploy a token or Governor. The local rehearsal accounts are Anvil's
+deterministic accounts and must never be reused as public-network keys.
+
+| Authority | Expected final holder | Observed capability |
+| --- | --- | --- |
+| Timelock proposer and executor | Local account 1 | Scheduled and executed configuration changes after deployer handoff |
+| Guardian | Local account 2 | Paused escrow intake; could not unpause |
+| Resolver | Local account 3 | Resolved a dispute; unauthorized resolver call reverted |
+| Fee recipient | Local account 4 | Withdrew the 1% fee in the nonzero-fee case |
+| Deployer | Local account 0 | No remaining protected vault roles or default-admin roles on core authorities |
+
+The ordered, restart-safe bootstrap in `environments/local.edn` covers module
+registration and delayed activation, initial configuration, successor-role
+grants, a Timelock liveness call, Timelock schedule/execute handoff proofs, and
+deployer role removal. The deployment record reports 49/49 bootstrap actions
+verified and 31/31 final assertions passed. Renunciation is guarded by live
+successor-role reads and successful canonical Timelock receipts.
+
+## Configuration commitment and verification
+
+The expected local initial state is declared in the profile and checked by
+final assertions; the observed readbacks are in
+`observations/local-rehearsal-20261030.json`:
+
+| Setting | Expected local value |
+| --- | --- |
+| Escrow fee | 0 bps; a separate 100 bps fee-path rehearsal was restored to 0 |
+| Fee recipient | Local account 4 |
+| Default auto-release / auto-cancel | 0 / 0 (disabled) |
+| Maximum dispute duration / appeal window | 7,776,000 / 0 seconds |
+| Minimum dispute amount / daily sender limit | 1 token base unit / 10 |
+| Yield / appeal-bond fee | 0 / 0; no yield or appeals module |
+| Creation policy `resolverMustBeContract` | false; resolver is explicitly configured |
+| Release / resolution modules | Active pinned snapshots in registry |
+| Cancellation / yield modules | Zero address (intentionally omitted) |
+| Pause | Unpaused after governance recovery |
+
+The operational checks assert real ERC-20 balances against custody, held,
+claimable, and fee ledgers. After all tested releases, cancellation, dispute
+settlements, timeout refunds, and withdrawals, the fixture token's vault
+balance, held amount, claimable assets, and fee liabilities are all zero.
+The mock token was also used to remove payout liquidity deliberately: the
+withdrawal reverted without consuming the recipient's claim, and the recipient
+successfully retried after liquidity was restored.
+
+`config/sew-core/standalone-profile.v1.json` and
+`npm run validate:sew-core-profile` still describe the earlier blocked
+`@sew/deployables@0.1.1` seven-artifact `EscrowVault` candidate. That candidate
+reported a 38,983-byte runtime. The selected 0.1.2 `SewCoreVault` local
+runtime is 23,586 bytes, below the 24,576-byte EIP-170 limit; the old Base
+Sepolia size probe therefore does not qualify or disqualify this new artifact.
+Refresh the public-network profile, code-size probe, and fork rehearsal against
+0.1.2 before using them as Base Sepolia evidence. The validator's
+`VALID / BLOCKED` output is not a qualification result for this local package.
+
+## Execution and qualification boundary
+
+The rehearsal used the shared plan executor, artifact binding, bootstrap,
+transaction journal, manifest generation, and final assertions. The only
+generic engine changes are reusable binding/handoff and shared-unit validation
+corrections; no Sew-specific execution engine was added.
+
+Run the local plan with:
+
+```sh
+npx ts-node src/cli/deploy.ts local \
+  --profile config/sew-core \
+  --plan config/sew-core/local.plan.v1.json \
+  --fixtures fixtures/releases/sew-core-0.1.2/packages \
+  --deployment-key sew-core-local-rehearsal-v3 \
+  --resume --yes \
+  --source-revision 17bf2f0693367bfa3909a5aa186f4e806a76a5ea
+```
+
+The fresh isolated run on `http://127.0.0.1:18546` is recorded in
+`observations/fresh-anvil-rehearsal-20261030.json`; its deployment record,
+manifest and plan receipt are retained under `deployments/`. It completed 14
+deployments, 49/49 bootstrap actions and 31/31 final assertions, then passed
+the listed escrow lifecycle, governance, guardian, timeout and payout-recovery
+checks on a fresh chain. Two earlier attempts were misrouted to the existing
+8545 devnet because the Anvil provider uses `runtime.port`; their journals are
+preserved and explicitly marked partial in
+`observations/local-misrouted-attempts-20261030.json`. They are not qualification
+evidence.
+
+**Artifact qualification remains blocked.** An independent clean rebuild from
+the pinned source revision reproduced 11 of 13 deployable artifact files
+exactly. `SewCoreVault` has matching ABI and creation/runtime bytecode hashes,
+but a different artifact file digest. `TimelockController` has matching ABI
+and bytecode lengths but different creation/runtime hashes. Inspection shows
+the rebuild and pinned metadata use different OpenZeppelin source paths
+(`node_modules/@openzeppelin/...` versus
+`node_modules/.pnpm/@openzeppelin+contracts@5.4.0/...`), which changes Solidity
+metadata and therefore the embedded bytecode metadata hash. This is not yet an
+exact artifact identity match; normalize and pin the build environment/source
+paths, rebuild, and requalify the bundle before treating it as reproducible.
+The local deployment evidence proves the rehearsal behavior of the artifacts
+that were deployed, not independent artifact equivalence.
+
+Base Sepolia execution remains blocked pending exact artifact reproducibility,
+approval of the ERC-20 dependency, confirmation that the target network accepts
+the vault runtime size, independently approved public authority identities,
+independent review, and explicit broadcast authorization. This local result
+must not be described as live testnet qualification.

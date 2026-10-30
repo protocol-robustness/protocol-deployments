@@ -190,6 +190,109 @@
           ]
         }
       }
+    },
+    "sew-core-standalone": {
+      "contracts": {
+        "sew/test-token": {
+          "kind": "local-fixture",
+          "dependencies": [
+            "local-fixture"
+          ]
+        },
+        "shared/timelock": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor"
+          ]
+        },
+        "sew/settings-validation-library": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor"
+          ]
+        },
+        "sew/escrow-creation-logic": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor"
+          ]
+        },
+        "sew/escrow-dispute-logic": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor"
+          ]
+        },
+        "sew/escrow-settlement-logic": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor"
+          ]
+        },
+        "sew/dispute-initialization-library": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor"
+          ]
+        },
+        "sew/dispute-raise-library": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor"
+          ]
+        },
+        "sew/state-management-library": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor"
+          ]
+        },
+        "sew/module-snapshot-registry": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor"
+          ]
+        },
+        "sew/escrow-creation-policy": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor"
+          ]
+        },
+        "sew/default-resolution-module": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor"
+          ]
+        },
+        "sew/default-release-strategy": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor"
+          ]
+        },
+        "sew/sew-core-vault": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor",
+            "configuration-authorization",
+            "runtime-operational"
+          ]
+        }
+      }
     }
   }
 }

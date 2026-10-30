@@ -198,11 +198,24 @@ export const verificationSchema = z
 // Environment (chain identity only — NOT runtime/provider)
 // ---------------------------------------------------------------------------
 
+export const bootstrapActionSignerSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('deterministic-local'), accountIndex: z.number().int().nonnegative() }).strict(),
+  z.object({
+    type: z.literal('private-key-env'),
+    env: z.string().min(1),
+    address: z.string().regex(/^0x[0-9a-fA-F]{40}$/),
+  }).strict(),
+]);
+
 export const bootstrapActionSchema = z.object({
   id: z.string().min(1),
   target: z.string().min(1),
   function: z.string().min(1),
   args: z.array(bindingSchema).default([]),
+  /** A prerequisite transaction and minimum elapsed chain time before execution. */
+  afterAction: z.object({ id: z.string().min(1), delaySeconds: z.number().int().nonnegative() }).strict().optional(),
+  /** Optional action-specific signer; the secret is read from the environment and never serialized. */
+  signer: bootstrapActionSignerSchema.optional(),
 }).strict();
 
 export const bootstrapAssertionSchema = z.object({
@@ -258,7 +271,20 @@ export const environmentSchema = z
     bootstrapActions: z.array(bootstrapActionSchema).default([]),
     bootstrapAssertions: z.array(bootstrapAssertionSchema).default([]),
   })
-  .strict();
+  .strict()
+  .superRefine((environment, context) => {
+    const indexes = new Map<string, number>();
+    environment.bootstrapActions.forEach((action, index) => {
+      if (indexes.has(action.id)) {
+        context.addIssue({ code: z.ZodIssueCode.custom, message: `Duplicate bootstrap action id '${action.id}'`, path: ['bootstrapActions', index, 'id'] });
+      } else indexes.set(action.id, index);
+      if (!action.afterAction) return;
+      const predecessorIndex = indexes.get(action.afterAction.id);
+      if (predecessorIndex === undefined || predecessorIndex >= index) {
+        context.addIssue({ code: z.ZodIssueCode.custom, message: `Bootstrap action '${action.id}' must reference an earlier action in afterAction`, path: ['bootstrapActions', index, 'afterAction', 'id'] });
+      }
+    });
+  });
 
 // ---------------------------------------------------------------------------
 // Runtime (how the target chain is provided) — separate from environment.

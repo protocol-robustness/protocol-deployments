@@ -1,0 +1,224 @@
+{
+  "schema": "protocol-deployments.sew-core-local-partial-attempt.v1",
+  "qualification": "not-qualified; NOT a fresh-anvil rehearsal",
+  "attemptKey": "sew-core-fresh-anvil-20261030",
+  "reason": "Temporary workspace config was symlinked, so config/../runtime resolved to the original protocol-deployments/runtime/local.edn and submitted to its existing local devnet (8545), not the intended isolated Anvil (18545).",
+  "chainId": 31337,
+  "record": "deployments/sew-core-fresh-anvil-20261030.deployment.json",
+  "deploymentStatus": "partial",
+  "deployments": {
+    "sew/test-token": {
+      "address": "0x6533158b042775e2fdfef3ca1a782efdbb8eb9b1",
+      "transactionHash": "0x7744157ae4b9fd7a13ea60299242a5ec8c684e2dd902ae56f295de2df24e246e",
+      "blockNumber": "312"
+    },
+    "shared/timelock": {
+      "address": "0x73c68f1f41e4890d06ba3e71b9e9dfa555f1fb46",
+      "transactionHash": "0xb81ad9f1e743f293dd66fed2c544ce2052b6062e752773642bb945f32b8c7896",
+      "blockNumber": "313"
+    },
+    "sew/settings-validation-library": {
+      "address": "0xd2d5e508c82efc205cafa4ad969a4395babce026",
+      "transactionHash": "0xd9c6cfe789988cb1701c09835efa58d56dbf42e5a4a948ed41d8ed0e5d0b87e7",
+      "blockNumber": "314"
+    },
+    "sew/escrow-creation-logic": {
+      "address": "0x2b639cc84e1ad3aa92d4ee7d2755a6abef300d72",
+      "transactionHash": "0x1213ac457b0c8e6bcaddbc9c39154ef73b0c9287fef9fed63f17ebdbb2a97327",
+      "blockNumber": "315"
+    },
+    "sew/escrow-dispute-logic": {
+      "address": "0xf85895d097b2c25946bb95c4d11e2f3c035f8f0c",
+      "transactionHash": "0xe7934533ac4a537e0a35aafcfa1eefc1dd0e05f135891bce7422824c5b3cacb3",
+      "blockNumber": "316"
+    },
+    "sew/escrow-settlement-logic": {
+      "address": "0x0b27a79cb9c0b38ee06ca3d94daa68e0ed17f953",
+      "transactionHash": "0x095388c6420d5bacd19c1e6bb3833a1f2a81c424217254c6f0bc85572714d88d",
+      "blockNumber": "317"
+    },
+    "sew/dispute-initialization-library": {
+      "address": "0x7bdd3b028c4796ef0eaf07d11394d0d9d8c24139",
+      "transactionHash": "0xbdd6bcd1687a56ec4eba0b9a69940f0192f063ee457596476aea7662dbbd8fd3",
+      "blockNumber": "318"
+    },
+    "sew/dispute-raise-library": {
+      "address": "0xb468647b04bf657c9ee2de65252037d781eabafd",
+      "transactionHash": "0x81781e572d4a6786bf17484c4026fd8d366a1bb23ee801b3bfc922e1c4abcba5",
+      "blockNumber": "319"
+    },
+    "sew/state-management-library": {
+      "address": "0x47c05bcca7d57c87083eb4e586007530ee4539e9",
+      "transactionHash": "0x5f9f8a137da70a45bc913e594968fa980098f1958c557ec18e2a72da867e2988",
+      "blockNumber": "320"
+    },
+    "sew/module-snapshot-registry": {
+      "address": "0x408f924baec71cc3968614cb2c58e155a35e6890",
+      "transactionHash": "0xf92eee9563ec47f44ab9c1ec1651674ed517d85bbe131c240586bedc53ea3940",
+      "blockNumber": "321"
+    },
+    "sew/escrow-creation-policy": {
+      "address": "0x773330693cb7d5d233348e25809770a32483a940",
+      "transactionHash": "0xf1c166380854ccd380906f73ac96d019c47ab61c792457ac2bef41fe4689d5ea",
+      "blockNumber": "322"
+    },
+    "sew/default-resolution-module": {
+      "address": "0x52173b6ac069619c206b9a0e75609fc92860ab2a",
+      "transactionHash": "0xe09fa21c7cc9590619d6964e71fc883f3403d1291ea89309b5a9a0f4b1e3b497",
+      "blockNumber": "323"
+    },
+    "sew/default-release-strategy": {
+      "address": "0x40a633eef249f21d95c8803b7144f19aafeef7ae",
+      "transactionHash": "0xfbb1c04236db4bfa84c8e26e5b8eb9cfd6358e006bb547a4cc12c2252fef18f2",
+      "blockNumber": "324"
+    },
+    "sew/sew-core-vault": {
+      "address": "0x532802f2f9e0e3ee9d5ba70c35e1f43c0498772d",
+      "transactionHash": "0xb9a00e87d693612038ea3b0f45aff29d82d640125e6a1d2404748b9bf2001633",
+      "blockNumber": "325"
+    }
+  },
+  "bootstrapActions": [
+    {
+      "id": "grant-4-sew-module-snapshot-registry",
+      "status": "pending",
+      "verification": "waiting-for-predecessor:set-resolver-policy"
+    },
+    {
+      "id": "grant-5-sew-module-snapshot-registry",
+      "status": "pending",
+      "verification": "waiting-for-predecessor:set-resolver-policy"
+    },
+    {
+      "id": "handoff-0-schedule",
+      "status": "pending",
+      "verification": "waiting-for-predecessor:governance-liveness-execute"
+    },
+    {
+      "id": "handoff-0-execute",
+      "status": "pending",
+      "verification": "waiting-for-predecessor:handoff-0-schedule"
+    },
+    {
+      "id": "renounce-0",
+      "status": "pending",
+      "verification": "waiting-for-predecessor:handoff-0-execute"
+    },
+    {
+      "id": "handoff-1-schedule",
+      "status": "pending",
+      "verification": "waiting-for-predecessor:renounce-0"
+    },
+    {
+      "id": "handoff-1-execute",
+      "status": "pending",
+      "verification": "waiting-for-predecessor:handoff-1-schedule"
+    },
+    {
+      "id": "renounce-1",
+      "status": "pending",
+      "verification": "waiting-for-predecessor:handoff-1-execute"
+    },
+    {
+      "id": "set-resolver-policy",
+      "status": "pending",
+      "verification": "waiting-for-predecessor:set-timeout-config"
+    },
+    {
+      "id": "grant-6-sew-escrow-creation-policy",
+      "status": "pending",
+      "verification": "waiting-for-predecessor:set-resolver-policy"
+    },
+    {
+      "id": "grant-7-sew-escrow-creation-policy",
+      "status": "pending",
+      "verification": "waiting-for-predecessor:set-resolver-policy"
+    },
+    {
+      "id": "grant-8-sew-escrow-creation-policy",
+      "status": "pending",
+      "verification": "waiting-for-predecessor:set-resolver-policy"
+    },
+    {
+      "id": "handoff-2-schedule",
+      "status": "pending",
+      "verification": "waiting-for-predecessor:renounce-1"
+    },
+    {
+      "id": "handoff-2-execute",
+      "status": "pending",
+      "verification": "waiting-for-predecessor:handoff-2-schedule"
+    },
+    {
+      "id": "renounce-2",
+      "status": "pending",
+      "verification": "waiting-for-predecessor:handoff-2-execute"
+    },
+    {
+      "id": "handoff-3-schedule",
+      "status": "pending",
+      "verification": "waiting-for-predecessor:renounce-2"
+    },
+    {
+      "id": "handoff-3-execute",
+      "status": "pending",
+      "verification": "waiting-for-predecessor:handoff-3-schedule"
+    },
+    {
+      "id": "renounce-3",
+      "status": "pending",
+      "verification": "waiting-for-predecessor:handoff-3-execute"
+    },
+    {
+      "id": "grant-9-sew-default-resolution-module",
+      "status": "pending",
+      "verification": "waiting-for-predecessor:set-resolver-policy"
+    },
+    {
+      "id": "grant-10-sew-default-resolution-module",
+      "status": "pending",
+      "verification": "waiting-for-predecessor:set-resolver-policy"
+    },
+    {
+      "id": "handoff-4-schedule",
+      "status": "pending",
+      "verification": "waiting-for-predecessor:renounce-3"
+    },
+    {
+      "id": "handoff-4-execute",
+      "status": "pending",
+      "verification": "waiting-for-predecessor:handoff-4-schedule"
+    },
+    {
+      "id": "renounce-4",
+      "status": "pending",
+      "verification": "waiting-for-predecessor:handoff-4-execute"
+    },
+    {
+      "id": "configure-creation-policy",
+      "status": "verified",
+      "verification": "receipt-success"
+    },
+    {
+      "id": "register-vault",
+      "status": "verified",
+      "verification": "receipt-success"
+    },
+    {
+      "id": "queue-release-module",
+      "status": "verified",
+      "verification": "receipt-success"
+    },
+    {
+      "id": "queue-resolution-module",
+      "status": "verified",
+      "verification": "receipt-success"
+    },
+    {
+      "id": "activate-release-module",
+      "status": "pending",
+      "verification": "waiting-until-chain-timestamp:1810735047;observed:1810130247"
+    }
+  ],
+  "note": "Transactions are real local-devnet transactions; no rollback is claimed. Retain this journal and do not use it as fresh rehearsal evidence."
+}

@@ -145,6 +145,8 @@ export interface ResolvedBootstrapAction {
   target: string;
   function: string;
   args: ResolvedBinding[];
+  afterAction?: { id: string; delaySeconds: number };
+  signer?: { type: 'deterministic-local'; accountIndex: number } | { type: 'private-key-env'; env: string; address: string };
 }
 
 export interface ResolvedBootstrapAssertion extends ResolvedBootstrapAction {

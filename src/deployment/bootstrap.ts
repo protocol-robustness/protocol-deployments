@@ -110,6 +110,44 @@ export async function executeBootstrapAction(input: {
   throw new ConfigError('BOOTSTRAP_RECEIPT_TIMEOUT', `Bootstrap action '${input.function}' receipt timed out after ${timeoutMs}ms`);
 }
 
+/** A delayed bootstrap action is ready only after its verified predecessor remains canonical and its delay elapsed. */
+export async function bootstrapActionDelayReadiness(input: {
+  action: { id: string; afterAction?: { id: string; delaySeconds: number } };
+  records: Array<{ id: string; status: string; transactionHash?: Hex; blockNumber?: string; observedAtBlock?: string; observedAtBlockHash?: Hex }>;
+  transport: RpcTransport;
+}): Promise<{ ready: boolean; waitingForPredecessor?: boolean; requiredAt?: bigint; observedAt: bigint; predecessorBlock?: bigint }> {
+  const head = await input.transport.getBlock();
+  if (head.timestamp === undefined) throw new ConfigError('BOOTSTRAP_HEAD_TIMESTAMP_MISSING', 'RPC did not provide a current block timestamp');
+  const observedAt = head.timestamp;
+  if (!input.action.afterAction) return { ready: true, observedAt };
+  const predecessor = input.records.find((record) => record.id === input.action.afterAction!.id);
+  if (!predecessor || predecessor.status !== 'verified') {
+    return { ready: false, waitingForPredecessor: true, observedAt };
+  }
+  let predecessorBlockNumber: bigint;
+  if (predecessor.transactionHash && predecessor.blockNumber) {
+    const receipt = await input.transport.getTransactionReceipt(predecessor.transactionHash);
+    if (!receipt || receipt.status !== 'success' || receipt.blockNumber !== BigInt(predecessor.blockNumber)) {
+      throw new ConfigError('BOOTSTRAP_DELAY_PREDECESSOR_RECEIPT_INVALID', `Verified predecessor receipt for '${input.action.afterAction.id}' is missing or mismatched`);
+    }
+    await assertCanonicalBootstrapReceipt(input.transport, receipt, input.action.afterAction.id);
+    predecessorBlockNumber = receipt.blockNumber;
+  } else if (predecessor.observedAtBlock && predecessor.observedAtBlockHash) {
+    predecessorBlockNumber = BigInt(predecessor.observedAtBlock);
+    const block = await input.transport.getBlock(predecessorBlockNumber);
+    if (block.hash.toLowerCase() !== predecessor.observedAtBlockHash.toLowerCase()) {
+      throw new ConfigError('BOOTSTRAP_DELAY_PREDECESSOR_OBSERVATION_REORGED', `Observed predecessor state for '${input.action.afterAction.id}' was invalidated by a reorg`);
+    }
+  } else {
+    return { ready: false, waitingForPredecessor: true, observedAt };
+  }
+  const predecessorChainBlock = await input.transport.getBlock(predecessorBlockNumber);
+  if (predecessorChainBlock.timestamp === undefined) throw new ConfigError('BOOTSTRAP_PREDECESSOR_TIMESTAMP_MISSING', 'RPC did not provide the predecessor block timestamp');
+  const predecessorTimestamp = predecessorChainBlock.timestamp;
+  const requiredAt = predecessorTimestamp + BigInt(input.action.afterAction.delaySeconds);
+  return { ready: observedAt >= requiredAt, requiredAt, observedAt, predecessorBlock: predecessorBlockNumber };
+}
+
 async function resumeBootstrapAttempt(input: {
   transport: RpcTransport; signer: Signer; chainId: number; to: Address; data: Hex;
   transactionHash: Hex; signedTransaction?: Hex; allowBroadcast?: boolean; preparedAtBlock?: bigint;
@@ -281,4 +319,30 @@ export async function assertBootstrap(input: {
   if (String(actual).toLowerCase() !== String(expected).toLowerCase()) {
     throw new ConfigError('BOOTSTRAP_ASSERTION_FAILED', `Bootstrap assertion '${input.function}' on '${input.contract.logicalId}' failed`, { details: { expected: String(expected), actual: String(actual) } });
   }
+}
+
+/** Reconcile a completed role-removal call before replaying its redundant direct action. */
+export async function observeBootstrapRoleRevocation(input: {
+  action: { id: string; target: string; function: string; args: ResolvedBinding[] };
+  contract: ResolvedContract;
+  address: Address;
+  addresses: Record<string, Address>;
+  externalAddresses?: Record<string, Address>;
+  transport: RpcTransport;
+  signer: Signer;
+}): Promise<{ satisfied: boolean; blockNumber: bigint; blockHash: Hex } | undefined> {
+  if ((input.action.function !== 'revokeRole' && input.action.function !== 'renounceRole') || input.action.args.length < 2) return undefined;
+  const hasRoleAbi = [abiFunction(input.contract, 'hasRole')] as unknown as Abi;
+  const deployer = await input.signer.getAddress();
+  const scope = bindingScope({ addresses: input.addresses, externalAddresses: input.externalAddresses, transport: input.transport, deployer });
+  const args = await Promise.all(input.action.args.slice(0, 2).map((arg) => resolveBindingValueAsync(arg, scope)));
+  const head = await input.transport.getBlock();
+  const data = encodeFunctionData({ abi: hasRoleAbi, functionName: 'hasRole', args });
+  const result = await input.transport.call({ to: input.address, data }, head.number);
+  const present = decodeFunctionResult({ abi: hasRoleAbi, functionName: 'hasRole', data: result });
+  const canonical = await input.transport.getBlock(head.number);
+  if (canonical.hash.toLowerCase() !== head.hash.toLowerCase()) {
+    throw new ConfigError('BOOTSTRAP_ROLE_OBSERVATION_REORGED', `Role observation for bootstrap action '${input.action.id}' was invalidated by a reorg`);
+  }
+  return { satisfied: present === false, blockNumber: head.number, blockHash: head.hash };
 }

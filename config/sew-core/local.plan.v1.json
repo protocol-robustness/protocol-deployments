@@ -1,0 +1,129 @@
+{
+  "schema": "protocol-deployment-plan.v1",
+  "planId": "sew/standalone-core-local.v1",
+  "localOnly": true,
+  "successorProofMode": 0,
+  "selectedUnits": [
+    "sew-core-standalone"
+  ],
+  "excludedUnits": [
+    "prf-assurance",
+    "protected-operations",
+    "pro-rata-successor-entitlements"
+  ],
+  "contracts": {
+    "sew/test-token": {
+      "kind": "local-fixture",
+      "unit": "sew-core-standalone",
+      "stage": "deploy-core",
+      "fixtureId": "sew-local-erc20-mock"
+    },
+    "shared/timelock": {
+      "kind": "deploy",
+      "unit": "sew-core-standalone",
+      "stage": "deploy-core"
+    },
+    "sew/settings-validation-library": {
+      "kind": "deploy",
+      "unit": "sew-core-standalone",
+      "stage": "deploy-core"
+    },
+    "sew/escrow-creation-logic": {
+      "kind": "deploy",
+      "unit": "sew-core-standalone",
+      "stage": "deploy-core"
+    },
+    "sew/escrow-dispute-logic": {
+      "kind": "deploy",
+      "unit": "sew-core-standalone",
+      "stage": "deploy-core"
+    },
+    "sew/escrow-settlement-logic": {
+      "kind": "deploy",
+      "unit": "sew-core-standalone",
+      "stage": "deploy-core"
+    },
+    "sew/dispute-initialization-library": {
+      "kind": "deploy",
+      "unit": "sew-core-standalone",
+      "stage": "deploy-core"
+    },
+    "sew/dispute-raise-library": {
+      "kind": "deploy",
+      "unit": "sew-core-standalone",
+      "stage": "deploy-core"
+    },
+    "sew/state-management-library": {
+      "kind": "deploy",
+      "unit": "sew-core-standalone",
+      "stage": "deploy-core"
+    },
+    "sew/module-snapshot-registry": {
+      "kind": "deploy",
+      "unit": "sew-core-standalone",
+      "stage": "deploy-core"
+    },
+    "sew/escrow-creation-policy": {
+      "kind": "deploy",
+      "unit": "sew-core-standalone",
+      "stage": "deploy-core"
+    },
+    "sew/default-resolution-module": {
+      "kind": "deploy",
+      "unit": "sew-core-standalone",
+      "stage": "deploy-core"
+    },
+    "sew/default-release-strategy": {
+      "kind": "deploy",
+      "unit": "sew-core-standalone",
+      "stage": "deploy-core"
+    },
+    "sew/sew-core-vault": {
+      "kind": "deploy",
+      "unit": "sew-core-standalone",
+      "stage": "deploy-core"
+    }
+  },
+  "verifierClosures": [],
+  "authorizedConfigurationActions": [],
+  "stages": [
+    {
+      "id": "deploy-core",
+      "kind": "deploy",
+      "dependsOn": [],
+      "consumes": {},
+      "produces": [
+        "contract0",
+        "contract1",
+        "contract2",
+        "contract3",
+        "contract4",
+        "contract5",
+        "contract6",
+        "contract7",
+        "contract8",
+        "contract9",
+        "contract10",
+        "contract11",
+        "contract12",
+        "contract13"
+      ],
+      "contractOutputs": {
+        "contract0": "sew/test-token",
+        "contract1": "shared/timelock",
+        "contract2": "sew/settings-validation-library",
+        "contract3": "sew/escrow-creation-logic",
+        "contract4": "sew/escrow-dispute-logic",
+        "contract5": "sew/escrow-settlement-logic",
+        "contract6": "sew/dispute-initialization-library",
+        "contract7": "sew/dispute-raise-library",
+        "contract8": "sew/state-management-library",
+        "contract9": "sew/module-snapshot-registry",
+        "contract10": "sew/escrow-creation-policy",
+        "contract11": "sew/default-resolution-module",
+        "contract12": "sew/default-release-strategy",
+        "contract13": "sew/sew-core-vault"
+      }
+    }
+  ]
+}

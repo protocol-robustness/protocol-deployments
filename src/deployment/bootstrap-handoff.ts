@@ -30,6 +30,18 @@ async function materializeAction(action: ResolvedBootstrapAction, scope: Binding
   return Promise.all(action.args.map((arg) => resolveBindingValueAsync(arg, scope)));
 }
 
+async function materializeIfAvailable(action: ResolvedBootstrapAction, scope: BindingScope): Promise<ResolvedBindingValue[] | undefined> {
+  try {
+    return await materializeAction(action, scope);
+  } catch (error) {
+    // During staged execution, later deployment outputs are intentionally not
+    // in scope yet. Ignore unrelated timelock calls until their stage is
+    // reached; the required proof still fails closed if it is absent then.
+    if (error instanceof ConfigError && ['UNRESOLVED_CONTRACT_ADDRESS', 'UNKNOWN_EXTERNAL_ADDRESS'].includes(error.code)) return undefined;
+    throw error;
+  }
+}
+
 async function verifyReceiptBoundAction(input: {
   action: ResolvedBootstrapAction;
   record: BootstrapActionRecord;
@@ -125,7 +137,8 @@ export async function verifyBootstrapAuthorityHandoff(input: {
     const contract = input.contracts[action.target];
     const address = input.addresses[action.target];
     if (action.function !== 'execute' || !contract?.artifact.fullyQualifiedName?.endsWith(TIMELOCK_FQN) || !address) continue;
-    timelockExecutions.push({ action, index, args: await materializeAction(action, scope), address });
+    const args = await materializeIfAvailable(action, scope);
+    if (args) timelockExecutions.push({ action, index, args, address });
   }
 
   let proofFailure: unknown;
@@ -136,7 +149,8 @@ export async function verifyBootstrapAuthorityHandoff(input: {
     for (let scheduleIndex = 0; scheduleIndex < execution.index; scheduleIndex += 1) {
       const schedule = input.actions[scheduleIndex]!;
       if (schedule.target !== execution.action.target || schedule.function !== 'schedule') continue;
-      const scheduleArgs = await materializeAction(schedule, scope);
+      const scheduleArgs = await materializeIfAvailable(schedule, scope);
+      if (!scheduleArgs) continue;
       if (scheduleArgs.length !== 6 || !execution.args.every((value, index) => normalize(value) === normalize(scheduleArgs[index]!))) continue;
       const scheduleRecord = input.records.find((record) => record.id === schedule.id);
       if (!scheduleRecord) continue;

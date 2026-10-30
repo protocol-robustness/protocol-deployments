@@ -63,11 +63,11 @@ export type DeploymentUnitCatalogV1 = z.infer<typeof unitCatalogSchema>;
 
 export const successorDeploymentPlanSchema = z.object({
   schema: z.literal('protocol-deployment-plan.v1'),
-  planId: z.literal('prf/controlled-shortfall-successor-fork.v1'),
+  planId: z.string().min(1),
   localOnly: z.boolean(),
   successorProofMode: z.union([z.literal(0), z.literal(1)]),
-  selectedUnits: z.array(z.enum(['sew-protocol', 'prf-assurance', 'protected-operations', 'pro-rata-successor-entitlements'])),
-  excludedUnits: z.array(z.enum(['sew-protocol', 'prf-assurance', 'protected-operations', 'pro-rata-successor-entitlements'])),
+  selectedUnits: z.array(z.string().min(1)),
+  excludedUnits: z.array(z.string().min(1)),
   contracts: z.record(z.string(), contractSourceSchema),
   verifierClosures: z.array(verifierClosureSchema).default([]),
   authorizedConfigurationActions: z.array(z.object({
@@ -77,6 +77,8 @@ export const successorDeploymentPlanSchema = z.object({
 }).strict();
 
 export type SuccessorDeploymentPlanV1 = z.infer<typeof successorDeploymentPlanSchema>;
+/** Backwards-compatible generic alias; the executor remains shared and bounded. */
+export type DeploymentPlanV1 = SuccessorDeploymentPlanV1;
 export interface SuccessorPlanExecutionCapabilities {
   authorityTransitionInput?: boolean;
 }
@@ -94,6 +96,13 @@ export function readSuccessorDeploymentPlan(file: string): SuccessorDeploymentPl
   }
   validateSuccessorDeploymentPlan(parsed.data);
   return parsed.data;
+}
+
+/** PRF evidence gates apply to PRF plans and any plan that selects PRF units/contracts. */
+export function planRequiresPrfInitialApproval(plan: SuccessorDeploymentPlanV1): boolean {
+  return plan.planId.startsWith('prf/') ||
+    plan.selectedUnits.some((unit) => ['prf-assurance', 'protected-operations', 'pro-rata-successor-entitlements'].includes(unit)) ||
+    Object.keys(plan.contracts).some((logicalId) => logicalId.startsWith('prf/'));
 }
 
 export function readDeploymentUnitCatalog(file: string): DeploymentUnitCatalogV1 {
@@ -122,7 +131,9 @@ export function validatePlanAgainstUnits(plan: SuccessorDeploymentPlanV1, catalo
       throw new ConfigError('DEPLOYMENT_PLAN_SOURCE_MISMATCH', `Plan source '${source.kind}' for '${logicalId}' conflicts with unit classification '${definition.kind}'`);
     }
   }
-  if (plan.selectedUnits.includes('sew-protocol')) throw new ConfigError('SUCCESSOR_SEW_EXCLUSION', 'Bounded successor plan must exclude Sew');
+  if (plan.planId === 'prf/controlled-shortfall-successor-fork.v1' && plan.selectedUnits.includes('sew-protocol')) {
+    throw new ConfigError('SUCCESSOR_SEW_EXCLUSION', 'Bounded PRF successor plan must exclude Sew');
+  }
 }
 
 /** Ensure every contract in an architecture has exactly one deployment-unit owner. */
@@ -138,13 +149,23 @@ export function validateArchitectureUnitOwnership(logicalIds: string[], catalog:
   for (const logicalId of logicalIds) {
     const matches = owners.get(logicalId) ?? [];
     if (matches.length === 0) throw new ConfigError('DEPLOYMENT_UNIT_UNASSIGNED', `Architecture contract '${logicalId}' has no deployment-unit owner`);
-    if (matches.length > 1) throw new ConfigError('DEPLOYMENT_UNIT_MULTIPLE_OWNERS', `Architecture contract '${logicalId}' has multiple deployment-unit owners`, { details: { owners: matches } });
+    if (matches.length > 1) {
+      // A shared logical contract may be consumed by independent profiles
+      // (for example, both Sew and standalone Sew-core use the same pinned
+      // Timelock artifact). Permit this only when every unit declares the
+      // identical source/dependency classification.
+      const definitions = matches.map((unitId) => JSON.stringify(catalog.units[unitId]!.contracts[logicalId]));
+      if (!logicalId.startsWith('shared/') || definitions.some((definition) => definition !== definitions[0])) {
+        throw new ConfigError('DEPLOYMENT_UNIT_MULTIPLE_OWNERS', `Architecture contract '${logicalId}' has multiple deployment-unit owners`, { details: { owners: matches } });
+      }
+    }
   }
 }
 
-/** This is deliberately the bounded successor plan, not a general workflow engine. */
+/** Validate the shared deployment-plan structure and retain PRF-only policy on the PRF plan identity. */
 export function validateSuccessorDeploymentPlan(plan: SuccessorDeploymentPlanV1): void {
-  if (plan.planId === 'prf/controlled-shortfall-successor-fork.v1' && !plan.localOnly) {
+  const prfSuccessor = plan.planId === 'prf/controlled-shortfall-successor-fork.v1';
+  if (prfSuccessor && !plan.localOnly) {
     throw new ConfigError('SUCCESSOR_PLAN_LOCAL_ONLY', 'The current controlled-shortfall plan is a fork fixture and must remain localOnly');
   }
   const selected = new Set<string>(plan.selectedUnits);
@@ -152,11 +173,13 @@ export function validateSuccessorDeploymentPlan(plan: SuccessorDeploymentPlanV1)
   for (const unit of selected) {
     if (excluded.has(unit)) throw new ConfigError('DEPLOYMENT_PLAN_UNIT_CONFLICT', `Unit '${unit}' is both selected and excluded`);
   }
-  for (const required of ['prf-assurance', 'protected-operations', 'pro-rata-successor-entitlements'] as const) {
-    if (!selected.has(required)) throw new ConfigError('DEPLOYMENT_PLAN_UNIT_MISSING', `Successor plan omits required unit '${required}'`);
-  }
-  if (selected.has('sew-protocol') || !excluded.has('sew-protocol')) {
-    throw new ConfigError('SUCCESSOR_SEW_EXCLUSION', 'Bounded successor plan must explicitly exclude the Sew protocol unit');
+  if (prfSuccessor) {
+    for (const required of ['prf-assurance', 'protected-operations', 'pro-rata-successor-entitlements'] as const) {
+      if (!selected.has(required)) throw new ConfigError('DEPLOYMENT_PLAN_UNIT_MISSING', `Successor plan omits required unit '${required}'`);
+    }
+    if (selected.has('sew-protocol') || !excluded.has('sew-protocol')) {
+      throw new ConfigError('SUCCESSOR_SEW_EXCLUSION', 'Bounded successor plan must explicitly exclude the Sew protocol unit');
+    }
   }
   const contractIds = Object.keys(plan.contracts);
   if (contractIds.length === 0) throw new ConfigError('DEPLOYMENT_PLAN_EMPTY', 'Successor plan selects no contracts or external dependencies');
@@ -236,7 +259,7 @@ export function validateSuccessorDeploymentPlan(plan: SuccessorDeploymentPlanV1)
       }
     }
   }
-  validateGenesisRootStageOrdering(plan);
+  if (prfSuccessor) validateGenesisRootStageOrdering(plan);
   for (const stage of plan.stages) {
     for (const [output, logicalId] of Object.entries(stage.contractOutputs ?? {})) {
       const source = plan.contracts[logicalId];

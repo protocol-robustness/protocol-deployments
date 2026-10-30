@@ -3,7 +3,7 @@ import * as path from 'path';
 import { createHash } from 'crypto';
 import { describe, expect, it } from 'vitest';
 import { loadConfig, loadEnvironment } from '../src/config/load';
-import { assertNoPlaceholderRootBindings, assertPlanDeployable, bindStatementAdmissionSnapshot, executableDeploymentPrefix, projectConfigurationForPlan, readDeploymentUnitCatalog, readSuccessorDeploymentPlan, unsupportedDeploymentPrerequisite, validateArchitectureUnitOwnership, validatePlanAgainstUnits, validateSuccessorDeploymentPlan } from '../src/deployment/successor-plan';
+import { assertNoPlaceholderRootBindings, assertPlanDeployable, bindStatementAdmissionSnapshot, executableDeploymentPrefix, planRequiresPrfInitialApproval, projectConfigurationForPlan, readDeploymentUnitCatalog, readSuccessorDeploymentPlan, unsupportedDeploymentPrerequisite, validateArchitectureUnitOwnership, validatePlanAgainstUnits, validateSuccessorDeploymentPlan } from '../src/deployment/successor-plan';
 import { assertPlanExecutionMatchesManifest, deploymentPlanHash, planExecutionRoot } from '../src/deployment/plan-execution';
 import { computeManifestRoot, type DeploymentManifestV1, type DeploymentManifestV2 } from '../src/deployment/manifest';
 import { resolveDeployment } from '../src/resolve-deployment';
@@ -21,6 +21,26 @@ function expectCode(fn: () => unknown, code: string): void {
 }
 
 describe('bounded successor deployment plan', () => {
+  it('accepts a standalone Sew plan through the shared deploy/preflight executor without PRF approvals', () => {
+    const sewPlan = {
+      schema: 'protocol-deployment-plan.v1' as const,
+      planId: 'sew/standalone-core.v1',
+      localOnly: true,
+      successorProofMode: 0 as const,
+      selectedUnits: ['sew-protocol'],
+      excludedUnits: ['prf-assurance', 'protected-operations', 'pro-rata-successor-entitlements'],
+      contracts: { 'sew/vault': { kind: 'deploy' as const, unit: 'sew-protocol', stage: 'deploy-core' } },
+      verifierClosures: [],
+      authorizedConfigurationActions: [],
+      stages: [{ id: 'deploy-core', kind: 'deploy' as const, dependsOn: [], consumes: {}, produces: ['vault'], contractOutputs: { vault: 'sew/vault' } }],
+    };
+    expect(() => validateSuccessorDeploymentPlan(sewPlan)).not.toThrow();
+    expect(planRequiresPrfInitialApproval(sewPlan)).toBe(false);
+    expect(unsupportedDeploymentPrerequisite(sewPlan)).toBeUndefined();
+    expect(executableDeploymentPrefix(sewPlan).contractIds).toEqual(new Set(['sew/vault']));
+    expect(() => assertPlanDeployable(sewPlan)).not.toThrow();
+  });
+
   it('selects only the three successor units and validates every explicit source', () => {
     expect(plan.selectedUnits).toEqual(['prf-assurance', 'protected-operations', 'pro-rata-successor-entitlements']);
     expect(plan.excludedUnits).toContain('sew-protocol');

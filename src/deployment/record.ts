@@ -67,12 +67,14 @@ export interface ExecutionStepRecord {
 
 export interface BootstrapActionRecord {
   id: string;
-  status: 'planned' | 'prepared' | 'submitted' | 'confirmed' | 'verified' | 'failed';
+  status: 'planned' | 'prepared' | 'submitted' | 'confirmed' | 'verified' | 'pending' | 'failed';
   transactionHash?: Hex;
   /** Exact signed bootstrap bytes, persisted before broadcast for safe resume. */
   signedTransaction?: Hex;
   preparedAtBlock?: string;
   blockNumber?: string;
+  observedAtBlock?: string;
+  observedAtBlockHash?: Hex;
   verification?: string;
   /** Append-only signed attempts. Top-level fields continue to identify the latest attempt. */
   attempts?: TransactionAttemptRecord[];
@@ -163,11 +165,13 @@ const executionStepSchema = z.object({
 
 const bootstrapActionSchema = z.object({
   id: z.string(),
-  status: z.enum(['planned', 'prepared', 'submitted', 'confirmed', 'verified', 'failed']),
+  status: z.enum(['planned', 'prepared', 'submitted', 'confirmed', 'verified', 'pending', 'failed']),
   transactionHash: hex.optional(),
   signedTransaction: hex.optional(),
   preparedAtBlock: uintString.optional(),
   blockNumber: uintString.optional(),
+  observedAtBlock: uintString.optional(),
+  observedAtBlockHash: hex.optional(),
   verification: z.string().optional(),
   attempts: z.array(z.object({
     status: z.enum(['prepared', 'submitted', 'confirmed', 'verified']),

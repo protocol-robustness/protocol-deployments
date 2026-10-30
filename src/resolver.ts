@@ -39,6 +39,8 @@ export interface ResolveInput {
 export interface ResolveOptions {
   /** provenance tag for the chain binding (e.g. environment name). */
   environmentSource?: string;
+  /** Authenticated plans require full linked-library identity closure before execution. */
+  validateLinkedLibraries?: boolean;
 }
 
 function requireKnown(
@@ -207,7 +209,9 @@ export function resolve(input: ResolveInput, options: ResolveOptions = {}): Reso
   const externalContractIds = new Set(Object.keys(environment.externalContracts ?? {}));
   const deployment = resolveDeploymentOrder(environment, contractIds, rawContracts, externalContractIds);
   validateConstructorBindings(rawContracts, artifacts, deployment, externalContractIds);
-  if (environment.chain.kind === 'testnet' || environment.chain.kind === 'mainnet') {
+  // Planned deployments require link closure before any transaction. Preserve
+  // legacy local resolution compatibility for profiles not using plan execution.
+  if (options.validateLinkedLibraries || environment.chain.kind === 'testnet' || environment.chain.kind === 'mainnet') {
     validateLibraryBindings(rawContracts, artifacts, deployment, externalContractIds);
   }
 
@@ -710,12 +714,14 @@ function resolveDeploymentOrder(
     if (seen.has(id)) throw new ConfigError('EXTERNAL_CONTRACT_IN_DEPLOYMENT_ORDER', `External contract '${id}' must not also appear in the deployment order`);
   }
 
-  const resolveBootstrap = (action: { id: string; target: string; function: string; args: RawBinding[] }) => {
+  const resolveBootstrap = (action: { id: string; target: string; function: string; args: RawBinding[]; afterAction?: { id: string; delaySeconds: number }; signer?: { type: 'deterministic-local'; accountIndex: number } | { type: 'private-key-env'; env: string; address: string } }) => {
     requireKnown(action.target, contractIds, 'UNKNOWN_LOGICAL_CONTRACT', 'bootstrap action target');
     return {
       id: action.id,
       target: action.target,
       function: action.function,
+      ...(action.afterAction ? { afterAction: action.afterAction } : {}),
+      ...(action.signer ? { signer: action.signer } : {}),
       args: action.args.map((binding) => resolveBinding(
         binding,
         action.target,

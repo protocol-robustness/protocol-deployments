@@ -6,7 +6,7 @@ import { computeSpecHash } from './spec-hash';
 import { canonicalJson } from './canonical-json';
 import { ConfigError } from './errors';
 import type { ResolvedSpec } from './canonical';
-import { assertNoPlaceholderRootBindings, readDeploymentUnitCatalog, readSuccessorDeploymentPlan, validatePlanAgainstUnits, projectConfigurationForPlan } from './deployment/successor-plan';
+import { assertNoPlaceholderRootBindings, planRequiresPrfInitialApproval, readDeploymentUnitCatalog, readSuccessorDeploymentPlan, validatePlanAgainstUnits, projectConfigurationForPlan } from './deployment/successor-plan';
 import { readStageOutputReceiptDirectory, stageOutputValuesForPlan, type StageOutputReceiptV1 } from './deployment/stage-output';
 import { readCrossPlanStageOutputEvidenceDirectory, verifyCrossPlanStageOutput, type CrossPlanStageOutputEvidenceV1 } from './deployment/cross-plan-stage-output';
 
@@ -163,7 +163,7 @@ export function resolveDeployment(opts: {
         policyAssertion.expected = opts.approvedRootBindings.localAuthorityPolicyRoot;
       }
     }
-    assertNoPlaceholderRootBindings(config, Object.keys(plan.contracts));
+    if (planRequiresPrfInitialApproval(plan)) assertNoPlaceholderRootBindings(config, Object.keys(plan.contracts));
     const allowLocalFork = plan.localOnly && environment.chain.kind !== 'local'
       ? loadRuntime(opts.configDir, opts.environment).provider === 'anvil-fork'
       : false;
@@ -196,7 +196,7 @@ export function resolveDeployment(opts: {
 
   const spec = resolve(
     { config, environment, bundle },
-    { environmentSource: environment.environment },
+    { environmentSource: environment.environment, validateLinkedLibraries: deploymentPlan !== undefined },
   );
 
   const canonical = canonicalJson(spec);

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { keccak256, parseTransaction, type Hex, type Transaction } from 'viem';
+import { encodeFunctionResult, keccak256, parseTransaction, type Hex, type Transaction } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
-import { executeBootstrapAction, assertBootstrap } from '../src/deployment/bootstrap';
-import type { ResolvedBinding, ResolvedContract } from '../src/canonical';
+import { executeBootstrapAction, assertBootstrap, bootstrapActionDelayReadiness, observeBootstrapRoleRevocation } from '../src/deployment/bootstrap';
+import type { ResolvedBinding, ResolvedBootstrapAction, ResolvedContract } from '../src/canonical';
 import { ConfigError } from '../src/errors';
 import { FakeTransport, abiWord, fakeSigner } from './fake-chain';
 
@@ -37,6 +37,29 @@ class BootstrapRecoveryTransport extends FakeTransport {
   override async findTransactionByNonce() { return this.replacement ?? null; }
 }
 
+class BootstrapDelayTransport extends FakeTransport {
+  headTimestamp = 150n;
+  canonicalHash = `0x${'f'.repeat(64)}` as Hex;
+  override async getBlock(blockNumber?: bigint) {
+    return { number: blockNumber ?? 10n, hash: this.canonicalHash, timestamp: blockNumber === undefined ? this.headTimestamp : 100n };
+  }
+  override async getTransactionReceipt() {
+    return { status: 'success', blockNumber: 5n, blockHash: `0x${'f'.repeat(64)}` as Hex } as never;
+  }
+}
+
+class RoleObservationTransport extends FakeTransport {
+  blockHash = `0x${'f'.repeat(64)}` as Hex;
+  present = false;
+  reorgAfterCall = false;
+  override async getBlock(blockNumber?: bigint) { return { number: blockNumber ?? 10n, hash: this.blockHash }; }
+  override async call() {
+    const encoded = encodeFunctionResult({ abi, functionName: 'hasRole', result: this.present });
+    if (this.reorgAfterCall) this.blockHash = `0x${'e'.repeat(64)}` as Hex;
+    return encoded;
+  }
+}
+
 function validSigner() {
   const account = privateKeyToAccount(DEV_KEY);
   return {
@@ -60,6 +83,13 @@ const abi = [
     name: 'paused',
     stateMutability: 'view',
     inputs: [],
+    outputs: [{ name: '', type: 'bool' }],
+  },
+  {
+    type: 'function',
+    name: 'hasRole',
+    stateMutability: 'view',
+    inputs: [{ name: 'role', type: 'bytes32' }, { name: 'account', type: 'address' }],
     outputs: [{ name: '', type: 'bool' }],
   },
 ] as const;
@@ -116,6 +146,58 @@ function baseInput(transport: FakeTransport) {
     signer: fakeSigner(DEPLOYER),
   };
 }
+
+describe('bootstrap action delay readiness', () => {
+  const records = [{ id: 'queue-module', status: 'verified', transactionHash: `0x${'a'.repeat(64)}` as Hex, blockNumber: '5' }];
+  const action = { id: 'activate-module', afterAction: { id: 'queue-module', delaySeconds: 60 } };
+
+  it('remains pending until chain time reaches the predecessor delay', async () => {
+    const transport = new BootstrapDelayTransport();
+    expect(await bootstrapActionDelayReadiness({ action, records, transport })).toMatchObject({ ready: false, requiredAt: 160n, observedAt: 150n });
+    transport.headTimestamp = 160n;
+    expect(await bootstrapActionDelayReadiness({ action, records, transport })).toMatchObject({ ready: true, requiredAt: 160n });
+  });
+
+  it('defers while the predecessor is unverified and fails closed after a reorg', async () => {
+    const transport = new BootstrapDelayTransport();
+    expect(await bootstrapActionDelayReadiness({ action, records: [], transport })).toMatchObject({ ready: false, waitingForPredecessor: true });
+    transport.canonicalHash = `0x${'e'.repeat(64)}` as Hex;
+    await expect(bootstrapActionDelayReadiness({ action, records, transport })).rejects.toMatchObject({ code: 'BOOTSTRAP_REORGED_BLOCK' });
+  });
+
+  it('uses canonical observed-state predecessors for ordered handoff actions', async () => {
+    const transport = new BootstrapDelayTransport();
+    const observed = [{ id: 'renounce-role', status: 'verified', observedAtBlock: '5', observedAtBlockHash: `0x${'f'.repeat(64)}` as Hex }];
+    expect(await bootstrapActionDelayReadiness({ action: { id: 'next-handoff', afterAction: { id: 'renounce-role', delaySeconds: 0 } }, records: observed, transport }))
+      .toMatchObject({ ready: true, predecessorBlock: 5n });
+    transport.canonicalHash = `0x${'e'.repeat(64)}` as Hex;
+    await expect(bootstrapActionDelayReadiness({ action: { id: 'next-handoff', afterAction: { id: 'renounce-role', delaySeconds: 0 } }, records: observed, transport }))
+      .rejects.toMatchObject({ code: 'BOOTSTRAP_DELAY_PREDECESSOR_OBSERVATION_REORGED' });
+  });
+});
+
+describe('bootstrap role-removal observation', () => {
+  const action: ResolvedBootstrapAction = { id: 'remove-role', target: 'test/admin', function: 'revokeRole', args: [
+    { kind: 'literal', value: `0x${'0'.repeat(64)}` },
+    { kind: 'literal', value: ADMIN },
+  ] };
+
+  it('records a role already removed by the verified Timelock call', async () => {
+    const transport = new RoleObservationTransport();
+    const result = await observeBootstrapRoleRevocation({ action, contract: contract(), address: ADMIN, addresses: {}, transport, signer: validSigner() });
+    expect(result).toMatchObject({ satisfied: true, blockNumber: 10n });
+  });
+
+  it('does not skip a still-held role and fails closed if its observation block reorgs', async () => {
+    const transport = new RoleObservationTransport();
+    transport.present = true;
+    expect((await observeBootstrapRoleRevocation({ action, contract: contract(), address: ADMIN, addresses: {}, transport, signer: validSigner() }))?.satisfied).toBe(false);
+    transport.present = false;
+    transport.reorgAfterCall = true;
+    await expect(observeBootstrapRoleRevocation({ action, contract: contract(), address: ADMIN, addresses: {}, transport, signer: validSigner() }))
+      .rejects.toMatchObject({ code: 'BOOTSTRAP_ROLE_OBSERVATION_REORGED' });
+  });
+});
 
 describe('bootstrap actions', () => {
   it('resolves external-address bindings when building the call', async () => {
