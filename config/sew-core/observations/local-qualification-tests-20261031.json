@@ -1,0 +1,116 @@
+{
+  "schema": "sew-local-qualification-test-report.v1",
+  "date": "2026-10-31",
+  "source": {
+    "sewProtocolCommit": "17bf2f0693367bfa3909a5aa186f4e806a76a5ea",
+    "deploymentRepoCommit": "af557964"
+  },
+  "networkActions": {
+    "broadcast": false
+  },
+  "results": [
+    {
+      "name": "protocol-deployments generic test suite",
+      "command": "npm test",
+      "result": "PASS",
+      "filesPassed": 49,
+      "testsPassed": 389,
+      "failed": 0
+    },
+    {
+      "name": "selected SewCoreVault profile Foundry tests",
+      "command": "forge test --match-path test/foundry/core/SewCoreVaultProfile.t.sol -vv",
+      "result": "PASS",
+      "suitesPassed": 1,
+      "testsPassed": 10,
+      "failed": 0,
+      "coverage": [
+        "explicit initial configuration, including zero values",
+        "slow-lane module activation and complete governance graph",
+        "timelock liveness after deployer role removal",
+        "guardian permissions",
+        "release, bilateral cancel/refund, single-resolver dispute settlement, timeout",
+        "zero/nonzero fee accounting and failed transfer retry"
+      ]
+    },
+    {
+      "name": "Foundry accounting invariant suite",
+      "command": "included in pnpm test:foundry:core",
+      "result": "PASS",
+      "suitesPassed": 1,
+      "testsPassed": 3,
+      "invariantRuns": 256,
+      "callsPerInvariant": 128000
+    },
+    {
+      "name": "broad legacy Foundry core suite",
+      "command": "pnpm test:foundry:core",
+      "result": "FAIL_WITH_NONSELECTED_SUITE_FAILURES",
+      "suites": 62,
+      "passed": 578,
+      "failed": 48,
+      "skipped": 3,
+      "total": 629,
+      "failureSuites": [
+        {
+          "suite": "BaseEscrowComprehensive",
+          "failed": 16,
+          "contractPath": "EscrowVault"
+        },
+        {
+          "suite": "EscrowEdgeCasesTest",
+          "failed": 2,
+          "contractPath": "EscrowVault"
+        },
+        {
+          "suite": "EscrowLifecycleTest",
+          "failed": 1,
+          "contractPath": "EscrowVault"
+        },
+        {
+          "suite": "EscrowVaultAccountingTest",
+          "failed": 1,
+          "contractPath": "EscrowVault"
+        },
+        {
+          "suite": "EscrowViewContractTest",
+          "failed": 18,
+          "contractPath": "EscrowVault"
+        },
+        {
+          "suite": "GuardianPause",
+          "failed": 7,
+          "contractPath": "EscrowVault"
+        },
+        {
+          "suite": "PerEscrowSettingsTest",
+          "failed": 1,
+          "contractPath": "EscrowVault"
+        },
+        {
+          "suite": "UXIntegrationTests",
+          "failed": 1,
+          "contractPath": "EscrowVault"
+        },
+        {
+          "suite": "WalletEscrowCapabilitiesTest",
+          "failed": 1,
+          "contractPath": "EscrowableERC20"
+        }
+      ],
+      "failureModes": [
+        "most failing tests hit ERC20InsufficientAllowance before reaching their asserted path",
+        "several tests expected a revert that was not reached",
+        "one wallet capability test assertion fails"
+      ],
+      "scopeNote": "These failing suites use EscrowVault or EscrowableERC20, neither of which is in the selected SewCoreVault deployment graph. The selected profile suite above passes; broad-suite failures remain visible and are not counted as passing qualification evidence."
+    }
+  ],
+  "interpretation": {
+    "selectedProfileFoundryQualification": "PASS",
+    "genericDeploymentEngineTests": "PASS",
+    "entireRepositoryFoundryCoreSuite": "NOT PASS",
+    "independentReview": "PENDING",
+    "baseSepoliaQualification": "NOT RUN"
+  }
+}
