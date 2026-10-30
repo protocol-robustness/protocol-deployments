@@ -171,15 +171,22 @@ evidence.
 the pinned source revision reproduced 11 of 13 deployable artifact files
 exactly. `SewCoreVault` has matching ABI and creation/runtime bytecode hashes,
 but a different artifact file digest. `TimelockController` has matching ABI
-and bytecode lengths but different creation/runtime hashes. Inspection shows
-the rebuild and pinned metadata use different OpenZeppelin source paths
-(`node_modules/@openzeppelin/...` versus
-`node_modules/.pnpm/@openzeppelin+contracts@5.4.0/...`), which changes Solidity
-metadata and therefore the embedded bytecode metadata hash. This is not yet an
-exact artifact identity match; normalize and pin the build environment/source
-paths, rebuild, and requalify the bundle before treating it as reproducible.
-The local deployment evidence proves the rehearsal behavior of the artifacts
-that were deployed, not independent artifact equivalence.
+and bytecode lengths but different creation/runtime hashes. The executable
+Timelock bytes are identical after removing Solidity's CBOR metadata trailer;
+the differing hashes come from different OpenZeppelin source paths in compiler
+metadata (`node_modules/@openzeppelin/...` versus
+`node_modules/.pnpm/@openzeppelin+contracts@5.4.0/...`). The vault artifact
+bytecode is identical, but its `immutableReferences` AST identifier differs,
+so its full artifact-file digest differs. Two isolated targeted clean compiles
+of those contracts were byte-for-byte stable with each other, but that does
+not establish full-bundle reproducibility. A second full clean build was
+stopped after more than 15 minutes without output; it wrote no artifacts.
+The pinned provenance does not record the Foundry version or a normalized
+dependency source layout. Exact artifact qualification therefore remains
+blocked: pin and document the complete build environment, generate a fresh
+release bundle from a clean full build, and independently reproduce the whole
+bundle before qualification. The local deployment evidence proves rehearsal
+behavior for the deployed bundle, not independent artifact equivalence.
 
 Base Sepolia execution remains blocked pending exact artifact reproducibility,
 approval of the ERC-20 dependency, confirmation that the target network accepts
