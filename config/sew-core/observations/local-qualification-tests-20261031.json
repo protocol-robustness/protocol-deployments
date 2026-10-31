@@ -3,7 +3,8 @@
   "date": "2026-10-31",
   "source": {
     "sewProtocolCommit": "17bf2f0693367bfa3909a5aa186f4e806a76a5ea",
-    "deploymentRepoCommit": "af557964"
+    "deploymentRepoCommit": "511b4499",
+    "sewProtocolWorkingCopy": "dirty; bond-ledger code and legacy test-fixture corrections are uncommitted"
   },
   "networkActions": {
     "broadcast": false
@@ -20,7 +21,7 @@
     {
       "name": "selected SewCoreVault profile Foundry tests",
       "command": "forge test --match-path test/foundry/core/SewCoreVaultProfile.t.sol -vv",
-      "result": "PASS",
+      "result": "PASS_ON_BASE_SOURCE_REVISION; profile contract sources unchanged by current BondLedger corrections",
       "suitesPassed": 1,
       "testsPassed": 10,
       "failed": 0,
@@ -43,74 +44,53 @@
       "callsPerInvariant": 128000
     },
     {
-      "name": "broad legacy Foundry core suite",
+      "name": "broad Foundry core suite (initial run before fixture corrections)",
       "command": "pnpm test:foundry:core",
-      "result": "FAIL_WITH_NONSELECTED_SUITE_FAILURES",
+      "result": "INITIAL_RUN_FAILED_TEST_FIXTURE_ORDERING_AND_STALE_INTERFACE_EXPECTATION",
       "suites": 62,
       "passed": 578,
       "failed": 48,
       "skipped": 3,
       "total": 629,
-      "failureSuites": [
-        {
-          "suite": "BaseEscrowComprehensive",
-          "failed": 16,
-          "contractPath": "EscrowVault"
-        },
-        {
-          "suite": "EscrowEdgeCasesTest",
-          "failed": 2,
-          "contractPath": "EscrowVault"
-        },
-        {
-          "suite": "EscrowLifecycleTest",
-          "failed": 1,
-          "contractPath": "EscrowVault"
-        },
-        {
-          "suite": "EscrowVaultAccountingTest",
-          "failed": 1,
-          "contractPath": "EscrowVault"
-        },
-        {
-          "suite": "EscrowViewContractTest",
-          "failed": 18,
-          "contractPath": "EscrowVault"
-        },
-        {
-          "suite": "GuardianPause",
-          "failed": 7,
-          "contractPath": "EscrowVault"
-        },
-        {
-          "suite": "PerEscrowSettingsTest",
-          "failed": 1,
-          "contractPath": "EscrowVault"
-        },
-        {
-          "suite": "UXIntegrationTests",
-          "failed": 1,
-          "contractPath": "EscrowVault"
-        },
-        {
-          "suite": "WalletEscrowCapabilitiesTest",
-          "failed": 1,
-          "contractPath": "EscrowableERC20"
-        }
+      "scopeNote": "Historical initial run. Traces identified one-shot prank/expectRevert calls consumed by linked default-settings library calls, and a stale IEscrowAppeal expectation for EscrowableERC20. The corrected run is recorded separately below."
+    },
+    {
+      "name": "broad Foundry core suite after fixture corrections",
+      "command": "pnpm test:foundry:core",
+      "result": "PASS",
+      "suites": 62,
+      "passed": 626,
+      "failed": 0,
+      "skipped": 3,
+      "total": 629,
+      "sourceState": "dirty Sew working copy based on 17bf2f0693367bfa3909a5aa186f4e806a76a5ea"
+    },
+    {
+      "name": "BondLedger custody and facade review fixes",
+      "commands": [
+        "forge test --match-contract BondLedgerTest -vv",
+        "forge test --match-contract BondLedgerDifferential -vv"
       ],
-      "failureModes": [
-        "most failing tests hit ERC20InsufficientAllowance before reaching their asserted path",
-        "several tests expected a revert that was not reached",
-        "one wallet capability test assertion fails"
+      "result": "PASS",
+      "bondLedgerUnitTests": 25,
+      "differentialTests": 11,
+      "failed": 0,
+      "coverage": [
+        "nonzero terms-hash enforcement and domain-separated context/terms commitment",
+        "asset-matched refund claims and mismatch rejection",
+        "pending positions prevent authorized facade removal",
+        "beneficiary pull claims remain live after facade authorization removal following settlement"
       ],
-      "scopeNote": "These failing suites use EscrowVault or EscrowableERC20, neither of which is in the selected SewCoreVault deployment graph. The selected profile suite above passes; broad-suite failures remain visible and are not counted as passing qualification evidence."
+      "sourceState": "dirty Sew working copy; no clean release artifact has been exported"
     }
   ],
   "interpretation": {
     "selectedProfileFoundryQualification": "PASS",
     "genericDeploymentEngineTests": "PASS",
-    "entireRepositoryFoundryCoreSuite": "NOT PASS",
+    "entireRepositoryFoundryCoreSuite": "PASS (626 passed, 3 skipped) on dirty Sew working copy",
     "independentReview": "PENDING",
-    "baseSepoliaQualification": "NOT RUN"
+    "baseSepoliaQualification": "NOT RUN",
+    "bondLedgerReviewFixes": "PASS (25 unit + 11 differential tests) on dirty Sew working copy",
+    "monadFullAppealQualification": "NOT RUN; planned in config/sew-core-monad/full-appeal-deployment-plan.md"
   }
 }

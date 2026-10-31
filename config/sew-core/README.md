@@ -205,13 +205,19 @@ limits, explicit zero configuration, fees, timeout and failed-transfer retry.
 The accounting invariant suite also passes its 3 invariants at 256 runs and
 128,000 calls per invariant.
 
-The broader legacy Foundry core suite does **not** pass as a whole: 578 pass,
-48 fail and 3 are skipped across 62 suites. The failures are in suites using
-`EscrowVault` or `EscrowableERC20`, which are not in this selected deployment
-graph; most stop at ERC-20 allowance setup. They remain visible and are not
-counted as qualification passes. Exact commands, failed suite inventory and
-scope classification are recorded in
-`observations/local-qualification-tests-20261031.json`.
+The initial broad legacy Foundry core run exposed test-fixture call-ordering
+errors and one stale interface expectation. Those tests are corrected. The
+latest broad run passes **626 tests across 62 suites**, with 3 skipped and 0
+failures. The selected `SewCoreVault` profile remains 10/10 passing.
+
+The separately reviewed BondLedger path also passes **25 unit tests and 11
+differential tests** after requiring nonzero bond terms commitments,
+asset-scoping claims, and preventing authorized-facade removal while its
+positions remain pending. Its post-handoff claim path remains available after
+settlement. These changes are in a dirty Sew source working copy and have not
+been exported into a clean full-appeal artifact package; they do not change the
+selected `SewCoreVault` package. Current results and prior-run history are
+recorded in `observations/local-qualification-tests-20261031.json`.
 
 Base Sepolia execution remains blocked pending approval of the ERC-20
 dependency, confirmation that the target network accepts
