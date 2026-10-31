@@ -1,0 +1,40 @@
+{"schemaVersion" 1
+ "artifactSources"
+ {"sew/full-appeal-deployables" {"package" "@sew/deployables" "version" "0.2.0" "sourceRepo" "sew/sew-protocol" "kind" "fixture"}
+  "sew/local-fixtures" {"package" "@sew/local-fixtures" "version" "0.1.0" "sourceRepo" "sew/sew-protocol" "kind" "fixture"}}
+ "contracts"
+ {"sew/test-token" {"scope" "sew" "artifactSource" "sew/local-fixtures" "artifact" "ERC20Mock"
+   "constructorBindings" {"name" {"literal" "Sew Full Appeal Local Token"} "symbol" {"literal" "sFULL"} "initialAccount" {"deployer" true} "initialBalance" {"literal" 1000000000000000000000000N}}}
+  "shared/timelock" {"scope" "shared" "artifactSource" "sew/full-appeal-deployables" "artifact" "TimelockController"
+   "constructorBindings" {"minDelay" {"literal" 0} "proposers" {"array" [{"literal" "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"}]} "executors" {"array" [{"literal" "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"}]} "admin" {"literal" "0x0000000000000000000000000000000000000000"}}}
+  "sew/settings-validation-library" {"scope" "sew" "artifactSource" "sew/full-appeal-deployables" "artifact" "SettingsValidationLibrary"}
+  "sew/escrow-creation-logic" {"scope" "sew" "artifactSource" "sew/full-appeal-deployables" "artifact" "EscrowCreationLogic" "libraryBindings" {"contracts/libraries/SettingsValidationLibrary.sol:SettingsValidationLibrary" "sew/settings-validation-library"} "relationships" {"dependsOn" ["sew/settings-validation-library"]}}
+  "sew/escrow-dispute-logic" {"scope" "sew" "artifactSource" "sew/full-appeal-deployables" "artifact" "EscrowDisputeLogic"}
+  "sew/escrow-settlement-logic" {"scope" "sew" "artifactSource" "sew/full-appeal-deployables" "artifact" "EscrowSettlementLogic"}
+  "sew/dispute-initialization-library" {"scope" "sew" "artifactSource" "sew/full-appeal-deployables" "artifact" "DisputeInitializationLibrary"}
+  "sew/dispute-raise-library" {"scope" "sew" "artifactSource" "sew/full-appeal-deployables" "artifact" "DisputeRaiseLibrary"}
+  "sew/state-management-library" {"scope" "sew" "artifactSource" "sew/full-appeal-deployables" "artifact" "StateManagementLibrary"}
+  "sew/escrow-vault-accounting-library" {"scope" "sew" "artifactSource" "sew/full-appeal-deployables" "artifact" "EscrowVaultAccountingLibrary"}
+  "sew/module-snapshot-registry" {"scope" "sew" "artifactSource" "sew/full-appeal-deployables" "artifact" "ModuleSnapshotRegistry" "constructorBindings" {"initialAdmin" {"deployer" true}}}
+  "sew/escrow-creation-policy" {"scope" "sew" "artifactSource" "sew/full-appeal-deployables" "artifact" "EscrowCreationPolicy" "constructorBindings" {"initialOwner" {"deployer" true}}}
+  "sew/bond-collector" {"scope" "sew" "artifactSource" "sew/full-appeal-deployables" "artifact" "BondCollector" "constructorBindings" {"initialOwner" {"deployer" true}}}
+  "sew/default-release-strategy" {"scope" "sew" "artifactSource" "sew/full-appeal-deployables" "artifact" "DefaultReleaseStrategy"}
+  "sew/payment-calculation-library" {"scope" "sew" "artifactSource" "sew/full-appeal-deployables" "artifact" "PaymentCalculationLibrary"}
+  "sew/bond-token-registry" {"scope" "sew" "artifactSource" "sew/full-appeal-deployables" "artifact" "BondTokenRegistry" "constructorBindings" {"timelockAdmin" {"deployer" true} "initialDefaultToken" {"contractAddress" "sew/test-token"}}}
+  "sew/drm-admin-facet" {"scope" "sew" "artifactSource" "sew/full-appeal-deployables" "artifact" "DRMAdminFacet"}
+  "sew/decentralized-resolution-module" {"scope" "sew" "artifactSource" "sew/full-appeal-deployables" "artifact" "DecentralizedResolutionModule" "constructorBindings" {"initialOwner" {"deployer" true}}}
+  "sew/bond-ledger" {"scope" "sew" "artifactSource" "sew/full-appeal-deployables" "artifact" "BondLedger" "constructorBindings" {"admin" {"deployer" true}}}
+  "sew/resolver-incentive-module" {"scope" "sew" "artifactSource" "sew/full-appeal-deployables" "artifact" "ResolverIncentiveModuleV2BondLedger"
+   "constructorBindings" {"initialOwner" {"deployer" true} "initialLibrary" {"contractAddress" "sew/payment-calculation-library"} "bondLedgerAddr" {"contractAddress" "sew/bond-ledger"}}
+   "relationships" {"dependsOn" ["sew/payment-calculation-library" "sew/bond-ledger"]}}
+  "sew/escrow-vault" {"scope" "sew" "artifactSource" "sew/full-appeal-deployables" "artifact" "EscrowVault"
+   "constructorBindings" {"escrowFeeBps" {"literal" 0} "feeAddress" {"literal" "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc"} "moduleManagementAddress" {"contractAddress" "sew/module-snapshot-registry"}}
+   "libraryBindings"
+   {"contracts/libraries/DisputeInitializationLibrary.sol:DisputeInitializationLibrary" "sew/dispute-initialization-library"
+    "contracts/libraries/DisputeRaiseLibrary.sol:DisputeRaiseLibrary" "sew/dispute-raise-library"
+    "contracts/libraries/EscrowCreationLogic.sol:EscrowCreationLogic" "sew/escrow-creation-logic"
+    "contracts/libraries/EscrowDisputeLogic.sol:EscrowDisputeLogic" "sew/escrow-dispute-logic"
+    "contracts/libraries/EscrowSettlementLogic.sol:EscrowSettlementLogic" "sew/escrow-settlement-logic"
+    "contracts/libraries/EscrowVaultAccountingLibrary.sol:EscrowVaultAccountingLibrary" "sew/escrow-vault-accounting-library"
+    "contracts/libraries/StateManagementLibrary.sol:StateManagementLibrary" "sew/state-management-library"}
+   "relationships" {"dependsOn" ["sew/module-snapshot-registry" "sew/dispute-initialization-library" "sew/dispute-raise-library" "sew/escrow-creation-logic" "sew/escrow-dispute-logic" "sew/escrow-settlement-logic" "sew/escrow-vault-accounting-library" "sew/state-management-library"]}}}}

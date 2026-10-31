@@ -1,5 +1,58 @@
 # SEW core candidate for Monad Testnet
 
+## Launch preparation status — 31 October 2026
+
+The retained standalone profile currently validates as **VALID / BLOCKED**.
+Monad Testnet is chain ID `10143`; this profile records a 131,072-byte runtime
+limit and a 38,983-byte `EscrowVault`, so contract size is not a launch gate for
+this target. The remaining gates are deployment inputs, funding and fee-budget
+qualification, independent review, and the signing boundary below. The profile
+does not authorize signing or broadcast.
+
+A fresh read-only observation on 31 October 2026 is retained at
+[`read-only-preflight-20261031.json`](../config/sew-core-monad/observations/read-only-preflight-20261031.json).
+Two RPCs returned chain ID `10143`, adjacent latest heads, the same `102 gwei`
+gas price, 30 MON and nonce zero for the unapproved deployer candidate, and
+matching candidate-USDC runtime hashes. The heads are adjacent rather than a
+single pinned finalized block. The observation checks neither actor funding
+nor the full deployment/bootstrap transaction budget.
+
+This is the no-bonded-appeal standalone profile pinned to
+`@sew/deployables@0.1.1`, source revision
+`6138a9fddf953cd5f651f6367c35cc9410592fd7`, and bundle root
+`0x1fc49898a45e82342f0dc9c6d6c41d162e3fa907ae2e1f4557351f31c8a76d50`.
+Do not substitute the later `0.1.2` `SewCoreVault` inventory or the separate
+full-appeal bundle without an explicit scope/release decision and a fresh
+profile qualification. This keeps this preparation independent of the
+full-with-appeal workstream.
+
+### Remaining preparation gates, in order
+
+1. Approve the Monad Testnet USDC candidate and select/fund the test actors;
+   refresh token identity and record balances and allowances for those actors.
+2. Approve and record the deployer, Timelock proposer/executor/admin policy,
+   delay, guardian, resolver, and fee recipient. Confirm the role handoff and
+   configuration values the local rehearsal will be expected to read back.
+3. Create a transaction-complete deployment and bootstrap gas budget using the
+   approved configuration, current Monad fee observations, and the selected
+   deployer balance. The saved estimate covers only seven contract creations
+   and is not sufficient to establish affordability.
+4. Complete independent review of the pinned artifacts, links, constructor
+   bindings, local rehearsal, authority handoff, and exact planned operations.
+5. Complete live read-only preflight against Monad Testnet: chain identity,
+   signer address, nonce, balances, token identity, and estimates for every
+   planned deployment/bootstrap operation. Keep the resulting transaction
+   bytes unsigned until a separately controlled signer flow is ready.
+6. Resolve the host signing boundary. The checked-in Monad runtime names a
+   private-key environment variable, while the reviewed host runner exposes
+   secrets too broadly and no reviewed broker is installed. Do not place the
+   deploy key in the agent runner or use that environment-variable signer.
+   A host-controlled broker and narrowed launcher must be installed and
+   reviewed before signing can be considered.
+
+These steps prepare a Monad Testnet launch only. They do not qualify Monad
+Mainnet or authorize a public-network transaction.
+
 This profile records a Monad Testnet alternative for the standalone SEW escrow core. It uses the generic `protocol-deployments` executor as the deployment authority and the clean Sew release artifacts pinned under `fixtures/releases/sew-core-monad-0.1.1/`.
 
 The exact seven-contract bundle was built twice from clean Sew revision `6138a9fddf953cd5f651f6367c35cc9410592fd7` using separate Forge output and cache directories. Both builds produced bundle root `0x1fc49898a45e82342f0dc9c6d6c41d162e3fa907ae2e1f4557351f31c8a76d50` and matching artifact, creation-bytecode, and runtime-bytecode hashes. The checked in package contains only that Sew core allowlist. The broad dirty working-copy fixture is not used.

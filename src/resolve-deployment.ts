@@ -73,12 +73,14 @@ export function bindApprovedCanonicalRoots(
     const constructorBindings = { ...(contract.constructorBindings ?? {}) };
     for (const [name, approvedValue] of Object.entries(fields)) {
       const existing = constructorBindings[name];
-      if (!existing || !('literal' in existing) || typeof existing.literal !== 'string') {
-        throw new ConfigError('APPROVED_ROOT_BINDING_TARGET_INVALID', `Approved root '${logicalId}.${name}' is not a literal constructor binding`);
-      }
-      const placeholder = /^0x([0-9a-fA-F]{2})\1{31}$/.test(existing.literal);
-      if (!placeholder && existing.literal.toLowerCase() !== approvedValue.toLowerCase()) {
-        throw new ConfigError('APPROVED_ROOT_BINDING_MISMATCH', `Configured root '${logicalId}.${name}' differs from its authenticated canonical input`);
+      if (existing) {
+        if (!('literal' in existing) || typeof existing.literal !== 'string') {
+          throw new ConfigError('APPROVED_ROOT_BINDING_TARGET_INVALID', `Approved root '${logicalId}.${name}' is not a literal constructor binding`);
+        }
+        const placeholder = /^0x([0-9a-fA-F]{2})\1{31}$/.test(existing.literal);
+        if (!placeholder && existing.literal.toLowerCase() !== approvedValue.toLowerCase()) {
+          throw new ConfigError('APPROVED_ROOT_BINDING_MISMATCH', `Configured root '${logicalId}.${name}' differs from its authenticated canonical input`);
+        }
       }
       constructorBindings[name] = { literal: approvedValue };
     }
@@ -90,12 +92,14 @@ export function bindApprovedCanonicalRoots(
     const constructorBindings = { ...(contract.constructorBindings ?? {}) };
     for (const [name, approvedValue] of Object.entries(fields)) {
       const existing = constructorBindings[name];
-      if (!existing || !('literal' in existing) || typeof existing.literal !== 'string') {
-        throw new ConfigError('APPROVED_ROOT_BINDING_TARGET_INVALID', `Approved address '${logicalId}.${name}' is not a literal constructor binding`);
-      }
-      const placeholder = /^0x([0-9a-fA-F]{2})\1{19}$/.test(existing.literal);
-      if (!placeholder && existing.literal.toLowerCase() !== approvedValue.toLowerCase()) {
-        throw new ConfigError('APPROVED_ROOT_BINDING_MISMATCH', `Configured address '${logicalId}.${name}' differs from its authenticated canonical input`);
+      if (existing) {
+        if (!('literal' in existing) || typeof existing.literal !== 'string') {
+          throw new ConfigError('APPROVED_ROOT_BINDING_TARGET_INVALID', `Approved address '${logicalId}.${name}' is not a literal constructor binding`);
+        }
+        const placeholder = /^0x([0-9a-fA-F]{2})\1{19}$/.test(existing.literal);
+        if (!placeholder && existing.literal.toLowerCase() !== approvedValue.toLowerCase()) {
+          throw new ConfigError('APPROVED_ROOT_BINDING_MISMATCH', `Configured address '${logicalId}.${name}' differs from its authenticated canonical input`);
+        }
       }
       constructorBindings[name] = { literal: approvedValue };
     }

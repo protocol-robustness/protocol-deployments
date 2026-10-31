@@ -114,7 +114,9 @@ export async function verifyRecordedDeployment(input: {
  *   → verify deployed runtime bytecode → return deployment fact
  *
  * Deployment is deliberately serial and nonce-boring (one tx, wait, next).
- * No parallel deployments, no speculative nonces, no tx replacement.
+ * No parallel deployments or speculative nonces. Initial execution does not
+ * automatically replace a pending transaction; an operator may explicitly
+ * resume with a fee replacement, which is journaled and call-identity checked.
  */
 export async function deployContract(input: DeployContractInput): Promise<DeployContractResult> {
   const { spec, logicalId, bundle, transport, signer } = input;

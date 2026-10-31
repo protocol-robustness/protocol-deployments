@@ -86,7 +86,20 @@ describe('resolver happy path', () => {
     expect(materialized.executionSpecHash).toMatch(/^0x[0-9a-f]{64}$/);
   });
 
-  it('replaces bounded-plan root sentinels only with roots passed from authenticated approval', () => {
+  it('binds bounded-plan roots only from roots passed by authenticated approval', () => {
+    const unbound = loadConfig({ configDir: CONFIG_DIR, profileDir: path.join(CONFIG_DIR, 'pro-rata-v2-entitlement') });
+    expect(unbound.architecture.contracts['prf/governance-authority']!.constructorBindings?.protocolGenesisRoot_).toBeUndefined();
+    expect(unbound.architecture.contracts['prf/genesis']!.constructorBindings?.initialConfigurationRoot_).toBeUndefined();
+    expect(unbound.architecture.contracts['prf/configuration-executor']!.constructorBindings?.initialVerifierRegistryRoot_).toBeUndefined();
+    expect(unbound.architecture.contracts['prf/statement-admission']!.constructorBindings?.expectedConfigurationRoot_).toBeUndefined();
+    expect(() => resolveDeployment({
+      configDir: CONFIG_DIR,
+      environment: 'local',
+      profileDir: path.join(CONFIG_DIR, 'pro-rata-v2-entitlement'),
+      fixtureRoot: path.join(FIXTURE_ROOT, '..', 'releases', '0.4.2', 'packages'),
+      deploymentPlanFile: path.join(CONFIG_DIR, 'pro-rata-v2-entitlement', 'successor-fork.plan.v1.json'),
+    })).toThrowError(expect.objectContaining({ code: 'UNRESOLVED_CONSTRUCTOR_ARG' }));
+
     const out = resolveDeployment({
       configDir: CONFIG_DIR,
       environment: 'local',
@@ -183,7 +196,16 @@ describe('qualified successor artifact isolation', () => {
 
   it('resolves the local successor with the policy-v3 follow-up artifacts', () => {
     const { spec } = resolveDeployment({ configDir: CONFIG_DIR, environment: 'local', profileDir, fixtureRoot,
-      preferFixtures: true });
+      preferFixtures: true,
+      deploymentPlanFile: path.join(CONFIG_DIR, 'pro-rata-v2-entitlement', 'successor-fork.plan.v1.json'),
+      approvedRootBindings: {
+        protocolGenesisRoot: `0x${'a'.repeat(64)}`,
+        authorityStateRoot: `0x${'b'.repeat(64)}`,
+        localAuthorityPolicyRoot: `0x${'5'.repeat(64)}`,
+        initialConfigurationRoot: `0x${'c'.repeat(64)}`,
+        initialVerifierRegistryRoot: `0x${'d'.repeat(64)}`,
+        authorityTransitionValidatorAddress: `0x${'6'.repeat(40)}`,
+      } });
     const adapter = spec.contracts['prf/source-bound-entitlement-verifier-adapter-v1']!;
     expect(adapter.constructorBindings?.vkey_).toEqual({ kind: 'literal', value: '0x00d90efa52d17e54670a4248f001e4da443a938f12c55d0d414c125ba68087b9' });
     expect(adapter.constructorBindings?.elfSha256_).toEqual({ kind: 'literal', value: '0x636330de8e7af3485aba50bd3ca4b5e024cc4f977a2bf0f2c005f711e5ffacf8' });

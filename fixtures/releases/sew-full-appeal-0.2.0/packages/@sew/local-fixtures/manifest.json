@@ -1,0 +1,43 @@
+{
+  "artifacts": {
+   "ERC20Mock": {
+    "abiSha256": "233c808fc30d8795a9f028c7b6b0053cd6960cbb3cf188c723fa884ab52892a3",
+    "artifactFile": "artifacts/ERC20Mock.json",
+    "category": "core",
+    "contractName": "ERC20Mock",
+    "creationBytecodeSha256": "a311aa9ea1879512a5222079617ac7bfc9c1cae57e3f224eda06d7755b3582b8",
+    "fileSha256": "72b131ac9bfe34475a82220c1669eacbd6addb3762177f0d4c53b2ab45ba3f1e",
+    "fullyQualifiedName": "contracts/mocks/ERC20Mock.sol:ERC20Mock",
+    "hasDeployedLinkReferences": false,
+    "hasLinkReferences": false,
+    "origin": "sew",
+    "runtimeBytecodeSha256": "73421a35efe318144c31c4ff6034095db9156c3d287d67ce9ff2321ad3be3f44",
+    "scopeHint": "sew",
+    "sourcePath": "contracts/mocks/ERC20Mock.sol"
+  }
+ },
+  "build": {
+   "artifactSource": "forge",
+   "compiler": {
+    "name": "solc",
+    "version": "0.8.37+commit.f401782d"
+  },
+   "profile": "default",
+   "settings": {
+    "evmVersion": "osaka",
+    "optimizerRuns": 200,
+    "viaIR": true
+  }
+ },
+  "bundleRoot": "f3f57a7c2db0480aaabae65a9a8a6ba6f1c8922d74da0b4d9e8b50dc6a415cbb",
+  "bundleVersion": "0.1.0",
+  "packageName": "@sew/local-fixtures",
+  "schemaVersion": 1,
+  "source": {
+   "commit": "17bf2f0693367bfa3909a5aa186f4e806a76a5ea",
+   "commitOverride": false,
+   "commitSource": "jj",
+   "dirty": false,
+   "repository": "sew/sew-protocol"
+ }
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "protocol-deployments.sew-core-monad-read-only-preflight.v1",
+  "classification": "read-only latest-state RPC observation; no execution qualification",
+  "capturedAt": "2026-10-31T15:18:04.857Z",
+  "network": {
+    "name": "Monad Testnet",
+    "chainId": 10143
+  },
+  "providers": [
+    {
+      "name": "Monad official RPC",
+      "blockNumber": 75831115,
+      "blockHash": "0xd86e11d2c8075971d199b7352ee338f89eecdbacfaccfcd52ac74769ffe280b2",
+      "gasPriceWei": "102000000000"
+    },
+    {
+      "name": "Ankr",
+      "blockNumber": 75831116,
+      "blockHash": "0xbab582215310a14b30adcfc8fe4ea912ca784e479cf410a9f5be5e89bec48e0d",
+      "gasPriceWei": "102000000000"
+    }
+  ],
+  "deployerCandidate": {
+    "address": "0xE8d7Fbd5Db3ad910370Be315f21D4596ed45122f",
+    "balanceWei": "30000000000000000000",
+    "nonce": 0,
+    "codeBytes": 0,
+    "providersAgree": true,
+    "approvalStatus": "unapproved candidate; identity/balance observation only"
+  },
+  "testAssetCandidate": {
+    "address": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+    "symbol": "USDC",
+    "decimals": 6,
+    "codeBytes": 1798,
+    "codeKeccak256": "0x96215e6049ed615cdc22fea7701e85458a8e51a2df3e7d45e8f9fa1d521b5a78",
+    "providersAgree": true,
+    "approvalStatus": "observed candidate; not approved; actor balances and allowances not checked"
+  },
+  "broadcast": false,
+  "signed": false,
+  "limitations": [
+    "Providers were at adjacent latest heads; block hashes therefore differ and do not prove a shared finalized observation block.",
+    "This read did not inspect or access any private key, environment secret, or envsec context.",
+    "A 30 MON balance and observed gas price do not establish affordability; the complete deployment and bootstrap gas-limit budget remains open.",
+    "The deployer and token remain candidates pending approval; no transaction plan was generated."
+  ]
+}

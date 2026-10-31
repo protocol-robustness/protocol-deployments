@@ -35,22 +35,26 @@
     },
     {
       "id": "authorityStateRoot",
-      "artifact": "authority-state.v1 (no dedicated canonical artifact schema identified)",
+      "artifact": "authority-state.v1 (generic canonical schema); prf-authority-state-package.v1 wrapper; retained local EAE candidate uses a distinct demo-specific schema",
       "type": "sha256:<64 lowercase hex>",
-      "producer": "no successor-authoritative PRF derivation identified",
-      "encoding": "must be selected from an approved authority-state artifact; generic evidence-content hashes in examples are not authority",
+      "producer": "resolver-sim.authority-state/authority-state-root for authority-state.v1; resolver-sim.genesis/eae-demo-authority-state-root for the separate local EAE schema",
+      "encoding": "PRF canonical binary projection; SHA-256 with PRF_AUTHORITY_STATE_V1 or EAE_CONTROLLED_ENTITLEMENT_DEMO_AUTHORITY_STATE_V1 domain separation, selected by schema",
       "inputs": [
-        "protocolGenesisRoot",
-        "governor/deployer identity",
-        "execution chain id",
-        "approved authority policy"
+        "authority-state/schema",
+        "protocol/genesis-root",
+        "execution/chain-id",
+        "authority/policy-root",
+        "authority/revision",
+        "authority/previous-root",
+        "authority/decisions",
+        "for the separate EAE demo schema: authority/profile, authority/principal, authority/initial-epoch and authority/initial-decisions"
       ],
       "availableAt": "predeployment if approved inputs and derivation are fixed",
       "consumers": [
         "PrfLocalAuthorityAdapter constructor",
         "PrfChainInstanceGenesis constructor"
       ],
-      "artifactStatus": "missing-semantic-definition-and-approval",
+      "artifactStatus": "canonical generic and demo-specific schemas/derivations exist; the retained demo package is candidate-only and generic authority package inputs still require owner approval",
       "deploymentDependency": false
     },
     {

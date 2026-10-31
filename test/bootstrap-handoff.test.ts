@@ -166,6 +166,22 @@ describe('bootstrap authority handoff guard', () => {
     })).resolves.toBeUndefined();
   });
 
+  it('defers unrelated successor-role assertions that reference contracts from later deployment steps', async () => {
+    const f = fixture();
+    const unrelatedRole = `0x${'55'.repeat(32)}` as Hex;
+    const laterAssertion: ResolvedBootstrapAssertion = {
+      id: 'sew/later-contract-role', target: 'sew/vault', function: 'hasRole', args: [
+        { kind: 'literal', value: unrelatedRole },
+        { kind: 'contract-address', contract: 'sew/not-deployed-yet' },
+      ], expected: true,
+    };
+    await expect(verifyBootstrapAuthorityHandoff({ action: f.actions[3]!, actions: f.actions,
+      assertions: [...f.assertions, laterAssertion], contracts: f.contracts,
+      addresses: { 'sew/vault': VAULT, 'shared/timelock': TIMELOCK }, records: f.records,
+      transport: f.transport, signer: fakeSigner(DEPLOYER),
+    })).resolves.toBeUndefined();
+  });
+
   it('reports a reorged Timelock liveness receipt instead of accepting stale proof', async () => {
     const f = fixture();
     f.transport.currentCanonicalHash = `0x${'99'.repeat(32)}` as Hex;

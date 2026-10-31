@@ -293,6 +293,170 @@
           ]
         }
       }
+    },
+    "sew-core-full-appeal": {
+      "contracts": {
+        "sew/test-token": {
+          "kind": "local-fixture",
+          "dependencies": [
+            "local-fixture"
+          ]
+        },
+        "shared/timelock": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor",
+            "configuration-authorization",
+            "runtime-operational"
+          ]
+        },
+        "sew/settings-validation-library": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor"
+          ]
+        },
+        "sew/escrow-creation-logic": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor"
+          ]
+        },
+        "sew/escrow-dispute-logic": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor"
+          ]
+        },
+        "sew/escrow-settlement-logic": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor"
+          ]
+        },
+        "sew/dispute-initialization-library": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor"
+          ]
+        },
+        "sew/dispute-raise-library": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor"
+          ]
+        },
+        "sew/state-management-library": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor"
+          ]
+        },
+        "sew/escrow-vault-accounting-library": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor"
+          ]
+        },
+        "sew/module-snapshot-registry": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor",
+            "configuration-authorization",
+            "runtime-operational"
+          ]
+        },
+        "sew/escrow-creation-policy": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor",
+            "configuration-authorization",
+            "runtime-operational"
+          ]
+        },
+        "sew/bond-collector": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor",
+            "configuration-authorization",
+            "runtime-operational"
+          ]
+        },
+        "sew/default-release-strategy": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor"
+          ]
+        },
+        "sew/payment-calculation-library": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor"
+          ]
+        },
+        "sew/bond-token-registry": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor"
+          ]
+        },
+        "sew/drm-admin-facet": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor"
+          ]
+        },
+        "sew/decentralized-resolution-module": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor",
+            "configuration-authorization",
+            "runtime-operational"
+          ]
+        },
+        "sew/bond-ledger": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor",
+            "configuration-authorization",
+            "runtime-operational"
+          ]
+        },
+        "sew/resolver-incentive-module": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor"
+          ]
+        },
+        "sew/escrow-vault": {
+          "kind": "artifact-build",
+          "dependencies": [
+            "artifact-build",
+            "constructor",
+            "configuration-authorization",
+            "runtime-operational"
+          ]
+        }
+      }
     }
   }
 }

@@ -1,0 +1,180 @@
+{
+  "schema": "protocol-deployment-plan.v1",
+  "planId": "sew/full-appeal-bond-ledger-local.v1",
+  "localOnly": true,
+  "successorProofMode": 0,
+  "selectedUnits": [
+    "sew-core-full-appeal"
+  ],
+  "excludedUnits": [
+    "prf-assurance",
+    "pro-rata-successor-entitlements",
+    "kleros-round-2",
+    "yield",
+    "staking-slashing"
+  ],
+  "contracts": {
+    "sew/test-token": {
+      "kind": "local-fixture",
+      "unit": "sew-core-full-appeal",
+      "stage": "deploy-full-appeal-core",
+      "fixtureId": "sew-local-erc20-mock"
+    },
+    "shared/timelock": {
+      "kind": "deploy",
+      "unit": "sew-core-full-appeal",
+      "stage": "deploy-full-appeal-core"
+    },
+    "sew/settings-validation-library": {
+      "kind": "deploy",
+      "unit": "sew-core-full-appeal",
+      "stage": "deploy-full-appeal-core"
+    },
+    "sew/escrow-creation-logic": {
+      "kind": "deploy",
+      "unit": "sew-core-full-appeal",
+      "stage": "deploy-full-appeal-core"
+    },
+    "sew/escrow-dispute-logic": {
+      "kind": "deploy",
+      "unit": "sew-core-full-appeal",
+      "stage": "deploy-full-appeal-core"
+    },
+    "sew/escrow-settlement-logic": {
+      "kind": "deploy",
+      "unit": "sew-core-full-appeal",
+      "stage": "deploy-full-appeal-core"
+    },
+    "sew/dispute-initialization-library": {
+      "kind": "deploy",
+      "unit": "sew-core-full-appeal",
+      "stage": "deploy-full-appeal-core"
+    },
+    "sew/dispute-raise-library": {
+      "kind": "deploy",
+      "unit": "sew-core-full-appeal",
+      "stage": "deploy-full-appeal-core"
+    },
+    "sew/state-management-library": {
+      "kind": "deploy",
+      "unit": "sew-core-full-appeal",
+      "stage": "deploy-full-appeal-core"
+    },
+    "sew/escrow-vault-accounting-library": {
+      "kind": "deploy",
+      "unit": "sew-core-full-appeal",
+      "stage": "deploy-full-appeal-core"
+    },
+    "sew/module-snapshot-registry": {
+      "kind": "deploy",
+      "unit": "sew-core-full-appeal",
+      "stage": "deploy-full-appeal-core"
+    },
+    "sew/escrow-creation-policy": {
+      "kind": "deploy",
+      "unit": "sew-core-full-appeal",
+      "stage": "deploy-full-appeal-core"
+    },
+    "sew/bond-collector": {
+      "kind": "deploy",
+      "unit": "sew-core-full-appeal",
+      "stage": "deploy-full-appeal-core"
+    },
+    "sew/default-release-strategy": {
+      "kind": "deploy",
+      "unit": "sew-core-full-appeal",
+      "stage": "deploy-full-appeal-core"
+    },
+    "sew/payment-calculation-library": {
+      "kind": "deploy",
+      "unit": "sew-core-full-appeal",
+      "stage": "deploy-full-appeal-core"
+    },
+    "sew/bond-token-registry": {
+      "kind": "deploy",
+      "unit": "sew-core-full-appeal",
+      "stage": "deploy-full-appeal-core"
+    },
+    "sew/drm-admin-facet": {
+      "kind": "deploy",
+      "unit": "sew-core-full-appeal",
+      "stage": "deploy-full-appeal-core"
+    },
+    "sew/decentralized-resolution-module": {
+      "kind": "deploy",
+      "unit": "sew-core-full-appeal",
+      "stage": "deploy-full-appeal-core"
+    },
+    "sew/bond-ledger": {
+      "kind": "deploy",
+      "unit": "sew-core-full-appeal",
+      "stage": "deploy-full-appeal-core"
+    },
+    "sew/resolver-incentive-module": {
+      "kind": "deploy",
+      "unit": "sew-core-full-appeal",
+      "stage": "deploy-full-appeal-core"
+    },
+    "sew/escrow-vault": {
+      "kind": "deploy",
+      "unit": "sew-core-full-appeal",
+      "stage": "deploy-full-appeal-core"
+    }
+  },
+  "verifierClosures": [],
+  "authorizedConfigurationActions": [],
+  "stages": [
+    {
+      "id": "deploy-full-appeal-core",
+      "kind": "deploy",
+      "dependsOn": [],
+      "consumes": {},
+      "produces": [
+        "contract0",
+        "contract1",
+        "contract2",
+        "contract3",
+        "contract4",
+        "contract5",
+        "contract6",
+        "contract7",
+        "contract8",
+        "contract9",
+        "contract10",
+        "contract11",
+        "contract12",
+        "contract13",
+        "contract14",
+        "contract15",
+        "contract16",
+        "contract17",
+        "contract18",
+        "contract19",
+        "contract20"
+      ],
+      "contractOutputs": {
+        "contract0": "sew/test-token",
+        "contract1": "shared/timelock",
+        "contract2": "sew/settings-validation-library",
+        "contract3": "sew/escrow-creation-logic",
+        "contract4": "sew/escrow-dispute-logic",
+        "contract5": "sew/escrow-settlement-logic",
+        "contract6": "sew/dispute-initialization-library",
+        "contract7": "sew/dispute-raise-library",
+        "contract8": "sew/state-management-library",
+        "contract9": "sew/escrow-vault-accounting-library",
+        "contract10": "sew/module-snapshot-registry",
+        "contract11": "sew/escrow-creation-policy",
+        "contract12": "sew/bond-collector",
+        "contract13": "sew/default-release-strategy",
+        "contract14": "sew/payment-calculation-library",
+        "contract15": "sew/bond-token-registry",
+        "contract16": "sew/drm-admin-facet",
+        "contract17": "sew/decentralized-resolution-module",
+        "contract18": "sew/bond-ledger",
+        "contract19": "sew/resolver-incentive-module",
+        "contract20": "sew/escrow-vault"
+      }
+    }
+  ]
+}

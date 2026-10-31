@@ -1,0 +1,27 @@
+{
+  "build": {
+   "artifactSource": "forge",
+   "compiler": {
+    "name": "solc",
+    "version": "0.8.37+commit.f401782d"
+  },
+   "profile": "default",
+   "settings": {
+    "evmVersion": "osaka",
+    "optimizerRuns": 200,
+    "viaIR": true
+  }
+ },
+  "generated": {
+   "exporter": "sew-protocol/deployables-export",
+   "manifestSchemaVersion": 1
+ },
+  "schemaVersion": 1,
+  "source": {
+   "commit": "17bf2f0693367bfa3909a5aa186f4e806a76a5ea",
+   "commitOverride": false,
+   "commitSource": "jj",
+   "dirty": false,
+   "repository": "sew/sew-protocol"
+ }
+}

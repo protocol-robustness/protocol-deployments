@@ -7,16 +7,24 @@ import { loadConfig, loadEnvironment } from '../src/config/load';
 import { inspectEffectiveVerifierClosure, replayEffectiveVerifierClosureFromManifest } from '../src/deployment/verifier-runtime-closure';
 import { artifactIdentityOf } from '../src/deployment/record';
 import { readSuccessorDeploymentPlan } from '../src/deployment/successor-plan';
+import { bindApprovedCanonicalRoots } from '../src/resolve-deployment';
 import { resolve } from '../src/resolver';
 import type { RpcTransport } from '../src/runtime/transport';
 
 const root = path.resolve(__dirname, '..');
 const profileDir = path.join(root, 'config/pro-rata-v2-entitlement');
 const bundle = new BundleConsumer(new FixtureBundleLocator(path.join(root, 'fixtures/releases/0.4.2/packages')));
-const config = loadConfig({ configDir: path.join(root, 'config'), profileDir });
+const config = bindApprovedCanonicalRoots(loadConfig({ configDir: path.join(root, 'config'), profileDir }), {
+  protocolGenesisRoot: `0x${'a'.repeat(64)}`,
+  authorityStateRoot: `0x${'b'.repeat(64)}`,
+  localAuthorityPolicyRoot: `0x${'5'.repeat(64)}`,
+  initialConfigurationRoot: `0x${'c'.repeat(64)}`,
+  initialVerifierRegistryRoot: `0x${'d'.repeat(64)}`,
+  authorityTransitionValidatorAddress: `0x${'6'.repeat(40)}`,
+});
 const environment = loadEnvironment(path.join(root, 'config'), 'local', profileDir);
-// Resolve the pinned architecture directly. The test does not claim that its
-// placeholder canonical roots are approved or deployable.
+// These structural test bindings stand in for already verified approval output;
+// no production root is inferred from the fixture values.
 const spec: ResolvedSpec = resolve({ config, environment, bundle }, { environmentSource: 'test' });
 const plan = readSuccessorDeploymentPlan(path.join(profileDir, 'successor-fork.plan.v1.json'));
 const closure = plan.verifierClosures[0]!;

@@ -106,7 +106,11 @@ export async function verifyBootstrapAuthorityHandoff(input: {
   const successorAssertions: Array<{ assertion: ResolvedBootstrapAssertion; successor: Address }> = [];
   for (const assertion of input.assertions) {
     if (assertion.target !== input.action.target || assertion.function !== 'hasRole' || !isExpectedTrue(assertion.expected) || assertion.args.length !== 2) continue;
-    const values = await materializeAction(assertion, scope);
+    const values = await materializeIfAvailable(assertion, scope);
+    // Successor assertions for another role may depend on a contract deployed
+    // in a later step. Defer those assertions until their bindings are
+    // available; matching-role proofs still fail closed below if unavailable.
+    if (!values) continue;
     const successor = String(values[1]) as Address;
     if (normalize(values[0]!) === normalize(role) && successor.toLowerCase() !== deployer.toLowerCase()) {
       successorAssertions.push({ assertion, successor });
