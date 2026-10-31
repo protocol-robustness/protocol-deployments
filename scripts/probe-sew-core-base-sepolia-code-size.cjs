@@ -1,9 +1,9 @@
-// Read-only Base Sepolia EVM probe for the planned Sew EscrowVault runtime size.
+// Read-only Base Sepolia EVM probe for the pinned SewCoreVault runtime size and EIP-170 control.
 // eth_call simulates contract creation; this script never signs or broadcasts.
 const endpoint = process.env.SEW_PROBE_RPC_URL || 'https://sepolia.base.org';
 const probeFrom = '0x000000000000000000000000000000000000dead';
 const gas = '0xe4e1c0'; // 15,000,000, below Base's 2^24 per-transaction cap.
-const sizes = [24576, 38983];
+const sizes = [24576, 23586];
 
 function creationInput(runtimeBytes) {
   const size = runtimeBytes.toString(16).padStart(4, '0');
@@ -68,6 +68,9 @@ async function main() {
   if (report.chainId !== 84532) throw new Error(`Unexpected chain id ${report.chainId}`);
   if (probes[0].outcome !== 'accepted' || probes[0].rpcResultBytes !== 24576) {
     throw new Error('The 24,576-byte control did not return the expected runtime');
+  }
+  if (probes[1].outcome !== 'accepted' || probes[1].rpcResultBytes !== 23586) {
+    throw new Error('The pinned 23,586-byte SewCoreVault-size probe was rejected or returned the wrong runtime');
   }
 }
 

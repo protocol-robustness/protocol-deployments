@@ -1,0 +1,27 @@
+{
+  "schema": "protocol-deployments.sew-code-size-probe.v1",
+  "endpointIdentity": "base-public-rpc",
+  "chainId": 84532,
+  "blockNumber": 52723496,
+  "method": "eth_call",
+  "signed": false,
+  "broadcast": false,
+  "simulatedCreationFrom": "0x000000000000000000000000000000000000dead",
+  "gas": "0xe4e1c0",
+  "probes": [
+    {
+      "runtimeBytes": 24576,
+      "initcodeBytes": 24591,
+      "outcome": "accepted",
+      "rpcResultBytes": 24576,
+      "rpcError": null
+    },
+    {
+      "runtimeBytes": 23586,
+      "initcodeBytes": 23601,
+      "outcome": "accepted",
+      "rpcResultBytes": 23586,
+      "rpcError": null
+    }
+  ]
+}

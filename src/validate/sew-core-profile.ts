@@ -73,8 +73,19 @@ export function validateSewCoreEvidence(profileRaw: unknown, evidence: SewCoreEv
     errors.push('standalone profile USDC evidence pointer does not match the retained pinned observation');
   }
   const code = evidence.codeSizeProbe as any;
-  if (code.schema !== 'protocol-deployments.sew-code-size-probe.v1' || code.chainId !== 84532 || code.signed !== false || code.broadcast !== false) {
-    errors.push('retained legacy Base Sepolia size probe must remain unsigned and explicitly historical');
+  const control = code.probes?.find((probe: any) => probe.runtimeBytes === 24576);
+  const vaultSize = code.probes?.find((probe: any) => probe.runtimeBytes === 23586);
+  if (code.schema !== 'protocol-deployments.sew-code-size-probe.v1' || code.chainId !== 84532 || code.signed !== false || code.broadcast !== false ||
+      control?.outcome !== 'accepted' || control.rpcResultBytes !== 24576 || vaultSize?.outcome !== 'accepted' || vaultSize.rpcResultBytes !== 23586) {
+    errors.push('current unsigned Base Sepolia size probe must accept both the EIP-170 control and pinned SewCoreVault runtime size');
+  }
+  const codePointer = profile.artifacts.observedReplay?.baseSepoliaCodeSizeProbe;
+  if (codePointer?.blockNumber !== code.blockNumber || codePointer?.sewCoreVaultOutcome !== 'accepted' ||
+      !String(codePointer?.method ?? '').includes('not exact linked deployment simulation')) {
+    errors.push('standalone profile size-probe summary does not match the retained probe or overstates its scope');
+  }
+  if (candidate?.status !== 'approved-for-sew-core-base-sepolia-test-use' || !candidate?.approval) {
+    errors.push('Base Sepolia test-USDC use must be explicitly authorized in the profile');
   }
   const engine = (evidence.engineRehearsal ?? (profile.artifacts.observedReplay.genericEngineLocalRehearsal.evidenceFile ? null : null)) as any;
   if (engine && (engine.schema !== 'protocol-deployments.sew-core-generic-engine-rehearsal.v1' || engine.result?.status !== 'complete' ||

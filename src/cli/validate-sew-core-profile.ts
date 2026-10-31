@@ -7,8 +7,8 @@ const file = path.join(root, 'config/sew-core/standalone-profile.v1.json');
 const profile = JSON.parse(fs.readFileSync(file, 'utf8'));
 const result = validateSewCoreProfile(profile);
 const evidenceFiles = {
-  usdcObservation: 'base-sepolia-usdc-read-20261027.json',
-  codeSizeProbe: 'base-sepolia-code-size-probe-20261027.json',
+  usdcObservation: 'base-sepolia-usdc-read-20261031.json',
+  codeSizeProbe: 'base-sepolia-code-size-probe-20261031.json',
   localRehearsal: 'local-rehearsal-20261027.json',
   forkRehearsal: 'local-fork-usdc-rehearsal-20261027.json',
   engineRehearsal: 'engine-rehearsal-20261031.json',

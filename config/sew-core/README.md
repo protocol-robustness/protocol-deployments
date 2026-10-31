@@ -130,10 +130,17 @@ successfully retried after liquidity was restored.
 `config/sew-core/standalone-profile.v1.json` now selects the clean pinned
 `@sew/deployables@0.1.2` bundle and its 13-artifact `SewCoreVault` graph.
 The vault runtime is 23,586 bytes, 990 bytes below the standard 24,576-byte
-EIP-170 limit. The old 0.1.1 `EscrowVault` size probe is historical evidence
-for a different artifact and does not apply to this candidate. Base Sepolia
-still needs a fresh network-specific preflight using the exact linked graph.
-The profile remains `blocked` and neither executable nor broadcast-authorized.
+EIP-170 limit. The old 0.1.1 `EscrowVault` size probe is historical evidence for a different
+artifact. A fresh read-only Base Sepolia `eth_call` size probe at block
+52723496 accepted both a 24,576-byte control and a 23,586-byte runtime probe.
+The candidate USDC identity was refreshed from two providers at block
+52723471, and its use for Sew core Base Sepolia test qualification is authorized.
+The size probe uses synthetic initcode returning the candidate runtime length;
+it confirms the network size limit but does not simulate the exact linked
+deployment. The observations also do not establish account balances and
+allowances. The profile remains `blocked`, non-executable, and
+broadcast-unauthorized pending those checks and unresolved public role and
+policy inputs.
 
 
 ## Execution and qualification boundary
@@ -215,4 +222,4 @@ been exported into a clean full-appeal artifact package; they do not change the
 selected `SewCoreVault` package. Current results and prior-run history are
 recorded in `observations/local-qualification-tests-20261031.json`.
 
-Base Sepolia execution remains blocked pending a fresh exact-artifact deployment preflight, approval and live verification of the ERC-20 dependency, approved public authority identities and initial policy values, independent review, and explicit broadcast authorization. No public-network transactions were sent. This local result is engine-level local qualification only, not Base Sepolia qualification.
+Base Sepolia execution remains blocked pending an exact-artifact deployment simulation on a current fork, balances and allowances for selected accounts, approved public authority identities and initial policy values, independent review, and explicit broadcast authorization. The USDC candidate is approved for test use. The live size and token observations were read-only; no public-network transactions were sent. The generic engine result is local qualification, not a Base Sepolia deployment.

@@ -6,13 +6,13 @@
   "network": {
     "id": "base-sepolia",
     "chainId": 84532,
-    "rpcIdentity": "must be read and recorded at execution; no endpoint or signer is selected"
+    "rpcIdentity": "Read-only Base Sepolia observations collected from base-public-rpc and publicnode; refresh chain head and provider identity immediately before execution; no signer selected"
   },
   "scope": {
     "decision": "Standalone SEW escrow core only. Exclude PRF, pro-rata, yield, DR3, Kleros/appeals, Aave, and the SEW voting token/Governor.",
     "governance": "Deploy a new OpenZeppelin TimelockController as the sole ongoing SEW core authority; no SEW token or Governor in this profile.",
     "governanceStatus": "topology selected; proposer, executor, admin, threshold, initial delay, and signer identities require approval",
-    "testAsset": "Circle Base Sepolia testnet USDC candidate 0x036CbD53842c5426634e7929541eC2318f3dCF7e (6 decimals); dependency observed at block 50988572, not yet approved or execution-ready; must be refreshed and approved for any deployment",
+    "testAsset": "Circle Base Sepolia testnet USDC at 0x036CbD53842c5426634e7929541eC2318f3dCF7e (6 decimals); authorized for Sew core Base Sepolia test use; current two-provider observation at block 52723471 confirms identity; account funding and allowance remain unchecked",
     "operations": [
       {
         "id": "create-fund",
@@ -121,6 +121,18 @@
         "passedFinalAssertions": 31,
         "slowLaneTimeAdvances": 1,
         "publicNetworkTransactions": 0
+      },
+      "baseSepoliaCodeSizeProbe": {
+        "evidenceFile": "config/sew-core/observations/base-sepolia-code-size-probe-20261031.json",
+        "chainId": 84532,
+        "blockNumber": 52723496,
+        "endpointIdentity": "base-public-rpc",
+        "controlRuntimeBytes": 24576,
+        "controlOutcome": "accepted",
+        "sewCoreVaultRuntimeBytes": 23586,
+        "sewCoreVaultOutcome": "accepted",
+        "liveDeploymentReady": false,
+        "method": "read-only eth_call synthetic initcode size-limit probe; not exact linked deployment simulation"
       }
     },
     "compiler": {
@@ -330,13 +342,13 @@
     "profileExecutable": false,
     "testnetBroadcastAuthorized": false,
     "blockingDecisions": [
-      "refresh Base Sepolia provider identity and code-size/deployment preflight against pinned SewCoreVault 0.1.2 and exact linked deployment graph",
-      "approve the observed Circle Base Sepolia test-USDC candidate and confirm execution-ready balances/allowance for approved accounts",
-      "approve Timelock owners/roles/delay/proposer/executor policy",
-      "approve deployer, resolver, guardian, fee recipient and independent reviewer addresses",
-      "approve live dispute-value and dispute-frequency bounds and all initial configuration values",
+      "simulate deployment of the exact linked SewCoreVault 0.1.2 artifact graph on a current Base Sepolia fork at a pinned block; the size-only eth_call probe is not an exact deployment simulation",
+      "confirm execution-ready Base Sepolia balances and allowances for the explicitly selected deployer and participant accounts",
+      "approve Timelock proposer/executor identities, threshold, delay and role handoff policy",
+      "supply deployer, resolver, guardian, fee recipient and independent reviewer addresses",
+      "approve minimum dispute value, dispute frequency and remaining initial configuration values",
       "complete independent review of pinned artifacts, lifecycle, configuration and governance handoff evidence",
-      "authorize Base Sepolia broadcast explicitly"
+      "confirm whether the user authorizes a Base Sepolia broadcast after the above inputs and preflight are reviewable"
     ]
   },
   "knownLimitations": [
@@ -353,12 +365,12 @@
       "address": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
       "symbol": "USDC",
       "decimals": 6,
-      "status": "observed-candidate-not-approved",
+      "status": "approved-for-sew-core-base-sepolia-test-use",
       "observation": {
-        "artifact": "observations/base-sepolia-usdc-read-20261027.json",
+        "artifact": "observations/base-sepolia-usdc-read-20261031.json",
         "classification": "unqualified-read-only-observation",
-        "blockNumber": "50988572",
-        "blockHash": "0x2a22a93f477b9b29b9cb439aebf706c2f2c38b664a2abd5b40f7c7efdf61e9c6",
+        "blockNumber": "52723471",
+        "blockHash": "0x7939e398200f43978b65ab5fae77cae83dfcabf80c436f39da9aca359e1a1e1a",
         "providers": [
           "base-public-rpc",
           "publicnode"
@@ -368,11 +380,15 @@
         "implementationCodeKeccak256": "0x1254951e5483b882fd5def9452f58fe786eb3380c0bf9bb2744fa21a0a97a16c"
       },
       "limitations": [
-        "Historical read-only observation only; refresh code and implementation pointer at a newly selected block before any execution.",
-        "The observation does not establish source authentication, provider independence, consensus finality, future balance, or approval to transact.",
-        "Transfer behavior is exercised in the local fork rehearsal at a pinned Base Sepolia block; the asset remains unapproved and the vault was deployed with code-size enforcement disabled locally.",
+        "Two-provider state observation confirms the expected test-USDC identity at the pinned block but does not establish future balances or allowances for selected transaction accounts.",
+        "Transfer behavior was exercised only on a local fork at the older pinned block; repeat the SewCoreVault 0.1.2 fork rehearsal against a current pinned block before deployment.",
         "Testnet-only USDC; not mainnet redeemable and not to be minted by this plan."
-      ]
+      ],
+      "approval": {
+        "basis": "User authorization in this session",
+        "date": "2026-10-31",
+        "scope": "Use this Base Sepolia test-USDC candidate for SewCoreVault qualification and test deployment preparation; this does not itself authorize a transaction broadcast."
+      }
     }
   ]
 }
