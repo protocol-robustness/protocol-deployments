@@ -253,8 +253,8 @@ async function main(): Promise<void> {
   // non-local runs require pinned packages with clean-git provenance.
   const config = loadConfig({ configDir, profileDir });
   const environmentConfig = loadEnvironment(configDir, environment, profileDir);
-  if (keepDevnet && (environmentConfig.chain.kind !== 'local' || loadRuntime(configDir, environment).provider !== 'anvil')) {
-    throw new ConfigError('KEEP_DEVNET_LOCAL_ONLY', '--keep-devnet is allowed only for an Anvil local environment');
+  if (keepDevnet && (environmentConfig.chain.kind !== 'local' || !['anvil', 'anvil-fork'].includes(loadRuntime(configDir, environment).provider))) {
+    throw new ConfigError('KEEP_DEVNET_LOCAL_ONLY', '--keep-devnet is allowed only for a local Anvil environment or local Anvil fork');
   }
   const preferFixtures = environmentConfig.chain.kind === undefined || environmentConfig.chain.kind === 'local';
   const requirePinnedProvenance = !preferFixtures;

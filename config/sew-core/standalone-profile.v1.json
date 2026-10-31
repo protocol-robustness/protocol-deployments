@@ -133,6 +133,30 @@
         "sewCoreVaultOutcome": "accepted",
         "liveDeploymentReady": false,
         "method": "read-only eth_call synthetic initcode size-limit probe; not exact linked deployment simulation"
+      },
+      "baseSepoliaForkDeploymentRehearsal": {
+        "evidenceFile": "config/sew-core/observations/engine-fork-rehearsal-20261031.json",
+        "result": "passed",
+        "sourceChainId": 84532,
+        "localChainId": 31337,
+        "forkBlockNumber": 52723471,
+        "forkBlockHash": "0x7939e398200f43978b65ab5fae77cae83dfcabf80c436f39da9aca359e1a1e1a",
+        "bundleRoot": "0xb7c2b93d1d4913425792d6e8cbb663824d672137d0ba5744c5d103bb718ef6a9",
+        "deployedContracts": 14,
+        "allRuntimeVerified": true,
+        "verifiedBootstrapActions": 49,
+        "passedFinalAssertions": 31,
+        "codeSizeLimitDisabled": false,
+        "limitations": "Anvil CHAINID was 31337 while state was forked from Base Sepolia 84532; governance uses local rehearsal identities and is not public-authority qualification.",
+        "usdcLifecycle": {
+          "result": "passed",
+          "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+          "amountBaseUnits": "1000000",
+          "recipientReceived": "1000000",
+          "finalVaultBalance": "0",
+          "localHolderImpersonationOnly": true,
+          "upstreamTransactions": 0
+        }
       }
     },
     "compiler": {
@@ -342,13 +366,12 @@
     "profileExecutable": false,
     "testnetBroadcastAuthorized": false,
     "blockingDecisions": [
-      "simulate deployment of the exact linked SewCoreVault 0.1.2 artifact graph on a current Base Sepolia fork at a pinned block; the size-only eth_call probe is not an exact deployment simulation",
-      "confirm execution-ready Base Sepolia balances and allowances for the explicitly selected deployer and participant accounts",
+      "confirm execution-ready Base Sepolia balances and allowances for the selected deployer and participant accounts",
       "approve Timelock proposer/executor identities, threshold, delay and role handoff policy",
       "supply deployer, resolver, guardian, fee recipient and independent reviewer addresses",
       "approve minimum dispute value, dispute frequency and remaining initial configuration values",
       "complete independent review of pinned artifacts, lifecycle, configuration and governance handoff evidence",
-      "confirm whether the user authorizes a Base Sepolia broadcast after the above inputs and preflight are reviewable"
+      "confirm explicit Base Sepolia broadcast authorization after the above inputs and preflight are reviewable"
     ]
   },
   "knownLimitations": [

@@ -135,10 +135,13 @@ artifact. A fresh read-only Base Sepolia `eth_call` size probe at block
 52723496 accepted both a 24,576-byte control and a 23,586-byte runtime probe.
 The candidate USDC identity was refreshed from two providers at block
 52723471, and its use for Sew core Base Sepolia test qualification is authorized.
-The size probe uses synthetic initcode returning the candidate runtime length;
-it confirms the network size limit but does not simulate the exact linked
-deployment. The observations also do not establish account balances and
-allowances. The profile remains `blocked`, non-executable, and
+The size probe uses synthetic initcode returning the candidate runtime length.
+In addition, the exact pinned 0.1.2 deployment graph completed on a local fork
+of Base Sepolia at block 52723471, with normal EIP-170 enforcement, all 14
+runtimes verified, 49 bootstrap actions, and 31 final assertions. That run used
+a local ERC-20 fixture and Anvil `CHAINID` 31337, so it did not exercise USDC
+transfers or chain-id-specific behavior. The observations do not establish
+public account balances and allowances. The profile remains `blocked`, non-executable, and
 broadcast-unauthorized pending those checks and unresolved public role and
 policy inputs.
 
@@ -222,4 +225,4 @@ been exported into a clean full-appeal artifact package; they do not change the
 selected `SewCoreVault` package. Current results and prior-run history are
 recorded in `observations/local-qualification-tests-20261031.json`.
 
-Base Sepolia execution remains blocked pending an exact-artifact deployment simulation on a current fork, balances and allowances for selected accounts, approved public authority identities and initial policy values, independent review, and explicit broadcast authorization. The USDC candidate is approved for test use. The live size and token observations were read-only; no public-network transactions were sent. The generic engine result is local qualification, not a Base Sepolia deployment.
+Base Sepolia execution remains blocked pending balances and allowances for selected public accounts, approved public authority identities and initial policy values, independent review, and explicit broadcast authorization. The USDC candidate is approved for test use. The live size and token observations were read-only; no public-network transactions were sent. The generic engine result is local qualification, not a Base Sepolia deployment.

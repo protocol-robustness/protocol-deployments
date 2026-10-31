@@ -1,0 +1,157 @@
+{
+  "schema": "protocol-deployments.sew-core-generic-engine-rehearsal.v1",
+  "capturedAt": "2026-10-31T17:16:20.204Z",
+  "qualification": "fresh generic CLI deployment and bootstrap on local Base Sepolia fork; not a public deployment",
+  "network": {
+    "environment": "local-fork",
+    "chainId": 31337,
+    "codeSizeLimitDisabled": false,
+    "forkUrlIdentity": "base-public-rpc",
+    "sourceChainId": 84532,
+    "forkBlockNumber": 52723471,
+    "forkBlockHash": "0x7939e398200f43978b65ab5fae77cae83dfcabf80c436f39da9aca359e1a1e1a"
+  },
+  "source": {
+    "repository": "sew/sew-protocol",
+    "revision": "17bf2f0693367bfa3909a5aa186f4e806a76a5ea",
+    "dirty": false
+  },
+  "artifact": {
+    "package": "@sew/deployables",
+    "version": "0.1.2",
+    "bundleRoot": "b7c2b93d1d4913425792d6e8cbb663824d672137d0ba5744c5d103bb718ef6a9"
+  },
+  "plan": {
+    "id": "sew/standalone-core-local.v1",
+    "root": "0x7f96b70ecc5c5a893f28fda03216ab9151eef3a7b26c01d6f84edf1fcdf54e5c",
+    "stages": [
+      {
+        "id": "deploy-core",
+        "kind": "deploy",
+        "status": "verified",
+        "outputs": {
+          "contract0": {
+            "address": "0x4af8d61a9be1cfaea1c4784c4d51ca2ff0ebaecd",
+            "transactionHash": "0x3f59c31d49cd5f0655d3c581aff4a5f3e7cf69669f9989bdf70010b693fccaeb",
+            "blockNumber": "52723472",
+            "runtimeBytecodeSha256": "73421a35efe318144c31c4ff6034095db9156c3d287d67ce9ff2321ad3be3f44"
+          },
+          "contract1": {
+            "address": "0x35c64a38e6ff938a34a82c6e7c8e52c2e0a9a995",
+            "transactionHash": "0x3f690a760a7a60d133c04124439496c7d9054f470823901f1d739766b4804163",
+            "blockNumber": "52723473",
+            "runtimeBytecodeSha256": "a7e05f04df8b978b0c5a30c2386cac329837cbd0b61b709d94351a6e66ff2d1b"
+          },
+          "contract2": {
+            "address": "0x344cd1709a872560230ffbbbefc5798bad6c70ce",
+            "transactionHash": "0xf02ca38896e90f44e980a6dfc819ed8a7fbc88a2813722db3054fad35fd19be5",
+            "blockNumber": "52723474",
+            "runtimeBytecodeSha256": "82993156caefd74db427d1de9f249eb3c2a887efdae9e9db9165e3a3c766041f"
+          },
+          "contract3": {
+            "address": "0x53a09f1d1dbee3b4dc76dd6180114c195b4e009c",
+            "transactionHash": "0x1915e4303fc67204edaea4ef2f3724b394e15abc8933a3c7c35c7bbe68f1d968",
+            "blockNumber": "52723475",
+            "runtimeBytecodeSha256": "ecc261e9a8fc6bc55245819ae71c9d8c03e7be6c9cc0ff4154415249e2d043fa"
+          },
+          "contract4": {
+            "address": "0xaa7debc5c1adc058a524b40d356c7f1519beb41d",
+            "transactionHash": "0x2880dad55ff474b19d333d35a59b546f3317e3a9133dd8b7a98927ff33781727",
+            "blockNumber": "52723476",
+            "runtimeBytecodeSha256": "2c8ba699cf8cff08ac3a367d344bddfe3938c0696efae7fd26dccad22389a9dc"
+          },
+          "contract5": {
+            "address": "0x25878178dcd3a55f2bab89dfb6370b3a8f64db44",
+            "transactionHash": "0x71cb0cdf8f3cef90ade1d6e13a108265df2ad3f3123dd461c516314a5d232ed6",
+            "blockNumber": "52723477",
+            "runtimeBytecodeSha256": "578e8e5718f0517907795d33ee048ab3eccd71d1721f7d0b9e9c72a2a0943f14"
+          },
+          "contract6": {
+            "address": "0x8ce4d8eba4a62b073b4ba0c6f01d27d1fc1e249e",
+            "transactionHash": "0x5008d8b7ab59d374d7b841233ea7efb49756c8aa1890d9699e0a289380c51b4e",
+            "blockNumber": "52723478",
+            "runtimeBytecodeSha256": "dfd68aef1a983b885bc75b2b14ad2feebd81bd44286e1396c04872863182020f"
+          },
+          "contract7": {
+            "address": "0xb38b4f6acef4a5678f352a8914726a8c0f94f3e4",
+            "transactionHash": "0x42eb5bafbf37bb38434b2b4cf39296e2d3d5e9406c6d11e4228f34f2af62d881",
+            "blockNumber": "52723479",
+            "runtimeBytecodeSha256": "d7481be7d259af537766e0a1388c3e2d1ce81e2379c1f037f8f8b42e9783e015"
+          },
+          "contract8": {
+            "address": "0x9436008f682410fa2cf1e6ca73b3be25a03a6023",
+            "transactionHash": "0x9f7fb0ab6c0363da8dfb0a9e38323a521742ba9e1cc8d95c8427ee283b1c4c92",
+            "blockNumber": "52723480",
+            "runtimeBytecodeSha256": "88311cf99305bd28a814f6709a3f5c9f43a91fe934647fb3b8d01228e8f66fc7"
+          },
+          "contract9": {
+            "address": "0x01d0187f1f0a89eef880d444409a31c93748608a",
+            "transactionHash": "0x4fb9dbb07eb9a4ca3847f86f172bcdf2f3276305c9462500cb366adc9059668a",
+            "blockNumber": "52723481",
+            "runtimeBytecodeSha256": "2298c454c7227e8add722c3e1daa1269f7d7dc2450e5c91fbd2ef3d930a97d69"
+          },
+          "contract10": {
+            "address": "0xf77ef4ebc107a12ed38cffa0e463049be6dbcf35",
+            "transactionHash": "0x0b1c5bc3d3ec9a800a02420abbcdc900e23a09741b48461cfa50138cd7c7a32e",
+            "blockNumber": "52723482",
+            "runtimeBytecodeSha256": "052d7296196f6e6ad5345e416bd963f26e66c1f4429fd1405290f9824e957b51"
+          },
+          "contract11": {
+            "address": "0x6976186575ba7c12549958a7790bda4dea030c48",
+            "transactionHash": "0x9691ee6dedf7eada73824aa11f48f1030a6af650fca35472970dc0d6eeada130",
+            "blockNumber": "52723483",
+            "runtimeBytecodeSha256": "5354c2f673e36cd9c598fd66eb602ccdd134c22ecfa1b6f6822c904eb95871de"
+          },
+          "contract12": {
+            "address": "0x18bf3d037aeb78784edb75a9fd8d929aa784850a",
+            "transactionHash": "0x79c46997e338c63c219110c1438af09a15d67672dbc0336297159a60b53c0d61",
+            "blockNumber": "52723484",
+            "runtimeBytecodeSha256": "dfa931b9d5652125b1c7abafc0005272e9c7a496a4e0ca1f0bae3bc7db393aa4"
+          },
+          "contract13": {
+            "address": "0xa44d05793c89be410c93647fd08f3523444681ae",
+            "transactionHash": "0x12b3a1afe9730f11603e5df8dfb6dc8873c656561918b29a7dd4699782b7765a",
+            "blockNumber": "52723485",
+            "runtimeBytecodeSha256": "1d1059b69393a60a7f0c1634aaaea0342a3bbdb135176a8be2be46d40a420c62"
+          }
+        }
+      }
+    ]
+  },
+  "result": {
+    "status": "complete",
+    "deploymentManifestRoot": "155237cee190",
+    "deployedContractCount": 14,
+    "allDeploymentsRuntimeVerified": true,
+    "verifiedBootstrapActionCount": 49,
+    "passedFinalAssertionCount": 31,
+    "sewCoreVault": {
+      "address": "0xa44d05793c89be410c93647fd08f3523444681ae",
+      "runtimeBytecodeSha256": "1d1059b69393a60a7f0c1634aaaea0342a3bbdb135176a8be2be46d40a420c62"
+    },
+    "slowLaneTimeAdvances": 1
+  },
+  "publicNetworkTransactions": 0,
+  "usdcLifecycle": {
+    "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+    "holder": "0x0db1c29b18398bf3a00209c185a4f972ebaa1f63",
+    "amountBaseUnits": "1000000",
+    "workflowId": "0",
+    "transactions": [
+      "0x94fbb133b399dcc9b6064c7d2152f39043893daa710fe5d42f575f47236043b2",
+      "0xc8f5455adb2b585d46a843cdf1dc6ac8dd15d6d59d422bdfa4250a016b9f3246",
+      "0xad89a6abb5257733d8cd15d1b63619bb9124f8c1a78b73725bd0ff59da023ce3",
+      "0x4db40685f661635861421046614909ad5a4cb0731bb47443c6b6e8d88f689462",
+      "0x5a76fb61fd00b167d094704df266071a6dfa700888b8e473b0af058f267c4898"
+    ],
+    "createCustodyBalance": "1000000",
+    "recipientReceived": "1000000",
+    "finalVaultBalance": "0",
+    "holderImpersonationLocalForkOnly": true,
+    "upstreamTransactions": 0
+  },
+  "limitations": [
+    "Forked Base Sepolia state is pinned locally, but Anvil CHAINID remains 31337; role identities and configuration are local rehearsal values and do not qualify public governance."
+  ],
+  "signing": "Anvil deterministic development accounts only; no external signer or key material"
+}

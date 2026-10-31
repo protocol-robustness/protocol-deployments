@@ -50,7 +50,7 @@ const expectedEntries: Record<string, string> = {
 };
 
 export interface SewCoreProfileCheck { valid: boolean; errors: string[] }
-export interface SewCoreEvidenceSet { usdcObservation: unknown; codeSizeProbe: unknown; localRehearsal: unknown; forkRehearsal: unknown; engineRehearsal?: unknown }
+export interface SewCoreEvidenceSet { usdcObservation: unknown; codeSizeProbe: unknown; localRehearsal: unknown; forkRehearsal: unknown; engineRehearsal?: unknown; engineForkRehearsal?: unknown }
 
 /** Cross-check retained external observations and rehearsal evidence without treating stale network probes as current qualification. */
 export function validateSewCoreEvidence(profileRaw: unknown, evidence: SewCoreEvidenceSet): string[] {
@@ -94,6 +94,24 @@ export function validateSewCoreEvidence(profileRaw: unknown, evidence: SewCoreEv
       engine.result?.deployedContractCount !== 14 || engine.result?.verifiedBootstrapActionCount !== 49 || engine.result?.passedFinalAssertionCount !== 31 ||
       engine.publicNetworkTransactions !== 0)) {
     errors.push('generic engine rehearsal evidence does not match the clean pinned SewCoreVault release and expected local-only result');
+  }
+  const fork = evidence.engineForkRehearsal as any;
+  if (fork && (fork.schema !== 'protocol-deployments.sew-core-generic-engine-rehearsal.v1' || fork.result?.status !== 'complete' ||
+      String(fork.artifact?.bundleRoot ?? '').replace(/^0x/i, '').toLowerCase() !== String(profile.artifacts.bundleRoot).replace(/^0x/i, '').toLowerCase() ||
+      fork.source?.revision !== profile.artifacts.sourceRevision || fork.source?.dirty !== false || fork.network?.environment !== 'local-fork' ||
+      fork.network?.sourceChainId !== 84532 || fork.network?.chainId !== 31337 || fork.network?.codeSizeLimitDisabled !== false ||
+      fork.result?.deployedContractCount !== 14 || fork.result?.allDeploymentsRuntimeVerified !== true || fork.result?.verifiedBootstrapActionCount !== 49 ||
+      fork.result?.passedFinalAssertionCount !== 31 || fork.publicNetworkTransactions !== 0 ||
+      fork.usdcLifecycle?.asset?.toLowerCase() !== profile.externalDependencies?.[0]?.address?.toLowerCase() ||
+      fork.usdcLifecycle?.amountBaseUnits !== '1000000' || fork.usdcLifecycle?.recipientReceived !== '1000000' ||
+      fork.usdcLifecycle?.finalVaultBalance !== '0' || fork.usdcLifecycle?.holderImpersonationLocalForkOnly !== true || fork.usdcLifecycle?.upstreamTransactions !== 0)) {
+    errors.push('Base Sepolia fork deployment rehearsal does not match the pinned bundle or standard-size local-fork result');
+  }
+  const forkPointer = profile.artifacts.observedReplay?.baseSepoliaForkDeploymentRehearsal;
+  if (fork && (forkPointer?.forkBlockNumber !== fork.network?.forkBlockNumber || forkPointer?.forkBlockHash?.toLowerCase() !== fork.network?.forkBlockHash?.toLowerCase() ||
+      forkPointer?.bundleRoot !== profile.artifacts.bundleRoot || forkPointer?.codeSizeLimitDisabled !== false ||
+      forkPointer?.usdcLifecycle?.result !== 'passed' || forkPointer?.usdcLifecycle?.asset?.toLowerCase() !== profile.externalDependencies?.[0]?.address?.toLowerCase())) {
+    errors.push('standalone profile fork-rehearsal summary does not match its retained report');
   }
   return errors;
 }
