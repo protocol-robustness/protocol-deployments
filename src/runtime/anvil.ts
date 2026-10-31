@@ -79,6 +79,15 @@ export class AnvilRuntime {
     return this.spawnedByUs && this.proc !== null;
   }
 
+  /** Leave this Anvil running for another local CLI invocation to resume. */
+  detachForReuse(): void {
+    const proc = this.proc;
+    if (!proc) return;
+    proc.unref();
+    this.proc = null;
+    this.spawnedByUs = false;
+  }
+
   async isRunning(): Promise<boolean> {
     try {
       await this.transport.getChainId();

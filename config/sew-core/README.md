@@ -127,22 +127,18 @@ The mock token was also used to remove payout liquidity deliberately: the
 withdrawal reverted without consuming the recipient's claim, and the recipient
 successfully retried after liquidity was restored.
 
-`config/sew-core/standalone-profile.v1.json` and
-`npm run validate:sew-core-profile` still describe the earlier blocked
-`@sew/deployables@0.1.1` seven-artifact `EscrowVault` candidate. That candidate
-reported a 38,983-byte runtime. The selected 0.1.2 `SewCoreVault` local
-runtime is 23,586 bytes, below the 24,576-byte EIP-170 limit; the old Base
-Sepolia size probe therefore does not qualify or disqualify this new artifact.
-Refresh the public-network profile, code-size probe, and fork rehearsal against
-0.1.2 before using them as Base Sepolia evidence. The validator's
-`VALID / BLOCKED` output is not a qualification result for this local package.
+`config/sew-core/standalone-profile.v1.json` now selects the clean pinned
+`@sew/deployables@0.1.2` bundle and its 13-artifact `SewCoreVault` graph.
+The vault runtime is 23,586 bytes, 990 bytes below the standard 24,576-byte
+EIP-170 limit. The old 0.1.1 `EscrowVault` size probe is historical evidence
+for a different artifact and does not apply to this candidate. Base Sepolia
+still needs a fresh network-specific preflight using the exact linked graph.
+The profile remains `blocked` and neither executable nor broadcast-authorized.
+
 
 ## Execution and qualification boundary
 
-The rehearsal used the shared plan executor, artifact binding, bootstrap,
-transaction journal, manifest generation, and final assertions. The only
-generic engine changes are reusable binding/handoff and shared-unit validation
-corrections; no Sew-specific execution engine was added.
+The generic CLI rehearsal used the shared plan executor, artifact binding, bootstrap, transaction journal, manifest generation, and final assertions. The small engine integration is a reusable local-only Anvil detach/resume option so the same development chain can be held across restart-safe CLI invocations; it does not add a Sew-specific execution engine.
 
 Run the local plan with:
 
@@ -161,7 +157,7 @@ The fresh isolated run on `http://127.0.0.1:18546` is recorded in
 manifest and plan receipt are retained under `deployments/`. It completed 14
 deployments, 49/49 bootstrap actions and 31/31 final assertions, then passed
 the listed escrow lifecycle, governance, guardian, timeout and payout-recovery
-checks on a fresh chain. Two earlier attempts were misrouted to the existing
+checks on a fresh chain. A separate run through the generic CLI with EIP-170 enforcement enabled is recorded in `observations/engine-rehearsal-20261031.json`; it completed 14 deployments, verified all runtime code, 49 bootstrap actions and 31 final assertions, and advanced the registry slow lane once locally. Two earlier attempts were misrouted to the existing
 8545 devnet because the Anvil provider uses `runtime.port`; their journals are
 preserved and explicitly marked partial in
 `observations/local-misrouted-attempts-20261030.json`. They are not qualification
@@ -219,8 +215,4 @@ been exported into a clean full-appeal artifact package; they do not change the
 selected `SewCoreVault` package. Current results and prior-run history are
 recorded in `observations/local-qualification-tests-20261031.json`.
 
-Base Sepolia execution remains blocked pending approval of the ERC-20
-dependency, confirmation that the target network accepts
-the vault runtime size, independently approved public authority identities,
-independent review, and explicit broadcast authorization. This local result
-must not be described as live testnet qualification.
+Base Sepolia execution remains blocked pending a fresh exact-artifact deployment preflight, approval and live verification of the ERC-20 dependency, approved public authority identities and initial policy values, independent review, and explicit broadcast authorization. No public-network transactions were sent. This local result is engine-level local qualification only, not Base Sepolia qualification.

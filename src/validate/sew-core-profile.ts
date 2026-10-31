@@ -11,14 +11,19 @@ const profileSchema = z.object({
   }).passthrough(),
   artifacts: z.object({
     package: z.literal('@sew/deployables'),
-    version: z.literal('0.1.1'),
+    version: z.literal('0.1.2'),
     buildProfile: z.literal('sew-core'),
     bundleRoot: z.string().regex(/^0x[0-9a-f]{64}$/),
     sourceRevision: z.string().min(1),
+    sourceDirty: z.literal(false),
     entries: z.array(z.object({
       id: z.string(), fqn: z.string(), kind: z.string(), required: z.boolean(),
       dependsOn: z.array(z.string()).optional(), libraryBindings: z.record(z.string(), z.string()).optional(),
-    })).min(1),
+    })).length(13),
+    observedReplay: z.object({
+      sewCoreVaultRuntimeSize: z.object({ bytes: z.literal(23586), standardEip170LimitBytes: z.literal(24576) }).passthrough(),
+      genericEngineLocalRehearsal: z.object({ result: z.literal('passed'), chainId: z.literal(31337), codeSizeLimitDisabled: z.literal(false) }).passthrough(),
+    }).passthrough(),
   }).passthrough(),
   authorityMatrix: z.array(z.object({ role: z.string(), address: z.null(), status: z.literal('unresolved') }).passthrough()).min(1),
   statusGates: z.object({
@@ -28,120 +33,83 @@ const profileSchema = z.object({
   }).passthrough(),
 }).passthrough();
 
-const expectedFqns = [
-  'node_modules/@openzeppelin/contracts/governance/TimelockController.sol:TimelockController',
-  'contracts/libraries/EscrowVaultAccountingLibrary.sol:EscrowVaultAccountingLibrary',
-  'contracts/core/ModuleSnapshotRegistry.sol:ModuleSnapshotRegistry',
-  'contracts/core/EscrowCreationPolicy.sol:EscrowCreationPolicy',
-  'contracts/modules/DefaultResolutionModule.sol:DefaultResolutionModule',
-  'contracts/modules/DefaultReleaseStrategy.sol:DefaultReleaseStrategy',
-  'contracts/core/EscrowVault.sol:EscrowVault',
-];
+const expectedEntries: Record<string, string> = {
+  'shared/timelock': 'node_modules/@openzeppelin/contracts/governance/TimelockController.sol:TimelockController',
+  'sew/settings-validation-library': 'contracts/libraries/SettingsValidationLibrary.sol:SettingsValidationLibrary',
+  'sew/escrow-creation-logic': 'contracts/libraries/EscrowCreationLogic.sol:EscrowCreationLogic',
+  'sew/escrow-dispute-logic': 'contracts/libraries/EscrowDisputeLogic.sol:EscrowDisputeLogic',
+  'sew/escrow-settlement-logic': 'contracts/libraries/EscrowSettlementLogic.sol:EscrowSettlementLogic',
+  'sew/dispute-initialization-library': 'contracts/libraries/DisputeInitializationLibrary.sol:DisputeInitializationLibrary',
+  'sew/dispute-raise-library': 'contracts/libraries/DisputeRaiseLibrary.sol:DisputeRaiseLibrary',
+  'sew/state-management-library': 'contracts/libraries/StateManagementLibrary.sol:StateManagementLibrary',
+  'sew/module-snapshot-registry': 'contracts/core/ModuleSnapshotRegistry.sol:ModuleSnapshotRegistry',
+  'sew/escrow-creation-policy': 'contracts/core/EscrowCreationPolicy.sol:EscrowCreationPolicy',
+  'sew/default-resolution-module': 'contracts/modules/DefaultResolutionModule.sol:DefaultResolutionModule',
+  'sew/default-release-strategy': 'contracts/modules/DefaultReleaseStrategy.sol:DefaultReleaseStrategy',
+  'sew/sew-core-vault': 'contracts/core/SewCoreVault.sol:SewCoreVault',
+};
 
-export interface SewCoreProfileCheck {
-  valid: boolean;
-  errors: string[];
-}
+export interface SewCoreProfileCheck { valid: boolean; errors: string[] }
+export interface SewCoreEvidenceSet { usdcObservation: unknown; codeSizeProbe: unknown; localRehearsal: unknown; forkRehearsal: unknown; engineRehearsal?: unknown }
 
-export interface SewCoreEvidenceSet {
-  usdcObservation: unknown;
-  codeSizeProbe: unknown;
-  localRehearsal: unknown;
-  forkRehearsal: unknown;
-}
-
-/** Cross-check the profile's evidence pointers against the retained observations. */
+/** Cross-check retained external observations and rehearsal evidence without treating stale network probes as current qualification. */
 export function validateSewCoreEvidence(profileRaw: unknown, evidence: SewCoreEvidenceSet): string[] {
   const parsed = profileSchema.safeParse(profileRaw);
   if (!parsed.success) return ['cannot validate retained evidence against an invalid standalone profile'];
-  const profile = parsed.data as typeof parsed.data & Record<string, any>;
+  const profile = parsed.data as any;
   const errors: string[] = [];
-  const usdc = evidence.usdcObservation as Record<string, any>;
-  const code = evidence.codeSizeProbe as Record<string, any>;
-  const local = evidence.localRehearsal as Record<string, any>;
-  const fork = evidence.forkRehearsal as Record<string, any>;
+  const usdc = evidence.usdcObservation as any;
   const candidate = profile.externalDependencies?.[0];
-  const pointer = candidate?.observation;
-
   if (usdc.schema !== 'protocol-deployments.sew-core-usdc-observation.v1' || usdc.classification !== 'unqualified-read-only-observation' ||
       usdc.network?.chainId !== 84532 || usdc.observationsAgree !== true || usdc.token?.address?.toLowerCase() !== candidate?.address?.toLowerCase() ||
       usdc.token?.symbol !== 'USDC' || usdc.token?.decimals !== 6 || usdc.token?.paused !== false || usdc.providerHeads?.length !== 2) {
     errors.push('retained USDC observation must show two-provider agreement on the expected Base Sepolia candidate identity');
   }
+  const pointer = candidate?.observation;
   if (!pointer || pointer.blockNumber !== usdc.observationBlock || pointer.blockHash?.toLowerCase() !== usdc.observationBlockHash?.toLowerCase() ||
       pointer.proxyCodeKeccak256?.toLowerCase() !== usdc.token?.proxyCodeKeccak256?.toLowerCase() ||
       pointer.implementation?.toLowerCase() !== usdc.token?.implementation?.toLowerCase() ||
       pointer.implementationCodeKeccak256?.toLowerCase() !== usdc.token?.implementationCodeKeccak256?.toLowerCase()) {
     errors.push('standalone profile USDC evidence pointer does not match the retained pinned observation');
   }
-
-  const control = code.probes?.find((probe: any) => probe.runtimeBytes === 24576);
-  const sewRuntime = code.probes?.find((probe: any) => probe.runtimeBytes === 38983);
-  if (code.schema !== 'protocol-deployments.sew-code-size-probe.v1' || code.chainId !== 84532 || code.signed !== false || code.broadcast !== false ||
-      control?.outcome !== 'accepted' || control.rpcResultBytes !== 24576 || sewRuntime?.outcome !== 'rejected' ||
-      !String(sewRuntime.rpcError?.message ?? '').includes('CreateContractSizeLimit')) {
-    errors.push('retained unsigned Base Sepolia code-size probe does not prove the expected control and Sew-runtime outcomes');
+  const code = evidence.codeSizeProbe as any;
+  if (code.schema !== 'protocol-deployments.sew-code-size-probe.v1' || code.chainId !== 84532 || code.signed !== false || code.broadcast !== false) {
+    errors.push('retained legacy Base Sepolia size probe must remain unsigned and explicitly historical');
   }
-  const codePointer = (profile as any).artifacts.observedReplay?.baseSepoliaCodeSizeProbe;
-  if (!codePointer || codePointer.blockNumber !== code.blockNumber) errors.push('standalone profile code-size evidence pointer does not match the retained probe');
-
-  const normalizeRoot = (value: unknown) => String(value ?? '').replace(/^0x/i, '').toLowerCase();
-  const expectedRoot = normalizeRoot(profile.artifacts.bundleRoot);
-  if (local.schema !== 'protocol-deployments.sew-core-local-rehearsal.v1' || local.result !== 'passed' ||
-      normalizeRoot(local.bundleRoot) !== expectedRoot || local.source?.commit !== profile.artifacts.sourceRevision || local.source?.dirty !== false ||
-      local.deployments?.length !== 7 || local.deployments.some((deployment: any) => deployment.verified !== true) ||
-      local.chain?.kind !== 'fresh-anvil' || local.chain?.chainId !== 31337 || local.negativeChecks?.authorityHandoffGuardPassed !== true ||
-      local.upstreamTransactionsSent !== 0) {
-    errors.push('retained local Sew rehearsal does not match the pinned clean seven-artifact release');
-  }
-  const localSummary = (profile as any).artifacts.observedReplay.localRehearsal;
-  if (localSummary?.result !== local.result || localSummary?.chainId !== local.chain?.chainId ||
-      localSummary?.deployedAllowlistedArtifacts !== local.deployments?.length || localSummary?.authorityHandoffGuardPassed !== true) {
-    errors.push('standalone profile local-rehearsal summary does not match its retained report');
-  }
-  if (fork.schema !== 'protocol-deployments.sew-core-local-rehearsal.v1' || fork.result !== 'passed' || normalizeRoot(fork.bundleRoot) !== expectedRoot ||
-      fork.source?.commit !== profile.artifacts.sourceRevision || fork.source?.dirty !== false ||
-      fork.chain?.kind !== 'local-anvil-fork' || fork.chain?.chainId !== 84532 || fork.chain?.codeSizeLimitDisabled !== true || fork.upstreamTransactionsSent !== 0 ||
-      fork.deployments?.length !== 7 || fork.deployments.some((deployment: any) => deployment.verified !== true) ||
-      fork.negativeChecks?.authorityHandoffGuardPassed !== true ||
-      fork.testAsset?.classification !== 'unapproved Base Sepolia test-asset candidate; fork-only use' ||
-      fork.testAsset?.address?.toLowerCase() !== candidate?.address?.toLowerCase()) {
-    errors.push('retained fork rehearsal does not match the pinned Sew release and explicitly unapproved fork-only token');
-  }
-  const forkSummary = (profile as any).artifacts.observedReplay.forkedUsdcRehearsal;
-  if (forkSummary?.result !== fork.result || forkSummary?.forkBlockNumber !== fork.chain?.forkBlockNumber ||
-      forkSummary?.forkBlockHash?.toLowerCase() !== fork.chain?.forkBlockHash?.toLowerCase() ||
-      forkSummary?.contractsDeployedAndVerified !== fork.deployments?.length ||
-      forkSummary?.successfulLocalTransactions !== fork.transactions?.length ||
-      forkSummary?.testAsset?.toLowerCase() !== fork.testAsset?.address?.toLowerCase()) {
-    errors.push('standalone profile fork-rehearsal summary does not match its retained report');
+  const engine = (evidence.engineRehearsal ?? (profile.artifacts.observedReplay.genericEngineLocalRehearsal.evidenceFile ? null : null)) as any;
+  if (engine && (engine.schema !== 'protocol-deployments.sew-core-generic-engine-rehearsal.v1' || engine.result?.status !== 'complete' ||
+      String(engine.artifact?.bundleRoot ?? '').replace(/^0x/i, '').toLowerCase() !== String(profile.artifacts.bundleRoot).replace(/^0x/i, '').toLowerCase() || engine.source?.revision !== profile.artifacts.sourceRevision ||
+      engine.source?.dirty !== false || engine.network?.chainId !== 31337 || engine.network?.codeSizeLimitDisabled !== false ||
+      engine.result?.deployedContractCount !== 14 || engine.result?.verifiedBootstrapActionCount !== 49 || engine.result?.passedFinalAssertionCount !== 31 ||
+      engine.publicNetworkTransactions !== 0)) {
+    errors.push('generic engine rehearsal evidence does not match the clean pinned SewCoreVault release and expected local-only result');
   }
   return errors;
 }
 
-/** Validate the auditable, deliberately non-executable PRO-84 candidate profile. */
+/** Validate the deliberately non-executable Base Sepolia SewCoreVault candidate profile. */
 export function validateSewCoreProfile(raw: unknown): SewCoreProfileCheck {
   const parsed = profileSchema.safeParse(raw);
   if (!parsed.success) return { valid: false, errors: parsed.error.issues.map((issue) => `${issue.path.join('.')}: ${issue.message}`) };
   const profile = parsed.data;
   const errors: string[] = [];
-  const fqns = profile.artifacts.entries.map((entry) => entry.fqn);
-  if (fqns.length !== expectedFqns.length || expectedFqns.some((fqn) => !fqns.includes(fqn)) || new Set(fqns).size !== fqns.length) {
-    errors.push('artifact inventory must exactly match the seven fully qualified standalone-core artifacts');
-  }
-  if (!profile.artifacts.entries.some((entry) => entry.kind === 'deploy-and-link' && entry.fqn.endsWith(':EscrowVaultAccountingLibrary'))) {
-    errors.push('EscrowVaultAccountingLibrary must be a selected deploy-and-link artifact');
-  }
-  const vault = profile.artifacts.entries.find((entry) => entry.id === 'sew/escrow-vault');
-  const libraryId = 'sew/escrow-vault-accounting-library';
-  const libraryFqn = 'contracts/libraries/EscrowVaultAccountingLibrary.sol:EscrowVaultAccountingLibrary';
-  if (vault?.libraryBindings?.[libraryFqn] !== libraryId || !vault.dependsOn?.includes(libraryId)) {
-    errors.push('EscrowVault must bind the accounting library FQN to its selected deployment and depend on it');
-  }
+  const entries = profile.artifacts.entries;
+  const ids = Object.keys(expectedEntries);
+  if (entries.length !== ids.length || ids.some((id) => !entries.some((entry) => entry.id === id && entry.fqn === expectedEntries[id])) ||
+      new Set(entries.map((entry) => entry.id)).size !== entries.length) errors.push('artifact inventory must exactly match the 13 fully qualified SewCoreVault artifacts');
+  const vault = entries.find((entry) => entry.id === 'sew/sew-core-vault');
+  const requiredLinks = [
+    'contracts/libraries/DisputeInitializationLibrary.sol:DisputeInitializationLibrary',
+    'contracts/libraries/DisputeRaiseLibrary.sol:DisputeRaiseLibrary',
+    'contracts/libraries/EscrowCreationLogic.sol:EscrowCreationLogic',
+    'contracts/libraries/EscrowDisputeLogic.sol:EscrowDisputeLogic',
+    'contracts/libraries/EscrowSettlementLogic.sol:EscrowSettlementLogic',
+    'contracts/libraries/StateManagementLibrary.sol:StateManagementLibrary',
+  ];
+  if (vault?.kind !== 'deploy-and-link' || requiredLinks.some((fqn) => !vault.libraryBindings?.[fqn])) errors.push('SewCoreVault must bind every selected linked library');
+  const creation = entries.find((entry) => entry.id === 'sew/escrow-creation-logic');
+  if (!creation?.libraryBindings?.['contracts/libraries/SettingsValidationLibrary.sol:SettingsValidationLibrary']) errors.push('EscrowCreationLogic must bind SettingsValidationLibrary');
   if (profile.scope.operations.filter((operation) => operation.selected).length === 0) errors.push('at least one operation must be selected');
-  if (profile.statusGates.blockingDecisions.length === 0 && !profile.statusGates.profileExecutable) errors.push('a blocked profile must identify its blocking decisions');
-  if (profile.statusGates.profileExecutable && (profile.statusGates.blockingDecisions.length > 0 || profile.artifacts.bundleRoot === null || profile.artifacts.sourceRevision === null)) {
-    errors.push('an executable profile requires resolved artifact/source identity and no blocking decisions');
-  }
+  if (profile.statusGates.blockingDecisions.length === 0) errors.push('a blocked profile must identify its blocking decisions');
   return { valid: errors.length === 0, errors };
 }

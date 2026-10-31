@@ -31,6 +31,7 @@
     "validate:base-sepolia-entitlement-profile": "ts-node src/cli/validate-base-sepolia-entitlement-profile.ts",
     "validate:base-sepolia-authority-policy": "ts-node src/cli/validate-base-sepolia-authority-policy.ts",
     "validate:sew-core-profile": "ts-node src/cli/validate-sew-core-profile.ts",
+    "rehearse:sew-core-engine": "node scripts/rehearse-sew-core-engine.cjs",
     "validate:monad-sew-core-profile": "ts-node src/cli/validate-monad-sew-core-profile.ts",
     "rehearse:sew-core-local": "node -r ts-node/register/transpile-only scripts/rehearse-sew-core-local.cjs",
     "probe:sew-core-code-size": "node scripts/probe-sew-core-base-sepolia-code-size.cjs",

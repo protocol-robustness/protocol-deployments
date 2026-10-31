@@ -201,6 +201,7 @@ async function main(): Promise<void> {
   const resume = process.argv.includes('--resume');
   const dryRun = process.argv.includes('--dry-run');
   const assumeYes = process.argv.includes('--yes');
+  const keepDevnet = process.argv.includes('--keep-devnet');
   const maxFeeArg = flagValue('max-fee');
   const priorityFeeArg = flagValue('priority-fee');
   const timeoutArg = flagValue('receipt-timeout-ms');
@@ -221,7 +222,7 @@ async function main(): Promise<void> {
   const legacyFlat = process.argv.includes('--legacy-flat');
   const profileDir = profileArg >= 0 ? path.resolve(process.cwd(), process.argv[profileArg + 1]!) : undefined;
   if (!environment || (planArg !== undefined) === legacyFlat) {
-    console.error('Usage: deploy.ts <environment> (--plan <plan.json> | --legacy-flat) [--profile <dir>] [--fixtures <dir>] [--stage-output-receipts <dir>] [--cross-plan-stage-output-evidence <dir>] [--source-revision <id>] [--prf-root <dir> --initial-input-manifest <file> --candidate-package-set <file> --initial-input-approval <file> --prf-trusted-context <file> --genesis-seal-request <file> --genesis-seal-trusted-context <file>] [--successor-transition-manifest <file> --successor-verifier-registry <file> --successor-transition-trusted-context <file> --successor-transition-approval <file> --authority-transition-request <file> --authority-transition-trusted-context <file>] [--deployment-key <key>] [--resume] [--dry-run] [--yes] [--max-fee <wei>] [--priority-fee <wei>] [--receipt-timeout-ms <ms>]');
+    console.error('Usage: deploy.ts <environment> (--plan <plan.json> | --legacy-flat) [--profile <dir>] [--fixtures <dir>] [--stage-output-receipts <dir>] [--cross-plan-stage-output-evidence <dir>] [--source-revision <id>] [--prf-root <dir> --initial-input-manifest <file> --candidate-package-set <file> --initial-input-approval <file> --prf-trusted-context <file> --genesis-seal-request <file> --genesis-seal-trusted-context <file>] [--successor-transition-manifest <file> --successor-verifier-registry <file> --successor-transition-trusted-context <file> --successor-transition-approval <file> --authority-transition-request <file> --authority-transition-trusted-context <file>] [--deployment-key <key>] [--resume] [--dry-run] [--yes] [--keep-devnet] [--max-fee <wei>] [--priority-fee <wei>] [--receipt-timeout-ms <ms>]');
     process.exit(2);
   }
   if (priorityFeeArg !== undefined && maxFeeArg === undefined) {
@@ -252,6 +253,9 @@ async function main(): Promise<void> {
   // non-local runs require pinned packages with clean-git provenance.
   const config = loadConfig({ configDir, profileDir });
   const environmentConfig = loadEnvironment(configDir, environment, profileDir);
+  if (keepDevnet && (environmentConfig.chain.kind !== 'local' || loadRuntime(configDir, environment).provider !== 'anvil')) {
+    throw new ConfigError('KEEP_DEVNET_LOCAL_ONLY', '--keep-devnet is allowed only for an Anvil local environment');
+  }
   const preferFixtures = environmentConfig.chain.kind === undefined || environmentConfig.chain.kind === 'local';
   const requirePinnedProvenance = !preferFixtures;
   const bundle = createBundleConsumer({
@@ -344,7 +348,10 @@ async function main(): Promise<void> {
     // Only tear down a devnet this process spawned; a devnet started with
     // `npm run devnet:start` is deliberately left running for follow-up
     // `verify:live` runs against the same chain.
-    if (bound.anvil?.ownedByProcess) await bound.anvil.stop().catch(() => {});
+    if (bound.anvil?.ownedByProcess) {
+      if (keepDevnet) bound.anvil.detachForReuse();
+      else await bound.anvil.stop().catch(() => {});
+    }
   }
 }
 

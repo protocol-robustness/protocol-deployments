@@ -11,6 +11,7 @@ const evidenceFiles = {
   codeSizeProbe: 'base-sepolia-code-size-probe-20261027.json',
   localRehearsal: 'local-rehearsal-20261027.json',
   forkRehearsal: 'local-fork-usdc-rehearsal-20261027.json',
+  engineRehearsal: 'engine-rehearsal-20261031.json',
 };
 const evidence = Object.fromEntries(Object.entries(evidenceFiles).map(([key, name]) => [
   key,

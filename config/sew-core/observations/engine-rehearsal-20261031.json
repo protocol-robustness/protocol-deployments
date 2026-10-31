@@ -1,0 +1,132 @@
+{
+  "schema": "protocol-deployments.sew-core-generic-engine-rehearsal.v1",
+  "capturedAt": "2026-10-31T16:22:05.548Z",
+  "qualification": "fresh generic CLI deployment and bootstrap on isolated Anvil; not Base Sepolia qualification",
+  "network": {
+    "environment": "local",
+    "chainId": 31337,
+    "codeSizeLimitDisabled": false
+  },
+  "source": {
+    "repository": "sew/sew-protocol",
+    "revision": "17bf2f0693367bfa3909a5aa186f4e806a76a5ea",
+    "dirty": false
+  },
+  "artifact": {
+    "package": "@sew/deployables",
+    "version": "0.1.2",
+    "bundleRoot": "b7c2b93d1d4913425792d6e8cbb663824d672137d0ba5744c5d103bb718ef6a9"
+  },
+  "plan": {
+    "id": "sew/standalone-core-local.v1",
+    "root": "0xb1dd44b3264871a1db90c0d3c19c45786752aaebffd59483dcffd2c7072e6373",
+    "stages": [
+      {
+        "id": "deploy-core",
+        "kind": "deploy",
+        "status": "verified",
+        "outputs": {
+          "contract0": {
+            "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+            "transactionHash": "0x89126f57650de92243a18436da7d747b1a7c942e29d5336848620f0c056cd67c",
+            "blockNumber": "1",
+            "runtimeBytecodeSha256": "73421a35efe318144c31c4ff6034095db9156c3d287d67ce9ff2321ad3be3f44"
+          },
+          "contract1": {
+            "address": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+            "transactionHash": "0xc0f7597fc9496d6efab9fbc25d154347a328865643e88d9ecac05ae20239b6f7",
+            "blockNumber": "2",
+            "runtimeBytecodeSha256": "a7e05f04df8b978b0c5a30c2386cac329837cbd0b61b709d94351a6e66ff2d1b"
+          },
+          "contract2": {
+            "address": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+            "transactionHash": "0xe219a9c2057bb9a821f64fb169dad7142a7ac2ffd550ad453eac3eeb275d6663",
+            "blockNumber": "3",
+            "runtimeBytecodeSha256": "82993156caefd74db427d1de9f249eb3c2a887efdae9e9db9165e3a3c766041f"
+          },
+          "contract3": {
+            "address": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+            "transactionHash": "0x92bca8a1eafed2c3899296adf9e190909286df9e675234e93b611918b8be3512",
+            "blockNumber": "4",
+            "runtimeBytecodeSha256": "ecc261e9a8fc6bc55245819ae71c9d8c03e7be6c9cc0ff4154415249e2d043fa"
+          },
+          "contract4": {
+            "address": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
+            "transactionHash": "0x225625989d20f9ac011c4d17a7e0acf51fea5ce6c2e0e207533bf5ffc92c57c1",
+            "blockNumber": "5",
+            "runtimeBytecodeSha256": "2c8ba699cf8cff08ac3a367d344bddfe3938c0696efae7fd26dccad22389a9dc"
+          },
+          "contract5": {
+            "address": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+            "transactionHash": "0xc469b674b45d335ff39d904e0b77ceef6905e8f658be9a0ca814a0ee39a3fd09",
+            "blockNumber": "6",
+            "runtimeBytecodeSha256": "578e8e5718f0517907795d33ee048ab3eccd71d1721f7d0b9e9c72a2a0943f14"
+          },
+          "contract6": {
+            "address": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+            "transactionHash": "0xb8d09e89b4a5678a941499f61a9312724ead5cb9d9fcb85bc5c85d2086af63ba",
+            "blockNumber": "7",
+            "runtimeBytecodeSha256": "dfd68aef1a983b885bc75b2b14ad2feebd81bd44286e1396c04872863182020f"
+          },
+          "contract7": {
+            "address": "0xa513e6e4b8f2a923d98304ec87f64353c4d5c853",
+            "transactionHash": "0xecd8b5c7e18ac3ecefe6f55c3e1ffc76e77188e22539a0c00fc17a1efba102b8",
+            "blockNumber": "8",
+            "runtimeBytecodeSha256": "d7481be7d259af537766e0a1388c3e2d1ce81e2379c1f037f8f8b42e9783e015"
+          },
+          "contract8": {
+            "address": "0x2279b7a0a67db372996a5fab50d91eaa73d2ebe6",
+            "transactionHash": "0x828de0e9c4803d4e28769fc989522cc9ca1bfdca7309333772428feedda8eed5",
+            "blockNumber": "9",
+            "runtimeBytecodeSha256": "88311cf99305bd28a814f6709a3f5c9f43a91fe934647fb3b8d01228e8f66fc7"
+          },
+          "contract9": {
+            "address": "0x8a791620dd6260079bf849dc5567adc3f2fdc318",
+            "transactionHash": "0xc9239661a14fca7db2e059be695ff0198efca3c51d448b7a3c46126bf54745fd",
+            "blockNumber": "10",
+            "runtimeBytecodeSha256": "2298c454c7227e8add722c3e1daa1269f7d7dc2450e5c91fbd2ef3d930a97d69"
+          },
+          "contract10": {
+            "address": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+            "transactionHash": "0x9b2082704da934acc105511f81b48b07052808144ff5e5a3b34eb7501e00a0f5",
+            "blockNumber": "11",
+            "runtimeBytecodeSha256": "052d7296196f6e6ad5345e416bd963f26e66c1f4429fd1405290f9824e957b51"
+          },
+          "contract11": {
+            "address": "0xb7f8bc63bbcad18155201308c8f3540b07f84f5e",
+            "transactionHash": "0xe2a86491d92e5500e6ef127f57d26b4dca4817383f725cc74c3abe814a51c5c4",
+            "blockNumber": "12",
+            "runtimeBytecodeSha256": "5354c2f673e36cd9c598fd66eb602ccdd134c22ecfa1b6f6822c904eb95871de"
+          },
+          "contract12": {
+            "address": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0",
+            "transactionHash": "0x1e4dd79588ff15cf866788e7efff1380d060af59a9f7730e1a5a5a720799e9e8",
+            "blockNumber": "13",
+            "runtimeBytecodeSha256": "dfa931b9d5652125b1c7abafc0005272e9c7a496a4e0ca1f0bae3bc7db393aa4"
+          },
+          "contract13": {
+            "address": "0x0dcd1bf9a1b36ce34237eeafef220932846bcd82",
+            "transactionHash": "0x6b809f4924dab5866e4b4d184572f03183f314a9f13ded88ee03aa713c05da9f",
+            "blockNumber": "14",
+            "runtimeBytecodeSha256": "1d1059b69393a60a7f0c1634aaaea0342a3bbdb135176a8be2be46d40a420c62"
+          }
+        }
+      }
+    ]
+  },
+  "result": {
+    "status": "complete",
+    "deploymentManifestRoot": "c019a23aa70e",
+    "deployedContractCount": 14,
+    "allDeploymentsRuntimeVerified": true,
+    "verifiedBootstrapActionCount": 49,
+    "passedFinalAssertionCount": 31,
+    "sewCoreVault": {
+      "address": "0x0dcd1bf9a1b36ce34237eeafef220932846bcd82",
+      "runtimeBytecodeSha256": "1d1059b69393a60a7f0c1634aaaea0342a3bbdb135176a8be2be46d40a420c62"
+    },
+    "slowLaneTimeAdvances": 1
+  },
+  "publicNetworkTransactions": 0,
+  "signing": "Anvil deterministic development accounts only; no external signer or key material"
+}
