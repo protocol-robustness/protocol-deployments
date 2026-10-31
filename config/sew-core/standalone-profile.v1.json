@@ -11,7 +11,7 @@
   "scope": {
     "decision": "Standalone SEW escrow core only. Exclude PRF, pro-rata, yield, DR3, Kleros/appeals, Aave, and the SEW voting token/Governor.",
     "governance": "Deploy a new OpenZeppelin TimelockController as the sole ongoing SEW core authority; no SEW token or Governor in this profile.",
-    "governanceStatus": "topology selected; proposer, executor, admin, threshold, initial delay, and signer identities require approval",
+    "governanceStatus": "The prior Base Sepolia deployment provides a 48-hour Timelock and legacy address candidates, but current reads show the old deployer still has controller admin/proposer roles and the labelled GuardianSafe has no code. Reuse versus a new SewCoreVault controller and a safe proposer/admin handoff remain unresolved.",
     "testAsset": "Circle Base Sepolia testnet USDC at 0x036CbD53842c5426634e7929541eC2318f3dCF7e (6 decimals); authorized for Sew core Base Sepolia test use; current two-provider observation at block 52723471 confirms identity; account funding and allowance remain unchecked",
     "operations": [
       {
@@ -309,6 +309,25 @@
       "resolver": null,
       "escalation": false,
       "appeal": false
+    },
+    "governance": {
+      "legacyObservationFile": "config/sew-core/observations/base-sepolia-legacy-governance-20261031.json",
+      "legacyTimelockController": "0xF61053a82F5dBd0a2eCDebb9748e457119305F6a",
+      "legacyEscrowGovernanceTimelock": "0x13e2DBa43A28D5278803764F8308f1D230478391",
+      "legacyGovernor": "0xa9d598AE5b185dd249A1E4b64c32f18f4500d2fA",
+      "priorDeployer": "0xe8d7fbd5db3ad910370be315f21d4596ed45122f",
+      "observedMinimumDelaySeconds": 172800,
+      "observedExecutorPolicy": "open executor (zero address)",
+      "reuseDecision": "unresolved; live prior controller still has prior deployer as DEFAULT_ADMIN_ROLE and PROPOSER_ROLE",
+      "intendedSewCoreAdminPolicy": "TimelockController as sole lasting admin and ROLE_TIMELOCK holder; deployer must relinquish both after verified handoff",
+      "signerPreflightFile": "config/sew-core/observations/base-sepolia-signer-preflight-20261031.json",
+      "legacyCandidates": {
+        "deployer": "0xE8d7Fbd5Db3ad910370Be315f21D4596ed45122f",
+        "guardianAndFeeRecipient": "0x5F13B5089a0B23c74AD9A22a2db59F5F48ab09bC",
+        "singleResolver": "0x9dA62020F99F45b61BcE64Dd3581138cF90976C9",
+        "buyer": "0xAD656AfbA0A926CDcC828444D7B9A1866C26eFb5",
+        "seller": "0x936bC18f88f43c49d2291010Fc2E566Fd9afD8e5"
+      }
     }
   },
   "authorityMatrix": [
@@ -317,43 +336,95 @@
       "address": null,
       "initialPrivileges": "SewCoreVault constructor grants DEFAULT_ADMIN_ROLE and ROLE_TIMELOCK to deployer",
       "handoff": "grant and verify Timelock authority before deployer renunciation",
-      "status": "unresolved"
+      "status": "unresolved",
+      "legacyCandidate": {
+        "address": "0xe8d7fbd5db3ad910370be315f21d4596ed45122f",
+        "source": "prior Timelock deployment transaction sender",
+        "note": "Signer availability and authorization for this SewCoreVault deployment are unverified."
+      },
+      "signerPreflight": {
+        "address": "0xE8d7Fbd5Db3ad910370Be315f21D4596ed45122f",
+        "ethBalanceWeiObserved": "128770487666211152",
+        "evidence": "observations/base-sepolia-signer-preflight-20261031.json"
+      }
     },
     {
       "role": "governance-timelock",
       "address": null,
       "scope": "ongoing config, module, resolver and recovery actions",
-      "status": "unresolved"
+      "status": "unresolved",
+      "legacyCandidate": {
+        "address": "0xF61053a82F5dBd0a2eCDebb9748e457119305F6a",
+        "source": "prior Base Sepolia registry and two-provider code/role reads",
+        "note": "Not selected for reuse; prior deployer remains its admin and proposer."
+      }
     },
     {
       "role": "proposer",
       "address": null,
       "scope": "submit Timelock operations",
-      "status": "unresolved"
+      "status": "unresolved",
+      "legacyCandidate": {
+        "address": "0xe8d7fbd5db3ad910370be315f21d4596ed45122f",
+        "source": "current prior-Timelock role read",
+        "note": "Legacy proposer only; not approved for the new core."
+      }
     },
     {
       "role": "executor",
       "address": null,
       "scope": "execute ready Timelock operations",
-      "status": "unresolved"
+      "status": "unresolved",
+      "legacyCandidate": {
+        "address": "0x0000000000000000000000000000000000000000",
+        "source": "current prior-Timelock role read",
+        "note": "Open execution; not an authority identity."
+      }
     },
     {
       "role": "guardian",
       "address": null,
       "scope": "pause new escrow intake only; cannot unpause",
-      "status": "unresolved"
+      "status": "unresolved",
+      "legacyCandidate": {
+        "address": "0x5F13B5089a0B23c74AD9A22a2db59F5F48ab09bC",
+        "source": "prior registry GuardianSafe label",
+        "note": "Address had no runtime code at current two-provider read; not verified as a Safe."
+      },
+      "signerPreflight": {
+        "address": "0x5F13B5089a0B23c74AD9A22a2db59F5F48ab09bC",
+        "ethBalanceWeiObserved": "9049320894529781",
+        "evidence": "observations/base-sepolia-signer-preflight-20261031.json",
+        "codeBytes": 0
+      }
     },
     {
       "role": "resolver",
       "address": null,
       "scope": "single-resolver dispute outcomes",
-      "status": "unresolved"
+      "status": "unresolved",
+      "signerPreflight": {
+        "address": "0x9dA62020F99F45b61BcE64Dd3581138cF90976C9",
+        "ethBalanceWeiObserved": "109999094067227697",
+        "evidence": "observations/base-sepolia-signer-preflight-20261031.json",
+        "status": "test resolver candidate only"
+      }
     },
     {
       "role": "fee-recipient",
       "address": null,
       "scope": "receive protocol fees; zero escrow fee is proposed for the test profile",
-      "status": "unresolved"
+      "status": "unresolved",
+      "legacyCandidate": {
+        "address": "0x5F13B5089a0B23c74AD9A22a2db59F5F48ab09bC",
+        "source": "local environment config",
+        "note": "Candidate only; not approved as SewCoreVault recipient."
+      },
+      "signerPreflight": {
+        "address": "0x5F13B5089a0B23c74AD9A22a2db59F5F48ab09bC",
+        "evidence": "observations/base-sepolia-signer-preflight-20261031.json",
+        "status": "candidate only"
+      }
     },
     {
       "role": "reviewer",
@@ -366,9 +437,11 @@
     "profileExecutable": false,
     "testnetBroadcastAuthorized": false,
     "blockingDecisions": [
-      "confirm execution-ready Base Sepolia balances and allowances for the selected deployer and participant accounts",
-      "approve Timelock proposer/executor identities, threshold, delay and role handoff policy",
-      "supply deployer, resolver, guardian, fee recipient and independent reviewer addresses",
+      "rotate any signing or RPC credentials exposed in the workspace search output; confirm replacement signer addresses before public signing",
+      "confirm the prior deployer/test-admin candidate and current balance are intended and sufficient at execution-time gas prices",
+      "decide whether to deploy a new SewCoreVault Timelock or reuse the existing controller; the existing controller currently retains the prior deployer as admin and proposer",
+      "select a secure proposer/admin handoff; the prior Governor is not currently a proposer and the GuardianSafe-labelled EOA is not a deployed Safe",
+      "confirm guardian, single resolver and fee-recipient candidate assignments for SewCoreVault",
       "approve minimum dispute value, dispute frequency and remaining initial configuration values",
       "complete independent review of pinned artifacts, lifecycle, configuration and governance handoff evidence",
       "confirm explicit Base Sepolia broadcast authorization after the above inputs and preflight are reviewable"

@@ -1,0 +1,91 @@
+{
+  "schema": "protocol-deployments.sew-core-legacy-governance-observation.v1",
+  "capturedAt": "2026-10-31",
+  "classification": "read-only observation of prior Base Sepolia governance; not an authorization or approved SewCoreVault authority plan",
+  "chainId": 84532,
+  "deploymentRecord": {
+    "file": "sew-protocol/deploy-registry/base-sepolia/v1.x/2026-02-19.json",
+    "deploymentDate": "2026-02-19T11:52:00Z",
+    "oldEscrowVault": "0x13b8b7572c72b46879662BFEA53851cBeD3bC47a",
+    "timelockController": "0xF61053a82F5dBd0a2eCDebb9748e457119305F6a",
+    "escrowGovernanceTimelock": "0x13e2DBa43A28D5278803764F8308f1D230478391",
+    "governor": "0xa9d598AE5b185dd249A1E4b64c32f18f4500d2fA",
+    "guardianSafeLabelledAddress": "0x5F13B5089a0B23c74AD9A22a2db59F5F48ab09bC",
+    "sewCoreVault": "not present in the prior deployment record"
+  },
+  "providers": [
+    {
+      "id": "base-public-rpc",
+      "head": 52750227,
+      "timelockCodeBytes": 5377,
+      "guardianSafeAddressCodeBytes": 0,
+      "minDelaySeconds": 172800,
+      "roleRead": {
+        "defaultAdmin": {
+          "timelockController": true,
+          "priorDeployer": true
+        },
+        "proposer": {
+          "timelockController": false,
+          "priorDeployer": true,
+          "governor": false
+        },
+        "executor": {
+          "zeroAddressOpenExecutor": true,
+          "priorDeployer": false
+        },
+        "canceller": {
+          "timelockController": false,
+          "priorDeployer": false,
+          "governor": false
+        }
+      }
+    },
+    {
+      "id": "publicnode",
+      "head": 52750237,
+      "timelockCodeBytes": 5377,
+      "guardianSafeAddressCodeBytes": 0,
+      "minDelaySeconds": 172800,
+      "roleRead": {
+        "defaultAdmin": {
+          "timelockController": true,
+          "priorDeployer": true
+        },
+        "proposer": {
+          "timelockController": false,
+          "priorDeployer": true,
+          "governor": false
+        },
+        "executor": {
+          "zeroAddressOpenExecutor": true,
+          "priorDeployer": false
+        },
+        "canceller": {
+          "timelockController": false,
+          "priorDeployer": false,
+          "governor": false
+        }
+      }
+    }
+  ],
+  "priorDeployer": "0xe8d7fbd5db3ad910370be315f21d4596ed45122f",
+  "limitations": [
+    "The prior Timelock currently retains the prior deployer as DEFAULT_ADMIN_ROLE and PROPOSER_ROLE, so the recorded controller is not a completed authority handoff.",
+    "The zero address is an open executor; any account may execute operations after their delay.",
+    "The prior GuardianSafe registry label points to an address with no runtime code at the observed heads; do not treat it as a deployed multisig based on the old label.",
+    "The prior deployment contains EscrowVault, not the selected SewCoreVault artifact; none of its addresses are approved for the new core by this observation."
+  ],
+  "openExecutorReconfirmation": [
+    {
+      "provider": "base-public-rpc",
+      "head": 52750351,
+      "zeroAddressHasExecutorRole": true
+    },
+    {
+      "provider": "publicnode",
+      "head": 52750352,
+      "zeroAddressHasExecutorRole": true
+    }
+  ]
+}

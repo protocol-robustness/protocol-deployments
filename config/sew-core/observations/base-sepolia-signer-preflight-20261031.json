@@ -1,0 +1,40 @@
+{
+  "schema": "protocol-deployments.sew-core-signer-address-preflight.v1",
+  "capturedAt": "2026-10-31",
+  "classification": "read-only address derivation and balance snapshot; no signer keys recorded or used",
+  "chainId": 84532,
+  "sources": [
+    "Local sew-protocol .env variable names TEST_ADMIN_PRIVATE_KEY, PRIVATE_KEY, TEST_RESOLVER_PRIVATE_KEY, TEST_BUYER_PRIVATE_KEY and TEST_SELLER_PRIVATE_KEY; values were not recorded in this artifact.",
+    "Two read-only Base Sepolia RPC providers for current balance and code reads."
+  ],
+  "providers": [
+    {
+      "id": "base-public-rpc",
+      "head": 52778848,
+      "accounts": [
+        {"role":"prior-deployer/test-admin-candidate","address":"0xE8d7Fbd5Db3ad910370Be315f21D4596ed45122f","ethBalanceWei":"128770487666211152","codeBytes":0},
+        {"role":"guardian-fee-candidate","address":"0x5F13B5089a0B23c74AD9A22a2db59F5F48ab09bC","ethBalanceWei":"9049320894529781","codeBytes":0},
+        {"role":"test-resolver-candidate","address":"0x9dA62020F99F45b61BcE64Dd3581138cF90976C9","ethBalanceWei":"109999094067227697","codeBytes":0},
+        {"role":"test-buyer-candidate","address":"0xAD656AfbA0A926CDcC828444D7B9A1866C26eFb5","ethBalanceWei":"50068392634145568","codeBytes":0},
+        {"role":"test-seller-candidate","address":"0x936bC18f88f43c49d2291010Fc2E566Fd9afD8e5","ethBalanceWei":"89998524348817964","codeBytes":0}
+      ]
+    },
+    {
+      "id": "publicnode",
+      "head": 52778852,
+      "accounts": [
+        {"role":"prior-deployer/test-admin-candidate","address":"0xE8d7Fbd5Db3ad910370Be315f21D4596ed45122f","ethBalanceWei":"128770487666211152","codeBytes":0},
+        {"role":"guardian-fee-candidate","address":"0x5F13B5089a0B23c74AD9A22a2db59F5F48ab09bC","ethBalanceWei":"9049320894529781","codeBytes":0},
+        {"role":"test-resolver-candidate","address":"0x9dA62020F99F45b61BcE64Dd3581138cF90976C9","ethBalanceWei":"109999094067227697","codeBytes":0},
+        {"role":"test-buyer-candidate","address":"0xAD656AfbA0A926CDcC828444D7B9A1866C26eFb5","ethBalanceWei":"50068392634145568","codeBytes":0},
+        {"role":"test-seller-candidate","address":"0x936bC18f88f43c49d2291010Fc2E566Fd9afD8e5","ethBalanceWei":"89998524348817964","codeBytes":0}
+      ]
+    }
+  ],
+  "limitations": [
+    "Address derivation shows that private-key variables existed locally when read, not that their owners approve the SewCoreVault role assignments.",
+    "Balances are snapshots and do not prove sufficiency for the complete deployment at execution-time gas prices.",
+    "The guardian-fee candidate is an EOA, not a deployed Safe; the local configuration repeats it in all five Safe owner slots with threshold 3.",
+    "Any key value exposed in the workspace search output must be rotated before signing or broadcasting."
+  ]
+}
