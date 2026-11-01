@@ -70,7 +70,7 @@ names, ABI, creation-bytecode, runtime-bytecode, and artifact-file digests.
 | --- | --- | --- |
 | ERC-20 | Pinned `@sew/local-fixtures` mock | Base Sepolia USDC is approved for Sew core test use; refresh live identity, balances and allowance before execution |
 | Timelock | Pinned artifact used for local rehearsal | Reuse existing Governor-linked Timelock `0xD62A…1fDD1`; no second controller is deployed |
-| Governance | Local Timelock fixture | Reuse existing `GovGovernor` `0xa9d5…d2fA` and its linked SEW token `0x62BD…2ba2`; current token voting power is not delegated |
+| Governance | Local Timelock fixture | Reuse existing `GovGovernor` `0xa9d5…d2fA` and its linked SEW token `0x62BD…b2ba`; current token voting power is not delegated |
 | PRF / pro-rata | Excluded | Not required |
 | Yield, Kleros, staking/slashing, multi-L2 | Excluded | Not required for this topology |
 
@@ -226,6 +226,13 @@ recorded in `observations/local-qualification-tests-20261031.json`.
 
 The local Sew repository environment also derives the prior deployer/test-admin (`0xE8d7…122f`), guardian/fee candidate (`0x5F13…09bC`), and test resolver (`0x9dA6…76C9`) from named key variables. Read-only balance snapshots for those public addresses and the test buyer/seller are retained in `observations/base-sepolia-signer-preflight-20261031.json`; those values are candidates, not role approvals, and balances can change. The local config repeats the guardian EOA in all five Safe-owner slots with a 3-of-5 threshold, so it is not a valid multisig owner set.
 
-Base Sepolia has two Timelock addresses in its old records. The selected controller is the one returned by `GovGovernor.timelock()` (`0xD62A…1fDD1`), paired with the token returned by `GovGovernor.token()` (`0x62BD…2b2a`). Two providers confirmed a 172,800-second delay, Governor proposer/canceller roles, self-admin, and open execution. The older registry lists different addresses (`0xF610…305F6a` and `0x7991…2a14`); that alternate Timelock still has the deployer as admin/proposer, and is not selected. The Governor-linked token currently has zero delegated votes: its owner holds 999,992,120 SEW. A voting-power delegation and proposal/quorum liveness check remain necessary before relying on Governor operations. See `observations/base-sepolia-governance-wiring-20261031.json`. The GuardianSafe-labelled address still has no runtime code.
+Base Sepolia has two Timelock addresses in its old records. The selected controller is the one returned by `GovGovernor.timelock()` (`0xD62A…1fDD1`), paired with the token returned by `GovGovernor.token()` (`0x62BD…b2ba`). Two providers confirmed a 172,800-second delay, Governor proposer/canceller roles, self-admin, and open execution. The older registry lists different addresses (`0xF610…305F6a` and `0x7991…2a14`); that alternate Timelock still has the deployer as admin/proposer, and is not selected. The Governor-linked token currently has zero delegated votes: its owner holds 999,992,120 SEW. A voting-power delegation and proposal/quorum liveness check remain necessary before relying on Governor operations. See `observations/base-sepolia-governance-wiring-20261031.json`. The GuardianSafe-labelled address still has no runtime code.
+
+The deployment engine now accepts an external contract's explicitly declared
+`runtimeCodeKeccak256` pin and checks it both before deployment and during live
+verification. This supports the observed historical Timelock runtime without
+weakening default artifact matching for other dependencies. The Sew Base
+Sepolia environment still needs to bind that pin and assert the live Timelock
+interface and roles before the external controller can be used by the runner.
 
 Base Sepolia execution remains blocked pending credential rotation, token voting-power delegation and liveness, guardian/resolver/fee-recipient confirmation, approved initial policy values, a chain-ID-84532 fork rehearsal using the existing governance controller, independent review, and explicit broadcast authorization. The USDC candidate is approved for test use. The live observations were read-only; no public-network transactions were sent. The generic engine result is local qualification, not a Base Sepolia deployment.

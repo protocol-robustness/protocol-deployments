@@ -177,17 +177,24 @@ export async function verifyLiveDeployment(
       }
       const observedCode = normalizeCode(await transport.getCode(dependency.address, observationBlock.number), dependency.logicalId);
       const observedHash = `0x${keccak256Hex(hexToBytes(observedCode as Hex))}`;
-      if (observedHash.toLowerCase() !== dependency.observedRuntimeCodeKeccak256.toLowerCase() || !runtimeMatchesLinked(
+      const expectedRuntimeMatches = declared.runtimeCodeKeccak256
+        ? observedHash.toLowerCase() === declared.runtimeCodeKeccak256.toLowerCase()
+        : runtimeMatchesLinked(
         loaded.artifact.deployedBytecode, observedCode, loaded.artifact.deployedLinkReferences,
         loaded.artifact.immutableReferences, resolvedContract.libraryBindings, addresses,
-        libraryReferenceIds(loaded.artifact.linkReferences, loaded.artifact.deployedLinkReferences))) {
+        libraryReferenceIds(loaded.artifact.linkReferences, loaded.artifact.deployedLinkReferences));
+      if (observedHash.toLowerCase() !== dependency.observedRuntimeCodeKeccak256.toLowerCase() || !expectedRuntimeMatches) {
         throw new ConfigError('EXTERNAL_CONTRACT_OBSERVATION_MISMATCH', `Recorded external contract code observation for '${dependency.logicalId}' does not match the chain`);
       }
       const liveCode = normalizeCode(await transport.getCode(dependency.address, block.number), dependency.logicalId);
-      if (`0x${keccak256Hex(hexToBytes(liveCode as Hex))}`.toLowerCase() !== dependency.observedRuntimeCodeKeccak256.toLowerCase() || !runtimeMatchesLinked(
+      const liveHash = `0x${keccak256Hex(hexToBytes(liveCode as Hex))}`;
+      const liveRuntimeMatches = declared.runtimeCodeKeccak256
+        ? liveHash.toLowerCase() === declared.runtimeCodeKeccak256.toLowerCase()
+        : runtimeMatchesLinked(
         loaded.artifact.deployedBytecode, liveCode, loaded.artifact.deployedLinkReferences,
         loaded.artifact.immutableReferences, resolvedContract.libraryBindings, addresses,
-        libraryReferenceIds(loaded.artifact.linkReferences, loaded.artifact.deployedLinkReferences))) {
+        libraryReferenceIds(loaded.artifact.linkReferences, loaded.artifact.deployedLinkReferences));
+      if (liveHash.toLowerCase() !== dependency.observedRuntimeCodeKeccak256.toLowerCase() || !liveRuntimeMatches) {
         throw new ConfigError('EXTERNAL_CONTRACT_CODE_MISMATCH', `Current runtime bytecode for external contract '${dependency.logicalId}' differs from the verified observation`);
       }
       externalContracts.push({ logicalId: dependency.logicalId, address: dependency.address, observedRuntimeCodeKeccak256: observedHash, observedAt: dependency.observedAt, result: 'passed' });

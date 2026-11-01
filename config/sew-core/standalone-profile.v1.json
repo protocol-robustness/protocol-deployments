@@ -450,7 +450,7 @@
     "blockingDecisions": [
       "rotate exposed RPC and signing credentials, then confirm the replacement deployer signer and execution-time Base Sepolia ETH balance",
       "delegate sufficient SEW voting power from the existing owner to an approved account and demonstrate Governor proposal/quorum liveness; current delegated votes are zero",
-      "attest the Governor-linked Timelock runtime (5,377 bytes) for the deployment engine or reproduce its exact historical artifact; the pinned bundle Timelock runtime differs (5,450 bytes)",
+      "wire the observed Governor-linked Timelock runtime hash into the isolated Sew Base Sepolia environment, add live ABI/role assertions, and refresh the two-provider observation at execution time",
       "confirm guardian, single resolver and fee-recipient assignments; existing candidates are EOAs and the GuardianSafe-labelled address has no code",
       "approve minimum dispute value, dispute frequency and remaining initial SewCoreVault configuration values",
       "run a pinned Base Sepolia fork rehearsal at CHAINID 84532 using the existing Governor-linked Timelock and Sew Token, including SewCoreVault role handoff and governance liveness",

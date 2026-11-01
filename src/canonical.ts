@@ -169,7 +169,7 @@ export interface ResolvedSpec {
   environment: string;
   chain: ResolvedChain;
   externalAddresses?: Record<string, string>;
-  externalContracts?: Record<string, { address: string }>;
+  externalContracts?: Record<string, { address: string; runtimeCodeKeccak256?: string }>;
   artifacts: Record<string, ResolvedArtifact>; // keyed by "sourceId/artifactName"
   contracts: Record<string, ResolvedContract>; // keyed by logicalId
   governance: ResolvedGovernance;

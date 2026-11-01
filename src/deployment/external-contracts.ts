@@ -31,21 +31,30 @@ export async function verifyExternalContracts(
     if (!contract || contract.deploymentKind !== 'external' || contract.externalAddress?.toLowerCase() !== dependency.address.toLowerCase()) {
       throw new ConfigError('EXTERNAL_CONTRACT_SPEC_MISMATCH', `External dependency '${logicalId}' is not consistently declared in the resolved spec`);
     }
+    if (dependency.runtimeCodeKeccak256 && !(spec.deployment.bootstrapAssertions ?? []).some((assertion) => assertion.target === logicalId)) {
+      throw new ConfigError('EXTERNAL_CONTRACT_ASSERTIONS_REQUIRED', `Runtime-pinned external dependency '${logicalId}' must have at least one live ABI assertion`);
+    }
     const loaded = bundle.loadArtifact(contract.artifactSource, contract.artifact.package, contract.artifact.version, contract.artifactName);
     assertLibraryBindingIntegrity(contract, loaded.artifact.linkReferences, loaded.artifact.deployedLinkReferences, spec, bundle);
     await verifyBoundLibraries(contract, spec, bundle, transport, addresses);
     const code = await transport.getCode(dependency.address as Address, block.number);
     if (!code || code === '0x') throw new ConfigError('EXTERNAL_CONTRACT_CODE_MISSING', `No runtime code at external contract '${logicalId}' (${dependency.address})`);
-    if (!runtimeMatchesLinked(loaded.artifact.deployedBytecode, code,
+    const observedRuntimeHash = `0x${keccak256Hex(hexToBytes(code as Hex))}`;
+    const matchesPinnedRuntime = dependency.runtimeCodeKeccak256
+      ? observedRuntimeHash.toLowerCase() === dependency.runtimeCodeKeccak256.toLowerCase()
+      : runtimeMatchesLinked(loaded.artifact.deployedBytecode, code,
       loaded.artifact.deployedLinkReferences, loaded.artifact.immutableReferences, contract.libraryBindings,
-      addresses, libraryReferenceIds(loaded.artifact.linkReferences, loaded.artifact.deployedLinkReferences))) {
-      throw new ConfigError('EXTERNAL_CONTRACT_CODE_MISMATCH', `Runtime bytecode at external contract '${logicalId}' does not match the pinned artifact`);
+      addresses, libraryReferenceIds(loaded.artifact.linkReferences, loaded.artifact.deployedLinkReferences));
+    if (!matchesPinnedRuntime) {
+      throw new ConfigError('EXTERNAL_CONTRACT_CODE_MISMATCH', dependency.runtimeCodeKeccak256
+        ? `Runtime bytecode at external contract '${logicalId}' does not match the explicitly pinned runtime hash`
+        : `Runtime bytecode at external contract '${logicalId}' does not match the pinned artifact`);
     }
     observations.push({
       logicalId,
       address: dependency.address as Address,
       artifact: artifactIdentityOf(contract),
-      observedRuntimeCodeKeccak256: `0x${keccak256Hex(hexToBytes(code as Hex))}`,
+      observedRuntimeCodeKeccak256: observedRuntimeHash,
       observedAt: { blockNumber: block.number.toString(), blockHash: block.hash },
     });
   }
