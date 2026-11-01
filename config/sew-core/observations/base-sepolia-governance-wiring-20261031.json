@@ -63,6 +63,22 @@
       "publicnode": 52786414
     }
   },
+  "livenessAnalysis": {
+    "classification": "static calculation from the two-provider observation; no delegation or proposal transaction was sent",
+    "totalSupply": "1000000000000000000000000000",
+    "ownerBalance": "999992120000000000000000000",
+    "ownerShareOfSupplyPercent": "99.999212",
+    "currentDelegatedVotes": "0",
+    "proposalThreshold": "5000000000000000000000",
+    "absoluteQuorum": "4000000000000000000000000",
+    "ownerBalanceExceedsProposalThreshold": true,
+    "ownerBalanceExceedsQuorum": true,
+    "minimumVotingPowerToActivate": "delegate at least 5,000 SEW for proposal eligibility and at least 4,000,000 SEW to one or more delegates for a fully supported quorum; votes must be checkpointed before the proposal and voting snapshots",
+    "erc20VotesAction": "delegate(address)",
+    "quorumCounting": "For and Abstain votes count toward quorum under GovernorCountingSimple; Against votes do not",
+    "concentrationRisk": "Self-delegating the current owner balance would make proposal and vote liveness possible but give that delegate nearly all governance power; recipient/distribution remains an explicit decision",
+    "publicActionStatus": "not authorized or performed"
+  },
   "registryDiscrepancy": {
     "registryFile": "sew-protocol/deploy-registry/base-sepolia/v1.x/2026-02-19.json",
     "registryListedTimelock": "0xF61053a82F5dBd0a2eCDebb9748e457119305F6a",
@@ -77,7 +93,7 @@
     "existingTimelockGovernanceReadyForCoreAuthority": true,
     "governorCanProposeAndCancel": true,
     "existingGovernorTokenHasDelegatedVotingPower": false,
-    "requiredFollowUp": "Delegate at least the configured 4,000,000 SEW quorum from the existing token owner to an approved voting account and confirm proposal threshold/quorum liveness before relying on Governor-driven operations. The token owner key must be rotated before signing because it was present in the exposed local environment search scope.",
+    "requiredFollowUp": "The full proposal/vote/queue/Timelock execution path now passes on a pinned local fork after simulated self-delegation; see governance-liveness-fork-20261101.json. Before any public delegation, secure the token-owner account (its signing material was present in the exposed local environment search scope), approve the delegate or distribution strategy, and confirm the resulting vote checkpoint on-chain.",
     "noPublicTransactionsSent": true
   },
   "limitations": [

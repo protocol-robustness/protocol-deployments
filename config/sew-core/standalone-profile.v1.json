@@ -173,6 +173,17 @@
         "existingRuntimeBytes": 5377,
         "existingRuntimeKeccak256": "0x84e66431de7ae75cc22934e986105312a1640ebb89dd4ac566c4302e8e552078",
         "pinnedArtifactRuntimeKeccak256": "0x76b3b4b56d4c987ab673c029726bb49b7d370dc5e4d3e6c3bcaf0f59e83d84f0"
+      },
+      "governanceLivenessFork": {
+        "evidenceFile": "config/sew-core/observations/governance-liveness-fork-20261101.json",
+        "result": "passed-local-fork-only",
+        "chainId": 84532,
+        "forkBlockNumber": 53114463,
+        "ownerBalanceExceedsProposalThresholdAndQuorum": true,
+        "selfDelegationCheckpointed": true,
+        "proposalVoteQueueTimelockExecute": "passed",
+        "publicTransactions": 0,
+        "publicDelegationAuthorized": false
       }
     },
     "compiler": {
@@ -448,12 +459,13 @@
     "profileExecutable": false,
     "testnetBroadcastAuthorized": false,
     "blockingDecisions": [
-      "rotate exposed RPC and signing credentials, then confirm the replacement deployer signer and execution-time Base Sepolia ETH balance",
-      "delegate sufficient SEW voting power from the existing owner to an approved account and demonstrate Governor proposal/quorum liveness; current delegated votes are zero",
+      "rotate exposed RPC credentials and secure the current SEW token-owner account before any public signing; its 999,992,120 SEW balance is 99.999212% of supply",
+      "approve a SEW voting delegate or distribution strategy, then delegate enough voting power in an authorized transaction and confirm the checkpoint; current delegated votes are zero",
+      "refresh the pinned governance liveness rehearsal if token ownership, balance, Governor settings or Timelock wiring changes",
       "wire the observed Governor-linked Timelock runtime hash into the isolated Sew Base Sepolia environment, add live ABI/role assertions, and refresh the two-provider observation at execution time",
       "confirm guardian, single resolver and fee-recipient assignments; existing candidates are EOAs and the GuardianSafe-labelled address has no code",
       "approve minimum dispute value, dispute frequency and remaining initial SewCoreVault configuration values",
-      "run a pinned Base Sepolia fork rehearsal at CHAINID 84532 using the existing Governor-linked Timelock and Sew Token, including SewCoreVault role handoff and governance liveness",
+      "run a pinned Base Sepolia fork rehearsal at CHAINID 84532 using the existing Governor-linked Timelock and Sew Token, including SewCoreVault role handoff",
       "complete independent review of pinned artifacts, governance concentration, lifecycle, configuration and handoff evidence",
       "confirm explicit Base Sepolia broadcast authorization after the above inputs and preflight are reviewable"
     ]

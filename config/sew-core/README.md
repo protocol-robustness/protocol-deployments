@@ -235,4 +235,25 @@ weakening default artifact matching for other dependencies. The Sew Base
 Sepolia environment still needs to bind that pin and assert the live Timelock
 interface and roles before the external controller can be used by the runner.
 
-Base Sepolia execution remains blocked pending credential rotation, token voting-power delegation and liveness, guardian/resolver/fee-recipient confirmation, approved initial policy values, a chain-ID-84532 fork rehearsal using the existing governance controller, independent review, and explicit broadcast authorization. The USDC candidate is approved for test use. The live observations were read-only; no public-network transactions were sent. The generic engine result is local qualification, not a Base Sepolia deployment.
+Base Sepolia execution remains blocked pending credential rotation and secure token-owner custody, an approved public delegate/distribution and delegation transaction, guardian/resolver/fee-recipient confirmation, approved initial policy values, a chain-ID-84532 fork rehearsal for SewCoreVault role handoff, independent review, and explicit broadcast authorization. Governor voting liveness after simulated delegation is demonstrated on a pinned local fork. The USDC candidate is approved for test use. No public-network transactions were sent. The local governance result is not a Base Sepolia deployment.
+
+### Voting delegation and liveness
+
+The retained observation shows the token owner holds `999,992,120 SEW`,
+delegates to the zero address, and has zero votes. That balance exceeds the
+Governor's observed `5,000 SEW` proposal threshold and `4,000,000 SEW` quorum.
+Under `ERC20Votes`, those tokens do not count until their owner calls
+`delegate(delegatee)`; the delegatee then needs a later block checkpoint before
+its votes can satisfy proposal threshold and voting snapshots. Delegating the
+entire balance to one account would make governance technically live while
+concentrating proposal and voting power in that account.
+
+`ExistingSewGovernorForkLiveness.t.sol` in the Sew source repository is the
+local fork rehearsal; its result is recorded in
+`observations/governance-liveness-fork-20261101.json`. It uses Foundry's fork and prank controls to self-delegate
+only in the simulated state, then exercises proposal, quorum vote, Governor
+queueing, and Timelock execution. The action sets the current quorum to its
+existing value, so execution has no state effect. It does not use or expose the
+owner's private key and does not send transactions to Base Sepolia. Passing
+this rehearsal proves contract-path liveness on the pinned fork; it does not
+authorize public delegation or decide who should receive votes.

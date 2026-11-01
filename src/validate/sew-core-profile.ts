@@ -50,7 +50,7 @@ const expectedEntries: Record<string, string> = {
 };
 
 export interface SewCoreProfileCheck { valid: boolean; errors: string[] }
-export interface SewCoreEvidenceSet { usdcObservation: unknown; codeSizeProbe: unknown; localRehearsal: unknown; forkRehearsal: unknown; engineRehearsal?: unknown; engineForkRehearsal?: unknown; governanceWiring?: unknown }
+export interface SewCoreEvidenceSet { usdcObservation: unknown; codeSizeProbe: unknown; localRehearsal: unknown; forkRehearsal: unknown; engineRehearsal?: unknown; engineForkRehearsal?: unknown; governanceWiring?: unknown; governanceLivenessFork?: unknown }
 
 /** Cross-check retained external observations and rehearsal evidence without treating stale network probes as current qualification. */
 export function validateSewCoreEvidence(profileRaw: unknown, evidence: SewCoreEvidenceSet): string[] {
@@ -122,6 +122,21 @@ export function validateSewCoreEvidence(profileRaw: unknown, evidence: SewCoreEv
       governance.existingContracts?.timelock?.defaultAdminHeldByTimelockItself !== true || governance.existingContracts?.timelock?.priorDeployerHasDefaultAdminRole !== false ||
       governance.existingContracts?.token?.ownerCurrentVotes !== '0')) {
     errors.push('existing Base Sepolia Governor/token/Timelock wiring or voting-readiness evidence does not match the retained two-provider observation');
+  }
+  const governanceLiveness = evidence.governanceLivenessFork as any;
+  if (governanceLiveness && (governanceLiveness.schema !== 'protocol-deployments.sew-core-governance-liveness-fork.v1' ||
+      governanceLiveness.fork?.chainId !== 84532 || governanceLiveness.fork?.blockNumber !== 53114463 ||
+      governanceLiveness.contracts?.governor?.toLowerCase() !== '0xa9d598ae5b185dd249a1e4b64c32f18f4500d2fa' ||
+      governanceLiveness.contracts?.token?.toLowerCase() !== '0x62bd47154d0b5fe435f220e1294405040102b2ba' ||
+      governanceLiveness.contracts?.timelock?.toLowerCase() !== '0xd62a6c62233357b6681f9410218fe53ba931fdd1' ||
+      governanceLiveness.simulation?.result !== 'passed' ||
+      governanceLiveness.simulation?.delegatedVotesAfterCheckpoint !== '999992120000000000000000000' ||
+      governanceLiveness.simulation?.proposalCreatedByDelegate !== true || governanceLiveness.simulation?.quorumReached !== true ||
+      governanceLiveness.simulation?.proposalSucceeded !== true || governanceLiveness.simulation?.governorQueuedOperation !== true ||
+      governanceLiveness.simulation?.timelockDelayElapsed !== true || governanceLiveness.simulation?.governorExecutedOperation !== true ||
+      governanceLiveness.simulation?.publicTransactions !== 0 || governanceLiveness.simulation?.privateKeyLoaded !== false ||
+      governanceLiveness.interpretation?.publicDelegationPerformed !== false || governanceLiveness.interpretation?.delegateChoiceApproved !== false)) {
+    errors.push('pinned Base Sepolia governance liveness fork evidence does not match the retained delegation/proposal/Timelock rehearsal');
   }
   return errors;
 }

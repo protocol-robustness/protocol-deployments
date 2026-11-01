@@ -1,0 +1,53 @@
+{
+  "schema": "protocol-deployments.sew-core-governance-liveness-fork.v1",
+  "capturedAt": "2026-11-01",
+  "classification": "Foundry local-only fork simulation; no Base Sepolia transaction was sent",
+  "fork": {
+    "source": "https://sepolia.base.org",
+    "chainId": 84532,
+    "blockNumber": 53114463,
+    "blockHash": "0xdf413f66702dcd7b75f6c99514e88b0e637e3a9170743763a5f25027a286188b"
+  },
+  "contracts": {
+    "governor": "0xa9d598AE5b185dd249A1E4b64c32f18f4500d2fA",
+    "token": "0x62BD47154D0b5Fe435F220E1294405040102b2ba",
+    "timelock": "0xD62A6C62233357B6681F9410218FE53BA931fDD1",
+    "timelockRuntimeKeccak256": "0x84e66431de7ae75cc22934e986105312a1640ebb89dd4ac566c4302e8e552078"
+  },
+  "startingState": {
+    "owner": "0xE8d7Fbd5Db3ad910370Be315f21D4596ed45122f",
+    "ownerBalance": "999992120000000000000000000",
+    "ownerDelegatedVotes": "0",
+    "proposalThreshold": "5000000000000000000000",
+    "absoluteQuorum": "4000000000000000000000000",
+    "votingDelayBlocks": 1,
+    "votingPeriodBlocks": 45818,
+    "timelockDelaySeconds": 172800
+  },
+  "simulation": {
+    "result": "passed",
+    "method": "vm.prank(TOKEN_OWNER); token.delegate(TOKEN_OWNER);",
+    "delegationRecipient": "0xE8d7Fbd5Db3ad910370Be315f21D4596ed45122f",
+    "delegatedVotesAfterCheckpoint": "999992120000000000000000000",
+    "proposalCreatedByDelegate": true,
+    "forVotes": "999992120000000000000000000",
+    "quorumReached": true,
+    "proposalSucceeded": true,
+    "governorQueuedOperation": true,
+    "timelockDelayElapsed": true,
+    "governorExecutedOperation": true,
+    "operation": "setAbsoluteQuorum(4000000000000000000000000) against GovGovernor; no state change",
+    "finalGovernorState": "Executed",
+    "testPath": "sew-protocol/test/foundry/governance/ExistingSewGovernorForkLiveness.t.sol",
+    "command": "forge test --match-path test/foundry/governance/ExistingSewGovernorForkLiveness.t.sol -vv",
+    "publicTransactions": 0,
+    "privateKeyLoaded": false
+  },
+  "interpretation": {
+    "contractPathLiveness": "demonstrated on the pinned fork when the owner self-delegates its existing balance",
+    "publicDelegationPerformed": false,
+    "delegateChoiceApproved": false,
+    "governanceConcentration": "the simulated delegate controls 99.999212% of total supply; this local result does not resolve whether that concentration is acceptable",
+    "remainingRequirement": "secure token-owner custody, approve a delegate/distribution strategy, and authorize any public delegation transaction"
+  }
+}
