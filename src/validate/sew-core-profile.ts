@@ -25,7 +25,7 @@ const profileSchema = z.object({
       genericEngineLocalRehearsal: z.object({ result: z.literal('passed'), chainId: z.literal(31337), codeSizeLimitDisabled: z.literal(false) }).passthrough(),
     }).passthrough(),
   }).passthrough(),
-  authorityMatrix: z.array(z.object({ role: z.string(), address: z.null(), status: z.literal('unresolved') }).passthrough()).min(1),
+  authorityMatrix: z.array(z.object({ role: z.string(), address: z.union([z.string(), z.null()]), status: z.string().min(1) }).passthrough()).min(1),
   statusGates: z.object({
     profileExecutable: z.literal(false),
     testnetBroadcastAuthorized: z.literal(false),
@@ -50,7 +50,7 @@ const expectedEntries: Record<string, string> = {
 };
 
 export interface SewCoreProfileCheck { valid: boolean; errors: string[] }
-export interface SewCoreEvidenceSet { usdcObservation: unknown; codeSizeProbe: unknown; localRehearsal: unknown; forkRehearsal: unknown; engineRehearsal?: unknown; engineForkRehearsal?: unknown }
+export interface SewCoreEvidenceSet { usdcObservation: unknown; codeSizeProbe: unknown; localRehearsal: unknown; forkRehearsal: unknown; engineRehearsal?: unknown; engineForkRehearsal?: unknown; governanceWiring?: unknown }
 
 /** Cross-check retained external observations and rehearsal evidence without treating stale network probes as current qualification. */
 export function validateSewCoreEvidence(profileRaw: unknown, evidence: SewCoreEvidenceSet): string[] {
@@ -113,6 +113,16 @@ export function validateSewCoreEvidence(profileRaw: unknown, evidence: SewCoreEv
       forkPointer?.usdcLifecycle?.result !== 'passed' || forkPointer?.usdcLifecycle?.asset?.toLowerCase() !== profile.externalDependencies?.[0]?.address?.toLowerCase())) {
     errors.push('standalone profile fork-rehearsal summary does not match its retained report');
   }
+  const governance = evidence.governanceWiring as any;
+  if (governance && (governance.schema !== 'protocol-deployments.sew-core-existing-governance-observation.v1' || governance.chainId !== 84532 ||
+      governance.existingContracts?.governor?.address?.toLowerCase() !== '0xa9d598ae5b185dd249a1e4b64c32f18f4500d2fa' ||
+      governance.existingContracts?.governor?.timelock?.toLowerCase() !== '0xd62a6c62233357b6681f9410218fe53ba931fdd1' ||
+      governance.existingContracts?.governor?.token?.toLowerCase() !== '0x62bd47154d0b5fe435f220e1294405040102b2ba' ||
+      governance.existingContracts?.timelock?.governorHasProposerRole !== true || governance.existingContracts?.timelock?.governorHasCancellerRole !== true ||
+      governance.existingContracts?.timelock?.defaultAdminHeldByTimelockItself !== true || governance.existingContracts?.timelock?.priorDeployerHasDefaultAdminRole !== false ||
+      governance.existingContracts?.token?.ownerCurrentVotes !== '0')) {
+    errors.push('existing Base Sepolia Governor/token/Timelock wiring or voting-readiness evidence does not match the retained two-provider observation');
+  }
   return errors;
 }
 
@@ -126,6 +136,26 @@ export function validateSewCoreProfile(raw: unknown): SewCoreProfileCheck {
   const ids = Object.keys(expectedEntries);
   if (entries.length !== ids.length || ids.some((id) => !entries.some((entry) => entry.id === id && entry.fqn === expectedEntries[id])) ||
       new Set(entries.map((entry) => entry.id)).size !== entries.length) errors.push('artifact inventory must exactly match the 13 fully qualified SewCoreVault artifacts');
+  const timelockArtifact = entries.find((entry) => entry.id === 'shared/timelock');
+  if (timelockArtifact?.kind !== 'external-existing') errors.push('Base Sepolia profile must reuse, not deploy, the existing Governor-linked TimelockController');
+  const expectedGovernance = {
+    'base-sepolia/sew-timelock-controller': '0xD62A6C62233357B6681F9410218FE53BA931fDD1',
+    'base-sepolia/sew-governor': '0xa9d598AE5b185dd249A1E4b64c32f18f4500d2fA',
+    'base-sepolia/sew-governance-token': '0x62BD47154D0b5Fe435F220E1294405040102b2ba',
+  };
+  for (const [id, address] of Object.entries(expectedGovernance)) {
+    if (!(profile as any).externalDependencies?.some((dependency: any) => dependency.id === id && dependency.address?.toLowerCase() === address.toLowerCase())) {
+      errors.push(`existing governance dependency '${id}' is missing or does not match GovGovernor getters`);
+    }
+  }
+  const governanceAuthority = profile.authorityMatrix.find((entry) => entry.role === 'governance-timelock');
+  const proposerAuthority = profile.authorityMatrix.find((entry) => entry.role === 'proposer');
+  const executorAuthority = profile.authorityMatrix.find((entry) => entry.role === 'executor');
+  if (governanceAuthority?.address?.toLowerCase() !== expectedGovernance['base-sepolia/sew-timelock-controller'].toLowerCase() ||
+      proposerAuthority?.address?.toLowerCase() !== expectedGovernance['base-sepolia/sew-governor'].toLowerCase() ||
+      executorAuthority?.address !== '0x0000000000000000000000000000000000000000') {
+    errors.push('authority matrix must reflect the verified existing Governor-linked Timelock, Governor proposer and open executor');
+  }
   const vault = entries.find((entry) => entry.id === 'sew/sew-core-vault');
   const requiredLinks = [
     'contracts/libraries/DisputeInitializationLibrary.sol:DisputeInitializationLibrary',

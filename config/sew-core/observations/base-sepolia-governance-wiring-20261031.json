@@ -1,0 +1,90 @@
+{
+  "schema": "protocol-deployments.sew-core-existing-governance-observation.v1",
+  "capturedAt": "2026-10-31",
+  "classification": "two-provider read-only verification of the existing Governor-linked Base Sepolia governance stack",
+  "chainId": 84532,
+  "providers": [
+    {
+      "id": "base-public-rpc",
+      "head": 52786492
+    },
+    {
+      "id": "publicnode",
+      "head": 52786517
+    }
+  ],
+  "existingContracts": {
+    "governor": {
+      "address": "0xa9d598AE5b185dd249A1E4b64c32f18f4500d2fA",
+      "runtimeBytes": 13938,
+      "token": "0x62BD47154D0b5Fe435F220E1294405040102b2ba",
+      "timelock": "0xD62A6C62233357B6681F9410218FE53BA931fDD1",
+      "votingDelayBlocks": 1,
+      "votingPeriodBlocks": 45818,
+      "proposalThreshold": "5000000000000000000000",
+      "absoluteQuorum": "4000000000000000000000000"
+    },
+    "token": {
+      "address": "0x62BD47154D0b5Fe435F220E1294405040102b2ba",
+      "runtimeBytes": 7171,
+      "name": "Sew Token",
+      "symbol": "SEW",
+      "decimals": 18,
+      "totalSupply": "1000000000000000000000000000",
+      "owner": "0xE8d7Fbd5Db3ad910370Be315f21D4596ed45122f",
+      "ownerBalance": "999992120000000000000000000",
+      "ownerDelegate": "0x0000000000000000000000000000000000000000",
+      "ownerCurrentVotes": "0",
+      "votingStateBlock": 52786925
+    },
+    "timelock": {
+      "address": "0xD62A6C62233357B6681F9410218FE53BA931fDD1",
+      "runtimeBytes": 5377,
+      "minimumDelaySeconds": 172800,
+      "defaultAdminHeldByTimelockItself": true,
+      "governorHasProposerRole": true,
+      "governorHasCancellerRole": true,
+      "executorRoleOpenToZeroAddress": true,
+      "priorDeployerHasDefaultAdminRole": false,
+      "priorDeployerHasProposerRole": false,
+      "runtimeKeccak256": "0x84e66431de7ae75cc22934e986105312a1640ebb89dd4ac566c4302e8e552078",
+      "runtimeBytesPinnedSewBundleArtifact": 5450,
+      "pinnedSewBundleArtifactKeccak256": "0x76b3b4b56d4c987ab673c029726bb49b7d370dc5e4d3e6c3bcaf0f59e83d84f0",
+      "engineRuntimeMatch": "does not match the 0.1.2 bundle TimelockController runtime; pin the observed external runtime hash or reproduce the deployed artifact before using the generic external-contract verifier"
+    }
+  },
+  "readBlocks": {
+    "timelockRoles": {
+      "basePublicRpc": 52786492,
+      "publicnode": 52786517
+    },
+    "governorAndToken": {
+      "basePublicRpc": 52786407,
+      "publicnode": 52786414
+    }
+  },
+  "registryDiscrepancy": {
+    "registryFile": "sew-protocol/deploy-registry/base-sepolia/v1.x/2026-02-19.json",
+    "registryListedTimelock": "0xF61053a82F5dBd0a2eCDebb9748e457119305F6a",
+    "registryListedToken": "0x79913fCa36Ea4e747F4742a4c1C7bC93a1522a14",
+    "governorGetterTimelock": "0xD62A6C62233357B6681F9410218FE53BA931fDD1",
+    "governorGetterToken": "0x62BD47154D0b5Fe435F220E1294405040102b2ba",
+    "sourceVerificationScriptExpectedTimelock": "0xD62A6C62233357B6681F9410218FE53BA931fDD1",
+    "sourceVerificationScriptExpectedToken": "0x62BD47154D0b5Fe435F220E1294405040102b2ba",
+    "note": "The live GovGovernor token() and timelock() getters agree with the Sew repository source-verification script, not the stale 2026-02-19 registry entries. The registry-listed alternatives are separate deployments and are not selected for SewCoreVault."
+  },
+  "qualification": {
+    "existingTimelockGovernanceReadyForCoreAuthority": true,
+    "governorCanProposeAndCancel": true,
+    "existingGovernorTokenHasDelegatedVotingPower": false,
+    "requiredFollowUp": "Delegate at least the configured 4,000,000 SEW quorum from the existing token owner to an approved voting account and confirm proposal threshold/quorum liveness before relying on Governor-driven operations. The token owner key must be rotated before signing because it was present in the exposed local environment search scope.",
+    "noPublicTransactionsSent": true
+  },
+  "limitations": [
+    "Read-only state does not prove future role state or token balances.",
+    "The existing Governor is configured with 5,000 SEW proposal threshold and 4,000,000 SEW absolute quorum, but current delegated votes are zero.",
+    "The token owner currently holds 999,992,120 SEW and can concentrate voting power after delegation; this governance concentration requires review.",
+    "The new SewCoreVault has not yet been granted roles by the existing Timelock, and no Base Sepolia transaction was sent.",
+    "The existing Governor-linked Timelock runtime differs from the pinned 0.1.2 bundle artifact (5,377 vs 5,450 bytes); exact external-code verification needs a pinned legacy runtime attestation or a matching reproducible artifact."
+  ]
+}

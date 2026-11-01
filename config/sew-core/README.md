@@ -68,8 +68,9 @@ names, ABI, creation-bytecode, runtime-bytecode, and artifact-file digests.
 
 | Dependency | Local rehearsal | Public testnet status |
 | --- | --- | --- |
-| ERC-20 | Pinned `@sew/local-fixtures` mock | Candidate Base Sepolia USDC is recorded in `standalone-profile.v1.json`; still requires approval and live verification |
-| Timelock | Pinned OpenZeppelin-derived artifact in `@sew/deployables` | No external deployed Timelock address |
+| ERC-20 | Pinned `@sew/local-fixtures` mock | Base Sepolia USDC is approved for Sew core test use; refresh live identity, balances and allowance before execution |
+| Timelock | Pinned artifact used for local rehearsal | Reuse existing Governor-linked Timelock `0xD62A…1fDD1`; no second controller is deployed |
+| Governance | Local Timelock fixture | Reuse existing `GovGovernor` `0xa9d5…d2fA` and its linked SEW token `0x62BD…2ba2`; current token voting power is not delegated |
 | PRF / pro-rata | Excluded | Not required |
 | Yield, Kleros, staking/slashing, multi-L2 | Excluded | Not required for this topology |
 
@@ -81,9 +82,7 @@ decentralized/Kleros resolution stack.
 
 ## Authority and handoff
 
-The local governance profile uses an OpenZeppelin Timelock directly; it does
-not deploy a token or Governor. The local rehearsal accounts are Anvil's
-deterministic accounts and must never be reused as public-network keys.
+The local rehearsal uses a fresh OpenZeppelin Timelock directly and does not deploy a token or Governor. Base Sepolia instead reuses the existing Governor-linked Timelock and Sew Token as external contracts. Local rehearsal accounts are Anvil's deterministic accounts and must never be reused as public-network keys.
 
 | Authority | Expected final holder | Observed capability |
 | --- | --- | --- |
@@ -227,6 +226,6 @@ recorded in `observations/local-qualification-tests-20261031.json`.
 
 The local Sew repository environment also derives the prior deployer/test-admin (`0xE8d7…122f`), guardian/fee candidate (`0x5F13…09bC`), and test resolver (`0x9dA6…76C9`) from named key variables. Read-only balance snapshots for those public addresses and the test buyer/seller are retained in `observations/base-sepolia-signer-preflight-20261031.json`; those values are candidates, not role approvals, and balances can change. The local config repeats the guardian EOA in all five Safe-owner slots with a 3-of-5 threshold, so it is not a valid multisig owner set.
 
-The repository also contains a prior Base Sepolia TimelockController and governance deployment. A current two-provider read found the old controller's 172,800-second delay, prior deployer still holding `DEFAULT_ADMIN_ROLE` and `PROPOSER_ROLE`, an open executor, and no proposer role for the prior Governor. The registry's GuardianSafe-labelled address has no runtime code. These are recorded as legacy candidates in `observations/base-sepolia-legacy-governance-20261031.json`; they are not approved as SewCoreVault governance or authority handoff inputs.
+Base Sepolia has two Timelock addresses in its old records. The selected controller is the one returned by `GovGovernor.timelock()` (`0xD62A…1fDD1`), paired with the token returned by `GovGovernor.token()` (`0x62BD…2b2a`). Two providers confirmed a 172,800-second delay, Governor proposer/canceller roles, self-admin, and open execution. The older registry lists different addresses (`0xF610…305F6a` and `0x7991…2a14`); that alternate Timelock still has the deployer as admin/proposer, and is not selected. The Governor-linked token currently has zero delegated votes: its owner holds 999,992,120 SEW. A voting-power delegation and proposal/quorum liveness check remain necessary before relying on Governor operations. See `observations/base-sepolia-governance-wiring-20261031.json`. The GuardianSafe-labelled address still has no runtime code.
 
-Base Sepolia execution remains blocked pending balances and allowances for selected public accounts, approved public authority identities and initial policy values, independent review, and explicit broadcast authorization. The USDC candidate is approved for test use. The live size and token observations were read-only; no public-network transactions were sent. The generic engine result is local qualification, not a Base Sepolia deployment.
+Base Sepolia execution remains blocked pending credential rotation, token voting-power delegation and liveness, guardian/resolver/fee-recipient confirmation, approved initial policy values, a chain-ID-84532 fork rehearsal using the existing governance controller, independent review, and explicit broadcast authorization. The USDC candidate is approved for test use. The live observations were read-only; no public-network transactions were sent. The generic engine result is local qualification, not a Base Sepolia deployment.

@@ -13,6 +13,7 @@ const evidenceFiles = {
   forkRehearsal: 'local-fork-usdc-rehearsal-20261027.json',
   engineRehearsal: 'engine-rehearsal-20261031.json',
   engineForkRehearsal: 'engine-fork-rehearsal-20261031.json',
+  governanceWiring: 'base-sepolia-governance-wiring-20261031.json',
 };
 const evidence = Object.fromEntries(Object.entries(evidenceFiles).map(([key, name]) => [
   key,

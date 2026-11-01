@@ -1,7 +1,7 @@
 {
   "schema": "protocol-deployments.sew-core-legacy-governance-observation.v1",
   "capturedAt": "2026-10-31",
-  "classification": "read-only observation of prior Base Sepolia governance; not an authorization or approved SewCoreVault authority plan",
+  "classification": "read-only observation of the registry-listed alternate Base Sepolia Timelock; the currently Governor-linked Timelock and token are recorded separately in base-sepolia-governance-wiring-20261031.json",
   "chainId": 84532,
   "deploymentRecord": {
     "file": "sew-protocol/deploy-registry/base-sepolia/v1.x/2026-02-19.json",
@@ -71,10 +71,10 @@
   ],
   "priorDeployer": "0xe8d7fbd5db3ad910370be315f21d4596ed45122f",
   "limitations": [
-    "The prior Timelock currently retains the prior deployer as DEFAULT_ADMIN_ROLE and PROPOSER_ROLE, so the recorded controller is not a completed authority handoff.",
-    "The zero address is an open executor; any account may execute operations after their delay.",
+    "The 2026-02-19 registry-listed alternate Timelock at 0xF610... currently retains the prior deployer as DEFAULT_ADMIN_ROLE and PROPOSER_ROLE; it is not the Timelock returned by GovGovernor.timelock() and is not selected for SewCoreVault.",
+    "The zero address is an open executor on this registry-listed alternate controller.",
     "The prior GuardianSafe registry label points to an address with no runtime code at the observed heads; do not treat it as a deployed multisig based on the old label.",
-    "The prior deployment contains EscrowVault, not the selected SewCoreVault artifact; none of its addresses are approved for the new core by this observation."
+    "The prior deployment contains EscrowVault, not the selected SewCoreVault artifact. Use the separate Governor wiring observation for selected governance dependencies."
   ],
   "openExecutorReconfirmation": [
     {
