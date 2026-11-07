@@ -1,0 +1,11 @@
+{:attestors
+ [{:id "dqi-reviewer",
+   :status :active,
+   :keys
+   [{:key-id "dqi-key",
+     :algorithm :ed25519,
+     :public-key-encoding :hex,
+     :public-key
+     "7e300c55f985a6703f097074b2f23bd2226e21a8077dd6c387d91ec32de89dff",
+     :status :active,
+     :valid-from "2025-01-01T00:00:00Z"}]}]}

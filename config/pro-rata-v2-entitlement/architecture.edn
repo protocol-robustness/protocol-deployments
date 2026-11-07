@@ -16,14 +16,18 @@
   {:scope :prf
    :artifactSource :prf/deployables
    :artifact "PrfEcdsaAuthorityTransitionValidator"
-   :constructorBindings {}}
+   :constructorBindings
+   {:localAuthorityPolicyRoot_ {:literal "0x5555555555555555555555555555555555555555555555555555555555555555"}
+    :transitionValidatorAddress_ {:literal "0x6666666666666666666666666666666666666666"}}}
 
   :prf/governance-authority
   {:scope :prf
    :artifactSource :prf/deployables
    :artifact "PrfLocalAuthorityAdapter"
    :constructorBindings
-   {:governor_ {:deployer true}}}
+   {:protocolGenesisRoot_ {:literal "0x1111111111111111111111111111111111111111111111111111111111111111"}
+    :governor_ {:deployer true}
+    :initialAuthorityStateRoot_ {:literal "0x2222222222222222222222222222222222222222222222222222222222222222"}}}
 
   :prf/genesis
   {:scope :prf
@@ -31,9 +35,12 @@
    :artifact "PrfChainInstanceGenesis"
    :relationships {:dependsOn [:prf/governance-authority]}
    :constructorBindings
-   {:executionChainId_ {:literal 31337}
+   {:protocolGenesisRoot_ {:literal "0x1111111111111111111111111111111111111111111111111111111111111111"}
+    :executionChainId_ {:literal 31337}
     :settlementChainId_ {:literal 31337}
     :authorityAdapter_ {:contractAddress :prf/governance-authority}
+    :initialAuthorityStateRoot_ {:literal "0x2222222222222222222222222222222222222222222222222222222222222222"}
+    :initialConfigurationRoot_ {:literal "0x3333333333333333333333333333333333333333333333333333333333333333"}
     :sealer_ {:deployer true}}}
 
   :prf/verifier-registry
@@ -65,7 +72,8 @@
    :constructorBindings
    {:genesis_ {:contractAddress :prf/genesis}
     :authority_ {:contractAddress :prf/governance-authority}
-    :verifierRegistry_ {:contractAddress :prf/verifier-registry}}}
+    :verifierRegistry_ {:contractAddress :prf/verifier-registry}
+    :initialVerifierRegistryRoot_ {:literal "0x4444444444444444444444444444444444444444444444444444444444444444"}}}
 
   :prf/statement-admission
   {:scope :prf
@@ -76,6 +84,7 @@
    {:genesis_ {:contractAddress :prf/genesis}
     :configurationExecutor_ {:contractAddress :prf/configuration-executor}
     :verifierRegistry_ {:contractAddress :prf/verifier-registry}
+    :expectedConfigurationRoot_ {:literal "0x3333333333333333333333333333333333333333333333333333333333333333"}
     :expectedConfigurationEpoch_ {:literal 0}}}
 
   :shortfall/prepared-operation-controller-v2

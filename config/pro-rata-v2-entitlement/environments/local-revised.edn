@@ -22,13 +22,12 @@
   :shortfall/shortfall-reserve-v2
   :shortfall/pro-rata-allocator-v2]
  :localOnly true
- ;; The policy root is populated only from authenticated initial-input approval.
  :bootstrapActions
  [{:id :prf/enable-authority-transitions
    :target :prf/governance-authority
    :function "enableAuthorityTransitions"
    :args [{:contractAddress :prf/genesis}
-          {:literal "0x0000000000000000000000000000000000000000000000000000000000000000"}
+          {:literal "0x5555555555555555555555555555555555555555555555555555555555555555"}
           {:contractAddress :prf/authority-transition-validator}]}
   {:id :prf/seal-genesis
    :target :prf/genesis
@@ -62,7 +61,7 @@
    :target :prf/governance-authority
    :function "localAuthorityPolicyRoot"
    :args []
-   :expected "0x0000000000000000000000000000000000000000000000000000000000000000"}
+   :expected "0x5555555555555555555555555555555555555555555555555555555555555555"}
   {:id :prf/authority-transition-validator-bound
    :target :prf/governance-authority
    :function "authorityTransitionValidator"

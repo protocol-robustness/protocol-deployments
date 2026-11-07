@@ -88,6 +88,15 @@ describe('external contract dependencies', () => {
     await expectConfigCode(verifyExternalContracts(resolved.spec, bundle(), transport({ code: () => (`0x${'00'.repeat(64)}`) as Hex })), 'EXTERNAL_CONTRACT_CODE_MISMATCH');
   });
 
+  it('requires a live ABI assertion when an external runtime hash is explicitly pinned', async () => {
+    const pinnedSpec = {
+      ...resolved.spec,
+      externalContracts: { 'shared/gov-token': { address: TOKEN, runtimeCodeKeccak256: `0x${'a'.repeat(64)}` } },
+      deployment: { ...resolved.spec.deployment, bootstrapAssertions: [] },
+    } as typeof resolved.spec;
+    await expectConfigCode(verifyExternalContracts(pinnedSpec, bundle(), transport()), 'EXTERNAL_CONTRACT_ASSERTIONS_REQUIRED');
+  });
+
   it('fails before deployment if an external dependency does not satisfy its declared capability assertion', async () => {
     await expectConfigCode(
       verifyExternalContracts(resolved.spec, bundle(), transport({ callResult: abiWord(1) })),

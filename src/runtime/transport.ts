@@ -94,8 +94,8 @@ export class RpcTransport {
     return this.publicClient.getCode(blockNumber === undefined ? { address } : { address, blockNumber });
   }
 
-  async getTransactionCount(address: Address): Promise<number> {
-    return this.publicClient.getTransactionCount({ address });
+  async getTransactionCount(address: Address, blockTag: 'latest' | 'pending' = 'latest'): Promise<number> {
+    return this.publicClient.getTransactionCount({ address, blockTag });
   }
 
   async getBalance(address: Address): Promise<bigint> {
@@ -124,6 +124,25 @@ export class RpcTransport {
 
   async call(req: CallRequest, blockNumber?: bigint): Promise<Hex> {
     return this.publicClient.call({ ...req, account: req.from, blockNumber }).then((result) => result.data ?? '0x');
+  }
+
+  /** EIP-1898 reads fail closed when a provider cannot pin by canonical block hash. */
+  async callAtBlockHash(req: CallRequest, blockHash: Hex): Promise<Hex> {
+    const result = await this.publicClient.request({ method: 'eth_call', params: [{ to: req.to, from: req.from, data: req.data, value: req.value === undefined ? undefined : toHex(req.value) }, { blockHash, requireCanonical: true }] } as never) as Hex;
+    return result;
+  }
+
+  async getCodeAtBlockHash(address: Address, blockHash: Hex): Promise<Hex | undefined> {
+    return await this.publicClient.request({ method: 'eth_getCode', params: [address, { blockHash, requireCanonical: true }] } as never) as Hex;
+  }
+
+  async getStorageAtBlockHash(address: Address, slot: bigint | number | Hex, blockHash: Hex): Promise<Hex | undefined> {
+    return await this.publicClient.request({ method: 'eth_getStorageAt', params: [address, toHex(slot), { blockHash, requireCanonical: true }] } as never) as Hex;
+  }
+
+  async assertCanonicalBlock(blockNumber: bigint, expectedHash: Hex): Promise<boolean> {
+    const current = await this.getBlock(blockNumber);
+    return current.hash.toLowerCase() === expectedHash.toLowerCase();
   }
 
   async estimateGas(req: CallRequest): Promise<bigint> {

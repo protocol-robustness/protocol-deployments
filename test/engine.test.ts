@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { keccak256, parseTransaction } from 'viem';
+import { getContractAddress, keccak256, parseTransaction } from 'viem';
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
@@ -152,9 +152,12 @@ describe('Phase C — deployment engine + deployment record', () => {
       { name: '_v', value: 42 },
       { name: '_flag', value: true },
     ]);
+    const deployer = await signer.getAddress();
+    const pendingNonce = await transport.getTransactionCount(deployer, 'pending');
+    const predictedAddress = getContractAddress({ from: deployer, nonce: BigInt(pendingNonce) });
     const res = await deployContract({ spec, logicalId: ':t', bundle, transport, signer });
     expect(res.mode).toBe('create');
-    expect(res.address).toMatch(/^0x/);
+    expect(res.address.toLowerCase()).toBe(predictedAddress.toLowerCase());
     // runtime code verified (engine throws if mismatch); also confirm code present
     expect(await transport.getCode(res.address)).not.toBe('0x');
     // constructor arg applied: storage slot 0 == 42, slot 1 == 1 (true)
@@ -162,6 +165,33 @@ describe('Phase C — deployment engine + deployment record', () => {
     expect(BigInt(slot0)).toBe(42n);
     const slot1 = (await transport.getStorageAt(res.address, 1n)) ?? '0x';
     expect(BigInt(slot1)).toBe(1n);
+  }, 60000);
+
+  it('fails before signing if the pending CREATE nonce changes during preflight', async () => {
+    const spec = makeSpec([{ name: '_v', value: 42 }, { name: '_flag', value: true }]);
+    const deployer = await signer.getAddress();
+    const pendingNonce = await transport.getTransactionCount(deployer, 'pending');
+    vi.spyOn(transport, 'getTransactionCount')
+      .mockResolvedValueOnce(pendingNonce)
+      .mockResolvedValueOnce(pendingNonce + 1);
+    const signSpy = vi.spyOn(signer, 'signTransaction');
+
+    await expect(deployContract({ spec, logicalId: ':t', bundle, transport, signer }))
+      .rejects.toMatchObject({ code: 'DEPLOY_NONCE_DRIFT' });
+    expect(signSpy).not.toHaveBeenCalled();
+  }, 60000);
+
+  it('rejects a successful CREATE receipt at an address other than the nonce prediction', async () => {
+    const spec = makeSpec([{ name: '_v', value: 42 }, { name: '_flag', value: true }]);
+    const mismatchedTransport = Object.create(transport) as RpcTransport;
+    const getReceipt = transport.getTransactionReceipt.bind(transport);
+    mismatchedTransport.getTransactionReceipt = async (hash) => {
+      const receipt = await getReceipt(hash);
+      return receipt ? { ...receipt, contractAddress: `0x${'99'.repeat(20)}` as `0x${string}` } : null;
+    };
+
+    await expect(deployContract({ spec, logicalId: ':t', bundle, transport: mismatchedTransport, signer }))
+      .rejects.toMatchObject({ code: 'DEPLOY_ADDRESS_MISMATCH' });
   }, 60000);
 
   it('links creation bytecode and verifies the exact linked runtime address', async () => {

@@ -14,7 +14,7 @@
 import * as path from 'path';
 import * as fs from 'fs';
 import * as readline from 'readline';
-import { randomUUID } from 'crypto';
+import { createHash, randomUUID } from 'crypto';
 import { decodeFunctionResult, encodeFunctionData, keccak256, toBytes, type Abi, type Address, type Hex } from 'viem';
 import { resolveDeployment } from '../resolve-deployment';
 import { loadConfig, loadEnvironment, loadRuntime } from '../config/load';
@@ -49,6 +49,7 @@ import { verifyPrfInitialInputApproval, type PrfInitialApprovalEvidence } from '
 import { genesisRuntimeCodeHashFromPreflight, verifyPrfGenesisSealPreflight, verifyPrfGenesisSealResult, type PrfGenesisSealPreflightEvidence } from '../deployment/prf-genesis-seal-preflight';
 import { verifyPrfAuthorityTransition, type PrfAuthorityTransitionEvidence } from '../deployment/prf-authority-transition';
 import { retainedResolvedSpecEvidence, retainedResolvedSpecSha256 } from '../deployment/live-verification-input';
+import { assertProtectedProRataResumeIsBound } from '../deployment/protected-pro-rata-resume-guard';
 
 interface DeployOptions {
   bundle: BundleConsumer;
@@ -225,6 +226,10 @@ async function main(): Promise<void> {
     console.error('Usage: deploy.ts <environment> (--plan <plan.json> | --legacy-flat) [--profile <dir>] [--fixtures <dir>] [--stage-output-receipts <dir>] [--cross-plan-stage-output-evidence <dir>] [--source-revision <id>] [--prf-root <dir> --initial-input-manifest <file> --candidate-package-set <file> --initial-input-approval <file> --prf-trusted-context <file> --genesis-seal-request <file> --genesis-seal-trusted-context <file>] [--successor-transition-manifest <file> --successor-verifier-registry <file> --successor-transition-trusted-context <file> --successor-transition-approval <file> --authority-transition-request <file> --authority-transition-trusted-context <file>] [--deployment-key <key>] [--resume] [--dry-run] [--yes] [--keep-devnet] [--max-fee <wei>] [--priority-fee <wei>] [--receipt-timeout-ms <ms>]');
     process.exit(2);
   }
+  // Refuse the protected Base resume before profile resolution, RPC setup or
+  // signer binding. A malformed/incomplete blocked profile must not make the
+  // guard disappear behind an earlier configuration error.
+  assertProtectedProRataResumeIsBound({ environment, profileDir, resume });
   if (priorityFeeArg !== undefined && maxFeeArg === undefined) {
     console.error('--priority-fee requires --max-fee');
     process.exit(2);
@@ -419,7 +424,33 @@ async function run(
     }
     stageOutputBindings.sort((a, b) => a.logicalId.localeCompare(b.logicalId));
   }
-  const externalContractObservations = await verifyExternalContracts(resolved.spec, bundle, bound.transport, deployer);
+  let externalContractObservations: Awaited<ReturnType<typeof verifyExternalContracts>>;
+  try {
+    externalContractObservations = await verifyExternalContracts(resolved.spec, bundle, bound.transport, deployer);
+  } catch (error) {
+    if (dryRun) throw error;
+    const message = error instanceof Error ? error.message : String(error);
+    const failure = error instanceof ConfigError
+      ? { code: error.code, message, ...(error.details ? { details: error.details } : {}) }
+      : { code: 'EXTERNAL_DEPENDENCY_VERIFICATION_FAILED', message };
+    const attemptId = `0x${createHash('sha256').update(JSON.stringify({ chainId, specHash: resolved.specHash, failure })).digest('hex')}`;
+    const failedPath = recordPathFor(deploymentsDir, deploymentKey);
+    if (!resume && fs.existsSync(failedPath)) throw error;
+    const prior = resume ? loadRecord(failedPath) : null;
+    if (prior && (prior.specHash !== resolved.specHash || prior.deployer !== deployer)) {
+      throw new ConfigError('RESUME_MISMATCH', 'Cannot retain failed dependency qualification: deployment record does not match the resolved spec or deployer');
+    }
+    const failedRecord = prior ?? emptyRecord({ specHash: resolved.specHash, environment: deploymentKey, chainId: resolved.spec.chain.chainId });
+    failedRecord.deploymentId ??= randomUUID();
+    failedRecord.sessionId ??= randomUUID();
+    failedRecord.deployer = deployer;
+    failedRecord.externalVerificationAttempts ??= [];
+    if (!failedRecord.externalVerificationAttempts.some((attempt) => attempt.attemptId === attemptId)) {
+      failedRecord.externalVerificationAttempts.push({ attemptId, result: 'failed', observations: [], failure });
+    }
+    saveRecord(failedPath, failedRecord);
+    throw error;
+  }
   for (const dependency of externalContractObservations) {
     console.log(`  verified external dependency ${dependency.logicalId} at ${dependency.address} (code ${dependency.observedRuntimeCodeKeccak256})`);
   }
@@ -459,8 +490,16 @@ async function run(
     chainId: resolved.spec.chain.chainId,
   });
   record.deploymentId ??= randomUUID();
+  record.sessionId ??= randomUUID();
   record.deployer = deployer;
   record.externalContracts = externalContractObservations;
+  if (externalContractObservations.length > 0) {
+    const attemptId = `0x${createHash('sha256').update(JSON.stringify({ chainId, observations: externalContractObservations })).digest('hex')}`;
+    record.externalVerificationAttempts ??= [];
+    if (!record.externalVerificationAttempts.some((attempt) => attempt.attemptId === attemptId)) {
+      record.externalVerificationAttempts.push({ attemptId, result: 'passed', observations: externalContractObservations });
+    }
+  }
   const externalAddresses = Object.fromEntries(Object.entries(resolved.spec.externalAddresses ?? {})) as Record<string, `0x${string}`>;
   let { executionSpecHash } = materializeExecutionSpec(resolved.spec, resolved.specHash, deployer, externalAddresses);
   record.executionSpecHash = executionSpecHash;

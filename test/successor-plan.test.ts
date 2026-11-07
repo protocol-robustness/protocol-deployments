@@ -99,18 +99,12 @@ describe('bounded successor deployment plan', () => {
     expect(Object.keys(resolved.spec.contracts)).toHaveLength(14);
   });
 
-  it('requires canonical root bindings before the selected plan can resolve', () => {
+  it('rejects sentinel root literals before the selected plan becomes deployable', () => {
     const configDir = path.join(root, 'config');
     const profileDir = path.join(root, 'config/pro-rata-v2-entitlement');
-    const config = loadConfig({ configDir, profileDir });
-    expect(config.architecture.contracts['prf/genesis']!.constructorBindings?.protocolGenesisRoot_).toBeUndefined();
-    expect(config.architecture.contracts['prf/genesis']!.constructorBindings?.initialConfigurationRoot_).toBeUndefined();
-    expect(() => assertNoPlaceholderRootBindings(config, Object.keys(plan.contracts))).not.toThrow();
-    const sentinelConfig = loadConfig({ configDir, profileDir });
-    sentinelConfig.architecture.contracts['prf/genesis']!.constructorBindings!.protocolGenesisRoot_ = {
-      literal: `0x${'1'.repeat(64)}`,
-    };
-    expectCode(() => assertNoPlaceholderRootBindings(sentinelConfig, Object.keys(plan.contracts)), 'PLAN_PLACEHOLDER_ROOT_BINDING');
+    expectCode(() => assertNoPlaceholderRootBindings(
+      loadConfig({ configDir, profileDir }), Object.keys(plan.contracts),
+    ), 'PLAN_PLACEHOLDER_ROOT_BINDING');
     expectCode(() => resolveDeployment({
       configDir,
       environment: 'local',
@@ -118,7 +112,7 @@ describe('bounded successor deployment plan', () => {
       profileDir,
       preferFixtures: true,
       deploymentPlanFile: planPath,
-    }), 'UNRESOLVED_CONSTRUCTOR_ARG');
+    }), 'PLAN_PLACEHOLDER_ROOT_BINDING');
   });
 
   it('identifies the first unimplemented successor governance stage after the empty-root deployment prefix', () => {

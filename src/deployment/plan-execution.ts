@@ -6,19 +6,15 @@ import { genesisRuntimeCodeHashFromPreflight } from './prf-genesis-seal-prefligh
 import type { DeploymentManifest } from './manifest';
 import type { SuccessorDeploymentPlanV1 } from './successor-plan';
 
-export const DEPLOYMENT_PLAN_DOMAIN = 'protocol-deployment-plan:v1:';
-export const PLAN_EXECUTION_DOMAIN = 'protocol-deployment-plan-execution:v1:';
-const PRF_DEPLOYMENT_PLAN_DOMAIN = 'prf-deployment-plan:v1:';
-const PRF_PLAN_EXECUTION_DOMAIN = 'prf-deployment-plan-execution:v1:';
+export const DEPLOYMENT_PLAN_DOMAIN = 'prf-deployment-plan:v1:';
+export const PLAN_EXECUTION_DOMAIN = 'prf-deployment-plan-execution:v1:';
 
 export function deploymentPlanHash(plan: SuccessorDeploymentPlanV1): string {
-  const domain = plan.planId === 'prf/controlled-shortfall-successor-fork.v1' ? PRF_DEPLOYMENT_PLAN_DOMAIN : DEPLOYMENT_PLAN_DOMAIN;
-  return `0x${keccak256Hex(`${domain}${canonicalJson(plan)}`)}`;
+  return `0x${keccak256Hex(`${DEPLOYMENT_PLAN_DOMAIN}${canonicalJson(plan)}`)}`;
 }
 
 export function planExecutionRoot(body: Record<string, unknown>): string {
-  const domain = body.planId === 'prf/controlled-shortfall-successor-fork.v1' ? PRF_PLAN_EXECUTION_DOMAIN : PLAN_EXECUTION_DOMAIN;
-  return `0x${keccak256Hex(`${domain}${canonicalJson(body)}`)}`;
+  return `0x${keccak256Hex(`${PLAN_EXECUTION_DOMAIN}${canonicalJson(body)}`)}`;
 }
 
 /** Check that a plan receipt's selected deploy/external set equals the immutable manifest. */

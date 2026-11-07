@@ -1,0 +1,22 @@
+{:attestation/signed-at "2026-01-01T00:00:00Z",
+ :attestation/id
+ "9a4b577800d5bf429ed7bc4e6daf1cbf5ff555f3230795e74a1bd17337e93884",
+ :attestation/provenance nil,
+ :attestation/attestor-id "dqi-reviewer",
+ :schema-version "attestation.v1",
+ :attestation/hash
+ "9a4b577800d5bf429ed7bc4e6daf1cbf5ff555f3230795e74a1bd17337e93884",
+ :attestation/subject-kind :evidence-node,
+ :attestation/claim-id :conservation,
+ :attestation/claim-result :verified,
+ :attestation/signature
+ {:signature/version "attestation-signature.v1",
+  :algorithm :ed25519,
+  :key-id "dqi-key",
+  :signature-encoding :hex,
+  :signature-bytes
+  "80031cb2b545c6abb686a231554fffa09ebd93bd308f55fcad5ac394c940f571abb946fe0315224d903cf862d6c555cdc3e41f76d1077524be55bb3a383e9a09",
+  :payload-hash
+  "sha256:9a4b577800d5bf429ed7bc4e6daf1cbf5ff555f3230795e74a1bd17337e93884"},
+ :attestation/subject-hash
+ "dqi:resume-reconciliation:0xa69cc00a7b37049d4fecb69da3e405e06c7c66202fe0b2d57afce0cdeaffccbd"}

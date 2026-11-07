@@ -150,12 +150,15 @@ export function validateArchitectureUnitOwnership(logicalIds: string[], catalog:
     const matches = owners.get(logicalId) ?? [];
     if (matches.length === 0) throw new ConfigError('DEPLOYMENT_UNIT_UNASSIGNED', `Architecture contract '${logicalId}' has no deployment-unit owner`);
     if (matches.length > 1) {
-      // A shared logical contract may be consumed by independent profiles
-      // (for example, both Sew and standalone Sew-core use the same pinned
-      // Timelock artifact). Permit this only when every unit declares the
-      // identical source/dependency classification.
+      const sewProfileVariants = new Set(['sew-protocol', 'sew-core-standalone', 'sew-core-full-appeal']);
+      // These Sew deployment-unit profiles are mutually exclusive. They can
+      // each own the same logical contract and classify its role differently.
+      // Other multiple ownership remains an error unless every declaration is
+      // identical for a shared logical contract.
       const definitions = matches.map((unitId) => JSON.stringify(catalog.units[unitId]!.contracts[logicalId]));
-      if (!logicalId.startsWith('shared/') || definitions.some((definition) => definition !== definitions[0])) {
+      const exclusiveSewVariantOwnership = matches.every((unitId) => sewProfileVariants.has(unitId));
+      const identicalSharedOwnership = logicalId.startsWith('shared/') && definitions.every((definition) => definition === definitions[0]);
+      if (!exclusiveSewVariantOwnership && !identicalSharedOwnership) {
         throw new ConfigError('DEPLOYMENT_UNIT_MULTIPLE_OWNERS', `Architecture contract '${logicalId}' has multiple deployment-unit owners`, { details: { owners: matches } });
       }
     }

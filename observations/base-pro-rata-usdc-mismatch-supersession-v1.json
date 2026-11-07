@@ -1,0 +1,26 @@
+{
+  "schema": "dependency-finding-supersession.v1",
+  "findingId": "base-pro-rata-usdc-code-mismatch",
+  "status": "superseded",
+  "reason": "Earlier derived runtime hashes hashed the UTF-8 hex representation instead of decoded bytecode bytes.",
+  "evidence": "observations/base-pro-rata-dependency-qualification-v1-corrected.json",
+  "chainId": 84532,
+  "block": {
+    "number": "53979368",
+    "hash": "0x8a5b2630504105e35db45af2dfd5259f9065a7f935b110060218b0a35b5094a8"
+  },
+  "canonicalAtRecheck": true,
+  "proxy": {
+    "recomputed": "0xedc5281a85c0efecd49999a1ef668390c59b88702f2d4a07029d7f5d63059d6c",
+    "pinned": "0xedc5281a85c0efecd49999a1ef668390c59b88702f2d4a07029d7f5d63059d6c"
+  },
+  "implementation": {
+    "recomputed": "0x1254951e5483b882fd5def9452f58fe786eb3380c0bf9bb2744fa21a0a97a16c",
+    "pinned": "0x1254951e5483b882fd5def9452f58fe786eb3380c0bf9bb2744fa21a0a97a16c"
+  },
+  "approvedPinsChanged": false,
+  "priorBundles": [
+    "observations/base-pro-rata-dependency-qualification-v1.json",
+    "observations/base-pro-rata-dependency-qualification-v1-live.json"
+  ]
+}

@@ -6,7 +6,7 @@ const root = path.resolve(__dirname, '../..');
 const profilePath = path.join(root, 'config/pro-rata-v2-entitlement/base-sepolia.profile.json');
 const profile = JSON.parse(fs.readFileSync(profilePath, 'utf8')) as unknown;
 const pins = loadPinnedSuccessorEntitlementBundle(root);
-const result = validateSuccessorEntitlementProfile(profile, pins.manifest, pins.localArchitecture, pins.localEnvironment);
+const result = validateSuccessorEntitlementProfile(profile, pins.manifest, pins.localArchitecture, pins.localEnvironment, pins.artifactAbis);
 
 console.log(`Profile integrity: ${result.profileIntegrity.toUpperCase()}`);
 console.log(`Base Sepolia deployment: ${result.deploymentStatus.toUpperCase()}`);

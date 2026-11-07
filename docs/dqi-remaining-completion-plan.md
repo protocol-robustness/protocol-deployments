@@ -1,0 +1,200 @@
+# DQI remaining completion plan
+
+**Scope:** Close the remaining implementation and evidence gaps for protected
+pro-rata Dependency Qualification and Invalidation V1. The Base Sepolia profile
+remains non-executable and BLOCKED throughout. This plan does not select a Safe,
+release, verifier route, authority, funding intent or recipient, and does not
+authorize deployment, signing, funding or activation.
+
+## Current position
+
+The current handoff records DQI-2A through DQI-2E implementation and a DQI-2F
+deterministic replay path. Safe, USDC, SP1 and PRF observers have fixture-backed
+tests; live qualification remains limited by unresolved selections and evidence.
+The operation gate consumes qualification and approval evidence, and a read-only
+resume reconciliation result is exercised through that gate in a local Anvil
+test. Base profile validation remains integrity-valid and readiness-blocked.
+
+The clean-checkout replay recorded in the handoff used a temporary snapshot
+commit (`f21fc3618af17aea77fd9f00aac599cc62110b3c`), not a reviewed commit of
+this repository. The workspace currently contains uncommitted changes, so this
+is useful reproducibility evidence but not yet a release-grade source reference.
+The pinned PRF verifier rejects the DQI records as `hash-linked`; a tested PRF
+candidate accepts the records as `fully-verified`, but has not been reviewed,
+released or pinned for production. Finally, generic `deploy.ts --resume` does
+not consume the DQI reconciliation report or gate.
+
+## Ordered work
+
+### DQI-R1 — Establish a reviewable source snapshot
+
+1. Review and classify the current workspace changes; preserve unrelated work.
+2. Commit the intended DQI implementation and retained evidence through the
+   repository's normal review process. Do not treat the temporary replay commit
+   as the project commit.
+3. Re-run clean-checkout replay and focused tests from that reviewed source
+   revision, recording its exact commit/tree, PRF revision and commands.
+
+**Exit:** Independent replay uses a clean, reviewable source revision and
+reproduces the same policy, observation, qualification and gate roots. The
+replay report continues to distinguish deterministic evidence reproduction
+from live chain authenticity, canonicality and finality.
+
+### DQI-R2 — Resolve the PRF evidence-verifier trust boundary
+
+1. Submit the isolated PRF candidate `b381ec0aab3b2429efc956a81640b03e75810e84`
+   for PRF owner review; do not change the production verifier pin meanwhile.
+2. If accepted, publish it through PRF's normal release process and make an
+   explicit reviewed pin update in protocol-deployments. If declined, implement
+   an approved compatible fix through that same process.
+3. Against the resulting released revision, verify the exact DQI qualification,
+   invalidation, approval and resume records as `fully-verified`; retain
+   negative cases for wrong registry, identity, purpose, subject and attestor.
+4. Re-run the gate and replay from the reviewed protocol-deployments snapshot.
+
+**Exit:** Production configuration names an approved PRF verifier revision
+that verifies the required evidence end to end, or the limitation remains an
+explicit blocker and the system continues failing closed. A local candidate
+must never be represented as production trust.
+
+**Owner boundary:** PRF review/release belongs to PRF maintainers. The
+protocol-deployments change must not self-approve or silently repin it.
+
+### DQI-R3 — Integrate read-only resume reconciliation at the execution boundary
+
+1. Specify the interface between retained session/receipt records,
+`reconcile-deployment-resume.ts`, and the pending-operation DQI gate.
+2. Add a dry-run/local-only integration point to the existing resume path that
+   reconstructs deployment/session/plan/release identity, reconciles submitted
+   transaction identity and canonical receipt/state, and evaluates the pending
+   operation gate before any continuation is proposed.
+3. On unknown outcome, dropped/replaced transaction, receipt reorganization,
+   changed dependency, missing evidence or failed pending-operation gate, stop
+   without replaying the action. A reconciliation result must never act as an
+   approval.
+4. Test successful prior deployment/governance actions are not repeated, and
+   test ambiguous transaction outcomes and reorganization with local EVM
+   fixtures. Keep this integration disabled for the Base profile.
+
+**Exit:** Resume is idempotent in local deterministic tests, reconciles actual
+chain state before proposing continuation, reruns the pending operation gate,
+and cannot bypass FUND or ACTIVATE requirements. No Base transaction path is
+enabled.
+
+**Progress:** The read-only Base observer and CLI now support an explicit
+`RESUME` observation bound to a required pending operation. The local Anvil
+resume CLI test feeds the actual reconciliation and fresh observer bundle into
+the operation evaluator; the pending FUND remains BLOCKED. This is a read-only
+integration test, not execution-runner integration. `deploy.ts --resume` still
+does not consume the report or gate.
+
+### DQI-R4 — Final combined acceptance and handoff
+
+Run from the reviewed clean checkout:
+
+- Typecheck and the focused DQI-2A..2F/operation/resume test suites.
+- PRF adapter tests against the approved pinned PRF revision.
+- Deterministic retained-bundle replay, including negative mutations and
+  synthetic allow plus Base BLOCK paths.
+- Base profile validation and `git diff --check`.
+- Regenerate the operation-by-dependency matrix from the exact validated
+  policies used by the gate; verify withdrawal scopes against selected
+  contract behavior and label on-chain versus off-chain controls.
+
+Retain exact command output/counts, source revisions, policy and evidence roots,
+skipped-test explanations, supersession links and limitations in the handoff.
+Never relabel fixture tests as live Base qualification.
+
+**Exit:** Another reviewer can reproduce the blocked Base decision and synthetic
+test decisions from retained inputs without conversational context. The Base
+profile remains integrity-valid, non-executable and BLOCKED.
+
+## Separate Base readiness inputs
+
+These are explicit selection, authority, release or live-evidence blockers, not
+defaults for implementation work:
+
+- Coherent release/proof/schema decision keeping Base `0.4.0`, local `0.4.2` and
+  PRO-95 `0.4.3` distinct until an approved composition is recorded.
+- Selected Safe address and independently approved authority configuration,
+  approval roots and execution caller.
+- Selected verifier/key/schema bindings required by the approved release; do
+  not invent a gateway or route for the current direct-verifier profile.
+- Final USDC provenance/capability evidence, and an approved funder, spender,
+  recipient, amount and operation intent before balance/allowance qualification.
+- Live observations at a pinned, canonical Base Sepolia block, independent
+  checks/finality policy, and release-specific positive/negative behavior tests.
+- Separate, fresh approvals for funding and activation.
+
+Resolving any item requires the appropriate owner or authority decision. DQI
+implementation must keep these unresolved values explicit and preserve the
+BLOCKED readiness result.
+
+## Completion rule
+
+DQI implementation completion and Base deployment readiness are separate
+claims. R1–R4 close the remaining software/evidence work. They do not qualify a
+live Base deployment or authorize any operation. Base remains BLOCKED until its
+separate release, authority, dependency, live-evidence and operation-approval
+requirements are satisfied through approved processes.
+
+## Latest reviewability update (2026-11-07)
+
+The DQI snapshot has been rebased onto current `main` and the resume observer
+adapted to current deployment records, which do not retain raw signed
+transactions or replacement attempts. The observer checks known hashes,
+receipts and canonical block-pinned state; when the transaction cannot be
+reconciled it blocks with an ambiguous outcome and does not propose a retry.
+On the rebased snapshot: typecheck passed, the full suite passed (405 passed,
+5 skipped), `git diff --check` passed, and Base profile validation remains
+integrity-valid and BLOCKED. This does not connect the observer to the
+`deploy.ts --resume` executor. The source is now in persistent local branch
+`codex/dqi-v1-review` at
+`~/Code/.workspaces/protocol-deployments-dqi-v1` (commit
+`b82fd18fccd8513c50f9564588a84c3e6ce555fa`); no remote branch or PR was
+created. The original project checkout `.git` is read-only, direct pushes lack
+credentials, and the GitHub connector write action is blocked by its approval
+gate. The next R1 step requires a supported project-branch publishing path.
+
+The receipt/head consistency finding was fixed in commit `de6e4d2`:
+transactions and receipts newer than the captured observation head now block
+with `TRANSACTION_AFTER_OBSERVATION_HEAD`, and the observation-head identity is
+included in transaction evidence. The change is now applied in the main
+`~/Code/protocol-deployments` workspace. There, typecheck and all tests (420
+passed, 5 skipped) pass, and Base profile validation remains blocked. Four
+legacy TypeScript files removed by current main were deleted; other older
+historical paths removed upstream were retained. The separate R3 release blocker remains:
+`deploy.ts --resume` is not wired to the gate because no approved plan binding
+is available. No merge commit was created because the workspace `.git` is
+read-only. Do not enable Base resume.
+
+## Current sequenced status (2026-11-08)
+
+R1 now has a committed local review snapshot based on current workspace base
+`b5f6a2e`: implementation commit `7d7e59b08da23778e6da09ba18f37e51b8bc8d0c`
+(tree `3779dee867b139ea478b7537025ee454b1c12e13`). The clean detached checkout
+passed typecheck, the full suite (477 passed, 5 opt-in skips), Base profile
+validation and diff checks. This is not a remote branch or maintainer review.
+
+R2 was tested against clean worktrees at the configured PRF verifier pin
+`01570a2cf6ae78b49b7379d14a5ac636ae6530c2` and local candidate
+`b381ec0aab3b2429efc956a81640b03e75810e84`. The pinned verifier returns false
+for the DQI records (`hash-linked`); the candidate returns fully verified for
+the signed fixtures while rejecting mutations. Read-only GitHub inspection
+found no remote candidate branch or PR. Owner review, release and a reviewed
+pin decision remain outstanding; the production pin was not changed.
+
+R3's missing binding is now confirmed in the actual profile: it declares no
+Base deployment plan, has an empty `trustedApprovalAuthorityRoots` list, and
+contains no runner resume/replay trust binding. The only selected plan file is
+the local successor-fork plan for the separate `0.4.2` candidate. It cannot
+serve as a Base `0.4.0` plan. `deploy.ts` refuses protected Base resume before
+profile/runtime setup, with a CLI-level regression test. Positive runner-gate
+integration cannot safely reconstruct a Base plan/session identity or trust
+the gate until the approved Base plan and trust roots exist. Do not infer them
+from local artifacts or caller-supplied replay inputs.
+
+R4 deterministic acceptance is reproducible from the local review snapshot;
+the exact PRF pin/candidate test results and limitations are recorded in the
+handoff. Live Base qualification, authority approval and operation
+authorization remain absent.

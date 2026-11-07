@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
-import { applyTransactionAttemptTransition, emptyRecord, loadRecord, recordPathFor, saveRecord } from '../src/deployment/record';
+import { applyTransactionAttemptTransition, emptyRecord, loadRecord, recordPathFor, requireResumeSessionId, saveRecord } from '../src/deployment/record';
 import { ConfigError } from '../src/errors';
 
 function expectCode(fn: () => unknown, code: string): void {
@@ -33,6 +33,20 @@ describe('deployment record loading', () => {
   it('round-trips a saved record', () => {
     const recordPath = recordPathFor(dir, 'local');
     const record = emptyRecord({ specHash: '0xspec', environment: 'local', chainId: 31337 });
+    saveRecord(recordPath, record);
+    expect(loadRecord(recordPath)).toEqual(record);
+  });
+
+  it('binds repeat qualification attempts to one retained deployment session', () => {
+    const recordPath = recordPathFor(dir, 'local');
+    const record = emptyRecord({ specHash: '0xspec', environment: 'local', chainId: 31337 });
+    expect(() => requireResumeSessionId(record)).toThrow(expect.objectContaining({ code: 'RESUME_SESSION_ID_MISSING' }));
+    record.sessionId = 'session-a';
+    record.externalVerificationAttempts = [
+      { attemptId: `0x${'11'.repeat(32)}`, result: 'failed', observations: [], failure: { code: 'RPC_UNAVAILABLE', message: 'offline' } },
+      { attemptId: `0x${'22'.repeat(32)}`, result: 'passed', observations: [] },
+    ];
+    expect(requireResumeSessionId(record)).toBe('session-a');
     saveRecord(recordPath, record);
     expect(loadRecord(recordPath)).toEqual(record);
   });

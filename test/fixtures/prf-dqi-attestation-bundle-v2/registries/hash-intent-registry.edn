@@ -1,0 +1,1221 @@
+{:with-bounty-invocation-v1
+ #:intent{:name :with-bounty-invocation-v1,
+          :domain-tag "WITH_BOUNTY_INVOCATION_V1",
+          :description
+          "Deterministic identity of one with-bounty step invocation (eligibility or amount)",
+          :includes #{:policy-root :index :step/id :capability/ref},
+          :excludes #{:functions :timestamps :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_with_bounty_invocation 0x5443086a "resolver_sim.hash.canonical$project_with_bounty_invocation@5443086a"],
+          :version 1},
+ :attestor
+ #:intent{:name :attestor,
+          :domain-tag "ATTESTOR",
+          :description
+          "Canonical identity of one attestor registry entry",
+          :includes
+          #{:key-history :type :verification :delegates :status :id},
+          :excludes
+          #{:attestor-hash
+            :private-keys
+            :canonical-hash
+            :display-name
+            :cached-verification-data
+            :metadata
+            :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_attestor 0x5740ad76 "resolver_sim.hash.canonical$project_attestor@5740ad76"],
+          :version 1},
+ :with-bounty-transition-evidence-v1
+ #:intent{:name :with-bounty-transition-evidence-v1,
+          :domain-tag "WITH_BOUNTY_TRANSITION_EVIDENCE_V1",
+          :description
+          "Content-addressed transition evidence binding a with-bounty application plan to the resulting protocol transition",
+          :includes
+          #{:payable/roots
+            :custody/adjustment-roots
+            :backing/roots
+            :world-after-root
+            :combined-effect-root
+            :transition/type
+            :idempotent?
+            :world-before-root
+            :context
+            :effect-root
+            :plan/root},
+          :excludes #{:functions :transition/hash :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_with_bounty_transition_evidence 0x40a84ea8 "resolver_sim.hash.canonical$project_with_bounty_transition_evidence@40a84ea8"],
+          :version 1},
+ :projection-definition
+ #:intent{:name :projection-definition,
+          :domain-tag "PROJECTION_DEFINITION_V1",
+          :description
+          "Canonical identity of one projection definition",
+          :includes
+          #{:include-paths
+            :claims
+            :transforms
+            :intent-types
+            :source
+            :output
+            :id
+            :projection-type
+            :depends-on
+            :version
+            :intent-purposes
+            :exclude-paths},
+          :excludes #{:functions :canonical-hash :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_projection_definition 0x79c849c7 "resolver_sim.hash.canonical$project_projection_definition@79c849c7"],
+          :version 1},
+ :execution-definition
+ #:intent{:name :execution-definition,
+          :domain-tag "EXECUTION_DEFINITION_V1",
+          :description
+          "Canonical identity of an execution registry definition entry",
+          :includes
+          #{:claims
+            :execution/mode
+            :execution/type
+            :id
+            :kind
+            :entry
+            :runner
+            :version},
+          :excludes #{:description :canonical-hash :depends-on},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_execution_definition 0x35840ecc "resolver_sim.hash.canonical$project_execution_definition@35840ecc"],
+          :version 1},
+ :award-policy
+ #:intent{:name :award-policy,
+          :domain-tag "AWARD_POLICY_V1",
+          :description
+          "Canonical identity of an award policy artifact committing the required eligibility check-set root",
+          :includes
+          #{:policy/id
+            :policy/required-check-ids
+            :policy/check-set-root
+            :artifact/type},
+          :excludes #{:artifact/hash :metadata},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :evidence-hash-set
+ #:intent{:name :evidence-hash-set,
+          :domain-tag "EVIDENCE_HASH_SET_V1",
+          :description
+          "Schema-bearing canonical commitment to evidence hash identities",
+          :includes #{:schema-version :count :hash-algorithm :hashes},
+          :excludes #{:timestamps},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :with-bounty-public-result-v1
+ #:intent{:name :with-bounty-public-result-v1,
+          :domain-tag "WITH_BOUNTY_PUBLIC_RESULT_V1",
+          :description
+          "Canonical public-result root of a with-bounty evaluation for verifier comparison",
+          :includes
+          #{:bounty/effect-root
+            :composition/base-operation-root
+            :bounty/obligation-id
+            :composition/policy-root
+            :extensions/resolution-root
+            :status
+            :bounty/application-plan-root},
+          :excludes
+          #{:diagnostics :invocation-evidence :replay/inputs},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_with_bounty_public_result 0x65a2e14e "resolver_sim.hash.canonical$project_with_bounty_public_result@65a2e14e"],
+          :version 1},
+ :params-manifest
+ #:intent{:name :params-manifest,
+          :domain-tag "PARAMS_MANIFEST_V1",
+          :description
+          "Parameter manifest for multi-epoch reproducibility",
+          :includes #{:run-params :config-params :sim-params},
+          :excludes #{:runtime-state :evidence-data},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :intent-registry-entry
+ #:intent{:name :intent-registry-entry,
+          :domain-tag "INTENT_REGISTRY_ENTRY_V1",
+          :description
+          "Canonical identity of one registered intent contract",
+          :includes
+          #{:intent/includes
+            :intent/version
+            :intent/projection-fn
+            :intent/excludes
+            :intent/domain-tag
+            :intent/name
+            :intent/description},
+          :excludes #{:runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_intent_registry_entry 0x5e9f1a4c "resolver_sim.hash.canonical$project_intent_registry_entry@5e9f1a4c"],
+          :version 1},
+ :trust-sequence-definition
+ #:intent{:name :trust-sequence-definition,
+          :domain-tag "TRUST_SEQUENCE_DEFINITION_V1",
+          :description
+          "Canonical identity of a trust-sequence-definition artifact",
+          :includes #{:steps :schema-version :id :provider},
+          :excludes #{:timestamps :root},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :projection-definition-registry
+ #:intent{:name :projection-definition-registry,
+          :domain-tag "PROJECTION_DEFINITION_REGISTRY_V1",
+          :description
+          "Canonical identity of a projection definition registry artifact",
+          :includes
+          #{:definition-hashes
+            :projection-definitions
+            :registry-version},
+          :excludes #{:registry-hash :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_projection_definition_registry 0x4bf89d3d "resolver_sim.hash.canonical$project_projection_definition_registry@4bf89d3d"],
+          :version 1},
+ :source-creation
+ #:intent{:name :source-creation,
+          :domain-tag "SOURCE_CREATION_V1",
+          :description
+          "Domain-separated identity for a source creation provenance commitment",
+          :includes #{:source/creation},
+          :excludes #{},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_source_creation 0x457b8fc3 "resolver_sim.hash.canonical$project_source_creation@457b8fc3"],
+          :version 1},
+ :lab-withdrawal-fcfs
+ #:intent{:name :lab-withdrawal-fcfs,
+          :domain-tag "LAB_WITHDRAWAL_FCFS_V1",
+          :description
+          "Canonical witness binding of the Assurance Lab FCFS sequential-withdrawal outcome",
+          :includes
+          #{:mechanism
+            :filled-total
+            :deferred-total
+            :requested-total
+            :rows
+            :available},
+          :excludes #{:functions :timestamps :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :bundle-root
+ #:intent{:name :bundle-root,
+          :domain-tag "BUNDLE_ROOT_V1",
+          :description
+          "Top-level benchmark bundle commitment. Authoritative projection is\nresolver-sim.benchmark.integrity/hashable-evidence (field selection excluding :timestamp,\n:evidence/hash, :evidence/signature, :evidence/public-key-path,\n:benchmark/artifact-index, :repo, :run/manifest/:manifest/at\nand :results/:scenario/artifacts), composed with project-world-to-structure-view (runtime-type\nnormalization). :evidence/commitment-version is deliberately NOT excluded: when present it is\ncommitted into the hash, binding the bundle to its interpretation scheme. The\n:intent/includes/:intent/excludes below are advisory semantic labels only; they\nare NOT the field-level rule and the hash is not recomputed to match them.\n:evidence/hash is the single stored commitment field; :bundle-root is this hash intent's\nname (an alias).",
+          :includes
+          #{:benchmark-metadata
+            :reproducibility
+            :benchmark-certification
+            :run/manifest
+            :environment
+            :evidence-aggregates},
+          :excludes
+          #{:operational-locations
+            :runtime-posthash-fields
+            :materialization-metadata
+            :runtime-types},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_world_to_structure_view 0x37a1beb3 "resolver_sim.hash.canonical$project_world_to_structure_view@37a1beb3"],
+          :version 2},
+ :startup-validation
+ #:intent{:name :startup-validation,
+          :domain-tag "STARTUP_VALIDATION_V1",
+          :description
+          "Startup registry validation evidence — records that all semantic registries passed validation at system start",
+          :includes
+          #{:generated-at
+            :valid?
+            :registry-count
+            :schema-version
+            :registry-summary},
+          :excludes #{:registry-detail :full-registry-data},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :with-bounty-application-plan-v1
+ #:intent{:name :with-bounty-application-plan-v1,
+          :domain-tag "WITH_BOUNTY_APPLICATION_PLAN_V1",
+          :description
+          "Content-addressed root of a with-bounty application plan committing creation preconditions and the combined effect set",
+          :includes
+          #{:plan/context
+            :plan/base-operation-root
+            :plan/combined-effect-root
+            :plan/declared-maximum
+            :plan/obligation-id
+            :plan/preconditions
+            :schema-version
+            :plan/effect-schema-roots
+            :plan/effects
+            :plan/adapter
+            :plan/no-duplicate-creation-key
+            :plan/effect-roots
+            :plan/policy-root
+            :plan/extensions-resolution-root
+            :plan/funding-available
+            :plan/base-result-root
+            :plan/idempotency-key
+            :plan/base-plan-root},
+          :excludes #{:plan/hash :functions :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_with_bounty_application_plan 0x11ca8f71 "resolver_sim.hash.canonical$project_with_bounty_application_plan@11ca8f71"],
+          :version 1},
+ :with-bounty-effect-v1
+ #:intent{:name :with-bounty-effect-v1,
+          :domain-tag "WITH_BOUNTY_EFFECT_V1",
+          :description
+          "Content-addressed root of a single validated with-bounty effect",
+          :includes #{:effect/kind :effect/params :effect/contract},
+          :excludes #{:effect/root :functions :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_with_bounty_effect 0x1e54e900 "resolver_sim.hash.canonical$project_with_bounty_effect@1e54e900"],
+          :version 1},
+ :run-package-index
+ #:intent{:name :run-package-index,
+          :domain-tag "RUN_PACKAGE_INDEX_V1",
+          :description
+          "Immutable references that define a runnable structured run package",
+          :includes #{:bundle-root-hash :run-id :artifacts},
+          :excludes #{:artifact-path :timestamps},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :bounty-payable-backing-v1
+ #:intent{:name :bounty-payable-backing-v1,
+          :domain-tag "BOUNTY_PAYABLE_BACKING_V1",
+          :description
+          "Content-addressed root of a bounty-payable-backing.v1 artifact: the committed backing identity",
+          :includes
+          #{:backing/payable-root
+            :schema-version
+            :backing/context
+            :backing/source-allocations
+            :backing/kind
+            :backing/payable-id
+            :backing/lifecycle
+            :backing/id
+            :backing/distribution-root
+            :backing/amount},
+          :excludes #{:functions :runtime-values :backing/hash},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_bounty_payable_backing 0x7c8689e "resolver_sim.hash.canonical$project_bounty_payable_backing@7c8689e"],
+          :version 1},
+ :evidence-finalization-v2
+ #:intent{:name :evidence-finalization-v2,
+          :domain-tag "EVIDENCE_FINALIZATION_V2",
+          :description
+          "Canonical payload identity for evidence-finalization.v2",
+          :includes #{:finalization-envelope},
+          :excludes #{:artifact-id :timestamps :self-hash :signatures},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_self_hash_stripped 0x3da61af2 "resolver_sim.hash.canonical$project_self_hash_stripped@3da61af2"],
+          :version 2},
+ :invariant-attestation
+ #:intent{:name :invariant-attestation,
+          :domain-tag "INVARIANT_ATTESTATION_V1",
+          :description
+          "Per-step invariant attestation: which invariants held, which failed",
+          :includes
+          #{:passed :invariant-set-hash :invariants :step :failed},
+          :excludes #{:raw-trace :full-world-state :action-detail},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :projection-artifact
+ #:intent{:name :projection-artifact,
+          :domain-tag "PROJECTION_ARTIFACT_V1",
+          :description
+          "Canonical identity of a projection artifact excluding its self hash",
+          :includes
+          #{:claims
+            :schema-version
+            :source
+            :projection-version
+            :intent
+            :projection-id
+            :projection-definition-hash
+            :projection-type
+            :projection},
+          :excludes #{:projection-hash :metadata :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_projection_artifact 0x7852ab30 "resolver_sim.hash.canonical$project_projection_artifact@7852ab30"],
+          :version 1},
+ :with-bounty-effect-set-v1
+ #:intent{:name :with-bounty-effect-set-v1,
+          :domain-tag "WITH_BOUNTY_EFFECT_SET_V1",
+          :description
+          "Combined with-bounty effect-set root: base plan root plus the ordered effect roots",
+          :includes #{:effect-roots :base-plan-root},
+          :excludes #{:functions :timestamps :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_with_bounty_effect_set 0x417751d3 "resolver_sim.hash.canonical$project_with_bounty_effect_set@417751d3"],
+          :version 1},
+ :intent-registry
+ #:intent{:name :intent-registry,
+          :domain-tag "INTENT_REGISTRY_V1",
+          :description
+          "Canonical identity of an intent registry artifact",
+          :includes
+          #{:intent-hashes :intent-definitions :registry-version},
+          :excludes #{:registry-hash :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_intent_registry 0x5bf4dfb "resolver_sim.hash.canonical$project_intent_registry@5bf4dfb"],
+          :version 1},
+ :claim-result
+ #:intent{:name :claim-result,
+          :domain-tag "CLAIM_RESULT_V1",
+          :description
+          "Canonical identity of a claim evaluation result",
+          :includes
+          #{:claim-id :holds? :status :claim-definition-hash},
+          :excludes
+          #{:evidence-references :depends-on :violations :metadata},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_claim_result 0x8c3b634 "resolver_sim.hash.canonical$project_claim_result@8c3b634"],
+          :version 1},
+ :research-command-trace-v1
+ #:intent{:name :research-command-trace-v1,
+          :domain-tag "RESEARCH_COMMAND_TRACE_V1",
+          :description
+          "Legacy research-command trace root (v1, DEPRECATED — use research-command-trace-v2 / bound-sequence)",
+          :includes #{:commands :command-id},
+          :excludes #{:functions :timestamps :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :stability/snapshot
+ #:intent{:name :stability/snapshot,
+          :domain-tag "STABILITY_SNAPSHOT_V1",
+          :description
+          "Canonical snapshot of source file contents for stability tracking.\n                         Takes {:files {\"path\" \"content\" ...}} and produces a sorted,\n                         deterministic hash. Used by STABILITY_MANIFEST.edn and\n                         bb stability:check.",
+          :includes #{:paths :files :contents},
+          :excludes #{:timestamps :runtime-state :metadata},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_stability_snapshot 0x65259737 "resolver_sim.hash.canonical$project_stability_snapshot@65259737"],
+          :version 1},
+ :evidence-content
+ #:intent{:name :evidence-content,
+          :domain-tag "EVIDENCE_CONTENT_V1",
+          :description
+          "JSON-round-trippable content hash of an evidence record",
+          :includes
+          #{:artifact-body :serialized-content :evidence-fields},
+          :excludes #{:chain-metadata :timestamps},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_for_content_hash 0x1e27bb89 "resolver_sim.hash.canonical$project_for_content_hash@1e27bb89"],
+          :version 1},
+ :with-bounty-verification-basis-v1
+ #:intent{:name :with-bounty-verification-basis-v1,
+          :domain-tag "WITH_BOUNTY_VERIFICATION_BASIS_V1",
+          :description
+          "Content-addressed root of a with-bounty verification basis: exactly what a verifier evaluated",
+          :includes
+          #{:basis/package-root
+            :basis/verification-contract-version
+            :schema-version
+            :basis/verification-contract
+            :basis/artifact-root
+            :basis/subject-root
+            :basis/expected-public-result-schema
+            :basis/invocation-parameters
+            :basis/runtime-root
+            :basis/environment-root
+            :basis/resource-limit-profile
+            :basis/dependency-lockfile-root
+            :basis/entrypoint
+            :basis/vector-set-root
+            :basis/classification-policy-root},
+          :excludes #{:functions :basis/root :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_with_bounty_verification_basis 0x6108fd23 "resolver_sim.hash.canonical$project_with_bounty_verification_basis@6108fd23"],
+          :version 1},
+ :prf-protocol-genesis-v1
+ #:intent{:name :prf-protocol-genesis-v1,
+          :domain-tag "PRF_PROTOCOL_GENESIS_V1",
+          :description
+          "Canonical SHA-256 identity of a protocol-genesis.v1 constitutional protocol artifact",
+          :includes
+          #{:governance/evolution-policy-root
+            :verification/contract-root
+            :cross-domain/authority-policy-root
+            :semantics/root
+            :genesis/schema
+            :canonicalisation/root
+            :governance/constitution-root
+            :configuration/contract-root
+            :protocol/id
+            :evidence/contract-root},
+          :excludes
+          #{:deployment-metadata
+            :functions
+            :timestamps
+            :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_protocol_genesis 0x746f8520 "resolver_sim.hash.canonical$project_protocol_genesis@746f8520"],
+          :version 1},
+ :registry
+ #:intent{:name :registry,
+          :domain-tag "REGISTRY_V1",
+          :description
+          "Evidence registry commitment for artifact catalog",
+          :includes
+          #{:commitment-root :artifact-catalog :registry-index},
+          :excludes
+          #{:artifact-content :world-state :detailed-evidence},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :check-set
+ #:intent{:name :check-set,
+          :domain-tag "CHECK_SET_V1",
+          :description
+          "Canonical root of a sorted, deduplicated set of eligibility check IDs",
+          :includes #{:check/ids},
+          :excludes #{:metadata},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :research-command-trace-v2
+ #:intent{:name :research-command-trace-v2,
+          :domain-tag "RESEARCH_COMMAND_TRACE_V2",
+          :description
+          "Research-command-trace.v2 root over a canonical-value-sequence.v1 commitment with an explicit :purpose",
+          :includes
+          #{:trace/component-count
+            :trace/components
+            :trace/schema-version
+            :trace/purpose},
+          :excludes
+          #{:trace/root :functions :timestamps :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :prf-verifier-registry-v1
+ #:intent{:name :prf-verifier-registry-v1,
+          :domain-tag "PRF_VERIFIER_REGISTRY_V1",
+          :description
+          "Canonical SHA-256 commitment to a verifier-registry snapshot:\n                            domain-separated hash of sorted verifier entries.\n                            Root = SHA256(DOMAIN_TAG || uint256(entry_count) ||\n                                   sorted(entry_hashes))",
+          :includes
+          #{:verifier/program-vkey
+            :verifier/statement-schema-version-hash
+            :verifier/program-id
+            :verifier/adapter
+            :verifier/active
+            :verifier/id
+            :verifier/program-elf-sha256},
+          :excludes #{},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$fn__421 0x3d3a28b5 "resolver_sim.hash.canonical$fn__421@3d3a28b5"],
+          :version 1},
+ :confidence-composition-v1
+ #:intent{:name :confidence-composition-v1,
+          :domain-tag "CONFIDENCE_COMPOSITION_V1",
+          :description
+          "Hash-bound consecutive concatenation of confidence components bound to a :purpose (canonical-value-sequence.v1 contract)",
+          :includes
+          #{:purpose :components :component-count :encoding-contract},
+          :excludes #{:functions :timestamps :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :runner-finalization
+ #:intent{:name :runner-finalization,
+          :domain-tag "RUNNER_FINALIZATION_V1",
+          :description
+          "Immutable local runner identity and execution-result commitment",
+          :includes
+          #{:execution-result :runner-local :runner-selection},
+          :excludes #{:artifact-path :timestamps},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :manifest
+ #:intent{:name :manifest,
+          :domain-tag "MANIFEST_V1",
+          :description
+          "Bundle manifest identity for artifact packaging",
+          :includes
+          #{:bundle-structure :schema-version :manifest-metadata},
+          :excludes #{:content-payloads :individual-artifacts},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :evm-projection
+ #:intent{:name :evm-projection,
+          :domain-tag "EVM_PROJECTION_V1",
+          :description
+          "EVM-compatible world subset for cross-system comparison",
+          :includes #{:comparable-world-subset :computed-invariants},
+          :excludes #{:module-implementations :sim-only-fields},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_world_to_structure_view 0x37a1beb3 "resolver_sim.hash.canonical$project_world_to_structure_view@37a1beb3"],
+          :version 1},
+ :with-bounty-obligation-v1
+ #:intent{:name :with-bounty-obligation-v1,
+          :domain-tag "WITH_BOUNTY_OBLIGATION_V1",
+          :description
+          "Deterministic obligation identity of a with-bounty payable",
+          :includes
+          #{:amount
+            :policy-root
+            :operation-root
+            :recipient
+            :token
+            :bounty-id},
+          :excludes #{:functions :timestamps :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_with_bounty_obligation 0x1ee22768 "resolver_sim.hash.canonical$project_with_bounty_obligation@1ee22768"],
+          :version 1},
+ :claim-definition-conceptual
+ #:intent{:name :claim-definition-conceptual,
+          :domain-tag "CONCEPT_CLAIM_DEFINITION_V1",
+          :description
+          "Self-aware concept hash transitively including resolved dependency hashes",
+          :includes
+          #{:category
+            :evaluation
+            :inputs
+            :id
+            :outputs
+            :depends-on
+            :version},
+          :excludes
+          #{:description
+            :cached-values
+            :functions
+            :generated-metadata
+            :canonical-hash
+            :concept-hash
+            :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_claim_definition_conceptual 0x38a52072 "resolver_sim.hash.canonical$project_claim_definition_conceptual@38a52072"],
+          :version 1},
+ :with-bounty-policy-v1
+ #:intent{:name :with-bounty-policy-v1,
+          :domain-tag "WITH_BOUNTY_POLICY_V1",
+          :description
+          "Content-addressed root of a normalised with-bounty policy: the declared contract of a with-bounty composition",
+          :includes
+          #{:bounty
+            :composition/type
+            :bounty/on-unsupported-effect
+            :bounty/on-calculation-failure
+            :bounty/failure-mode
+            :bounty/on-ineligible
+            :composition/version
+            :base},
+          :excludes #{:functions :policy/root :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_with_bounty_policy 0x306bf4c3 "resolver_sim.hash.canonical$project_with_bounty_policy@306bf4c3"],
+          :version 1},
+ :fail-action-policy
+ #:intent{:name :fail-action-policy,
+          :domain-tag "FAIL_ACTION_POLICY_V1",
+          :description
+          "Committed root of a declared pro-rata fail-action policy: how a partial-fill shortfall is treated per bucket (deferred/haircut) when the fill cannot be settled in full",
+          :includes
+          #{:haircut-policy
+            :deferred-policy
+            :treatment
+            :mode
+            :priority},
+          :excludes #{:functions :timestamps :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :evidence-node
+ #:intent{:name :evidence-node,
+          :domain-tag "EVIDENCE_NODE_V1",
+          :description
+          "Canonical identity of an execution evidence node",
+          :includes
+          #{:execution
+            :attestations
+            :evidence
+            :schema-version
+            :bootstrap-roots
+            :result
+            :extensions
+            :parent-hashes},
+          :excludes
+          #{:node-hash
+            :node-id
+            :policy-output
+            :filtered-output
+            :timestamp
+            :runtime-values
+            :visible-failures},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_evidence_node 0x5cf80dfb "resolver_sim.hash.canonical$project_evidence_node@5cf80dfb"],
+          :version 1},
+ :attestation-record
+ #:intent{:name :attestation-record,
+          :domain-tag "ATTESTATION_RECORD_V1",
+          :description
+          "Canonical identity of a content-addressed attestation record, excluding self-hash and signature",
+          :includes
+          #{:attestation/signed-at
+            :attestation/provenance
+            :attestation/attestor-id
+            :schema-version
+            :attestation/signing-key-id
+            :attestation/subject-kind
+            :attestation/claim-id
+            :attestation/claim-result
+            :attestation/subject-hash},
+          :excludes
+          #{:registry/indexed-at
+            :attestation/id
+            :attestation/metadata
+            :attestation/hash
+            :attestation/signature},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_attestation_record 0x532ea86b "resolver_sim.hash.canonical$project_attestation_record@532ea86b"],
+          :version 1},
+ :prf-chain-configuration-transition-v1
+ #:intent{:name :prf-chain-configuration-transition-v1,
+          :domain-tag "PRF_CHAIN_CONFIGURATION_TRANSITION_V1",
+          :description
+          "Canonical SHA-256 identity of a chain-configuration-transition.v1 governance transition",
+          :includes
+          #{:epoch
+            :configuration/parent-root
+            :protocol/genesis-root
+            :verifier-registry/root
+            :transition/schema
+            :target
+            :configuration/new-root},
+          :excludes
+          #{:deployment-metadata
+            :functions
+            :timestamps
+            :runtime-values
+            :block-context},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_chain_configuration_transition 0x4219a4cc "resolver_sim.hash.canonical$project_chain_configuration_transition@4219a4cc"],
+          :version 1},
+ :prf-chain-configuration-v1
+ #:intent{:name :prf-chain-configuration-v1,
+          :domain-tag "PRF_CHAIN_CONFIGURATION_V1",
+          :description
+          "Canonical SHA-256 identity of a chain-configuration.v1 semantic configuration state",
+          :includes
+          #{:parameter-policy/root
+            :verifier-registry/root
+            :module-registry/root
+            :interoperability-policy/root
+            :configuration/schema
+            :governance-policy/root
+            :escrow-template-registry/root
+            :evidence-policy/root},
+          :excludes
+          #{:deployment-metadata
+            :functions
+            :timestamps
+            :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_chain_configuration 0x2dbb8da0 "resolver_sim.hash.canonical$project_chain_configuration@2dbb8da0"],
+          :version 1},
+ :attestation
+ #:intent{:name :attestation,
+          :domain-tag "ATTESTATION_V1",
+          :description "Canonical identity of an attestation record",
+          :includes
+          #{:attestor :attestation-id :timestamp :subject :claim},
+          :excludes #{:signature :canonical-hash :metadata},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_attestation 0x3130ca39 "resolver_sim.hash.canonical$project_attestation@3130ca39"],
+          :version 1},
+ :claim-definition
+ #:intent{:name :claim-definition,
+          :domain-tag "CLAIM_DEFINITION",
+          :description "Canonical identity of one claim definition",
+          :includes
+          #{:category
+            :evaluation
+            :inputs
+            :id
+            :outputs
+            :depends-on
+            :version},
+          :excludes
+          #{:description
+            :cached-values
+            :functions
+            :generated-metadata
+            :canonical-hash
+            :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_claim_definition 0x17fb5184 "resolver_sim.hash.canonical$project_claim_definition@17fb5184"],
+          :version 1},
+ :procedure-execution-witness
+ #:intent{:name :procedure-execution-witness,
+          :domain-tag "PROCEDURE_EXECUTION_WITNESS_V1",
+          :description
+          "Canonical identity of a procedure-execution-witness artifact",
+          :includes
+          #{:result-root
+            :steps
+            :schema-version
+            :definition-root
+            :id
+            :initial-input-root},
+          :excludes #{:verification :timestamps :root},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :run-evidence-hash-set-v1
+ #:intent{:name :run-evidence-hash-set-v1,
+          :domain-tag "RUN_EVIDENCE_HASH_SET_V1",
+          :description
+          "Canonical sorted-set commitment for a run's evidence content hashes",
+          :includes #{:evidence-hashes},
+          :excludes #{:artifact-order :timestamps},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :prf-chain-instance-genesis-v1
+ #:intent{:name :prf-chain-instance-genesis-v1,
+          :domain-tag "PRF_CHAIN_INSTANCE_GENESIS_V1",
+          :description
+          "Canonical SHA-256 identity of a chain-instance-genesis.v1 execution instance",
+          :includes
+          #{:configuration/initial-root
+            :genesis/schema
+            :governance
+            :protocol/genesis-root
+            :settlement/chain-id
+            :control-plane
+            :execution/chain-id},
+          :excludes
+          #{:deployment-metadata
+            :functions
+            :timestamps
+            :runtime-values
+            :block-context},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_chain_instance_genesis 0x184bb873 "resolver_sim.hash.canonical$project_chain_instance_genesis@184bb873"],
+          :version 1},
+ :evidence-chain
+ #:intent{:name :evidence-chain,
+          :domain-tag "EVIDENCE_CHAIN_V1",
+          :description
+          "Evidence chain linking structure for audit trails",
+          :includes
+          #{:registry-structure
+            :evidence/chain-self-hash
+            :chain-links
+            :prev-hash
+            :chain-seq
+            :cursor/final-self-hash},
+          :excludes #{:artifact-content :timestamps :evidence-payload},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :pool-reservation
+ #:intent{:name :pool-reservation,
+          :domain-tag "POOL_RESERVATION_V1",
+          :description
+          "Canonical identity of a pool reservation artifact",
+          :includes
+          #{:reservation/id
+            :reservation/amount
+            :reservation/purpose-root
+            :reservation/pool-root
+            :artifact/type},
+          :excludes #{:artifact/hash :metadata},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :lab-parameter-root
+ #:intent{:name :lab-parameter-root,
+          :domain-tag "LAB_PARAMETER_ROOT_V1",
+          :description
+          "Canonical parameter-root of validated Assurance Lab inputs for a run",
+          :includes #{:inputs :parameters},
+          :excludes #{:functions :timestamps :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :benchmark-certification
+ #:intent{:name :benchmark-certification,
+          :domain-tag "BENCHMARK_CERTIFICATION_V1",
+          :description
+          "Benchmark run certification with invariant summary",
+          :includes
+          #{:benchmark-id
+            :evidence-chain-root
+            :final-state-hash
+            :all-invariants-pass
+            :scenario-count
+            :invariant-summary},
+          :excludes #{:individual-results :traces :detailed-evidence},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :claim-set
+ #:intent{:name :claim-set,
+          :domain-tag "CLAIM_SET_V1",
+          :description
+          "Canonical root of a sorted, deduplicated set of claim hashes",
+          :includes #{:claim/roots},
+          :excludes #{:metadata},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :provenance
+ #:intent{:name :provenance,
+          :domain-tag "PROVENANCE_V1",
+          :description "Provenance lineage and verification metadata",
+          :includes
+          #{:verification-metadata :provenance-lineage :links},
+          :excludes #{:raw-evidence-content :world-snapshots},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :priority-order-v1
+ #:intent{:name :priority-order-v1,
+          :domain-tag "PRIORITY_ORDER_V1",
+          :description
+          "Canonical identity of a priority-order.v1 artifact body excluding its self content-addressing envelope",
+          :includes
+          #{:subject-priority-keys
+            :derivation
+            :artifact/kind
+            :tie-policy
+            :unclassified-policy
+            :subject-set-root
+            :priority-classes
+            :comparison-basis-root
+            :artifact/version
+            :comparison-contract
+            :subjects
+            :comparison-basis
+            :priority-classes-root},
+          :excludes
+          #{:functions
+            :artifact/metadata
+            :artifact/content-hash
+            :metadata
+            :runtime-values
+            :artifact/preimage},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_priority_order 0x696ce057 "resolver_sim.hash.canonical$project_priority_order@696ce057"],
+          :version 1},
+ :invariant-failure
+ #:intent{:name :invariant-failure,
+          :domain-tag "INVARIANT_FAILURE_V1",
+          :description
+          "Evidence recorded when an invariant check fails and halts the simulation",
+          :includes
+          #{:invariant-ids :scenario-id :details :halt-reason :step},
+          :excludes #{:internal-state :raw-trace :full-world-state},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :action
+ #:intent{:name :action,
+          :domain-tag "ACTION_V1",
+          :description
+          "Canonical identity of a normalized action payload. Includes normalized action content minus self-hash fields.",
+          :includes #{:action/content :action/type},
+          :excludes
+          #{:hash
+            :trace
+            :node-hash
+            :type
+            :canonical-hash
+            :timestamp
+            :metadata
+            :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_action 0x5eba9e41 "resolver_sim.hash.canonical$project_action@5eba9e41"],
+          :version 2},
+ :state-diff
+ #:intent{:name :state-diff,
+          :domain-tag "STATE_DIFF_V1",
+          :description
+          "Structural diff state hash for trace comparisons",
+          :includes #{:diff-changes :path-stripped-values},
+          :excludes #{:raw-world-state :after-values :before-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :creation-provenance
+ #:intent{:name :creation-provenance,
+          :domain-tag "CREATION_PROVENANCE_V1",
+          :description
+          "Domain-separated identity for a creation provenance commitment",
+          :includes #{:creation/provenance},
+          :excludes #{},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_creation_provenance 0x13809363 "resolver_sim.hash.canonical$project_creation_provenance@13809363"],
+          :version 1},
+ :projection-evidence
+ #:intent{:name :projection-evidence,
+          :domain-tag "PROJECTION_EVIDENCE_V1",
+          :description
+          "Projection hash paired with world hash for cross-system comparison",
+          :includes
+          #{:projection-hash :projection-version :world-hash :step},
+          :excludes #{:internal-fields :full-world-state},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :decision-evidence
+ #:intent{:name :decision-evidence,
+          :domain-tag "DECISION_EVIDENCE_V1",
+          :description
+          "Structured record of a decision with alternatives and selection",
+          :includes
+          #{:caller
+            :workflow-id
+            :selected
+            :reasoning
+            :alternatives
+            :step
+            :decision-id},
+          :excludes
+          #{:internal-fields :trace-detail :full-world-state},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :action-at
+ #:intent{:name :action-at,
+          :domain-tag "ACTION_AT_V1",
+          :description
+          "Canonical identity of an action occurrence at a specific execution point.",
+          :includes #{:action-hash :step :block-time},
+          :excludes
+          #{:world-after
+            :action
+            :metadata
+            :runtime-values
+            :world-before},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_action_at 0x564d3940 "resolver_sim.hash.canonical$project_action_at@564d3940"],
+          :version 1},
+ :evidence-chain-link-v1
+ #:intent{:name :evidence-chain-link-v1,
+          :domain-tag "EVIDENCE_CHAIN_LINK_V1",
+          :description
+          "Versioned evidence-chain link committing content, sequence, and predecessor",
+          :includes
+          #{:evidence-hash :prev-hash :chain-hash-scheme :chain-seq},
+          :excludes #{:timestamps :evidence-payload},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :intent-dsl
+ #:intent{:name :intent-dsl,
+          :domain-tag "INTENT_DSL_V1",
+          :description
+          "Canonical identity of an INTENT_DSL_SPEC_V1 intent object",
+          :includes
+          #{:intent/output
+            :intent/purpose
+            :intent/version
+            :intent/scope
+            :intent/inputs
+            :intent/type
+            :intent/constraints},
+          :excludes #{:functions :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_intent_dsl 0x58ad0586 "resolver_sim.hash.canonical$project_intent_dsl@58ad0586"],
+          :version 1},
+ :scenario
+ #:intent{:name :scenario,
+          :domain-tag "SCENARIO_V1",
+          :description
+          "Stable content hash of a scenario definition for cross-runner scenario identification",
+          :includes
+          #{:normalized-scenario
+            :protocol
+            :scenario-path
+            :dispatcher-id
+            :scenario-id},
+          :excludes #{:runtime-metadata :timestamps :host-info},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :evidence-record
+ #:intent{:name :evidence-record,
+          :domain-tag "EVIDENCE_RECORD_V1",
+          :description
+          "Content identity of an individual evidence record",
+          :includes
+          #{:temporal-context
+            :result
+            :attribution
+            :context
+            :action
+            :sub-hashes
+            :artifact-kind},
+          :excludes
+          #{:chain-metadata :evidence-hash :functions :timestamp},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :pool-availability-v2
+ #:intent{:name :pool-availability-v2,
+          :domain-tag "POOL_AVAILABILITY_V2",
+          :description
+          "Canonical identity of a pool-availability v2 snapshot artifact, including predecessor binding",
+          :includes
+          #{:pool/state-root
+            :pool/available-amount
+            :pool/protected-amount
+            :pool/kind
+            :pool/reservation-roots
+            :pool/liability-roots
+            :pool/gross-amount
+            :pool/owner-id
+            :pool/predecessor-hash
+            :pool/id
+            :pool/policy-root
+            :pool/snapshot-time
+            :pool/reserved-amount
+            :artifact/type},
+          :excludes #{:artifact/hash :metadata},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :award-calculation-v2
+ #:intent{:name :award-calculation-v2,
+          :domain-tag "AWARD_CALCULATION_V2",
+          :description
+          "Canonical identity of an award calculation v2 artifact, including eligibility binding roots",
+          :includes
+          #{:award/calculation-components
+            :award/evidence-set-root
+            :award/pool-availability-root
+            :award/check-set-root
+            :award/calculation-time
+            :award/mode
+            :award/claim-set-root
+            :award/scale
+            :award/id
+            :award/beneficiary-id
+            :award/amount
+            :award/policy-root
+            :award/eligibility-result
+            :artifact/type
+            :award/eligibility-policy-root},
+          :excludes #{:artifact/hash :metadata},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :pro-rata-allocation-result
+ #:intent{:name :pro-rata-allocation-result,
+          :domain-tag "PRO_RATA_ALLOCATION_RESULT_V1",
+          :description
+          "Canonical identity of a pro-rata allocation result artifact excluding its self hash",
+          :includes
+          #{:projection-artifact-hash
+            :invariant-links
+            :claims
+            :schema-version
+            :source
+            :shortfall-outcome
+            :allocation-result-id
+            :allocation-result-version
+            :projection-definition-id
+            :provenance
+            :allocation-result-type
+            :projection-definition-hash
+            :allocation-result
+            :artifact-kind},
+          :excludes
+          #{:allocation-result-hash
+            :external-refs
+            :metadata
+            :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_pro_rata_allocation_result 0x526fc044 "resolver_sim.hash.canonical$project_pro_rata_allocation_result@526fc044"],
+          :version 1},
+ :checkpoint-evidence
+ #:intent{:name :checkpoint-evidence,
+          :domain-tag "CHECKPOINT_EVIDENCE_V1",
+          :description
+          "Attestable checkpoint with world hash and chain position",
+          :includes
+          #{:chain-head :checkpoint-id :event-seq :world-hash},
+          :excludes #{:trace-detail :full-world-state},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :protocol-state
+ #:intent{:name :protocol-state,
+          :domain-tag "PROTOCOL_STATE_V1",
+          :description
+          "Deterministic protocol-state snapshot for reproducibility",
+          :includes
+          #{:force-authorisations :force-authorisations-consumed},
+          :excludes #{:traces :world-state :evidence-registry},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :run-overview
+ #:intent{:name :run-overview,
+          :domain-tag "RUN_OVERVIEW_V1",
+          :description
+          "Normalized run overview for runner comparison and consensus",
+          :includes
+          #{:suite-info :scenario-results :totals :overview-metadata},
+          :excludes
+          #{:diagnostics
+            :timestamps
+            :host-info
+            :execution/raw
+            :absolute-paths},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_identity 0x67fd2e17 "resolver_sim.hash.canonical$project_identity@67fd2e17"],
+          :version 1},
+ :world-structure
+ #:intent{:name :world-structure,
+          :domain-tag "WORLD_STATE_V1",
+          :description
+          "Structural identity of system state for evidence anchoring",
+          :includes
+          #{:bond-state
+            :escrow-state
+            :resolver-registry
+            :config
+            :oracle-state
+            :dispute-state
+            :time-context
+            :domain-state
+            :balances
+            :positions},
+          :excludes #{:module-implementations :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_world_to_structure_view 0x37a1beb3 "resolver_sim.hash.canonical$project_world_to_structure_view@37a1beb3"],
+          :version 1},
+ :bounty-payable-v1
+ #:intent{:name :bounty-payable-v1,
+          :domain-tag "BOUNTY_PAYABLE_V1",
+          :description
+          "Content-addressed root of a bounty-payable.v1 artifact: the committed payable identity",
+          :includes
+          #{:payable/distribution-root
+            :payable/award-id
+            :payable/beneficiary
+            :schema-version
+            :payable/lifecycle
+            :payable/context
+            :payable/id
+            :payable/evidence-references
+            :payable/kind
+            :payable/amount},
+          :excludes #{:payable/hash :functions :runtime-values},
+          :projection-fn
+          #object[resolver_sim.hash.canonical$project_bounty_payable 0x45635ae1 "resolver_sim.hash.canonical$project_bounty_payable@45635ae1"],
+          :version 1}}

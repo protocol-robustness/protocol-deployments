@@ -6,7 +6,7 @@ import { computeSpecHash } from './spec-hash';
 import { canonicalJson } from './canonical-json';
 import { ConfigError } from './errors';
 import type { ResolvedSpec } from './canonical';
-import { assertNoPlaceholderRootBindings, planRequiresPrfInitialApproval, readDeploymentUnitCatalog, readSuccessorDeploymentPlan, validatePlanAgainstUnits, projectConfigurationForPlan } from './deployment/successor-plan';
+import { assertNoPlaceholderRootBindings, readDeploymentUnitCatalog, readSuccessorDeploymentPlan, validatePlanAgainstUnits, projectConfigurationForPlan } from './deployment/successor-plan';
 import { readStageOutputReceiptDirectory, stageOutputValuesForPlan, type StageOutputReceiptV1 } from './deployment/stage-output';
 import { readCrossPlanStageOutputEvidenceDirectory, verifyCrossPlanStageOutput, type CrossPlanStageOutputEvidenceV1 } from './deployment/cross-plan-stage-output';
 
@@ -73,14 +73,12 @@ export function bindApprovedCanonicalRoots(
     const constructorBindings = { ...(contract.constructorBindings ?? {}) };
     for (const [name, approvedValue] of Object.entries(fields)) {
       const existing = constructorBindings[name];
-      if (existing) {
-        if (!('literal' in existing) || typeof existing.literal !== 'string') {
-          throw new ConfigError('APPROVED_ROOT_BINDING_TARGET_INVALID', `Approved root '${logicalId}.${name}' is not a literal constructor binding`);
-        }
-        const placeholder = /^0x([0-9a-fA-F]{2})\1{31}$/.test(existing.literal);
-        if (!placeholder && existing.literal.toLowerCase() !== approvedValue.toLowerCase()) {
-          throw new ConfigError('APPROVED_ROOT_BINDING_MISMATCH', `Configured root '${logicalId}.${name}' differs from its authenticated canonical input`);
-        }
+      if (!existing || !('literal' in existing) || typeof existing.literal !== 'string') {
+        throw new ConfigError('APPROVED_ROOT_BINDING_TARGET_INVALID', `Approved root '${logicalId}.${name}' is not a literal constructor binding`);
+      }
+      const placeholder = /^0x([0-9a-fA-F]{2})\1{31}$/.test(existing.literal);
+      if (!placeholder && existing.literal.toLowerCase() !== approvedValue.toLowerCase()) {
+        throw new ConfigError('APPROVED_ROOT_BINDING_MISMATCH', `Configured root '${logicalId}.${name}' differs from its authenticated canonical input`);
       }
       constructorBindings[name] = { literal: approvedValue };
     }
@@ -92,14 +90,12 @@ export function bindApprovedCanonicalRoots(
     const constructorBindings = { ...(contract.constructorBindings ?? {}) };
     for (const [name, approvedValue] of Object.entries(fields)) {
       const existing = constructorBindings[name];
-      if (existing) {
-        if (!('literal' in existing) || typeof existing.literal !== 'string') {
-          throw new ConfigError('APPROVED_ROOT_BINDING_TARGET_INVALID', `Approved address '${logicalId}.${name}' is not a literal constructor binding`);
-        }
-        const placeholder = /^0x([0-9a-fA-F]{2})\1{19}$/.test(existing.literal);
-        if (!placeholder && existing.literal.toLowerCase() !== approvedValue.toLowerCase()) {
-          throw new ConfigError('APPROVED_ROOT_BINDING_MISMATCH', `Configured address '${logicalId}.${name}' differs from its authenticated canonical input`);
-        }
+      if (!existing || !('literal' in existing) || typeof existing.literal !== 'string') {
+        throw new ConfigError('APPROVED_ROOT_BINDING_TARGET_INVALID', `Approved address '${logicalId}.${name}' is not a literal constructor binding`);
+      }
+      const placeholder = /^0x([0-9a-fA-F]{2})\1{19}$/.test(existing.literal);
+      if (!placeholder && existing.literal.toLowerCase() !== approvedValue.toLowerCase()) {
+        throw new ConfigError('APPROVED_ROOT_BINDING_MISMATCH', `Configured address '${logicalId}.${name}' differs from its authenticated canonical input`);
       }
       constructorBindings[name] = { literal: approvedValue };
     }
@@ -167,7 +163,7 @@ export function resolveDeployment(opts: {
         policyAssertion.expected = opts.approvedRootBindings.localAuthorityPolicyRoot;
       }
     }
-    if (planRequiresPrfInitialApproval(plan)) assertNoPlaceholderRootBindings(config, Object.keys(plan.contracts));
+    assertNoPlaceholderRootBindings(config, Object.keys(plan.contracts));
     const allowLocalFork = plan.localOnly && environment.chain.kind !== 'local'
       ? loadRuntime(opts.configDir, opts.environment).provider === 'anvil-fork'
       : false;
@@ -200,7 +196,7 @@ export function resolveDeployment(opts: {
 
   const spec = resolve(
     { config, environment, bundle },
-    { environmentSource: environment.environment, validateLinkedLibraries: deploymentPlan !== undefined },
+    { environmentSource: environment.environment },
   );
 
   const canonical = canonicalJson(spec);

@@ -11,6 +11,7 @@ artifacts/
 !src/artifacts/**
 coverage/
 lib
+/test/fixtures/dqi-circle-proxy/out/
 
 # Local deployment records and ledger state are never committed. Use
 # `deployments/*` (not `deployments/`) so the README can still be re-included:

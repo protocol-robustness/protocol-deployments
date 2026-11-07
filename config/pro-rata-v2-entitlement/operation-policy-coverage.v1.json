@@ -1,0 +1,1043 @@
+{
+  "schema": "operation-policy-coverage-matrix.v1",
+  "version": 1,
+  "policySetRoot": "0xd7eb0542de169ac67c7e360ccda45f32e34cf6fb1e280909c3ba24136d170ff1",
+  "rows": [
+    {
+      "operation": "DEPLOY",
+      "policyRoot": "0xab5fe0963df35e7f82e6befe288c09d534433cf6ed9a03d466117c0fcaeb17a6",
+      "directDependencies": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "configuration-authority",
+        "operation-token"
+      ],
+      "transitiveDependencies": [],
+      "dependencyClosure": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "configuration-authority",
+        "operation-token"
+      ],
+      "pendingOperationScopes": [],
+      "freshness": {
+        "circle-usdc-implementation-transitive": 0,
+        "circle-usdc-signature-checker-transitive": 0,
+        "configuration-authority": 0,
+        "operation-token": 0
+      },
+      "maxReconciliationAge": null,
+      "requiredApprovals": [
+        "deployment-review"
+      ],
+      "fundingIntentRequired": false,
+      "fundingReadinessRequired": false,
+      "approvalEvidence": "independently verified by trusted PRF evidence adapter",
+      "qualificationEvidence": "accepted DQI-2D qualification record; independently verified before gate use",
+      "invalidationRules": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "configuration-authority",
+        "operation-token"
+      ],
+      "blockedByInvalidations": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "configuration-authority",
+        "operation-token"
+      ],
+      "identityBindings": [
+        "chainId",
+        "releaseRoot",
+        "deploymentId",
+        "sessionId"
+      ],
+      "chainId": 84532,
+      "releaseRoot": "0x566c4d62b254af86a687116faa50614b301065d3eef1052b3985418be54eb0ff",
+      "contractEnforcementDependencies": [],
+      "contractEnforcementBoundary": "This off-chain policy does not enforce direct contract calls."
+    },
+    {
+      "operation": "AUTHORIZE_FUNDING",
+      "policyRoot": "0x6cc86cbc613942ca912af855890e0274718494be09f7f07f5a18b1b6efd57d80",
+      "directDependencies": [
+        "contract/OnchainShortfallReserveV2",
+        "contract/PrfLocalAuthorityAdapter",
+        "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+        "contract/PrfStatementAdmission",
+        "contract/PrfVerifierRegistry",
+        "contract/SP1VerifierGroth16",
+        "contract/SewConfigurationExecutor",
+        "operation-token"
+      ],
+      "transitiveDependencies": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "configuration-authority",
+        "contract/PrfChainInstanceGenesis",
+        "contract/ProductionProRataAllocatorV2"
+      ],
+      "dependencyClosure": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "configuration-authority",
+        "contract/OnchainShortfallReserveV2",
+        "contract/PrfChainInstanceGenesis",
+        "contract/PrfLocalAuthorityAdapter",
+        "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+        "contract/PrfStatementAdmission",
+        "contract/PrfVerifierRegistry",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SP1VerifierGroth16",
+        "contract/SewConfigurationExecutor",
+        "operation-token"
+      ],
+      "pendingOperationScopes": [],
+      "freshness": {
+        "circle-usdc-implementation-transitive": 0,
+        "circle-usdc-signature-checker-transitive": 0,
+        "configuration-authority": 0,
+        "contract/OnchainShortfallReserveV2": 0,
+        "contract/PrfChainInstanceGenesis": 0,
+        "contract/PrfLocalAuthorityAdapter": 0,
+        "contract/PrfSourceBoundEntitlementVerifierAdapterV1": 0,
+        "contract/PrfStatementAdmission": 0,
+        "contract/PrfVerifierRegistry": 0,
+        "contract/ProductionProRataAllocatorV2": 0,
+        "contract/SP1VerifierGroth16": 0,
+        "contract/SewConfigurationExecutor": 0,
+        "operation-token": 0
+      },
+      "maxReconciliationAge": null,
+      "requiredApprovals": [
+        "funding-authorization"
+      ],
+      "fundingIntentRequired": true,
+      "fundingReadinessRequired": false,
+      "approvalEvidence": "independently verified by trusted PRF evidence adapter",
+      "qualificationEvidence": "accepted DQI-2D qualification record; independently verified before gate use",
+      "invalidationRules": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "configuration-authority",
+        "contract/OnchainShortfallReserveV2",
+        "contract/PrfChainInstanceGenesis",
+        "contract/PrfLocalAuthorityAdapter",
+        "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+        "contract/PrfStatementAdmission",
+        "contract/PrfVerifierRegistry",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SP1VerifierGroth16",
+        "contract/SewConfigurationExecutor",
+        "operation-token"
+      ],
+      "blockedByInvalidations": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "configuration-authority",
+        "contract/OnchainShortfallReserveV2",
+        "contract/PrfChainInstanceGenesis",
+        "contract/PrfLocalAuthorityAdapter",
+        "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+        "contract/PrfStatementAdmission",
+        "contract/PrfVerifierRegistry",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SP1VerifierGroth16",
+        "contract/SewConfigurationExecutor",
+        "operation-token"
+      ],
+      "identityBindings": [
+        "chainId",
+        "releaseRoot",
+        "deploymentId",
+        "sessionId"
+      ],
+      "chainId": 84532,
+      "releaseRoot": "0x566c4d62b254af86a687116faa50614b301065d3eef1052b3985418be54eb0ff",
+      "contractEnforcementDependencies": [
+        "contract/OnchainShortfallReserveV2",
+        "contract/PrfChainInstanceGenesis",
+        "contract/PrfLocalAuthorityAdapter",
+        "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+        "contract/PrfStatementAdmission",
+        "contract/PrfVerifierRegistry",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SP1VerifierGroth16",
+        "contract/SewConfigurationExecutor"
+      ],
+      "contractEnforcementBoundary": "This off-chain policy does not enforce direct contract calls."
+    },
+    {
+      "operation": "FUND",
+      "policyRoot": "0x2d15f2b2f7613bf3c4cf7cb44f89b771dcda83eba32a366ffb4ed8b3f5c007c6",
+      "directDependencies": [
+        "contract/OnchainShortfallReserveV2",
+        "contract/PrfLocalAuthorityAdapter",
+        "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+        "contract/PrfStatementAdmission",
+        "contract/PrfVerifierRegistry",
+        "contract/SP1VerifierGroth16",
+        "contract/SewConfigurationExecutor",
+        "operation-token"
+      ],
+      "transitiveDependencies": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "configuration-authority",
+        "contract/PrfChainInstanceGenesis",
+        "contract/ProductionProRataAllocatorV2"
+      ],
+      "dependencyClosure": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "configuration-authority",
+        "contract/OnchainShortfallReserveV2",
+        "contract/PrfChainInstanceGenesis",
+        "contract/PrfLocalAuthorityAdapter",
+        "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+        "contract/PrfStatementAdmission",
+        "contract/PrfVerifierRegistry",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SP1VerifierGroth16",
+        "contract/SewConfigurationExecutor",
+        "operation-token"
+      ],
+      "pendingOperationScopes": [],
+      "freshness": {
+        "circle-usdc-implementation-transitive": 0,
+        "circle-usdc-signature-checker-transitive": 0,
+        "configuration-authority": 0,
+        "contract/OnchainShortfallReserveV2": 0,
+        "contract/PrfChainInstanceGenesis": 0,
+        "contract/PrfLocalAuthorityAdapter": 0,
+        "contract/PrfSourceBoundEntitlementVerifierAdapterV1": 0,
+        "contract/PrfStatementAdmission": 0,
+        "contract/PrfVerifierRegistry": 0,
+        "contract/ProductionProRataAllocatorV2": 0,
+        "contract/SP1VerifierGroth16": 0,
+        "contract/SewConfigurationExecutor": 0,
+        "operation-token": 0
+      },
+      "maxReconciliationAge": null,
+      "requiredApprovals": [
+        "fund-operation-approval",
+        "funding-authorization"
+      ],
+      "fundingIntentRequired": true,
+      "fundingReadinessRequired": true,
+      "approvalEvidence": "independently verified by trusted PRF evidence adapter",
+      "qualificationEvidence": "accepted DQI-2D qualification record; independently verified before gate use",
+      "invalidationRules": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "configuration-authority",
+        "contract/OnchainShortfallReserveV2",
+        "contract/PrfChainInstanceGenesis",
+        "contract/PrfLocalAuthorityAdapter",
+        "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+        "contract/PrfStatementAdmission",
+        "contract/PrfVerifierRegistry",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SP1VerifierGroth16",
+        "contract/SewConfigurationExecutor",
+        "operation-token"
+      ],
+      "blockedByInvalidations": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "configuration-authority",
+        "contract/OnchainShortfallReserveV2",
+        "contract/PrfChainInstanceGenesis",
+        "contract/PrfLocalAuthorityAdapter",
+        "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+        "contract/PrfStatementAdmission",
+        "contract/PrfVerifierRegistry",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SP1VerifierGroth16",
+        "contract/SewConfigurationExecutor",
+        "operation-token"
+      ],
+      "identityBindings": [
+        "chainId",
+        "releaseRoot",
+        "deploymentId",
+        "sessionId"
+      ],
+      "chainId": 84532,
+      "releaseRoot": "0x566c4d62b254af86a687116faa50614b301065d3eef1052b3985418be54eb0ff",
+      "contractEnforcementDependencies": [
+        "contract/OnchainShortfallReserveV2",
+        "contract/PrfChainInstanceGenesis",
+        "contract/PrfLocalAuthorityAdapter",
+        "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+        "contract/PrfStatementAdmission",
+        "contract/PrfVerifierRegistry",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SP1VerifierGroth16",
+        "contract/SewConfigurationExecutor"
+      ],
+      "contractEnforcementBoundary": "This off-chain policy does not enforce direct contract calls."
+    },
+    {
+      "operation": "PROPOSE_ACTIVATION",
+      "policyRoot": "0xc871ab4113d8294aeb73d023addacf7241f81535bc6beb9a44e4d560e5e74132",
+      "directDependencies": [
+        "contract/OnchainShortfallReserveV2",
+        "contract/PrfLocalAuthorityAdapter",
+        "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+        "contract/PrfStatementAdmission",
+        "contract/PrfVerifierRegistry",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SP1VerifierGroth16",
+        "contract/SewConfigurationExecutor",
+        "contract/SourceBoundProRataControllerV2",
+        "contract/SourceBoundProRataEntitlementAssuranceV1",
+        "contract/SourceBoundProRataEntitlementRatificationControllerV1"
+      ],
+      "transitiveDependencies": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "configuration-authority",
+        "contract/PrfChainInstanceGenesis",
+        "operation-token"
+      ],
+      "dependencyClosure": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "configuration-authority",
+        "contract/OnchainShortfallReserveV2",
+        "contract/PrfChainInstanceGenesis",
+        "contract/PrfLocalAuthorityAdapter",
+        "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+        "contract/PrfStatementAdmission",
+        "contract/PrfVerifierRegistry",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SP1VerifierGroth16",
+        "contract/SewConfigurationExecutor",
+        "contract/SourceBoundProRataControllerV2",
+        "contract/SourceBoundProRataEntitlementAssuranceV1",
+        "contract/SourceBoundProRataEntitlementRatificationControllerV1",
+        "operation-token"
+      ],
+      "pendingOperationScopes": [],
+      "freshness": {
+        "circle-usdc-implementation-transitive": 0,
+        "circle-usdc-signature-checker-transitive": 0,
+        "configuration-authority": 0,
+        "contract/OnchainShortfallReserveV2": 0,
+        "contract/PrfChainInstanceGenesis": 0,
+        "contract/PrfLocalAuthorityAdapter": 0,
+        "contract/PrfSourceBoundEntitlementVerifierAdapterV1": 0,
+        "contract/PrfStatementAdmission": 0,
+        "contract/PrfVerifierRegistry": 0,
+        "contract/ProductionProRataAllocatorV2": 0,
+        "contract/SP1VerifierGroth16": 0,
+        "contract/SewConfigurationExecutor": 0,
+        "contract/SourceBoundProRataControllerV2": 0,
+        "contract/SourceBoundProRataEntitlementAssuranceV1": 0,
+        "contract/SourceBoundProRataEntitlementRatificationControllerV1": 0,
+        "operation-token": 0
+      },
+      "maxReconciliationAge": null,
+      "requiredApprovals": [
+        "activation-proposal-approval"
+      ],
+      "fundingIntentRequired": false,
+      "fundingReadinessRequired": false,
+      "approvalEvidence": "independently verified by trusted PRF evidence adapter",
+      "qualificationEvidence": "accepted DQI-2D qualification record; independently verified before gate use",
+      "invalidationRules": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "configuration-authority",
+        "contract/OnchainShortfallReserveV2",
+        "contract/PrfChainInstanceGenesis",
+        "contract/PrfLocalAuthorityAdapter",
+        "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+        "contract/PrfStatementAdmission",
+        "contract/PrfVerifierRegistry",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SP1VerifierGroth16",
+        "contract/SewConfigurationExecutor",
+        "contract/SourceBoundProRataControllerV2",
+        "contract/SourceBoundProRataEntitlementAssuranceV1",
+        "contract/SourceBoundProRataEntitlementRatificationControllerV1",
+        "operation-token"
+      ],
+      "blockedByInvalidations": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "configuration-authority",
+        "contract/OnchainShortfallReserveV2",
+        "contract/PrfChainInstanceGenesis",
+        "contract/PrfLocalAuthorityAdapter",
+        "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+        "contract/PrfStatementAdmission",
+        "contract/PrfVerifierRegistry",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SP1VerifierGroth16",
+        "contract/SewConfigurationExecutor",
+        "contract/SourceBoundProRataControllerV2",
+        "contract/SourceBoundProRataEntitlementAssuranceV1",
+        "contract/SourceBoundProRataEntitlementRatificationControllerV1",
+        "operation-token"
+      ],
+      "identityBindings": [
+        "chainId",
+        "releaseRoot",
+        "deploymentId",
+        "sessionId"
+      ],
+      "chainId": 84532,
+      "releaseRoot": "0x566c4d62b254af86a687116faa50614b301065d3eef1052b3985418be54eb0ff",
+      "contractEnforcementDependencies": [
+        "contract/OnchainShortfallReserveV2",
+        "contract/PrfChainInstanceGenesis",
+        "contract/PrfLocalAuthorityAdapter",
+        "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+        "contract/PrfStatementAdmission",
+        "contract/PrfVerifierRegistry",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SP1VerifierGroth16",
+        "contract/SewConfigurationExecutor",
+        "contract/SourceBoundProRataControllerV2",
+        "contract/SourceBoundProRataEntitlementAssuranceV1",
+        "contract/SourceBoundProRataEntitlementRatificationControllerV1"
+      ],
+      "contractEnforcementBoundary": "This off-chain policy does not enforce direct contract calls."
+    },
+    {
+      "operation": "ACTIVATE",
+      "policyRoot": "0xba1f7b9c52d4c5cc4940f7f690b858d986e88b55bf0c172198cf925b521d4806",
+      "directDependencies": [
+        "contract/CommittedImmutableEntitlementRepresentationV1",
+        "contract/OnchainShortfallReserveV2",
+        "contract/PrfLocalAuthorityAdapter",
+        "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+        "contract/PrfStatementAdmission",
+        "contract/PrfVerifierRegistry",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SP1VerifierGroth16",
+        "contract/SewConfigurationExecutor",
+        "contract/SourceBoundProRataControllerV2",
+        "contract/SourceBoundProRataEntitlementAssuranceV1",
+        "contract/SourceBoundProRataEntitlementRatificationControllerV1",
+        "operation-token"
+      ],
+      "transitiveDependencies": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "configuration-authority",
+        "contract/PrfChainInstanceGenesis"
+      ],
+      "dependencyClosure": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "configuration-authority",
+        "contract/CommittedImmutableEntitlementRepresentationV1",
+        "contract/OnchainShortfallReserveV2",
+        "contract/PrfChainInstanceGenesis",
+        "contract/PrfLocalAuthorityAdapter",
+        "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+        "contract/PrfStatementAdmission",
+        "contract/PrfVerifierRegistry",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SP1VerifierGroth16",
+        "contract/SewConfigurationExecutor",
+        "contract/SourceBoundProRataControllerV2",
+        "contract/SourceBoundProRataEntitlementAssuranceV1",
+        "contract/SourceBoundProRataEntitlementRatificationControllerV1",
+        "operation-token"
+      ],
+      "pendingOperationScopes": [],
+      "freshness": {
+        "circle-usdc-implementation-transitive": 0,
+        "circle-usdc-signature-checker-transitive": 0,
+        "configuration-authority": 0,
+        "contract/CommittedImmutableEntitlementRepresentationV1": 0,
+        "contract/OnchainShortfallReserveV2": 0,
+        "contract/PrfChainInstanceGenesis": 0,
+        "contract/PrfLocalAuthorityAdapter": 0,
+        "contract/PrfSourceBoundEntitlementVerifierAdapterV1": 0,
+        "contract/PrfStatementAdmission": 0,
+        "contract/PrfVerifierRegistry": 0,
+        "contract/ProductionProRataAllocatorV2": 0,
+        "contract/SP1VerifierGroth16": 0,
+        "contract/SewConfigurationExecutor": 0,
+        "contract/SourceBoundProRataControllerV2": 0,
+        "contract/SourceBoundProRataEntitlementAssuranceV1": 0,
+        "contract/SourceBoundProRataEntitlementRatificationControllerV1": 0,
+        "operation-token": 0
+      },
+      "maxReconciliationAge": null,
+      "requiredApprovals": [
+        "activation-operation-approval"
+      ],
+      "fundingIntentRequired": false,
+      "fundingReadinessRequired": false,
+      "approvalEvidence": "independently verified by trusted PRF evidence adapter",
+      "qualificationEvidence": "accepted DQI-2D qualification record; independently verified before gate use",
+      "invalidationRules": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "configuration-authority",
+        "contract/CommittedImmutableEntitlementRepresentationV1",
+        "contract/OnchainShortfallReserveV2",
+        "contract/PrfChainInstanceGenesis",
+        "contract/PrfLocalAuthorityAdapter",
+        "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+        "contract/PrfStatementAdmission",
+        "contract/PrfVerifierRegistry",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SP1VerifierGroth16",
+        "contract/SewConfigurationExecutor",
+        "contract/SourceBoundProRataControllerV2",
+        "contract/SourceBoundProRataEntitlementAssuranceV1",
+        "contract/SourceBoundProRataEntitlementRatificationControllerV1",
+        "operation-token"
+      ],
+      "blockedByInvalidations": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "configuration-authority",
+        "contract/CommittedImmutableEntitlementRepresentationV1",
+        "contract/OnchainShortfallReserveV2",
+        "contract/PrfChainInstanceGenesis",
+        "contract/PrfLocalAuthorityAdapter",
+        "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+        "contract/PrfStatementAdmission",
+        "contract/PrfVerifierRegistry",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SP1VerifierGroth16",
+        "contract/SewConfigurationExecutor",
+        "contract/SourceBoundProRataControllerV2",
+        "contract/SourceBoundProRataEntitlementAssuranceV1",
+        "contract/SourceBoundProRataEntitlementRatificationControllerV1",
+        "operation-token"
+      ],
+      "identityBindings": [
+        "chainId",
+        "releaseRoot",
+        "deploymentId",
+        "sessionId"
+      ],
+      "chainId": 84532,
+      "releaseRoot": "0x566c4d62b254af86a687116faa50614b301065d3eef1052b3985418be54eb0ff",
+      "contractEnforcementDependencies": [
+        "contract/CommittedImmutableEntitlementRepresentationV1",
+        "contract/OnchainShortfallReserveV2",
+        "contract/PrfChainInstanceGenesis",
+        "contract/PrfLocalAuthorityAdapter",
+        "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+        "contract/PrfStatementAdmission",
+        "contract/PrfVerifierRegistry",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SP1VerifierGroth16",
+        "contract/SewConfigurationExecutor",
+        "contract/SourceBoundProRataControllerV2",
+        "contract/SourceBoundProRataEntitlementAssuranceV1",
+        "contract/SourceBoundProRataEntitlementRatificationControllerV1"
+      ],
+      "contractEnforcementBoundary": "This off-chain policy does not enforce direct contract calls."
+    },
+    {
+      "operation": "BENEFICIARY_WITHDRAW",
+      "policyRoot": "0x6e4b999e88c63acd9e7985f34a4f3a942a3435cb23d7b8f9731e0b011fe12605",
+      "directDependencies": [
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SewConfigurationExecutor",
+        "operation-token"
+      ],
+      "transitiveDependencies": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive"
+      ],
+      "dependencyClosure": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SewConfigurationExecutor",
+        "operation-token"
+      ],
+      "pendingOperationScopes": [],
+      "freshness": {
+        "circle-usdc-implementation-transitive": 0,
+        "circle-usdc-signature-checker-transitive": 0,
+        "contract/ProductionProRataAllocatorV2": 0,
+        "contract/SewConfigurationExecutor": 0,
+        "operation-token": 0
+      },
+      "maxReconciliationAge": null,
+      "requiredApprovals": [],
+      "fundingIntentRequired": false,
+      "fundingReadinessRequired": false,
+      "approvalEvidence": "independently verified by trusted PRF evidence adapter",
+      "qualificationEvidence": "accepted DQI-2D qualification record; independently verified before gate use",
+      "invalidationRules": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SewConfigurationExecutor",
+        "operation-token"
+      ],
+      "blockedByInvalidations": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SewConfigurationExecutor",
+        "operation-token"
+      ],
+      "identityBindings": [
+        "chainId",
+        "releaseRoot",
+        "deploymentId",
+        "sessionId"
+      ],
+      "chainId": 84532,
+      "releaseRoot": "0x566c4d62b254af86a687116faa50614b301065d3eef1052b3985418be54eb0ff",
+      "contractEnforcementDependencies": [
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SewConfigurationExecutor"
+      ],
+      "contractEnforcementBoundary": "This off-chain policy does not enforce direct contract calls."
+    },
+    {
+      "operation": "DEPOSITOR_WITHDRAW",
+      "policyRoot": "0x41558bfc0f7821293540ba2efa2b04110a1eb61ea4b13aff040ec73f9da58bc6",
+      "directDependencies": [
+        "contract/OnchainShortfallReserveV2",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SourceBoundProRataEntitlementRatificationControllerV1",
+        "operation-token"
+      ],
+      "transitiveDependencies": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive"
+      ],
+      "dependencyClosure": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "contract/OnchainShortfallReserveV2",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SourceBoundProRataEntitlementRatificationControllerV1",
+        "operation-token"
+      ],
+      "pendingOperationScopes": [],
+      "freshness": {
+        "circle-usdc-implementation-transitive": 0,
+        "circle-usdc-signature-checker-transitive": 0,
+        "contract/OnchainShortfallReserveV2": 0,
+        "contract/ProductionProRataAllocatorV2": 0,
+        "contract/SourceBoundProRataEntitlementRatificationControllerV1": 0,
+        "operation-token": 0
+      },
+      "maxReconciliationAge": null,
+      "requiredApprovals": [
+        "depositor-refund-operation-approval"
+      ],
+      "fundingIntentRequired": false,
+      "fundingReadinessRequired": false,
+      "approvalEvidence": "independently verified by trusted PRF evidence adapter",
+      "qualificationEvidence": "accepted DQI-2D qualification record; independently verified before gate use",
+      "invalidationRules": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "contract/OnchainShortfallReserveV2",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SourceBoundProRataEntitlementRatificationControllerV1",
+        "operation-token"
+      ],
+      "blockedByInvalidations": [
+        "circle-usdc-implementation-transitive",
+        "circle-usdc-signature-checker-transitive",
+        "contract/OnchainShortfallReserveV2",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SourceBoundProRataEntitlementRatificationControllerV1",
+        "operation-token"
+      ],
+      "identityBindings": [
+        "chainId",
+        "releaseRoot",
+        "deploymentId",
+        "sessionId"
+      ],
+      "chainId": 84532,
+      "releaseRoot": "0x566c4d62b254af86a687116faa50614b301065d3eef1052b3985418be54eb0ff",
+      "contractEnforcementDependencies": [
+        "contract/OnchainShortfallReserveV2",
+        "contract/ProductionProRataAllocatorV2",
+        "contract/SourceBoundProRataEntitlementRatificationControllerV1"
+      ],
+      "contractEnforcementBoundary": "This off-chain policy does not enforce direct contract calls."
+    },
+    {
+      "operation": "RESUME",
+      "policyRoot": "0xff8d2c1f2d46fbb793a6602783067d83f0872e32bebcf1d00392047419e804a3",
+      "directDependencies": [],
+      "transitiveDependencies": [],
+      "dependencyClosure": [],
+      "pendingOperationScopes": [
+        {
+          "operation": "DEPLOY",
+          "policyRoot": "0xab5fe0963df35e7f82e6befe288c09d534433cf6ed9a03d466117c0fcaeb17a6",
+          "directDependencies": [
+            "circle-usdc-implementation-transitive",
+            "circle-usdc-signature-checker-transitive",
+            "configuration-authority",
+            "operation-token"
+          ],
+          "transitiveDependencies": [],
+          "dependencyClosure": [
+            "circle-usdc-implementation-transitive",
+            "circle-usdc-signature-checker-transitive",
+            "configuration-authority",
+            "operation-token"
+          ],
+          "requiredApprovals": [
+            "deployment-review"
+          ],
+          "blockedByInvalidations": [
+            "circle-usdc-implementation-transitive",
+            "circle-usdc-signature-checker-transitive",
+            "configuration-authority",
+            "operation-token"
+          ],
+          "fundingIntentRequired": false,
+          "fundingReadinessRequired": false
+        },
+        {
+          "operation": "AUTHORIZE_FUNDING",
+          "policyRoot": "0x6cc86cbc613942ca912af855890e0274718494be09f7f07f5a18b1b6efd57d80",
+          "directDependencies": [
+            "contract/OnchainShortfallReserveV2",
+            "contract/PrfLocalAuthorityAdapter",
+            "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+            "contract/PrfStatementAdmission",
+            "contract/PrfVerifierRegistry",
+            "contract/SP1VerifierGroth16",
+            "contract/SewConfigurationExecutor",
+            "operation-token"
+          ],
+          "transitiveDependencies": [
+            "circle-usdc-implementation-transitive",
+            "circle-usdc-signature-checker-transitive",
+            "configuration-authority",
+            "contract/PrfChainInstanceGenesis",
+            "contract/ProductionProRataAllocatorV2"
+          ],
+          "dependencyClosure": [
+            "circle-usdc-implementation-transitive",
+            "circle-usdc-signature-checker-transitive",
+            "configuration-authority",
+            "contract/OnchainShortfallReserveV2",
+            "contract/PrfChainInstanceGenesis",
+            "contract/PrfLocalAuthorityAdapter",
+            "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+            "contract/PrfStatementAdmission",
+            "contract/PrfVerifierRegistry",
+            "contract/ProductionProRataAllocatorV2",
+            "contract/SP1VerifierGroth16",
+            "contract/SewConfigurationExecutor",
+            "operation-token"
+          ],
+          "requiredApprovals": [
+            "funding-authorization"
+          ],
+          "blockedByInvalidations": [
+            "circle-usdc-implementation-transitive",
+            "circle-usdc-signature-checker-transitive",
+            "configuration-authority",
+            "contract/OnchainShortfallReserveV2",
+            "contract/PrfChainInstanceGenesis",
+            "contract/PrfLocalAuthorityAdapter",
+            "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+            "contract/PrfStatementAdmission",
+            "contract/PrfVerifierRegistry",
+            "contract/ProductionProRataAllocatorV2",
+            "contract/SP1VerifierGroth16",
+            "contract/SewConfigurationExecutor",
+            "operation-token"
+          ],
+          "fundingIntentRequired": true,
+          "fundingReadinessRequired": false
+        },
+        {
+          "operation": "FUND",
+          "policyRoot": "0x2d15f2b2f7613bf3c4cf7cb44f89b771dcda83eba32a366ffb4ed8b3f5c007c6",
+          "directDependencies": [
+            "contract/OnchainShortfallReserveV2",
+            "contract/PrfLocalAuthorityAdapter",
+            "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+            "contract/PrfStatementAdmission",
+            "contract/PrfVerifierRegistry",
+            "contract/SP1VerifierGroth16",
+            "contract/SewConfigurationExecutor",
+            "operation-token"
+          ],
+          "transitiveDependencies": [
+            "circle-usdc-implementation-transitive",
+            "circle-usdc-signature-checker-transitive",
+            "configuration-authority",
+            "contract/PrfChainInstanceGenesis",
+            "contract/ProductionProRataAllocatorV2"
+          ],
+          "dependencyClosure": [
+            "circle-usdc-implementation-transitive",
+            "circle-usdc-signature-checker-transitive",
+            "configuration-authority",
+            "contract/OnchainShortfallReserveV2",
+            "contract/PrfChainInstanceGenesis",
+            "contract/PrfLocalAuthorityAdapter",
+            "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+            "contract/PrfStatementAdmission",
+            "contract/PrfVerifierRegistry",
+            "contract/ProductionProRataAllocatorV2",
+            "contract/SP1VerifierGroth16",
+            "contract/SewConfigurationExecutor",
+            "operation-token"
+          ],
+          "requiredApprovals": [
+            "fund-operation-approval",
+            "funding-authorization"
+          ],
+          "blockedByInvalidations": [
+            "circle-usdc-implementation-transitive",
+            "circle-usdc-signature-checker-transitive",
+            "configuration-authority",
+            "contract/OnchainShortfallReserveV2",
+            "contract/PrfChainInstanceGenesis",
+            "contract/PrfLocalAuthorityAdapter",
+            "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+            "contract/PrfStatementAdmission",
+            "contract/PrfVerifierRegistry",
+            "contract/ProductionProRataAllocatorV2",
+            "contract/SP1VerifierGroth16",
+            "contract/SewConfigurationExecutor",
+            "operation-token"
+          ],
+          "fundingIntentRequired": true,
+          "fundingReadinessRequired": true
+        },
+        {
+          "operation": "PROPOSE_ACTIVATION",
+          "policyRoot": "0xc871ab4113d8294aeb73d023addacf7241f81535bc6beb9a44e4d560e5e74132",
+          "directDependencies": [
+            "contract/OnchainShortfallReserveV2",
+            "contract/PrfLocalAuthorityAdapter",
+            "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+            "contract/PrfStatementAdmission",
+            "contract/PrfVerifierRegistry",
+            "contract/ProductionProRataAllocatorV2",
+            "contract/SP1VerifierGroth16",
+            "contract/SewConfigurationExecutor",
+            "contract/SourceBoundProRataControllerV2",
+            "contract/SourceBoundProRataEntitlementAssuranceV1",
+            "contract/SourceBoundProRataEntitlementRatificationControllerV1"
+          ],
+          "transitiveDependencies": [
+            "circle-usdc-implementation-transitive",
+            "circle-usdc-signature-checker-transitive",
+            "configuration-authority",
+            "contract/PrfChainInstanceGenesis",
+            "operation-token"
+          ],
+          "dependencyClosure": [
+            "circle-usdc-implementation-transitive",
+            "circle-usdc-signature-checker-transitive",
+            "configuration-authority",
+            "contract/OnchainShortfallReserveV2",
+            "contract/PrfChainInstanceGenesis",
+            "contract/PrfLocalAuthorityAdapter",
+            "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+            "contract/PrfStatementAdmission",
+            "contract/PrfVerifierRegistry",
+            "contract/ProductionProRataAllocatorV2",
+            "contract/SP1VerifierGroth16",
+            "contract/SewConfigurationExecutor",
+            "contract/SourceBoundProRataControllerV2",
+            "contract/SourceBoundProRataEntitlementAssuranceV1",
+            "contract/SourceBoundProRataEntitlementRatificationControllerV1",
+            "operation-token"
+          ],
+          "requiredApprovals": [
+            "activation-proposal-approval"
+          ],
+          "blockedByInvalidations": [
+            "circle-usdc-implementation-transitive",
+            "circle-usdc-signature-checker-transitive",
+            "configuration-authority",
+            "contract/OnchainShortfallReserveV2",
+            "contract/PrfChainInstanceGenesis",
+            "contract/PrfLocalAuthorityAdapter",
+            "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+            "contract/PrfStatementAdmission",
+            "contract/PrfVerifierRegistry",
+            "contract/ProductionProRataAllocatorV2",
+            "contract/SP1VerifierGroth16",
+            "contract/SewConfigurationExecutor",
+            "contract/SourceBoundProRataControllerV2",
+            "contract/SourceBoundProRataEntitlementAssuranceV1",
+            "contract/SourceBoundProRataEntitlementRatificationControllerV1",
+            "operation-token"
+          ],
+          "fundingIntentRequired": false,
+          "fundingReadinessRequired": false
+        },
+        {
+          "operation": "ACTIVATE",
+          "policyRoot": "0xba1f7b9c52d4c5cc4940f7f690b858d986e88b55bf0c172198cf925b521d4806",
+          "directDependencies": [
+            "contract/CommittedImmutableEntitlementRepresentationV1",
+            "contract/OnchainShortfallReserveV2",
+            "contract/PrfLocalAuthorityAdapter",
+            "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+            "contract/PrfStatementAdmission",
+            "contract/PrfVerifierRegistry",
+            "contract/ProductionProRataAllocatorV2",
+            "contract/SP1VerifierGroth16",
+            "contract/SewConfigurationExecutor",
+            "contract/SourceBoundProRataControllerV2",
+            "contract/SourceBoundProRataEntitlementAssuranceV1",
+            "contract/SourceBoundProRataEntitlementRatificationControllerV1",
+            "operation-token"
+          ],
+          "transitiveDependencies": [
+            "circle-usdc-implementation-transitive",
+            "circle-usdc-signature-checker-transitive",
+            "configuration-authority",
+            "contract/PrfChainInstanceGenesis"
+          ],
+          "dependencyClosure": [
+            "circle-usdc-implementation-transitive",
+            "circle-usdc-signature-checker-transitive",
+            "configuration-authority",
+            "contract/CommittedImmutableEntitlementRepresentationV1",
+            "contract/OnchainShortfallReserveV2",
+            "contract/PrfChainInstanceGenesis",
+            "contract/PrfLocalAuthorityAdapter",
+            "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+            "contract/PrfStatementAdmission",
+            "contract/PrfVerifierRegistry",
+            "contract/ProductionProRataAllocatorV2",
+            "contract/SP1VerifierGroth16",
+            "contract/SewConfigurationExecutor",
+            "contract/SourceBoundProRataControllerV2",
+            "contract/SourceBoundProRataEntitlementAssuranceV1",
+            "contract/SourceBoundProRataEntitlementRatificationControllerV1",
+            "operation-token"
+          ],
+          "requiredApprovals": [
+            "activation-operation-approval"
+          ],
+          "blockedByInvalidations": [
+            "circle-usdc-implementation-transitive",
+            "circle-usdc-signature-checker-transitive",
+            "configuration-authority",
+            "contract/CommittedImmutableEntitlementRepresentationV1",
+            "contract/OnchainShortfallReserveV2",
+            "contract/PrfChainInstanceGenesis",
+            "contract/PrfLocalAuthorityAdapter",
+            "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+            "contract/PrfStatementAdmission",
+            "contract/PrfVerifierRegistry",
+            "contract/ProductionProRataAllocatorV2",
+            "contract/SP1VerifierGroth16",
+            "contract/SewConfigurationExecutor",
+            "contract/SourceBoundProRataControllerV2",
+            "contract/SourceBoundProRataEntitlementAssuranceV1",
+            "contract/SourceBoundProRataEntitlementRatificationControllerV1",
+            "operation-token"
+          ],
+          "fundingIntentRequired": false,
+          "fundingReadinessRequired": false
+        },
+        {
+          "operation": "BENEFICIARY_WITHDRAW",
+          "policyRoot": "0x6e4b999e88c63acd9e7985f34a4f3a942a3435cb23d7b8f9731e0b011fe12605",
+          "directDependencies": [
+            "contract/ProductionProRataAllocatorV2",
+            "contract/SewConfigurationExecutor",
+            "operation-token"
+          ],
+          "transitiveDependencies": [
+            "circle-usdc-implementation-transitive",
+            "circle-usdc-signature-checker-transitive"
+          ],
+          "dependencyClosure": [
+            "circle-usdc-implementation-transitive",
+            "circle-usdc-signature-checker-transitive",
+            "contract/ProductionProRataAllocatorV2",
+            "contract/SewConfigurationExecutor",
+            "operation-token"
+          ],
+          "requiredApprovals": [],
+          "blockedByInvalidations": [
+            "circle-usdc-implementation-transitive",
+            "circle-usdc-signature-checker-transitive",
+            "contract/ProductionProRataAllocatorV2",
+            "contract/SewConfigurationExecutor",
+            "operation-token"
+          ],
+          "fundingIntentRequired": false,
+          "fundingReadinessRequired": false
+        },
+        {
+          "operation": "DEPOSITOR_WITHDRAW",
+          "policyRoot": "0x41558bfc0f7821293540ba2efa2b04110a1eb61ea4b13aff040ec73f9da58bc6",
+          "directDependencies": [
+            "contract/OnchainShortfallReserveV2",
+            "contract/ProductionProRataAllocatorV2",
+            "contract/SourceBoundProRataEntitlementRatificationControllerV1",
+            "operation-token"
+          ],
+          "transitiveDependencies": [
+            "circle-usdc-implementation-transitive",
+            "circle-usdc-signature-checker-transitive"
+          ],
+          "dependencyClosure": [
+            "circle-usdc-implementation-transitive",
+            "circle-usdc-signature-checker-transitive",
+            "contract/OnchainShortfallReserveV2",
+            "contract/ProductionProRataAllocatorV2",
+            "contract/SourceBoundProRataEntitlementRatificationControllerV1",
+            "operation-token"
+          ],
+          "requiredApprovals": [
+            "depositor-refund-operation-approval"
+          ],
+          "blockedByInvalidations": [
+            "circle-usdc-implementation-transitive",
+            "circle-usdc-signature-checker-transitive",
+            "contract/OnchainShortfallReserveV2",
+            "contract/ProductionProRataAllocatorV2",
+            "contract/SourceBoundProRataEntitlementRatificationControllerV1",
+            "operation-token"
+          ],
+          "fundingIntentRequired": false,
+          "fundingReadinessRequired": false
+        }
+      ],
+      "freshness": {},
+      "maxReconciliationAge": 0,
+      "requiredApprovals": [
+        "pending-operation-authorization"
+      ],
+      "fundingIntentRequired": false,
+      "fundingReadinessRequired": false,
+      "approvalEvidence": "independently verified by trusted PRF evidence adapter",
+      "qualificationEvidence": "accepted DQI-2D qualification record; independently verified before gate use",
+      "invalidationRules": [],
+      "blockedByInvalidations": [],
+      "identityBindings": [
+        "chainId",
+        "releaseRoot",
+        "deploymentId",
+        "sessionId"
+      ],
+      "chainId": 84532,
+      "releaseRoot": "0x566c4d62b254af86a687116faa50614b301065d3eef1052b3985418be54eb0ff",
+      "contractEnforcementDependencies": [],
+      "contractEnforcementBoundary": "This off-chain policy does not enforce direct contract calls."
+    }
+  ]
+}

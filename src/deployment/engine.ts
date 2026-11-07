@@ -1,5 +1,6 @@
 import {
   encodeDeployData,
+  getContractAddress,
   keccak256,
   parseTransaction,
   recoverTransactionAddress,
@@ -158,9 +159,22 @@ export async function deployContract(input: DeployContractInput): Promise<Deploy
 
   // --- serial, boring nonce + gas ---
   const deployer = await signer.getAddress();
-  const nonce = await transport.getTransactionCount(deployer);
+  const nonce = await transport.getTransactionCount(deployer, 'pending');
+  const predictedAddress = getContractAddress({ from: deployer, nonce: BigInt(nonce) });
   const gas = (await transport.estimateGas({ from: deployer, data: initCode })) + 30000n;
   const gasPrice = input.fees ?? (await transport.estimateFeesPerGas());
+
+  // Preflight may take long enough for another local submission to consume the
+  // nonce. Re-read the pending count immediately before signing so that the
+  // address commitment cannot silently drift between prediction and signing.
+  const currentPendingNonce = await transport.getTransactionCount(deployer, 'pending');
+  if (currentPendingNonce !== nonce) {
+    throw new ConfigError(
+      'DEPLOY_NONCE_DRIFT',
+      `Pending nonce for '${logicalId}' changed during deployment preflight`,
+      { details: { expectedNonce: nonce, observedNonce: currentPendingNonce, predictedAddress } },
+    );
+  }
 
   const raw = await signer.signTransaction({
     chainId,
@@ -184,6 +198,13 @@ export async function deployContract(input: DeployContractInput): Promise<Deploy
 
   const address = receipt.contractAddress;
   if (!address) throw new ConfigError('DEPLOY_NO_ADDRESS', `No contract address for '${logicalId}'`);
+  if (address.toLowerCase() !== predictedAddress.toLowerCase()) {
+    throw new ConfigError(
+      'DEPLOY_ADDRESS_MISMATCH',
+      `CREATE receipt for '${logicalId}' reported ${address}, expected ${predictedAddress}`,
+      { details: { expectedAddress: predictedAddress, observedAddress: address, nonce } },
+    );
+  }
   await input.onTransition?.({ status: 'confirmed', transactionHash: txHash, signedTransaction: raw, preparedAtBlock, blockNumber: receipt.blockNumber, address });
 
   // --- post-deployment runtime-code verification ---
@@ -230,6 +251,7 @@ export async function recoverDeploymentAttempt(input: RecoverDeploymentInput): P
   let transitionPreparedAt = input.preparedAtBlock;
   let transitionFees: TxFees | undefined;
   let replacesTransactionHash: Hex | undefined;
+  let predictedAddress: Address | undefined;
   const creationBytecode = linkBytecode(artifact.bytecode, artifact.linkReferences, contract.libraryBindings, resolvedAddresses, approvedLibraryIds);
   const constructorAbi = (artifact.abi as Abi).find((entry) => entry.type === 'constructor') as ConstructorLike | undefined;
   const expectedInitCode = encodeInitCode(creationBytecode, constructorAbi, contract, resolvedAddresses,
@@ -252,6 +274,7 @@ export async function recoverDeploymentAttempt(input: RecoverDeploymentInput): P
         (decoded.data ?? '0x').toLowerCase() !== expectedInitCode.toLowerCase() || (decoded.value ?? 0n) !== 0n || decoded.nonce === undefined || decoded.gas === undefined) {
       throw new ConfigError('DEPLOY_ATTEMPT_CALL_MISMATCH', `Persisted deployment transaction ${transactionHash} differs from the resolved creation call for '${logicalId}'`);
     }
+    predictedAddress = getContractAddress({ from: sender, nonce: BigInt(decoded.nonce) });
     const existingReceipt = await transport.getTransactionReceipt(transactionHash);
     if (existingReceipt) {
       includedHash = transactionHash;
@@ -339,6 +362,7 @@ export async function recoverDeploymentAttempt(input: RecoverDeploymentInput): P
         visible.to != null || visible.input.toLowerCase() !== expectedInitCode.toLowerCase()) {
       throw new ConfigError('DEPLOY_ATTEMPT_CALL_MISMATCH', `Visible transaction ${transactionHash} does not match the resolved deployment call for '${logicalId}'`);
     }
+    predictedAddress = getContractAddress({ from: visible.from, nonce: BigInt(visible.nonce) });
   }
   await input.onTransition?.({ status: 'submitted', transactionHash: transitionHash, signedTransaction: transitionRaw,
     preparedAtBlock: transitionPreparedAt, fees: transitionFees, replacesTransactionHash });
@@ -349,6 +373,13 @@ export async function recoverDeploymentAttempt(input: RecoverDeploymentInput): P
   await assertCanonicalReceiptBlock(transport, receipt, logicalId);
   const address = receipt.contractAddress;
   if (!address) throw new ConfigError('DEPLOY_NO_ADDRESS', `No contract address for '${logicalId}'`);
+  if (!predictedAddress || address.toLowerCase() !== predictedAddress.toLowerCase()) {
+    throw new ConfigError(
+      'DEPLOY_ADDRESS_MISMATCH',
+      `CREATE receipt for '${logicalId}' reported ${address}, expected ${predictedAddress ?? 'no authenticated prediction'}`,
+      { details: { expectedAddress: predictedAddress, observedAddress: address } },
+    );
+  }
   await input.onTransition?.({ status: 'confirmed', transactionHash: transitionHash, signedTransaction: transitionRaw,
     preparedAtBlock: transitionPreparedAt, blockNumber: receipt.blockNumber, address, fees: transitionFees, replacesTransactionHash });
   await verifyRuntimeCode(transport, address, artifact.deployedBytecode, artifact.deployedLinkReferences,

@@ -4,7 +4,7 @@
 
 ### Changed
 
-- The bounded successor profile no longer embeds fabricated canonical roots or validator addresses; authenticated initial-input approval must supply these constructor bindings before resolution.
+- Ordinary CREATE deployments now predict and recheck from the deployer's pending nonce, so known mempool transactions are included before signing. Deployments still reject nonce drift and receipts whose created address differs from the prediction.
 - Plan-execution verification now binds chain and selected-unit context to the manifest and plan, rejects unfinished or unsupported completion statuses, replays PRF approvals and deterministic root derivations from digest-checked retained inputs under an independently supplied trust-context root, and recomputes live runtime/assertion verification against the supplied resolved spec and pinned bundle. Genesis seal-result replay requires RPC and historical readbacks. C0-to-C1 derivation requests now include the expected C0 root.
 - Plan-selected deployments reject repeated-byte sentinel values in constructor root bindings before producing a deployable configuration; canonical root derivation and semantic approval remain separate requirements.
 - Stage-output verification now authenticates contract facts against their producing stage and live deployment evidence. Auxiliary values are retained only when declared and unconsumed, under the receipt commitment; they cannot be used as downstream authority without a stage-specific verifier.

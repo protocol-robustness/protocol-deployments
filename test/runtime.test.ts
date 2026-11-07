@@ -29,6 +29,44 @@ describe('Phase B — Anvil runtime + transport + signer + persistence', () => {
     expect(await signer.getAddress()).toBe('0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266');
   });
 
+  it('reads the pending transaction count separately from the mined nonce', async () => {
+    const anvil = new AnvilRuntime({ port: nextPort(), chainId: 31337, silent: true });
+    running.push(anvil);
+    await anvil.start();
+    const signer = new PrivateKeySigner(DEV_KEY, anvil.url);
+    const from = await signer.getAddress();
+    const rpc = async (method: string, params: unknown[] = []) => {
+      const response = await fetch(anvil.url, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
+      });
+      const body = await response.json() as { result?: unknown; error?: { message: string } };
+      if (body.error) throw new Error(body.error.message);
+      return body.result;
+    };
+
+    await rpc('anvil_setAutomine', [false]);
+    try {
+      const nonce = await anvil.rpc.getTransactionCount(from, 'pending');
+      const raw = await signer.signTransaction({
+        chainId: await anvil.rpc.getChainId(),
+        to: '0x00000000000000000000000000000000000000AA',
+        value: 0n,
+        nonce,
+        gas: 21000n,
+        maxFeePerGas: 2000000000n,
+        maxPriorityFeePerGas: 1000000000n,
+      });
+      await anvil.rpc.sendRawTransaction(raw);
+      expect(await anvil.rpc.getTransactionCount(from, 'latest')).toBe(0);
+      expect(await anvil.rpc.getTransactionCount(from, 'pending')).toBe(1);
+    } finally {
+      await rpc('anvil_setAutomine', [true]);
+      await rpc('anvil_mine', ['0x1']);
+    }
+  }, 60000);
+
   it('signs and submits a raw transfer, persists across restart, and reset clears it', async () => {
     const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pd-anvil-'));
     const stateFile = path.join(stateDir, 'state.json');

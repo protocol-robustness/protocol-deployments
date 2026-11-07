@@ -1,0 +1,245 @@
+{:registry-version 1,
+ :claim-definitions
+ [{:description
+   "Allocation result is invariant under permutation of input items (multi-set equality).",
+   :category :invariant,
+   :canonical-hash
+   "dfda82e125f8c183c903e28c968d859b2a42ed0eb4598678ec69485365367212",
+   :evaluation {:type :permutation-test, :policy :multi-set-equality},
+   :inputs [:allocation-input :allocation-result],
+   :id :pro-rata/permutation-invariant,
+   :outputs [:passed? :violations],
+   :concept-hash
+   "a53273992efcb7bef52437bf0b40a2d70091e0a0c94e0340a234c5a200421ede",
+   :version 1}
+  {:description
+   "Registry entry self hash matches its registered canonical projection.",
+   :category :audit,
+   :canonical-hash
+   "a01add21ffc3174159df28db3f5d91ab934533fd2253fd6b12ecfa827e2ab5f7",
+   :evaluation {:type :hash-recompute, :expected :entry-self-hash},
+   :inputs [:registry-entry],
+   :id :registry-entry-hash-valid,
+   :outputs [:passed? :expected-hash :actual-hash],
+   :concept-hash
+   "a6168be66c19af6f78b89d162450904bb205845159370d29c7de8cb085324a3b",
+   :version 1}
+  {:description
+   "Largest-remainder awards follow the persisted canonical rank witness.",
+   :category :invariant,
+   :canonical-hash
+   "64b8847a7829f0cdbef07e476a0404796cda8da56d90270093ea38d2ec03aa8f",
+   :evaluation
+   {:type :policy-check,
+    :policy :pro-rata/canonical-remainder-assignment},
+   :inputs [:pro-rata-allocation-result],
+   :id :pro-rata/canonical-remainder-assignment,
+   :outputs [:holds? :result :reason :violations],
+   :concept-hash
+   "c69238cb2b2ea6962da4b9445252fe69a318f211fdbb627524b0bb7fc504f190",
+   :version 1}
+  {:description
+   "Exact pro-rata allocations require cross-product equality. Quantized largest-remainder allocations instead require bounded quota error and the declared deterministic remainder/tie-break ordering.",
+   :category :invariant,
+   :canonical-hash
+   "252c930a41ea5da6ea2a1a0658ee4c6b995c6dd207e20a89be43ca2a919ffa1a",
+   :evaluation
+   {:type :policy-check,
+    :policy :exact-or-quantized-pro-rata-fairness},
+   :inputs [:projection-artifact :allocation-result],
+   :id :pro-rata-fairness,
+   :outputs [:holds? :violations],
+   :concept-hash
+   "6d06f4aa5e46309c44defe77d8cc019fef08857b5ac6f68684e7d792285537d2",
+   :version 1}
+  {:description
+   "Allocation, unmet, paid, owed, basis, and cap values in the allocation result are never negative.",
+   :category :invariant,
+   :canonical-hash
+   "166e8e91669ca901a6272ee7c82ede8c9bc951b969a0fabbd3d59d40fbcda4f6",
+   :evaluation
+   {:type :code-reference,
+    :entry resolver-sim.pro_rata.claims/evaluate-claim},
+   :inputs [:allocation-result],
+   :id :pro-rata/non-negative-allocation,
+   :outputs [:holds? :violations],
+   :concept-hash
+   "01589e8c3f872744eb7811548c2b1c308f40d006789689bcdab78049a5242d1f",
+   :version 1}
+  {:description
+   "Numeric allocation fields are integers (no floating-point or fractional values in standard integer fields: :owed/:paid/:unmet/:cap/:basis-amount).",
+   :category :safety,
+   :canonical-hash
+   "669f041efeeaf2f9a1584c7f91ac72ecff71f2083f39acdcc6ab1967e4607a07",
+   :evaluation
+   {:type :code-reference,
+    :entry resolver-sim.pro_rata.claims/evaluate-claim},
+   :inputs [:allocation-result],
+   :id :pro-rata/integer-domain,
+   :outputs [:holds? :violations],
+   :concept-hash
+   "b7f7118a101b92eb043f2663d2d1c37d57cdd3f0fa1070f3d860cd4179d59ccb",
+   :version 1}
+  {:description
+   "No allocation exceeds its corresponding requested amount (paid ≤ owed).",
+   :category :invariant,
+   :canonical-hash
+   "50cca25c7539350c3e09ec040e0386cdbb58a9e2ffa325db9112677c2cacd9b2",
+   :evaluation
+   {:type :code-reference,
+    :entry resolver-sim.pro_rata.claims/evaluate-claim},
+   :inputs [:allocation-result],
+   :id :pro-rata/allocation-not-above-request,
+   :outputs [:holds? :violations],
+   :concept-hash
+   "15a1db637c91f89db478e8cb041c946f478b294aebe2c9f91a614c73199ab75c",
+   :version 1}
+  {:description
+   "Rounding behavior is bounded by the registered allocation policy.",
+   :category :invariant,
+   :canonical-hash
+   "0a1210a2ed900f98aae9f80789a536c0754564ed0027817d51159f476da2607e",
+   :evaluation
+   {:type :policy-check, :policy :floor-with-largest-remainder},
+   :inputs [:projection-artifact :allocation-result],
+   :id :pro-rata/quota-bounded,
+   :outputs [:passed? :violations],
+   :concept-hash
+   "d1c6810f734bfdc7db6bacc49112cf673694d74d0f4445757e17b71f61ef68a2",
+   :version 1}
+  {:description
+   "Projection output is deterministic for the same source input and definition.",
+   :category :invariant,
+   :canonical-hash
+   "39f4a43ea6621f548decd87aed078b75cdec352e8dd47e750f03b3519a2990b0",
+   :evaluation
+   {:type :recompute-and-compare, :expected :same-projection-hash},
+   :inputs [:projection-definition :source-input :projection-artifact],
+   :id :projection-deterministic,
+   :outputs [:passed? :expected-hash :actual-hash],
+   :concept-hash
+   "54e7dd5b2e4c539062bbb4785762afa9879376cef86c3bcb3ae0e5e9cee7c0c7",
+   :version 1}
+  {:description
+   "Allocated total plus per-row unmet amounts plus unallocated residual equals the available (slash-obligation) amount.",
+   :category :invariant,
+   :canonical-hash
+   "7e8f0fa2599197c88c8f61e6df60ea42a3c6add58724cc773621b0d060fe97cb",
+   :evaluation
+   {:type :code-reference,
+    :entry resolver-sim.pro_rata.claims/evaluate-claim},
+   :inputs [:allocation-result],
+   :id :pro-rata/residual-accounting,
+   :outputs [:holds? :violations],
+   :concept-hash
+   "a2f0691c071259a5e6afa177cd24d851bdf9e14769929b0bb28da12e34cf483a",
+   :version 1}
+  {:description
+   "Requested amount equals allocated plus unmet plus remainder.",
+   :category :invariant,
+   :canonical-hash
+   "2b359325164f27d34396133ae7a3546fbdddf5e05969f2f3eb829af8a42dec44",
+   :evaluation
+   {:type :arithmetic-equality,
+    :left :total-requested,
+    :right [:total-allocated :total-unmet :remainder]},
+   :inputs [:allocation-result],
+   :id :pro-rata/conservation,
+   :outputs [:passed? :difference],
+   :concept-hash
+   "51a5e7c6338261aee641d1da02bbdbe9f933e1d2948ea8a8c0f07db281701a56",
+   :version 1}
+  {:description
+   "If any allocation is partially filled (allocated < owed), then unmet must be positive for that allocation, and the aggregate unmet must equal the sum of per-row unmet amounts.",
+   :category :invariant,
+   :canonical-hash
+   "ea852d72405ae72c44d2bed0097dcc8fc78c2b5a33f5f7aa74a6f0675ae5d30b",
+   :evaluation
+   {:type :code-reference,
+    :entry resolver-sim.pro_rata.claims/evaluate-claim},
+   :inputs [:allocation-result],
+   :id :pro-rata/full-fill-consistency,
+   :outputs [:holds? :violations],
+   :concept-hash
+   "258d2e26c9eefc5e0cee5c7492f6ff672a96790ad7730b623b68acbce30d259c",
+   :version 1}
+  {:description
+   "Every persisted allocation row is bounded by its effective cap and requested amount.",
+   :category :invariant,
+   :canonical-hash
+   "f98e6c4fa0017b404d63f111f445cfb4172c9bc1acceb5d582ab619d1be48e34",
+   :evaluation {:type :policy-check, :policy :pro-rata/cap-respecting},
+   :inputs [:pro-rata-allocation-result],
+   :id :pro-rata/cap-respecting,
+   :outputs [:holds? :violations],
+   :concept-hash
+   "e1118337a6a11227304587d170a495e1f136bccf5fe12fa8d80c17bffbac8969",
+   :version 1}
+  {:description
+   "Projection output contains only canonical hash-safe values.",
+   :category :safety,
+   :canonical-hash
+   "2f76868e793d6380cb0d1a9c1e197a17810a0f27452471d7fc09288f1586056a",
+   :evaluation
+   {:type :canonical-value-validation,
+    :validator :resolver-sim.hash.canonical/validate-canonical-value!},
+   :inputs [:projection-artifact],
+   :id :projection-canonical-safe,
+   :outputs [:passed? :violations],
+   :concept-hash
+   "cfbe47768d8e5a3ee9ff749124fad60cd8f37167440b0b59c1e8c6a41c50277c",
+   :version 1}
+  {:description
+   "Every value that required flattening for canonical hashing is explicitly recorded in :projection/flattened-fields with its path, original type, value, and applied contract.",
+   :category :safety,
+   :canonical-hash
+   "62767e2928016396f54a2915564070fc741afc36c88e3b1dee14e0af2953ef7c",
+   :evaluation
+   {:type :metadata-completeness,
+    :required-keys [:path :type :value :contract]},
+   :inputs [:projection-artifact],
+   :id :pro-rata/projection-diff,
+   :outputs [:holds? :violations],
+   :concept-hash
+   "bf5d2148f2820c84a557edc9231f88e0ae1a439ef227edcdea35e74fb612504c",
+   :version 1}
+  {:description
+   "Pro-rata fairness over partial-fill decisions: exact allocations use cross-product equality; largest-remainder allocations use bounded exact quota error and deterministic remainder ordering.",
+   :category :invariant,
+   :canonical-hash
+   "4906f6dcef148a2d76deb88b170b425bac50c87424e9f0fe5c04d41baea742bf",
+   :evaluation
+   {:type :policy-check,
+    :policy :exact-or-quantized-pro-rata-fairness},
+   :inputs [:evidence-nodes],
+   :id :pro-rata/partial-fill-fairness,
+   :outputs [:holds? :violations],
+   :concept-hash
+   "48d538b1f6c9a847444567cbdbbc22cdf7c070c88d2b4a39f7e6cdfc88eceaff",
+   :version 1}
+  {:description
+   "Every eligible participant has a corresponding allocation row.",
+   :category :invariant,
+   :canonical-hash
+   "591bfc751838017949a6a1de739b678fded41e27e9717fa1ab0a89bad8d75479",
+   :evaluation
+   {:type :set-coverage, :expected :eligible-participants-covered},
+   :inputs [:projection-artifact :allocation-result],
+   :id :pro-rata/allocation-complete,
+   :outputs [:passed? :missing-participants :extra-participants],
+   :concept-hash
+   "ce1816e1b1e569bb6b2481408d096bfb82a2a4242b0a6cd33a0428caab59d016",
+   :version 1}
+  {:description
+   "Allocation, unmet, weight, and cap values are never negative.",
+   :category :invariant,
+   :canonical-hash
+   "468d89a808bbd00914c0eb2e25065018b855b9063a571f51d64b805a3472392b",
+   :evaluation
+   {:type :numeric-predicate, :predicate :all-values-non-negative},
+   :inputs [:allocation-result],
+   :id :pro-rata/non-negative,
+   :outputs [:passed? :violations],
+   :concept-hash
+   "3ce77c45d74231fd3d215c14dae9476ae7a365aae743628e7a141a513929537c",
+   :version 1}]}

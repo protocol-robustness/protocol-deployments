@@ -23,6 +23,14 @@ export interface ExternalContractObservationV1 {
   observedAt: { blockNumber: string; blockHash: Hex };
 }
 
+/** Immutable outcomes of repeated external dependency checks. */
+export interface ExternalContractVerificationAttemptV1 {
+  attemptId: string;
+  result: 'passed' | 'failed';
+  observations: ExternalContractObservationV1[];
+  failure?: { code: string; message: string; details?: Record<string, unknown> };
+}
+
 export interface ContractDeploymentFact {
   kind: 'deployment';
   logicalId: string;
@@ -91,6 +99,8 @@ export interface DeploymentRecord {
   schemaVersion: 1;
   /** Stable run identity; records are durable working evidence, not a registry. */
   deploymentId?: string;
+  /** Stable identity for this deployment and later qualification/resume attempts. */
+  sessionId?: string;
   specHash: string;
   executionSpecHash?: string;
   environment: string;
@@ -104,6 +114,8 @@ export interface DeploymentRecord {
   contracts: Record<string, ContractDeploymentFact>;
   /** Verified external dependencies are observations, not deployment facts. */
   externalContracts?: ExternalContractObservationV1[];
+  /** Retain failed, repeated and superseded external qualification attempts. */
+  externalVerificationAttempts?: ExternalContractVerificationAttemptV1[];
   /** Durable transition history for deploy steps; used for reconciliation/resume. */
   execution: Record<string, ExecutionStepRecord>;
   /** Bootstrap-only calls; later protocol governance is intentionally out of scope. */
@@ -141,6 +153,12 @@ const externalContractObservationSchema = z.object({
   artifact: artifactSchema,
   observedRuntimeCodeKeccak256: z.string().regex(/^0x[0-9a-fA-F]{64}$/),
   observedAt: z.object({ blockNumber: uintString, blockHash: hex }),
+});
+const externalContractVerificationAttemptSchema = z.object({
+  attemptId: z.string().regex(/^0x[0-9a-f]{64}$/),
+  result: z.enum(['passed', 'failed']),
+  observations: z.array(externalContractObservationSchema),
+  failure: z.object({ code: z.string(), message: z.string(), details: z.record(z.string(), z.unknown()).optional() }).optional(),
 });
 
 const executionStepSchema = z.object({
@@ -244,6 +262,7 @@ const finalAssertionSchema = z.object({
 const recordSchema = z.object({
   schemaVersion: z.literal(1),
   deploymentId: z.string().optional(),
+  sessionId: z.string().optional(),
   specHash: z.string(),
   executionSpecHash: z.string().optional(),
   environment: z.string(),
@@ -255,10 +274,19 @@ const recordSchema = z.object({
   deployedAt: z.string().optional(),
   contracts: z.record(z.string(), contractFactSchema),
   externalContracts: z.array(externalContractObservationSchema).optional(),
+  externalVerificationAttempts: z.array(externalContractVerificationAttemptSchema).optional(),
   execution: z.record(z.string(), executionStepSchema),
   bootstrapActions: z.array(bootstrapActionSchema),
   finalAssertions: z.array(finalAssertionSchema),
 });
+
+/** A resumed deployment must keep its original session identity. */
+export function requireResumeSessionId(record: DeploymentRecord): string {
+  if (!record.sessionId) {
+    throw new ConfigError('RESUME_SESSION_ID_MISSING', 'Cannot resume a historical deployment record without its original session identity');
+  }
+  return record.sessionId;
+}
 
 export function artifactIdentityOf(contract: ResolvedContract): ArtifactIdentity {
   return {

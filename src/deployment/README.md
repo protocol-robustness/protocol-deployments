@@ -30,49 +30,29 @@ normalization) — never for orchestration.
 
 ```
 load artifact → verify identity/hashes → resolve constructor args → encode init code
-→ read chain id → read signer nonce → construct unsigned tx
-→ estimate/determine gas → sign → persist signed intent → eth_sendRawTransaction
+→ read chain id → read signer nonce → predict CREATE address → construct unsigned tx
+→ estimate/determine gas → sign → eth_sendRawTransaction
 → wait receipt → verify success → eth_getCode → verify runtime bytecode → write deployment fact
 ```
 
-Deployment is deliberately serial and nonce-boring (one tx, wait, next). Before
-broadcast, the deployment record stores the signed transaction hash, exact
-signed bytes, and preparation block. Resume checks receipt and pending
-transaction visibility by hash. If the attempt is absent, it rebroadcasts only
-the same bytes. If another transaction used that nonce, the engine searches
-pending transactions and up to 10,000 blocks from the preparation point. It
-accepts a replacement only when sender, chain, target, calldata, and value
-match the saved call; otherwise it fails closed. Bootstrap actions use the
-same rule and re-run their guarded calldata checks before resume. The engine
-does not choose or create fee replacements automatically. Signed bytes are replayable public
-transaction data, not a private key, but deployment records should still be
-access-controlled. CREATE2 remains disabled until a concrete factory protocol
-is implemented end-to-end.
+Ordinary CREATE deployment reads the deployer's pending nonce, predicts the
+resulting address, and rechecks the pending nonce after preflight before signing.
+This detects transactions already in the node's mempool as well as mined nonce
+changes. The successful receipt must report the predicted address before
+runtime code verification or recording. Deployment is deliberately serial and nonce-boring (one tx, wait,
+next): no parallel deployments, speculative nonces, or tx replacement. CREATE2
+is disabled until a concrete factory protocol is implemented end-to-end.
 
-### Operator-selected replacement fees
-
-An unresolved deployment or bootstrap attempt can be resumed with the exact
-saved bytes by omitting fee overrides. To request one fixed EIP-1559 replacement,
-provide both fee fields, for example:
-
-```sh
-npm run deploy -- base-sepolia --plan <plan.json> --resume \
-  --max-fee <max-fee-per-gas-wei> --priority-fee <priority-fee-per-gas-wei>
-```
-
-The replacement keeps the saved sender, chain, nonce, target, calldata, value,
-and gas limit. Both fee fields must be strictly greater than the saved attempt;
-the max fee must cover the priority fee. Its signed bytes and `replaces` hash
-are durably recorded before broadcast, while prior signed attempts remain in
-the deployment record's `attempts` history. If a matching replacement is
-already observed, resume without overrides first to verify it. If the RPC
-reports the selected pair as underpriced, the operator must review the journal
-and explicitly select a new pair. A selected fee pair does not guarantee
-inclusion or finality.
-
-Confirmed deployment and bootstrap receipts are checked against the current
-canonical block hash on resume. A missing or changed block invalidates the
-resume; it does not imply rollback of any included on-chain effects.
+Artifact runtime comparison masks compiler-declared immutable byte ranges;
+that comparison alone does not prove constructor-bound authority, token,
+controller or settlement values. Deployment profiles that rely on such
+immutables must declare read-only getter checks in `bootstrapAssertions` and
+retain their results in live verification. For a mutually bound controller
+and settlement, precompute the ordinary CREATE addresses from the serialized
+nonce sequence, use those values in constructor bindings, and assert both
+deployed getters before the deployment is eligible for qualification. The
+engine's nonce/address checks prevent silent address drift; they do not replace
+those contract-specific binding assertions.
 
 ## Resolved vs deployment record
 
