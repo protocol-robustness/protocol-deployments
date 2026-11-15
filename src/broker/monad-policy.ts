@@ -79,6 +79,9 @@ function requestDigest(request: BrokerTransactionRequest): Hex {
 /** Validate policy shape and enforce the aggregate gas ceiling before serving requests. */
 export function validateMonadBrokerPolicy(policy: MonadBrokerPolicy): string[] {
   const errors: string[] = [];
+  if (typeof policy !== 'object' || policy === null || Array.isArray(policy)) {
+    return ['invalid-policy'];
+  }
   if (policy.version !== MONAD_BROKER_POLICY_VERSION) errors.push('unsupported-policy-version');
   if (policy.chainId !== MONAD_TESTNET_CHAIN_ID) errors.push('wrong-policy-chain');
   if (!validUint(policy.maxTransactionGas) || BigInt(policy.maxTransactionGas) === 0n) errors.push('invalid-transaction-gas-cap');
@@ -87,7 +90,11 @@ export function validateMonadBrokerPolicy(policy: MonadBrokerPolicy): string[] {
 
   const ids = new Set<string>();
   let totalGas = 0n;
-  for (const entry of policy.entries) {
+  for (const [index, entry] of policy.entries.entries()) {
+    if (typeof entry !== 'object' || entry === null || Array.isArray(entry)) {
+      errors.push(`invalid-entry:${index}`);
+      continue;
+    }
     if (!entry.id || ids.has(entry.id)) errors.push('missing-or-duplicate-entry-id');
     ids.add(entry.id);
     if (!['deployment', 'operator', 'successor'].includes(entry.role)) errors.push(`unknown-role:${entry.id}`);
@@ -119,6 +126,9 @@ export function checkMonadBrokerRequest(
   policy: MonadBrokerPolicy,
   approvedSuccessorDigests: ReadonlySet<string> = new Set(),
 ): PolicyCheck {
+  if (typeof request !== 'object' || request === null || Array.isArray(request)) {
+    return { ok: false, reason: 'invalid-request' };
+  }
   if (validateMonadBrokerPolicy(policy).length > 0) {
     return { ok: false, reason: 'unsupported-policy-or-chain' };
   }
