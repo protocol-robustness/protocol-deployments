@@ -6,6 +6,7 @@ const prfRepositoryPath = process.env.PRF_DQI_TEST_REPOSITORY;
 const prfCommit = process.env.PRF_DQI_TEST_COMMIT ?? '01570a2cf6ae78b49b7379d14a5ac636ae6530c2';
 const qualificationBody = {
   schema: 'dependency-operation-qualification.v1',
+  profileId: 'fixture-profile', operation: 'FUND' as const, pendingOperation: null, observationBundleRoot: `0x${'66'.repeat(32)}`,
   dependencyId: 'fixture-dependency',
   policyRoot: `0x${'22'.repeat(32)}`,
   result: 'QUALIFIED',
@@ -82,6 +83,7 @@ describe('PRF DQI evidence adapter', () => {
       operation: 'FUND' as const,
       policyRoot: qualification.policyRoot,
       identity: { chainId: 84532, releaseRoot: qualification.releaseRoot, deploymentId: qualification.deploymentId, sessionId: qualification.sessionId },
+      qualificationScope: { profileId: qualification.profileId, operation: 'FUND' as const, pendingOperation: null, observationBundleRoot: qualification.observationBundleRoot },
     };
     const first = verify(context);
     const second = verify(context);
@@ -105,7 +107,7 @@ describe('PRF DQI evidence adapter', () => {
     const verify = createPrfDqiEvidenceVerifierV1(baseConfig);
     const context = (kind: PrfDqiEvidenceKind, record: unknown) => ({
       kind, record, operation: 'FUND' as const, policyRoot: qualification.policyRoot,
-      identity: { ...identity },
+      identity: { ...identity }, qualificationScope: { profileId: 'fixture-profile', operation: 'FUND' as const, pendingOperation: null, observationBundleRoot: `0x${'66'.repeat(32)}` },
     });
     for (const [kind, record] of [
       ['invalidation', invalidation], ['approval', approval], ['resume-reconciliation', reconciliation],
@@ -124,8 +126,11 @@ describe('PRF DQI evidence adapter', () => {
       operation: 'FUND' as const,
       policyRoot: qualification.policyRoot,
       identity: { chainId: 84532, releaseRoot: qualification.releaseRoot, deploymentId: qualification.deploymentId, sessionId: qualification.sessionId },
+      qualificationScope: { profileId: qualification.profileId, operation: 'FUND' as const, pendingOperation: null, observationBundleRoot: qualification.observationBundleRoot },
     };
     expect(verify(context)).toBe(false);
+    const wrongQualificationScope = { ...context, qualificationScope: { ...context.qualificationScope, operation: 'ACTIVATE' as const } };
+    expect(createPrfDqiEvidenceVerifierV1(baseConfig)(wrongQualificationScope)).toBe(false);
     const wrongIdentity = { ...context, identity: { ...context.identity, sessionId: 'different-session' } };
     expect(createPrfDqiEvidenceVerifierV1(baseConfig)(wrongIdentity)).toBe(false);
     const wrongAttestor = createPrfDqiEvidenceVerifierV1({ ...baseConfig, trustedEvidenceAttestorIds: ['unapproved-reviewer'] });

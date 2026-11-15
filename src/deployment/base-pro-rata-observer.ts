@@ -8,23 +8,25 @@ import { observeSp1VerifierAtBlock } from './sp1-observer';
 import { observePrfContractAtBlock, observePrfExecutionCallerAtBlock } from './prf-graph-observer';
 import { buildBaseDependencyQualificationPolicy } from './base-dependency-policy';
 import { observeCircleUsdcAtBlock, type CircleFundingCheckV1 } from './circle-usdc-observer';
+import { operationNames, type OperationName } from './operation-policies';
 
 const ADAPTER = 'protocol-deployments/base-pro-rata-readonly-adapters.v1';
 
-const resumePendingOperations = ['DEPLOY','AUTHORIZE_FUNDING','FUND','PROPOSE_ACTIVATION','ACTIVATE','BENEFICIARY_WITHDRAW','DEPOSITOR_WITHDRAW'] as const;
+const resumePendingOperations = operationNames.filter((operation): operation is Exclude<OperationName, 'RESUME'> => operation !== 'RESUME');
+type ObservationOperation = 'PLAN' | OperationName;
 
 export async function observeBaseProRataDependencies(input: {
   profilePath: string;
   transport: RpcTransport;
   rpcSourceId: string;
-  operation: 'PLAN' | 'RESUME';
-  pendingOperation?: typeof resumePendingOperations[number];
+  operation: ObservationOperation;
+  pendingOperation?: Exclude<OperationName, 'RESUME'>;
   usdcAccountsToCheck?: Address[];
   usdcFundingChecks?: CircleFundingCheckV1[];
 }): Promise<Record<string, unknown>> {
-  if (input.operation !== 'PLAN' && input.operation !== 'RESUME') throw new Error('READ_ONLY_OPERATION_UNSUPPORTED');
+  if (input.operation !== 'PLAN' && !(operationNames as readonly string[]).includes(input.operation)) throw new Error('READ_ONLY_OPERATION_UNSUPPORTED');
   if (input.operation === 'RESUME' && !input.pendingOperation) throw new Error('RESUME_PENDING_OPERATION_REQUIRED');
-  if (input.operation === 'PLAN' && input.pendingOperation) throw new Error('PLAN_PENDING_OPERATION_FORBIDDEN');
+  if (input.operation !== 'RESUME' && input.pendingOperation) throw new Error('NON_RESUME_PENDING_OPERATION_FORBIDDEN');
   const profile = JSON.parse(readFileSync(input.profilePath, 'utf8')) as Record<string, any>;
   const inventory = profile.dependencyInventory.dependencies as Array<Record<string, any>>;
   const chainId = await input.transport.getChainId();
@@ -103,7 +105,7 @@ export async function observeBaseProRataDependencies(input: {
       invalidationPolicy: [], recoveryPolicy: [],
     };
     const decision = evaluateDependencyQualificationV1({ declaration, policy, observation, operation: input.operation, currentBlock: block.number });
-    evaluations.push({ declaration, policy, observation, operation: input.operation, currentBlock: block.number.toString() });
+    evaluations.push({ declaration, policy, observation, operation: input.operation, pendingOperation: input.pendingOperation ?? null, currentBlock: block.number.toString() });
     decisions.push({ ...decision, unresolvedInputs: item.unresolvedInputs, selectedKind: item.kind });
   }
   let canonical = false;
@@ -126,9 +128,9 @@ export function verifyBaseProRataObservationBundle(bundle: Record<string, any>):
   if (bundle.schema !== 'base-pro-rata-dependency-observation-bundle.v1' || !Number.isSafeInteger(bundle.chainId) || typeof bundle.network !== 'string' ||
       !bundle.observedBlock || !/^\d+$/.test(bundle.observedBlock.number) || !/^0x[0-9a-fA-F]{64}$/.test(bundle.observedBlock.hash) ||
       !Array.isArray(bundle.evaluations) || !Array.isArray(bundle.decisions) || !Array.isArray(bundle.observations)) return false;
-  if (bundle.operation !== undefined && bundle.operation !== 'PLAN' && bundle.operation !== 'RESUME') return false;
-  if (bundle.operation === 'PLAN' && bundle.pendingOperation != null) return false;
+  if (bundle.operation !== 'PLAN' && !(operationNames as readonly string[]).includes(bundle.operation)) return false;
   if (bundle.operation === 'RESUME' && !resumePendingOperations.includes(bundle.pendingOperation)) return false;
+  if (bundle.operation !== 'RESUME' && bundle.pendingOperation != null) return false;
   const { bundleRoot, ...body } = bundle;
   if (dependencyCommitment('prf-base-dependency-observation-bundle:v1:', body) !== bundleRoot) return false;
   if (bundle.evaluations.length !== bundle.decisions.length || bundle.evaluations.length !== bundle.observations.length) return false;
@@ -142,6 +144,7 @@ export function verifyBaseProRataObservationBundle(bundle: Record<string, any>):
   }
   for (let i = 0; i < bundle.evaluations.length; i++) {
     const input = bundle.evaluations[i];
+    if (input.operation !== bundle.operation || (input.pendingOperation ?? null) !== (bundle.pendingOperation ?? null)) return false;
     const observed = bundle.observations.find((observation: any) => observation.dependencyId === input.observation?.dependencyId);
     if (!observed || input.declaration?.dependencyId !== input.observation?.dependencyId || input.observation?.dependencyId !== bundle.decisions[i]?.dependencyId || dependencyCommitment('prf-dependency-observation:v1:', input.observation) !== dependencyCommitment('prf-dependency-observation:v1:', observed)) return false;
     const replayed = evaluateDependencyQualificationV1({ ...input, currentBlock: BigInt(input.currentBlock) });

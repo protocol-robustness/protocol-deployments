@@ -1365,3 +1365,60 @@ The change is recorded on the persistent local JJ bookmark
 snapshot. It is not a remote merge or maintainer approval. R2 publication still
 awaits the GitHub approval gate and PRF owner review; R3's approved Base plan
 and trust roots remain unresolved.
+
+## Clean-checkout replay against committed snapshot (2026-11-15)
+
+R1 replay was completed from a clean detached clone of protocol-deployments
+commit `4521a2feb9378bb8cd57762f0f63a923e5c47f08` (tree
+`43a2e0f7267cb78211efa69d580ecab94dc05bc3`). Typecheck passed; the full
+non-opt-in suite passed (479 passed, 5 skipped); retained operation replay
+passed (5 tests); the PRF adapter's three scenarios passed individually against
+the clean production-pinned PRF revision `01570a2cf6ae78b49b7379d14a5ac636ae6530c2`;
+Base profile validation remains integrity VALID and readiness BLOCKED with 12
+reasons; and `git diff --check` passed. Detailed commands and the Vitest
+combined-worker timeout note are in the [remaining completion plan](dqi-remaining-completion-plan.md#clean-checkout-r1-replay-2026-11-15).
+
+The committed snapshot now satisfies clean-checkout reproducibility, but is
+still a local commit without remote publication or maintainer review. R2's PRF
+owner review/release and production pin decision remain outstanding. R3's
+positive resume-runner integration still depends on an approved Base plan and
+trust binding; the existing protected Base resume refusal remains in place.
+Base dependency qualification, authority approval and operation authorization
+remain outstanding.
+
+## Review findings addressed (2026-11-15)
+
+The operation qualification boundary now requires the observation bundle's
+operation to match the requested operation. RESUME bundles must also match the
+requested pending operation. The observer and CLI can produce operation-scoped
+bundles, and bundle verification checks that every retained evaluation carries
+the same operation and pending-operation scope as the bundle.
+
+Resume reconciliation now inspects each retained deployment/bootstrap attempt,
+plus any top-level transaction hash not already present in the attempt list.
+Duplicate hashes are inspected once; attempt index and replacement linkage are
+included in transaction evidence. An unresolved earlier attempt remains a
+blocking finding rather than disappearing when a later replacement becomes
+the top-level hash.
+
+The stale synthetic fixtures and replay package were updated without changing
+the earlier retained bundles. A new FUND-scoped derived bundle preserves the
+prior observations, records the explicit scope rescore, and supersedes the
+historical PLAN-scoped capability rescore. Its bundle root is
+`0xfe0462ec626c6df664bc6893ff59d64df7d08a0f8665529867e48576e35ac235`.
+Tests now cover PLAN-to-FUND
+rejection, mismatched RESUME pending-operation rejection, relabelled bundle
+rejection, and an unresolved earlier replacement attempt blocking resume.
+
+Verification after these changes:
+
+- `npm run typecheck` — passed.
+- `npm test -- --reporter=dot test/pro-rata-operation-qualification.test.ts test/base-pro-rata-observer.test.ts test/resume-reconciliation.test.ts test/resume-reconciliation-cli.test.ts` — 4 files, 31 tests passed.
+- `PRF_DQI_TEST_REPOSITORY=/home/user/Code/.workspaces/prf-dqi-clean PRF_DQI_TEST_COMMIT=01570a2cf6ae78b49b7379d14a5ac636ae6530c2 JAVA_TOOL_OPTIONS=-Duser.home=/tmp/dqi-java-home npm test -- --reporter=dot test/operation-replay-package.test.ts` — 5 tests passed; retained replay remained deterministic and BLOCKED.
+- `npm run validate:base-sepolia-entitlement-profile` — integrity VALID; deployment BLOCKED with 12 readiness reasons.
+- `git diff --check` — passed.
+
+The full repository suite has not been rerun after these review fixes. Earlier
+R1 full-suite results predate them. No live observation was performed or
+canonicality rechecked for the derived fixture. Base remains blocked and
+protected Base resume remains disabled.

@@ -8,21 +8,22 @@ authorize deployment, signing, funding or activation.
 
 ## Current position
 
-The current handoff records DQI-2A through DQI-2E implementation and a DQI-2F
-deterministic replay path. Safe, USDC, SP1 and PRF observers have fixture-backed
-tests; live qualification remains limited by unresolved selections and evidence.
-The operation gate consumes qualification and approval evidence, and a read-only
-resume reconciliation result is exercised through that gate in a local Anvil
-test. Base profile validation remains integrity-valid and readiness-blocked.
+The current handoff records DQI-2A through DQI-2F implementation. Safe, USDC,
+SP1 and PRF observers have fixture-backed tests; live qualification remains
+limited by unresolved selections and evidence. The operation gate consumes
+qualification and approval evidence, and read-only resume reconciliation is
+exercised through the gate in local tests. Base profile validation remains
+integrity-valid and readiness-blocked.
 
-The clean-checkout replay recorded in the handoff used a temporary snapshot
-commit (`f21fc3618af17aea77fd9f00aac599cc62110b3c`), not a reviewed commit of
-this repository. The workspace currently contains uncommitted changes, so this
-is useful reproducibility evidence but not yet a release-grade source reference.
-The pinned PRF verifier rejects the DQI records as `hash-linked`; a tested PRF
-candidate accepts the records as `fully-verified`, but has not been reviewed,
-released or pinned for production. Finally, generic `deploy.ts --resume` does
-not consume the DQI reconciliation report or gate.
+R1 clean-checkout verification was completed on 2026-11-15 at protocol-
+deployments commit `4521a2feb9378bb8cd57762f0f63a923e5c47f08` (tree
+`43a2e0f7267cb78211efa69d580ecab94dc05bc3`); results are recorded at the end of
+this plan. This is a committed local source snapshot, but it has not been
+published or maintainer-reviewed. The pinned PRF verifier rejects DQI records
+as `hash-linked`; the tested PRF candidate accepts the signed fixtures as
+`fully-verified`, but remains unreviewed, unreleased and unpinned for production.
+Generic `deploy.ts --resume` still does not consume the DQI reconciliation
+report or gate, and the protected Base resume path remains refused.
 
 ## Ordered work
 
@@ -198,3 +199,50 @@ R4 deterministic acceptance is reproducible from the local review snapshot;
 the exact PRF pin/candidate test results and limitations are recorded in the
 handoff. Live Base qualification, authority approval and operation
 authorization remain absent.
+
+## Clean-checkout R1 replay (2026-11-15)
+
+The committed source was cloned to `/tmp/protocol-deployments-r1-clean` and
+checked out detached at `4521a2feb9378bb8cd57762f0f63a923e5c47f08`; the source
+worktree was clean and its tree root was
+`43a2e0f7267cb78211efa69d580ecab94dc05bc3`. The PRF checkout used for pinned
+adapter checks was clean at `01570a2cf6ae78b49b7379d14a5ac636ae6530c2`.
+
+Commands and results from that checkout:
+
+- `npm run typecheck` — passed.
+- `npm test -- --reporter=dot` — 63 files passed; 479 passed, 5 opt-in PRF
+  integration tests skipped.
+- `npm test -- --reporter=dot test/operation-replay-package.test.ts` with the
+  pinned PRF test repository and commit — 5 passed. Retained replay was
+  deterministic and continued to report the Base operation as BLOCKED.
+- `test/prf-evidence-adapter.test.ts` was run by scenario against the clean
+  pinned PRF revision with a writable temporary Java/Maven cache and extended
+  test timeout. Qualification verification, invalidation/approval/resume
+  verification, and untrusted registry/identity/attestor rejection each
+  passed individually. Running the whole adapter file as one command caused a
+  Vitest worker `onTaskUpdate` timeout after the tests reported passed, so the
+  per-scenario results are the valid recorded runs.
+- `npm run validate:base-sepolia-entitlement-profile` — integrity VALID;
+  deployment BLOCKED with 12 unresolved readiness reasons.
+- `git diff --check` — passed.
+
+An initial full-suite run with the PRF opt-in environment enabled used the
+read-only default Maven cache and printed dependency-write errors; it is not
+used as acceptance evidence. The clean full-suite result above ran without
+opting into those slow PRF tests. The separate pinned adapter scenarios used
+`JAVA_TOOL_OPTIONS=-Duser.home=/tmp/dqi-java-home` to keep Maven writes out of
+the read-only home directory.
+
+R1 reproducibility is now satisfied for this committed local snapshot. Remote
+publication and maintainer review remain outstanding. R2 still requires PRF
+owner review/release and an explicit production pin decision. R3 still requires
+an approved Base plan/trust binding before safe positive runner integration can
+be implemented. Base readiness and execution remain blocked.
+
+**Supersession note (2026-11-15):** The review fixes recorded in the
+[handoff](pro-rata-dependency-qualification-handoff.md#review-findings-addressed-2026-11-15)
+were applied after this replay. Typecheck, focused operation/observer/resume
+suites, deterministic replay, Base profile validation and diff checks now pass
+against the updated source. The full repository suite has not been rerun after
+these fixes; the earlier full-suite count above is historical.

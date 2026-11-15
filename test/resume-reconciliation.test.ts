@@ -117,6 +117,42 @@ describe('read-only deployment journal resume reconciliation', () => {
     expect(result.findings?.map((finding) => finding.code)).toContain('TRANSACTION_OUTCOME_UNRESOLVED');
   });
 
+  it('inspects every retained replacement attempt and blocks when an earlier attempt remains unresolved', async () => {
+    const { input, record } = fixture({ expectedBootstrapActionIds: ['setup'] });
+    const earlierHash = `0x${'44'.repeat(32)}` as `0x${string}`;
+    const replacementHash = `0x${'66'.repeat(32)}` as `0x${string}`;
+    const attempt = (transactionHash: `0x${string}`, replacesTransactionHash?: `0x${string}`) => ({
+      status: 'submitted' as const,
+      transactionHash,
+      signedTransaction: '0x01' as `0x${string}`,
+      preparedAtBlock: '80',
+      maxFeePerGas: '2',
+      maxPriorityFeePerGas: '1',
+      ...(replacesTransactionHash ? { replacesTransactionHash } : {}),
+    });
+    record.bootstrapActions.push({
+      id: 'setup', status: 'verified', transactionHash: replacementHash,
+      attempts: [attempt(earlierHash), attempt(replacementHash, earlierHash)],
+    });
+    const inspected: string[] = [];
+    (input.transport as any).getTransactionReceipt = async (transactionHash: string) => {
+      inspected.push(transactionHash);
+      if (transactionHash === earlierHash) return null;
+      return { transactionHash, blockNumber: 90n, blockHash: hash, status: 'success' };
+    };
+    (input.transport as any).getTransaction = async (transactionHash: `0x${string}`) => {
+      if (transactionHash === earlierHash) return null;
+      return observedTransaction(transactionHash);
+    };
+
+    const result = await reconcileDeploymentJournalForResumeV1(input);
+
+    expect(inspected).toEqual([earlierHash, replacementHash]);
+    expect(result.result).toBe('ambiguous');
+    expect(result.findings?.map((finding) => finding.code)).toContain('TRANSACTION_OUTCOME_UNRESOLVED');
+    expect(result.transactionEvidenceRoots).toHaveLength(2);
+  });
+
   it('reconciles a retained transaction hash against its canonical receipt and chain transaction', async () => {
     const { input, record } = fixture({ expectedBootstrapActionIds: ['setup'] });
     const txHash = `0x${'44'.repeat(32)}` as `0x${string}`;

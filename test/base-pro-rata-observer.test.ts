@@ -34,14 +34,17 @@ function transport(overrides: Record<string, unknown> = {}) {
 }
 
 describe('Base pro-rata read-only observation', () => {
-  it('blocks every result when canonicality is lost and rejects capital scopes', async () => {
+  it('blocks noncanonical results and emits an explicit requested-operation scope', async () => {
     const input = { profilePath, transport: transport({ assertCanonicalBlock: async () => false }), rpcSourceId: 'fixture-rpc', operation: 'PLAN' as const };
     const result = await observeBaseProRataDependencies(input) as any;
     expect(result.decisions.every((d: any) => d.result === 'UNAVAILABLE')).toBe(true);
     expect(result.observations.length).toBeGreaterThan(0);
     await expect(observeBaseProRataDependencies({ ...input, operation: 'RESUME' })).rejects.toThrow('RESUME_PENDING_OPERATION_REQUIRED');
-    await expect(observeBaseProRataDependencies({ ...input, operation: 'PLAN', pendingOperation: 'FUND' })).rejects.toThrow('PLAN_PENDING_OPERATION_FORBIDDEN');
-    await expect(observeBaseProRataDependencies({ ...input, operation: 'FUND' } as any)).rejects.toThrow('READ_ONLY_OPERATION_UNSUPPORTED');
+    await expect(observeBaseProRataDependencies({ ...input, operation: 'PLAN', pendingOperation: 'FUND' })).rejects.toThrow('NON_RESUME_PENDING_OPERATION_FORBIDDEN');
+    const scoped = await observeBaseProRataDependencies({ ...input, transport: transport(), operation: 'FUND' }) as any;
+    expect(scoped.operation).toBe('FUND');
+    expect(scoped.pendingOperation).toBeNull();
+    expect(verifyBaseProRataObservationBundle(scoped)).toBe(true);
   });
   it('supports a fresh, read-only RESUME observation bound to its pending operation', async () => {
     const result = await observeBaseProRataDependencies({ profilePath, transport: transport(), rpcSourceId: 'fixture-rpc', operation: 'RESUME', pendingOperation: 'FUND' }) as any;

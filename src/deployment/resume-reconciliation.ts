@@ -11,7 +11,7 @@ export type ResumeStateCheckV1 =
   | { id: string; kind: 'call'; to: Address; data: Hex; expected: Hex };
 
 type ResumeIdentityV1 = { chainId: number; releaseRoot: string; deploymentId: string; sessionId: string };
-type JournalTx = { id: string; kind: 'deployment' | 'bootstrap'; status: string; hash: Hex };
+type JournalTx = { id: string; kind: 'deployment' | 'bootstrap'; status: string; hash: Hex; attemptIndex: number; replacesTransactionHash?: Hex };
 
 export function resumeStateExpectationRootV1(checks: ResumeStateCheckV1[]): string {
   const ordered = [...checks].sort((a, b) => a.id.localeCompare(b.id));
@@ -25,13 +25,22 @@ export function resumeExpectationsRootV1(expectations: Record<string, unknown>):
 
 function recordTransactions(record: DeploymentRecord): JournalTx[] {
   const result: JournalTx[] = [];
+  const seen = new Set<string>();
+  const append = (entry: Omit<JournalTx, 'attemptIndex'> & { attemptIndex?: number }) => {
+    const key = `${entry.kind}:${entry.id}:${entry.hash.toLowerCase()}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    result.push({ ...entry, attemptIndex: entry.attemptIndex ?? 0 });
+  };
   for (const [logicalId, step] of Object.entries(record.execution)) {
-    if (step.transactionHash) result.push({ id: logicalId, kind: 'deployment', status: step.status, hash: step.transactionHash });
+    for (const [attemptIndex, attempt] of (step.attempts ?? []).entries()) append({ id: logicalId, kind: 'deployment', status: attempt.status, hash: attempt.transactionHash, attemptIndex, replacesTransactionHash: attempt.replacesTransactionHash });
+    if (step.transactionHash) append({ id: logicalId, kind: 'deployment', status: step.status, hash: step.transactionHash, attemptIndex: step.attempts?.length ?? 0 });
   }
   for (const action of record.bootstrapActions) {
-    if (action.transactionHash) result.push({ id: action.id, kind: 'bootstrap', status: action.status, hash: action.transactionHash });
+    for (const [attemptIndex, attempt] of (action.attempts ?? []).entries()) append({ id: action.id, kind: 'bootstrap', status: attempt.status, hash: attempt.transactionHash, attemptIndex, replacesTransactionHash: attempt.replacesTransactionHash });
+    if (action.transactionHash) append({ id: action.id, kind: 'bootstrap', status: action.status, hash: action.transactionHash, attemptIndex: action.attempts?.length ?? 0 });
   }
-  return result.sort((a, b) => a.id.localeCompare(b.id) || a.hash.localeCompare(b.hash));
+  return result.sort((a, b) => a.id.localeCompare(b.id) || a.attemptIndex - b.attemptIndex || a.hash.localeCompare(b.hash));
 }
 
 async function inspectJournalTransaction(input: {
@@ -57,6 +66,8 @@ async function inspectJournalTransaction(input: {
       observation: {
         journalId: journal.id,
         kind: journal.kind,
+        attemptIndex: journal.attemptIndex,
+        replacesTransactionHash: journal.replacesTransactionHash ?? null,
         transactionHash: journal.hash,
         receiptBlock: receipt?.blockNumber.toString() ?? null,
         transactionBlock: transaction?.blockNumber?.toString() ?? null,
@@ -71,27 +82,27 @@ async function inspectJournalTransaction(input: {
     };
   }
   if (transaction && transaction.hash.toLowerCase() !== journal.hash.toLowerCase()) {
-    return { observation: { journalId: journal.id, kind: journal.kind, transactionHash: journal.hash, observedHash: transaction.hash, state: 'transaction-hash-mismatch' }, findings: [finding('TRANSACTION_OBSERVED_HASH_MISMATCH')] };
+    return { observation: { journalId: journal.id, kind: journal.kind, attemptIndex: journal.attemptIndex, replacesTransactionHash: journal.replacesTransactionHash ?? null, transactionHash: journal.hash, observedHash: transaction.hash, state: 'transaction-hash-mismatch' }, findings: [finding('TRANSACTION_OBSERVED_HASH_MISMATCH')] };
   }
   if (transaction?.chainId !== undefined && transaction.chainId !== input.chainId) {
-    return { observation: { journalId: journal.id, kind: journal.kind, transactionHash: journal.hash, transactionChainId: transaction.chainId, state: 'wrong-chain' }, findings: [finding('TRANSACTION_CHAIN_MISMATCH', { expected: input.chainId, observed: transaction.chainId })] };
+    return { observation: { journalId: journal.id, kind: journal.kind, attemptIndex: journal.attemptIndex, replacesTransactionHash: journal.replacesTransactionHash ?? null, transactionHash: journal.hash, transactionChainId: transaction.chainId, state: 'wrong-chain' }, findings: [finding('TRANSACTION_CHAIN_MISMATCH', { expected: input.chainId, observed: transaction.chainId })] };
   }
   if (journal.kind === 'deployment' && input.expectedDeployer && transaction && transaction.from.toLowerCase() !== input.expectedDeployer.toLowerCase()) {
-    return { observation: { journalId: journal.id, kind: journal.kind, transactionHash: journal.hash, sender: transaction.from, state: 'wrong-signer' }, findings: [finding('TRANSACTION_SENDER_MISMATCH')] };
+    return { observation: { journalId: journal.id, kind: journal.kind, attemptIndex: journal.attemptIndex, replacesTransactionHash: journal.replacesTransactionHash ?? null, transactionHash: journal.hash, sender: transaction.from, state: 'wrong-signer' }, findings: [finding('TRANSACTION_SENDER_MISMATCH')] };
   }
   if (receipt && receipt.transactionHash.toLowerCase() !== journal.hash.toLowerCase()) {
-    return { observation: { journalId: journal.id, kind: journal.kind, transactionHash: journal.hash, receiptTransactionHash: receipt.transactionHash, state: 'receipt-transaction-hash-mismatch' }, findings: [finding('TRANSACTION_RECEIPT_HASH_MISMATCH', { expected: journal.hash, observed: receipt.transactionHash })] };
+    return { observation: { journalId: journal.id, kind: journal.kind, attemptIndex: journal.attemptIndex, replacesTransactionHash: journal.replacesTransactionHash ?? null, transactionHash: journal.hash, receiptTransactionHash: receipt.transactionHash, state: 'receipt-transaction-hash-mismatch' }, findings: [finding('TRANSACTION_RECEIPT_HASH_MISMATCH', { expected: journal.hash, observed: receipt.transactionHash })] };
   }
   const observedHash = receipt?.transactionHash ?? transaction?.hash ?? journal.hash;
   if (!receipt) {
     const state = transaction?.blockNumber === null || transaction?.blockNumber === undefined ? 'pending-or-not-visible' : 'included-without-receipt';
-    return { observation: { journalId: journal.id, kind: journal.kind, transactionHash: journal.hash, state }, findings: [finding('TRANSACTION_OUTCOME_UNRESOLVED', { state })] };
+    return { observation: { journalId: journal.id, kind: journal.kind, attemptIndex: journal.attemptIndex, replacesTransactionHash: journal.replacesTransactionHash ?? null, transactionHash: journal.hash, state }, findings: [finding('TRANSACTION_OUTCOME_UNRESOLVED', { state })] };
   }
-  if (!receipt.blockHash) return { observation: { journalId: journal.id, kind: journal.kind, transactionHash: journal.hash, observedHash, state: 'receipt-block-hash-missing' }, findings: [finding('TRANSACTION_RECEIPT_BLOCK_HASH_MISSING')] };
+  if (!receipt.blockHash) return { observation: { journalId: journal.id, kind: journal.kind, attemptIndex: journal.attemptIndex, replacesTransactionHash: journal.replacesTransactionHash ?? null, transactionHash: journal.hash, observedHash, state: 'receipt-block-hash-missing' }, findings: [finding('TRANSACTION_RECEIPT_BLOCK_HASH_MISSING')] };
   const block = await transport.getBlock(receipt.blockNumber);
-  if (block.hash.toLowerCase() !== receipt.blockHash.toLowerCase()) return { observation: { journalId: journal.id, kind: journal.kind, transactionHash: journal.hash, observedHash, receiptBlock: receipt.blockNumber.toString(), receiptBlockHash: receipt.blockHash, canonicalBlockHash: block.hash, state: 'reorged' }, findings: [finding('TRANSACTION_RECEIPT_REORGED')] };
-  if (receipt.status !== 'success') return { observation: { journalId: journal.id, kind: journal.kind, transactionHash: journal.hash, observedHash, receiptBlock: receipt.blockNumber.toString(), receiptBlockHash: receipt.blockHash, state: 'reverted' }, findings: [finding('TRANSACTION_REVERTED')] };
-  return { observation: { journalId: journal.id, kind: journal.kind, transactionHash: journal.hash, observedHash,
+  if (block.hash.toLowerCase() !== receipt.blockHash.toLowerCase()) return { observation: { journalId: journal.id, kind: journal.kind, attemptIndex: journal.attemptIndex, replacesTransactionHash: journal.replacesTransactionHash ?? null, transactionHash: journal.hash, observedHash, receiptBlock: receipt.blockNumber.toString(), receiptBlockHash: receipt.blockHash, canonicalBlockHash: block.hash, state: 'reorged' }, findings: [finding('TRANSACTION_RECEIPT_REORGED')] };
+  if (receipt.status !== 'success') return { observation: { journalId: journal.id, kind: journal.kind, attemptIndex: journal.attemptIndex, replacesTransactionHash: journal.replacesTransactionHash ?? null, transactionHash: journal.hash, observedHash, receiptBlock: receipt.blockNumber.toString(), receiptBlockHash: receipt.blockHash, state: 'reverted' }, findings: [finding('TRANSACTION_REVERTED')] };
+  return { observation: { journalId: journal.id, kind: journal.kind, attemptIndex: journal.attemptIndex, replacesTransactionHash: journal.replacesTransactionHash ?? null, transactionHash: journal.hash, observedHash,
     receiptBlock: receipt.blockNumber.toString(), receiptBlockHash: receipt.blockHash, status: receipt.status, recordedStatus: journal.status, state: 'canonical-success' }, findings: [] };
 }
 
@@ -195,7 +206,7 @@ export async function reconcileDeploymentJournalForResumeV1(input: {
     try { inspected = await inspectJournalTransaction({ journal: entry, transport, chainId: input.identity.chainId, observationHead: startBlock, expectedDeployer: entry.kind === 'deployment' ? record.deployer : undefined }); }
     catch (error) {
       const message = error instanceof Error ? error.message : String(error);
-      inspected = { observation: { journalId: entry.id, kind: entry.kind, transactionHash: entry.hash, state: 'observation-unavailable', error: message }, findings: [{ code: 'TRANSACTION_OBSERVATION_UNAVAILABLE', details: { journalId: entry.id, error: message } }] };
+      inspected = { observation: { journalId: entry.id, kind: entry.kind, attemptIndex: entry.attemptIndex, replacesTransactionHash: entry.replacesTransactionHash ?? null, transactionHash: entry.hash, state: 'observation-unavailable', error: message }, findings: [{ code: 'TRANSACTION_OBSERVATION_UNAVAILABLE', details: { journalId: entry.id, attemptIndex: entry.attemptIndex, error: message } }] };
     }
     transactionObservations.push({
       ...inspected.observation,

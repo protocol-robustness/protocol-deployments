@@ -3,26 +3,27 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { createTransport } from '../runtime/transport';
 import { observeBaseProRataDependencies } from '../deployment/base-pro-rata-observer';
+import { operationNames, type OperationName } from '../deployment/operation-policies';
 
 async function main(): Promise<void> {
   const rpcUrl = process.env.BASE_SEPOLIA_RPC_URL;
   if (!rpcUrl) throw new Error('Set BASE_SEPOLIA_RPC_URL to a read-only Base Sepolia RPC endpoint');
   const output = process.argv[2];
-  if (!output) throw new Error('Usage: npm run observe:pro-rata-base-dependencies -- <output.json> [--operation PLAN|RESUME --pending-operation <operation>] [--usdc-account <address> ...] [--usdc-funding-check <id,owner,spender,amountUnits> ...]');
-  let operation: 'PLAN' | 'RESUME' = 'PLAN';
-  let pendingOperation: 'DEPLOY' | 'AUTHORIZE_FUNDING' | 'FUND' | 'PROPOSE_ACTIVATION' | 'ACTIVATE' | 'BENEFICIARY_WITHDRAW' | 'DEPOSITOR_WITHDRAW' | undefined;
+  if (!output) throw new Error('Usage: npm run observe:pro-rata-base-dependencies -- <output.json> [--operation PLAN|DEPLOY|AUTHORIZE_FUNDING|FUND|PROPOSE_ACTIVATION|ACTIVATE|BENEFICIARY_WITHDRAW|DEPOSITOR_WITHDRAW|RESUME --pending-operation <operation>] [--usdc-account <address> ...] [--usdc-funding-check <id,owner,spender,amountUnits> ...]');
+  let operation: 'PLAN' | OperationName = 'PLAN';
+  let pendingOperation: Exclude<OperationName, 'RESUME'> | undefined;
   const usdcAccountsToCheck: `0x${string}`[] = [];
   const usdcFundingChecks: Array<{id:string;owner:`0x${string}`;spender:`0x${string}`;requiredAmount:string}> = [];
   for (let index = 3; index < process.argv.length; index++) {
     const option = process.argv[index];
     if (option === '--operation') {
       const value = process.argv[++index];
-      if (value !== 'PLAN' && value !== 'RESUME') throw new Error('--operation must be PLAN or RESUME');
-      operation = value;
+      if (value !== 'PLAN' && !(operationNames as readonly string[]).includes(value ?? '')) throw new Error('--operation must be PLAN or a supported operation name');
+      operation = value as 'PLAN' | OperationName;
     } else if (option === '--pending-operation') {
       const value = process.argv[++index];
-      if (!['DEPLOY','AUTHORIZE_FUNDING','FUND','PROPOSE_ACTIVATION','ACTIVATE','BENEFICIARY_WITHDRAW','DEPOSITOR_WITHDRAW'].includes(value ?? '')) throw new Error('--pending-operation requires a supported non-RESUME operation');
-      pendingOperation = value as typeof pendingOperation;
+      if (!(operationNames as readonly string[]).includes(value ?? '') || value === 'RESUME') throw new Error('--pending-operation requires a supported non-RESUME operation');
+      pendingOperation = value as Exclude<OperationName, 'RESUME'>;
     } else if (option === '--usdc-account') {
       const account = process.argv[++index];
       if (!account || !/^0x[0-9a-fA-F]{40}$/.test(account)) throw new Error('--usdc-account requires a 20-byte address');

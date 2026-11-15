@@ -148,6 +148,12 @@ export function createPrfDqiEvidenceVerifierV1(config: PrfEvidenceAdapterConfigV
     if (record.releaseRoot !== undefined && record.releaseRoot !== input.identity.releaseRoot) return false;
     if (record.deploymentId !== undefined && record.deploymentId !== input.identity.deploymentId) return false;
     if (record.sessionId !== undefined && record.sessionId !== input.identity.sessionId) return false;
+    if (kind === 'qualification') {
+      const scope = input.qualificationScope;
+      if (!scope || record.profileId !== scope.profileId || record.operation !== scope.operation
+        || (record.pendingOperation ?? null) !== scope.pendingOperation
+        || record.observationBundleRoot !== scope.observationBundleRoot) return false;
+    }
     const reference = config.resolveBundle(kind, root);
     if (!reference) return false;
     const cacheKey = `${reference.bundleRoot}:${path.resolve(reference.bundlePath)}`;
