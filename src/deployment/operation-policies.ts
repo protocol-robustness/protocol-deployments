@@ -101,7 +101,7 @@ export interface OperationGateInput {
  receiptsReconciled?:boolean;
  resumeReconciliation?:OperationResumeReconciliationV1;
 }
-export function evaluateOperationGateV1(input:OperationGateInput):Record<string,unknown>{
+function evaluateOperationGateInternal(input:OperationGateInput, allowPendingOperationScope = false):Record<string,unknown>{
  const findings:Array<{code:string;dependencyId?:string;expected?:unknown;observed?:unknown}>=[];
  const evidenceReferences:Array<{kind:string;root:string;dependencyId?:string;attestationId?:string;attestorId?:string;verifierCommit?:string}>=[];
  const verifiedReference=(value:unknown):{verified:boolean;reference?:{kind:string;root:string;attestationId:string;attestorId:string;verifierCommit:string;bundleStatus:string;verificationMode:string}}=>{
@@ -112,6 +112,13 @@ export function evaluateOperationGateV1(input:OperationGateInput):Record<string,
  };
  if(!validatedPolicySets.has(input.policySet as object)){const body={schema:'operation-gate-decision.v1',operation:input.operation,identity:input.identity,result:'BLOCK',findings:[{code:'POLICY_SET_NOT_VALIDATED'}]};return {...body,decisionRoot:dependencyCommitment('prf-operation-gate:v1:',body)};}
  const p=input.policySet.policies[input.operation];
+ const scope=input.qualificationScope;
+ const scopeMatchesOperation=allowPendingOperationScope
+  ? scope.operation==='RESUME'&&scope.pendingOperation===input.operation
+  : input.operation==='RESUME'
+   ? scope.operation==='RESUME'&&scope.pendingOperation===input.pendingOperation
+   : scope.operation===input.operation&&scope.pendingOperation===null;
+ if(!scopeMatchesOperation)findings.push({code:'QUALIFICATION_OPERATION_SCOPE_INVALID',expected:input.operation==='RESUME'?{operation:'RESUME',pendingOperation:input.pendingOperation}:{operation:input.operation,pendingOperation:null},observed:{operation:scope.operation,pendingOperation:scope.pendingOperation}});
  let acceptedFundingIntent:FundingIntentV1|undefined;let acceptedFundingIntentRoot:string|undefined;
  if(p.fundingIntentRequired){try{acceptedFundingIntent=fundingIntentV1Schema.parse(input.fundingIntent);acceptedFundingIntentRoot=fundingIntentRootV1(acceptedFundingIntent);}catch{findings.push({code:'FUNDING_INTENT_REQUIRED'});}
   if(acceptedFundingIntent){for(const [key,expected] of Object.entries({chainId:input.identity.chainId,releaseRoot:input.identity.releaseRoot,deploymentId:input.identity.deploymentId,sessionId:input.identity.sessionId}) as Array<[keyof FundingIntentV1,unknown]>)if(acceptedFundingIntent[key]!==expected)findings.push({code:`FUNDING_INTENT_IDENTITY_MISMATCH:${key}`,expected,observed:acceptedFundingIntent[key]});}
@@ -148,13 +155,16 @@ export function evaluateOperationGateV1(input:OperationGateInput):Record<string,
     let resumeVerification:ReturnType<typeof verifiedReference>={verified:false};try{resumeVerification=verifiedReference(validRoot?input.verifyEvidence?.({kind:'resume-reconciliation',record:parsed,operation:'RESUME',policyRoot,identity:input.identity,qualificationScope:input.qualificationScope}):false);}catch{resumeVerification={verified:false};}
     const verified=resumeVerification.verified;
     if(!verified)findings.push({code:'RESUME_RECONCILIATION_UNVERIFIED'});else {evidenceReferences.push({kind:'resume-reconciliation',root:parsed.reconciliationRoot});if(resumeVerification.reference)evidenceReferences.push(resumeVerification.reference);}
-    if((parsed.result==='safe-to-continue'||parsed.result==='already-complete')&&parsed.pendingOperation===input.pendingOperation&&parsed.canonical&&validRoot&&verified){const pending=evaluateOperationGateV1({...input,operation:input.pendingOperation,pendingOperation:undefined,receiptsReconciled:undefined,resumeReconciliation:undefined}) as Record<string,any>;if(Array.isArray(pending.evidenceReferences))evidenceReferences.push(...pending.evidenceReferences);if(typeof pending.decisionRoot==='string')evidenceReferences.push({kind:'pending-operation-gate',root:pending.decisionRoot});if(pending.result!=='ALLOW')findings.push({code:'PENDING_OPERATION_BLOCKED',observed:pending.findings});}
+    if((parsed.result==='safe-to-continue'||parsed.result==='already-complete')&&parsed.pendingOperation===input.pendingOperation&&parsed.canonical&&validRoot&&verified){const pending=evaluateOperationGateInternal({...input,operation:input.pendingOperation,pendingOperation:undefined,receiptsReconciled:undefined,resumeReconciliation:undefined},true) as Record<string,any>;if(Array.isArray(pending.evidenceReferences))evidenceReferences.push(...pending.evidenceReferences);if(typeof pending.decisionRoot==='string')evidenceReferences.push({kind:'pending-operation-gate',root:pending.decisionRoot});if(pending.result!=='ALLOW')findings.push({code:'PENDING_OPERATION_BLOCKED',observed:pending.findings});}
    }
   }
  }
  evidenceReferences.sort((a,b)=>a.kind.localeCompare(b.kind)||(a.dependencyId??'').localeCompare(b.dependencyId??'')||a.root.localeCompare(b.root)||(a.attestationId??'').localeCompare(b.attestationId??''));
  const verifiedResumeReference=evidenceReferences.find((reference)=>reference.kind==='resume-reconciliation');
  const body={schema:'operation-gate-decision.v1',operation:input.operation,pendingOperation:input.operation==='RESUME'?(input.pendingOperation??null):null,receiptsReconciled:input.operation==='RESUME'?Boolean(verifiedResumeReference):null,resumeReconciliationRoot:input.operation==='RESUME'?(verifiedResumeReference?.root??null):null,policyRoot,policySetRoot:input.policySet.policySetRoot,identity:input.identity,fundingIntent:p.fundingIntentRequired?(acceptedFundingIntent??null):null,fundingIntentRoot:acceptedFundingIntentRoot??null,fundingReadiness:p.fundingReadinessRequired?(input.fundingReadiness??null):null,evidenceReferences,result:findings.length?'BLOCK':'ALLOW',findings};return {...body,decisionRoot:dependencyCommitment('prf-operation-gate:v1:',body)};
+}
+export function evaluateOperationGateV1(input:OperationGateInput):Record<string,unknown>{
+ return evaluateOperationGateInternal(input);
 }
 export function operationPolicyCoverageMatrix(policySet:ValidatedOperationPolicySetV1):{schema:'operation-policy-coverage-matrix.v1';version:1;policySetRoot:string;rows:Array<Record<string,unknown>>}{
  if(!validatedPolicySets.has(policySet as object))throw new Error('POLICY_SET_NOT_VALIDATED');
