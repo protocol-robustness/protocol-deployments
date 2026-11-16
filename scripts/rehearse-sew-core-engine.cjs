@@ -17,7 +17,7 @@ const stateFile = path.join(temp, '.devnet', 'anvil', 'local', 'state.json');
 const pidFile = path.join(temp, '.devnet', 'anvil', 'local', 'anvil.pid');
 const deploymentsDir = path.join(temp, 'deployments');
 const outputFile = process.env.SEW_CORE_ENGINE_OBSERVATION ?? path.join(
-  root, 'config/sew-core/observations/engine-rehearsal-20261031.json',
+  root, 'config/sew-core/observations/engine-rehearsal-20261116.json',
 );
 const profileDir = path.join(root, 'config/sew-core');
 const planFile = path.join(profileDir, 'local.plan.v1.json');

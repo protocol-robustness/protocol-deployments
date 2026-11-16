@@ -4,6 +4,7 @@ import { resolveDeployment } from '../resolve-deployment';
 import { loadDefaultEnvFile } from '../config/env-file';
 import { ConfigError } from '../errors';
 import { verifyPrfInitialInputApproval, type PrfInitialApprovalEvidence } from '../deployment/prf-initial-approval';
+import { planRequiresPrfInitialApproval, readSuccessorDeploymentPlan } from '../deployment/successor-plan';
 
 function usage(): never {
   console.error('Usage: resolve.ts --env <environment> [--config-dir <dir>] [--profile <dir>] [--plan <plan.json> --prf-root <dir> --initial-input-manifest <file> --candidate-package-set <file> --initial-input-approval <file> --prf-trusted-context <file>] [--fixtures <dir>] [--cross-plan-stage-output-evidence <dir>] [--out <file>] [--pinned-artifacts]');
@@ -26,7 +27,9 @@ function main(): void {
   const profileDir = arg('profile') ? path.resolve(process.cwd(), arg('profile')!) : undefined;
   const pinned = process.argv.includes('--pinned-artifacts');
   let initialApprovalEvidence: PrfInitialApprovalEvidence | undefined;
-  if (arg('plan')) {
+  const planPath = arg('plan') ? path.resolve(process.cwd(), arg('plan')!) : undefined;
+  const plan = planPath ? readSuccessorDeploymentPlan(planPath) : undefined;
+  if (plan && planRequiresPrfInitialApproval(plan)) {
     const required = {
       prfRoot: arg('prf-root'),
       manifestPath: arg('initial-input-manifest'),
@@ -47,7 +50,7 @@ function main(): void {
     profileDir,
     preferFixtures: !pinned,
     requirePinnedProvenance: pinned,
-    deploymentPlanFile: arg('plan') ? path.resolve(process.cwd(), arg('plan')!) : undefined,
+    deploymentPlanFile: planPath,
     crossPlanStageOutputEvidenceDir: arg('cross-plan-stage-output-evidence') ? path.resolve(process.cwd(), arg('cross-plan-stage-output-evidence')!) : undefined,
     approvedRootBindings: initialApprovalEvidence?.approvedRootBindings,
   });
@@ -66,7 +69,7 @@ function main(): void {
   console.log(`Resolved ${environment}`);
   console.log(`  specHash: ${out.specHash}`);
   console.log(`  contracts: ${Object.keys(out.spec.contracts).length}`);
-  if (arg('plan')) console.log(`  plan:      ${path.resolve(process.cwd(), arg('plan')!)}`);
+  if (planPath) console.log(`  plan:      ${planPath}`);
   console.log(`  chainId: ${out.spec.chain.chainId}`);
   console.log(`  output: ${outPath}`);
 }

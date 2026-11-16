@@ -111,7 +111,7 @@
         "targetNetworkPlan": "Base Sepolia candidate; deployment remains blocked pending fresh network-specific preflight"
       },
       "genericEngineLocalRehearsal": {
-        "evidenceFile": "config/sew-core/observations/engine-rehearsal-20261031.json",
+        "evidenceFile": "config/sew-core/observations/engine-rehearsal-20261116.json",
         "result": "passed",
         "chainId": 31337,
         "codeSizeLimitDisabled": false,

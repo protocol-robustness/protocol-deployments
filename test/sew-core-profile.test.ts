@@ -12,7 +12,7 @@ function retainedEvidence() {
     codeSizeProbe: JSON.parse(fs.readFileSync(path.join(evidenceRoot, 'base-sepolia-code-size-probe-20261031.json'), 'utf8')),
     localRehearsal: JSON.parse(fs.readFileSync(path.join(evidenceRoot, 'local-rehearsal-20261027.json'), 'utf8')),
     forkRehearsal: JSON.parse(fs.readFileSync(path.join(evidenceRoot, 'local-fork-usdc-rehearsal-20261027.json'), 'utf8')),
-    engineRehearsal: JSON.parse(fs.readFileSync(path.join(evidenceRoot, 'engine-rehearsal-20261031.json'), 'utf8')),
+    engineRehearsal: JSON.parse(fs.readFileSync(path.join(evidenceRoot, 'engine-rehearsal-20261116.json'), 'utf8')),
     engineForkRehearsal: JSON.parse(fs.readFileSync(path.join(evidenceRoot, 'engine-fork-rehearsal-20261031.json'), 'utf8')),
     governanceWiring: JSON.parse(fs.readFileSync(path.join(evidenceRoot, 'base-sepolia-governance-wiring-20261031.json'), 'utf8')),
   };

@@ -166,7 +166,7 @@ The fresh isolated run on `http://127.0.0.1:18546` is recorded in
 manifest and plan receipt are retained under `deployments/`. It completed 14
 deployments, 49/49 bootstrap actions and 31/31 final assertions, then passed
 the listed escrow lifecycle, governance, guardian, timeout and payout-recovery
-checks on a fresh chain. A separate run through the generic CLI with EIP-170 enforcement enabled is recorded in `observations/engine-rehearsal-20261031.json`; it completed 14 deployments, verified all runtime code, 49 bootstrap actions and 31 final assertions, and advanced the registry slow lane once locally. Two earlier attempts were misrouted to the existing
+checks on a fresh chain. The latest run through the generic CLI with EIP-170 enforcement enabled is recorded in `observations/engine-rehearsal-20261116.json`; it completed 14 deployments, verified all runtime code, 49 bootstrap actions and 31 final assertions, and advanced the registry slow lane once locally. The earlier run remains in `observations/engine-rehearsal-20261031.json`. Two earlier attempts were misrouted to the existing
 8545 devnet because the Anvil provider uses `runtime.port`; their journals are
 preserved and explicitly marked partial in
 `observations/local-misrouted-attempts-20261030.json`. They are not qualification

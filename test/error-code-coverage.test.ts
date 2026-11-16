@@ -79,7 +79,6 @@ const UNTESTED: Record<string, string> = {
   PRF_GENESIS_SEAL_RESULT_REJECTED: 'independent PRF verifier rejects observed genesis transaction or readback facts',
   PRF_GENESIS_SEAL_ROOT_OVERRIDE_FORBIDDEN: 'deploy CLI refusal to sign a configured non-sentinel genesis root',
   PRF_INITIAL_APPROVAL_INPUT_INVALID: 'malformed request passed to the independent PRF initial-approval verifier',
-  PRF_INITIAL_APPROVAL_REQUIRED: 'deploy CLI refusal to begin bounded deployment without detached approval',
   PRF_VERIFIER_REGISTRY_DERIVATION_INPUT_MISSING: 'deploy CLI guard when verified verifier closure or registry deployment facts are absent',
   PRF_VERIFIER_REGISTRY_DERIVATION_INVALID: 'malformed request passed to PRF verifier-registry derivation',
   PRF_VERIFIER_REGISTRY_DERIVATION_REJECTED: 'PRF derivation or Solidity equality check rejects a proposed successor registry root',
