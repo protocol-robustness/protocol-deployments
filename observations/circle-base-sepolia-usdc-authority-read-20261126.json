@@ -1,0 +1,200 @@
+{
+  "schema": "protocol-deployments.external-circle-usdc-role-observation.v1",
+  "classification": "unqualified-read-only-observation",
+  "capturedAt": "2026-11-26T18:33:04.791Z",
+  "network": {
+    "name": "Base Sepolia",
+    "chainId": 84532
+  },
+  "transactionBroadcast": false,
+  "observationBlock": {
+    "number": "63980016",
+    "hash": "0xbf4f71009703cc16095a5adaa13fad91cac8904322dabc208f3aac0314834ebd"
+  },
+  "observationsAgree": true,
+  "observations": [
+    {
+      "provider": "base-public-rpc",
+      "endpoint": "https://sepolia.base.org",
+      "chainId": 84532,
+      "head": "63980580",
+      "blockHeader": {
+        "number": "63980016",
+        "hash": "0xbf4f71009703cc16095a5adaa13fad91cac8904322dabc208f3aac0314834ebd",
+        "timestamp": "1795717872"
+      },
+      "facts": {
+        "proxyCodeHash": "0xedc5281a85c0efecd49999a1ef668390c59b88702f2d4a07029d7f5d63059d6c",
+        "implementation": "0xd74cc5d436923b8ba2c179b4bca2841d8a52c5b5",
+        "implementationCodeHash": "0x1254951e5483b882fd5def9452f58fe786eb3380c0bf9bb2744fa21a0a97a16c",
+        "name": "USDC",
+        "symbol": "USDC",
+        "decimals": 6,
+        "paused": false,
+        "proxyUpgradeAdministrator": "0xd48f3032f64e3127883fda62bc2c47c698d6baf7",
+        "tokenOwner": "0xab7dbf0fc9d32349c484419073098dcd52c14798",
+        "masterMinter": "0xd52081e444544c744b3ecbb0de7ff06e63ef4e1c",
+        "pauser": "0xab7dbf0fc9d32349c484419073098dcd52c14798",
+        "blacklister": "0xc8fb65310937cc8790c04bd85f30dbacea2e34b1",
+        "rescuer": "0x0000000000000000000000000000000000000000",
+        "transferBehavior": "requires-transaction-level-test",
+        "blacklistCapability": "present; account-specific status requires selected account",
+        "accountsToCheck": [
+          "0xdd82cceb1d515f2e4fb0432fb5d53138813945d4"
+        ],
+        "blacklistStatus": {
+          "0xdd82cceb1d515f2e4fb0432fb5d53138813945d4": false
+        },
+        "blacklistSelectionResolved": true,
+        "fundingChecks": {},
+        "fundingChecksSelectionResolved": false,
+        "implementationAuthority": "0xd48f3032f64e3127883fda62bc2c47c698d6baf7",
+        "authorityRolesObserved": true
+      },
+      "roleAddressCode": {
+        "proxyAdmin": {
+          "address": "0xd48f3032f64e3127883fda62bc2c47c698d6baf7",
+          "bytes": 0,
+          "keccak256": null
+        },
+        "owner": {
+          "address": "0xab7dbf0fc9d32349c484419073098dcd52c14798",
+          "bytes": 0,
+          "keccak256": null
+        },
+        "masterMinter": {
+          "address": "0xd52081e444544c744b3ecbb0de7ff06e63ef4e1c",
+          "bytes": 5346,
+          "keccak256": "0x2cee5201444a81dfd35f15402f3e9dfe1f0494c950e4d84d7999c06799dfd2d0"
+        },
+        "pauser": {
+          "address": "0xab7dbf0fc9d32349c484419073098dcd52c14798",
+          "bytes": 0,
+          "keccak256": null
+        },
+        "blacklister": {
+          "address": "0xc8fb65310937cc8790c04bd85f30dbacea2e34b1",
+          "bytes": 0,
+          "keccak256": null
+        },
+        "rescuer": {
+          "address": "0x0000000000000000000000000000000000000000",
+          "bytes": 0,
+          "keccak256": null
+        },
+        "implementation": {
+          "address": "0xd74cc5d436923b8ba2c179b4bca2841d8a52c5b5",
+          "bytes": 23464,
+          "keccak256": "0x1254951e5483b882fd5def9452f58fe786eb3380c0bf9bb2744fa21a0a97a16c"
+        },
+        "signatureChecker": {
+          "address": "0xba3b60c21e28c41df4babd90f228e1d368627da6",
+          "bytes": 1741,
+          "keccak256": "0x0855e691adf48a1a47437ec347119ebfea7d3997af9a17f253178569753665c0"
+        }
+      }
+    },
+    {
+      "provider": "publicnode",
+      "endpoint": "https://base-sepolia-rpc.publicnode.com",
+      "chainId": 84532,
+      "head": "63980576",
+      "blockHeader": {
+        "number": "63980016",
+        "hash": "0xbf4f71009703cc16095a5adaa13fad91cac8904322dabc208f3aac0314834ebd",
+        "timestamp": "1795717872"
+      },
+      "facts": {
+        "proxyCodeHash": "0xedc5281a85c0efecd49999a1ef668390c59b88702f2d4a07029d7f5d63059d6c",
+        "implementation": "0xd74cc5d436923b8ba2c179b4bca2841d8a52c5b5",
+        "implementationCodeHash": "0x1254951e5483b882fd5def9452f58fe786eb3380c0bf9bb2744fa21a0a97a16c",
+        "name": "USDC",
+        "symbol": "USDC",
+        "decimals": 6,
+        "paused": false,
+        "proxyUpgradeAdministrator": "0xd48f3032f64e3127883fda62bc2c47c698d6baf7",
+        "tokenOwner": "0xab7dbf0fc9d32349c484419073098dcd52c14798",
+        "masterMinter": "0xd52081e444544c744b3ecbb0de7ff06e63ef4e1c",
+        "pauser": "0xab7dbf0fc9d32349c484419073098dcd52c14798",
+        "blacklister": "0xc8fb65310937cc8790c04bd85f30dbacea2e34b1",
+        "rescuer": "0x0000000000000000000000000000000000000000",
+        "transferBehavior": "requires-transaction-level-test",
+        "blacklistCapability": "present; account-specific status requires selected account",
+        "accountsToCheck": [
+          "0xdd82cceb1d515f2e4fb0432fb5d53138813945d4"
+        ],
+        "blacklistStatus": {
+          "0xdd82cceb1d515f2e4fb0432fb5d53138813945d4": false
+        },
+        "blacklistSelectionResolved": true,
+        "fundingChecks": {},
+        "fundingChecksSelectionResolved": false,
+        "implementationAuthority": "0xd48f3032f64e3127883fda62bc2c47c698d6baf7",
+        "authorityRolesObserved": true
+      },
+      "roleAddressCode": {
+        "proxyAdmin": {
+          "address": "0xd48f3032f64e3127883fda62bc2c47c698d6baf7",
+          "bytes": 0,
+          "keccak256": null
+        },
+        "owner": {
+          "address": "0xab7dbf0fc9d32349c484419073098dcd52c14798",
+          "bytes": 0,
+          "keccak256": null
+        },
+        "masterMinter": {
+          "address": "0xd52081e444544c744b3ecbb0de7ff06e63ef4e1c",
+          "bytes": 5346,
+          "keccak256": "0x2cee5201444a81dfd35f15402f3e9dfe1f0494c950e4d84d7999c06799dfd2d0"
+        },
+        "pauser": {
+          "address": "0xab7dbf0fc9d32349c484419073098dcd52c14798",
+          "bytes": 0,
+          "keccak256": null
+        },
+        "blacklister": {
+          "address": "0xc8fb65310937cc8790c04bd85f30dbacea2e34b1",
+          "bytes": 0,
+          "keccak256": null
+        },
+        "rescuer": {
+          "address": "0x0000000000000000000000000000000000000000",
+          "bytes": 0,
+          "keccak256": null
+        },
+        "implementation": {
+          "address": "0xd74cc5d436923b8ba2c179b4bca2841d8a52c5b5",
+          "bytes": 23464,
+          "keccak256": "0x1254951e5483b882fd5def9452f58fe786eb3380c0bf9bb2744fa21a0a97a16c"
+        },
+        "signatureChecker": {
+          "address": "0xba3b60c21e28c41df4babd90f228e1d368627da6",
+          "bytes": 1741,
+          "keccak256": "0x0855e691adf48a1a47437ec347119ebfea7d3997af9a17f253178569753665c0"
+        }
+      }
+    }
+  ],
+  "scope": {
+    "tokenProxy": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+    "accountBlacklistCheck": "0xdd82cceb1d515f2e4fb0432fb5d53138813945d4",
+    "fundingChecks": [],
+    "source": "src/deployment/circle-usdc-observer.ts"
+  },
+  "limitations": [
+    "Two RPCs returned the same block header and the block-hash-pinned observer reads agreed; this does not establish provider independence or consensus finality.",
+    "No selected spender or amount was supplied, so USDC allowances and operation-specific funding sufficiency were not checked.",
+    "Balance reads are in a separate observation at block 63978968 and do not establish future funding.",
+    "Implementation metadata/source equivalence, authority key custody, policy approval, and approval to use this testnet asset are not established."
+  ],
+  "sourceReference": {
+    "repository": "https://github.com/circlefin/stablecoin-evm",
+    "commit": "fc85788bc7c23cefe3df1a757133048bfddadeaa",
+    "contracts": [
+      "contracts/v1/FiatTokenProxy.sol",
+      "contracts/upgradeability/AdminUpgradeabilityProxy.sol",
+      "contracts/upgradeability/UpgradeabilityProxy.sol"
+    ]
+  }
+}

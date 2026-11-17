@@ -114,14 +114,31 @@ export function validateSewCoreEvidence(profileRaw: unknown, evidence: SewCoreEv
     errors.push('standalone profile fork-rehearsal summary does not match its retained report');
   }
   const governance = evidence.governanceWiring as any;
-  if (governance && (governance.schema !== 'protocol-deployments.sew-core-existing-governance-observation.v1' || governance.chainId !== 84532 ||
-      governance.existingContracts?.governor?.address?.toLowerCase() !== '0xa9d598ae5b185dd249a1e4b64c32f18f4500d2fa' ||
-      governance.existingContracts?.governor?.timelock?.toLowerCase() !== '0xd62a6c62233357b6681f9410218fe53ba931fdd1' ||
-      governance.existingContracts?.governor?.token?.toLowerCase() !== '0x62bd47154d0b5fe435f220e1294405040102b2ba' ||
-      governance.existingContracts?.timelock?.governorHasProposerRole !== true || governance.existingContracts?.timelock?.governorHasCancellerRole !== true ||
-      governance.existingContracts?.timelock?.defaultAdminHeldByTimelockItself !== true || governance.existingContracts?.timelock?.priorDeployerHasDefaultAdminRole !== false ||
-      governance.existingContracts?.token?.ownerCurrentVotes !== '0')) {
+  if (governance && (governance.schema !== 'protocol-deployments.sew-core-existing-governance-observation.v2' ||
+      governance.observationsAgree !== true || governance.providers?.length !== 2 || governance.providers.some((provider: any) => provider.chainId !== 84532) ||
+      governance.contracts?.governor?.address?.toLowerCase() !== '0xa9d598ae5b185dd249a1e4b64c32f18f4500d2fa' ||
+      governance.contracts?.timelock?.address?.toLowerCase() !== '0xd62a6c62233357b6681f9410218fe53ba931fdd1' ||
+      governance.contracts?.token?.address?.toLowerCase() !== '0x62bd47154d0b5fe435f220e1294405040102b2ba' ||
+      governance.governor?.timelock?.toLowerCase() !== '0xd62a6c62233357b6681f9410218fe53ba931fdd1' ||
+      governance.governor?.token?.toLowerCase() !== '0x62bd47154d0b5fe435f220e1294405040102b2ba' ||
+      governance.timelock?.governorHasProposerRole !== true || governance.timelock?.governorHasCancellerRole !== true ||
+      governance.timelock?.defaultAdminHeldByTimelockItself !== true || governance.timelock?.executorRoleOpenToZeroAddress !== true ||
+      governance.token?.ownerVotes !== '0' || governance.token?.ownerDelegate?.toLowerCase() === '0x0000000000000000000000000000000000000000' ||
+      BigInt(governance.token?.delegatePastVotesAtPriorBlock ?? '0') < BigInt(governance.governor?.absoluteQuorum ?? '1') ||
+      governance.interpretation?.delegateApprovalStatus !== 'unreviewed; no authorization or custody evidence is established by this read')) {
     errors.push('existing Base Sepolia Governor/token/Timelock wiring or voting-readiness evidence does not match the retained two-provider observation');
+  }
+  const governancePointer = profile.artifacts.observedReplay?.baseSepoliaGovernance as any;
+  if (governance && (!governancePointer ||
+      governancePointer.evidenceFile !== 'config/sew-core/observations/base-sepolia-governance-wiring-20261126.json' ||
+      governancePointer.observationBlock !== governance.observationBlock ||
+      governancePointer.observationBlockHash?.toLowerCase() !== governance.observationBlockHash?.toLowerCase() ||
+      governancePointer.ownerDelegate?.toLowerCase() !== governance.token?.ownerDelegate?.toLowerCase() ||
+      governancePointer.delegatedVotes !== governance.token?.delegatePastVotesAtPriorBlock ||
+      governancePointer.effectiveVotingPowerPercent !== governance.interpretation?.effectiveVotingPowerPercent ||
+      profile.configuration?.governance?.observationFile !== 'config/sew-core/observations/base-sepolia-governance-wiring-20261126.json' ||
+      !String(profile.configuration?.governance?.governanceReadiness ?? '').includes('unapproved delegate'))) {
+    errors.push('standalone profile governance summary does not match the current observation or its unresolved delegate-approval status');
   }
   const governanceLiveness = evidence.governanceLivenessFork as any;
   if (governanceLiveness && (governanceLiveness.schema !== 'protocol-deployments.sew-core-governance-liveness-fork.v1' ||

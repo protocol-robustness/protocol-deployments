@@ -203,7 +203,7 @@
   },
   "governanceArchitectureReview": {
     "contractFinding": "PrfLocalAuthorityAdapter governor_ and PrfVerifierRegistry governor_ are direct address authorities. SewConfigurationExecutor uses the authority interface and does not itself require SEW, GovGovernor, or Timelock.",
-    "boundedDemoTopology": "One explicitly approved Safe is bound as governor of PrfLocalAuthorityAdapter and PrfVerifierRegistry. It authorizes configuration transitions and verifier registry mutation through existing contract checks.",
+    "boundedDemoTopology": "Proposed bounded-demo topology, not yet configured: one explicitly approved Safe would be bound as governor of PrfLocalAuthorityAdapter and PrfVerifierRegistry to authorize configuration transitions and verifier registry mutation. No Safe address is selected or approved; authorityMatrix.governanceAdministrator and authorityMatrix.registryGovernor remain unresolved.",
     "status": "blocked-pending-explicit-authority-approval",
     "excluded": [
       "shared/governance-token",
@@ -487,7 +487,10 @@
         "runtimeBytecodeSha256": "c21871d12a428feb60282c96ae16862cb27ac90fb4616847584c8ea95400f233",
         "address": null,
         "referenceBindings": [
-          { "dependencyId": "sp1-verification-backend-transitive", "getterSignature": "function sp1Verifier() view returns (address)" }
+          {
+            "dependencyId": "sp1-verification-backend-transitive",
+            "getterSignature": "function sp1Verifier() view returns (address)"
+          }
         ],
         "unresolvedInputs": [
           "Base deployment and runtime observation"
@@ -503,9 +506,14 @@
         "artifact": "artifacts/PrfVerifierRegistry.json",
         "runtimeBytecodeSha256": "c65f5fec815203b83a128fce74cbdee5c4f96be7ede54349292c55ba70b0e21c",
         "address": null,
-        "dependsOn": ["configuration-authority"],
+        "dependsOn": [
+          "configuration-authority"
+        ],
         "referenceBindings": [
-          { "dependencyId": "configuration-authority", "getterSignature": "function governor() view returns (address)" }
+          {
+            "dependencyId": "configuration-authority",
+            "getterSignature": "function governor() view returns (address)"
+          }
         ],
         "unresolvedInputs": [
           "Base deployment and runtime observation"
@@ -525,7 +533,10 @@
           "configuration-authority"
         ],
         "referenceBindings": [
-          { "dependencyId": "configuration-authority", "getterSignature": "function governor() view returns (address)" }
+          {
+            "dependencyId": "configuration-authority",
+            "getterSignature": "function governor() view returns (address)"
+          }
         ],
         "unresolvedInputs": [
           "Base deployment and runtime observation"
@@ -542,7 +553,10 @@
         "runtimeBytecodeSha256": "fe8bb77df92b21d64d7db4cd550f06d8d6ee4bd9644349c3dd5114e93d1d86a0",
         "address": null,
         "referenceBindings": [
-          { "dependencyId": "contract/PrfLocalAuthorityAdapter", "getterSignature": "function authorityAdapter() view returns (address)" }
+          {
+            "dependencyId": "contract/PrfLocalAuthorityAdapter",
+            "getterSignature": "function authorityAdapter() view returns (address)"
+          }
         ],
         "unresolvedInputs": [
           "Base deployment and runtime observation"
@@ -559,9 +573,18 @@
         "runtimeBytecodeSha256": "8a5cc159fd517a343ce0e724774adba9bf7b25e3c3cca9709ccad4cfcec119fe",
         "address": null,
         "referenceBindings": [
-          { "dependencyId": "contract/PrfChainInstanceGenesis", "getterSignature": "function genesis() view returns (address)" },
-          { "dependencyId": "contract/PrfVerifierRegistry", "getterSignature": "function verifierRegistry() view returns (address)" },
-          { "dependencyId": "contract/PrfLocalAuthorityAdapter", "getterSignature": "function authority() view returns (address)" }
+          {
+            "dependencyId": "contract/PrfChainInstanceGenesis",
+            "getterSignature": "function genesis() view returns (address)"
+          },
+          {
+            "dependencyId": "contract/PrfVerifierRegistry",
+            "getterSignature": "function verifierRegistry() view returns (address)"
+          },
+          {
+            "dependencyId": "contract/PrfLocalAuthorityAdapter",
+            "getterSignature": "function authority() view returns (address)"
+          }
         ],
         "unresolvedInputs": [
           "Base deployment and runtime observation"
@@ -578,9 +601,18 @@
         "runtimeBytecodeSha256": "6926e78969808294f0e4dfe9ef2b72c9d69f519f475c75e6a166152388c019c7",
         "address": null,
         "referenceBindings": [
-          { "dependencyId": "contract/PrfChainInstanceGenesis", "getterSignature": "function genesis() view returns (address)" },
-          { "dependencyId": "contract/SewConfigurationExecutor", "getterSignature": "function configurationExecutor() view returns (address)" },
-          { "dependencyId": "contract/PrfVerifierRegistry", "getterSignature": "function verifierRegistry() view returns (address)" }
+          {
+            "dependencyId": "contract/PrfChainInstanceGenesis",
+            "getterSignature": "function genesis() view returns (address)"
+          },
+          {
+            "dependencyId": "contract/SewConfigurationExecutor",
+            "getterSignature": "function configurationExecutor() view returns (address)"
+          },
+          {
+            "dependencyId": "contract/PrfVerifierRegistry",
+            "getterSignature": "function verifierRegistry() view returns (address)"
+          }
         ],
         "unresolvedInputs": [
           "Base deployment and runtime observation"
@@ -611,7 +643,10 @@
         "runtimeBytecodeSha256": "04e3586df61b01ebd132261dffe7ff46c93a1a6552864c4662c41e9c52e82344",
         "address": null,
         "referenceBindings": [
-          { "dependencyId": "contract/SewConfigurationExecutor", "getterSignature": "function proofModeSource() view returns (address)" }
+          {
+            "dependencyId": "contract/SewConfigurationExecutor",
+            "getterSignature": "function proofModeSource() view returns (address)"
+          }
         ],
         "unresolvedInputs": [
           "Base deployment and runtime observation"
@@ -628,8 +663,14 @@
         "runtimeBytecodeSha256": "65a307beb4e3df668b99e98ffceaab6692a314ae37ed9ec7aba7b387322a1417",
         "address": null,
         "referenceBindings": [
-          { "dependencyId": "contract/ProductionProRataAllocatorV2", "getterSignature": "function allocator() view returns (address)" },
-          { "dependencyId": "operation-token", "getterSignature": "function token() view returns (address)" }
+          {
+            "dependencyId": "contract/ProductionProRataAllocatorV2",
+            "getterSignature": "function allocator() view returns (address)"
+          },
+          {
+            "dependencyId": "operation-token",
+            "getterSignature": "function token() view returns (address)"
+          }
         ],
         "unresolvedInputs": [
           "Base deployment and runtime observation"
@@ -646,9 +687,18 @@
         "runtimeBytecodeSha256": "4c9057cea2b5c5b0382843375262a1cb073c4882d3aa1a1f2dc131fdc885875f",
         "address": null,
         "referenceBindings": [
-          { "dependencyId": "contract/PrfStatementAdmission", "getterSignature": "function admission() view returns (address)" },
-          { "dependencyId": "contract/PrfSourceBoundEntitlementVerifierAdapterV1", "getterSignature": "function sourceAdapter() view returns (address)" },
-          { "dependencyId": "contract/SourceBoundProRataControllerV2", "getterSignature": "function preparedController() view returns (address)" }
+          {
+            "dependencyId": "contract/PrfStatementAdmission",
+            "getterSignature": "function admission() view returns (address)"
+          },
+          {
+            "dependencyId": "contract/PrfSourceBoundEntitlementVerifierAdapterV1",
+            "getterSignature": "function sourceAdapter() view returns (address)"
+          },
+          {
+            "dependencyId": "contract/SourceBoundProRataControllerV2",
+            "getterSignature": "function preparedController() view returns (address)"
+          }
         ],
         "unresolvedInputs": [
           "Base deployment and runtime observation"
@@ -663,12 +713,25 @@
         "version": "0.4.0",
         "artifact": "artifacts/SourceBoundProRataEntitlementRatificationControllerV1.json",
         "runtimeBytecodeSha256": "c20e229f6c6372e658aa7df76e18ba1f3e5c0520c298225a619e384ee24201b5",
-        "requiredCapabilities": ["runtimeIdentityMatches", "referencesMatch", "executionCallerMatchesApprovedPlan"],
+        "requiredCapabilities": [
+          "runtimeIdentityMatches",
+          "referencesMatch",
+          "executionCallerMatchesApprovedPlan"
+        ],
         "address": null,
         "referenceBindings": [
-          { "dependencyId": "contract/SourceBoundProRataControllerV2", "getterSignature": "function preparedController() view returns (address)" },
-          { "dependencyId": "contract/SourceBoundProRataEntitlementAssuranceV1", "getterSignature": "function assurance() view returns (address)" },
-          { "dependencyId": "contract/OnchainShortfallReserveV2", "getterSignature": "function reserve() view returns (address)" }
+          {
+            "dependencyId": "contract/SourceBoundProRataControllerV2",
+            "getterSignature": "function preparedController() view returns (address)"
+          },
+          {
+            "dependencyId": "contract/SourceBoundProRataEntitlementAssuranceV1",
+            "getterSignature": "function assurance() view returns (address)"
+          },
+          {
+            "dependencyId": "contract/OnchainShortfallReserveV2",
+            "getterSignature": "function reserve() view returns (address)"
+          }
         ],
         "unresolvedInputs": [
           "Base deployment and runtime observation",
@@ -699,7 +762,9 @@
           "implementationCodeHash": "0x1254951e5483b882fd5def9452f58fe786eb3380c0bf9bb2744fa21a0a97a16c",
           "decimals": 6
         },
-        "requiredCapabilities": ["tokenBehaviorQualified"],
+        "requiredCapabilities": [
+          "tokenBehaviorQualified"
+        ],
         "dependsOn": [
           "circle-usdc-implementation-transitive",
           "circle-usdc-signature-checker-transitive"

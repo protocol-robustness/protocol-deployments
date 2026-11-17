@@ -25,7 +25,7 @@
 
  ;; The timelock is constructed with an empty proposer set and the deployer as
  ;; admin. Governance is inert until the governor is granted PROPOSER_ROLE, so
- ;; the deployment must wire it and assert the result. Broader ownership
+ ;; the deployment must wire proposer and canceller roles and assert both. Broader ownership
  ;; transfer (escrow module management, resolution owner) still follows the
  ;; explicit decision on the testnet governance model.
  :bootstrapActions
@@ -33,13 +33,25 @@
     :target :shared/timelock
     :function "grantRole"
     :args [{:literal "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1"}
-           {:contractAddress :shared/governor}]} ]
+           {:contractAddress :shared/governor}]}
+   {:id :timelock/grant-governor-canceller
+    :target :shared/timelock
+    :function "grantRole"
+    :args [{:literal "0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783"}
+           {:contractAddress :shared/governor}]
+    :afterAction {:id :timelock/grant-governor-proposer :delaySeconds 0}} ]
 
  :bootstrapAssertions
  [ {:id :timelock/governor-proposer
     :target :shared/timelock
     :function "hasRole"
     :args [{:literal "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1"}
+           {:contractAddress :shared/governor}]
+    :expected true}
+   {:id :timelock/governor-canceller
+    :target :shared/timelock
+    :function "hasRole"
+    :args [{:literal "0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783"}
            {:contractAddress :shared/governor}]
     :expected true}
    {:id :sew/governance-token-name
@@ -72,6 +84,7 @@
  [ :shared/timelock
    :shared/governor
    :prf/verifier-registry
+   :prf/sp1-verifier-groth16
    :prf/allocation-verifier
    :prf/statement-admission
    :sew/escrow-vault

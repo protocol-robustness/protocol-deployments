@@ -1,0 +1,88 @@
+{
+  "schema": "protocol-deployments.pro-95-usdc-read-only-observation.v1",
+  "classification": "unqualified-read-only-observation",
+  "capturedAt": "2026-11-26T18:27:43.831Z",
+  "network": {
+    "name": "Base Sepolia",
+    "chainId": 84532
+  },
+  "providerHeads": [
+    {
+      "provider": "base-public-rpc",
+      "endpoint": "https://sepolia.base.org",
+      "chainId": 84532,
+      "head": "63978973"
+    },
+    {
+      "provider": "publicnode",
+      "endpoint": "https://base-sepolia-rpc.publicnode.com",
+      "chainId": 84532,
+      "head": "63978972"
+    }
+  ],
+  "blockSelection": "minimum observed provider head minus four; a query convenience, not a finality or freshness policy",
+  "observationBlock": "63978968",
+  "observationsAgree": true,
+  "observations": [
+    {
+      "provider": "base-public-rpc",
+      "block": {
+        "number": "63978968",
+        "hash": "0xfe536b881f1496e2e31de3b699dd138f3924339afde3c1e43fe47070661519b6",
+        "parentHash": "0xae5f870e1abb02810078c6916ad4d5eda227c75033b3da85a8952c545ae74a1e",
+        "timestamp": "1795717662"
+      },
+      "token": {
+        "address": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+        "proxyCodeBytes": 1798,
+        "proxyCodeKeccak256": "0xedc5281a85c0efecd49999a1ef668390c59b88702f2d4a07029d7f5d63059d6c",
+        "implementation": "0xd74cc5d436923b8ba2c179b4bca2841d8a52c5b5",
+        "implementationCodeBytes": 23464,
+        "implementationCodeKeccak256": "0x1254951e5483b882fd5def9452f58fe786eb3380c0bf9bb2744fa21a0a97a16c",
+        "name": "USDC",
+        "symbol": "USDC",
+        "decimals": 6,
+        "paused": false
+      },
+      "payer": {
+        "address": "0xdd82cceb1d515f2e4fb0432fb5d53138813945d4",
+        "usdcBalanceBaseUnits": "0",
+        "ethBalanceWei": "0"
+      }
+    },
+    {
+      "provider": "publicnode",
+      "block": {
+        "number": "63978968",
+        "hash": "0xfe536b881f1496e2e31de3b699dd138f3924339afde3c1e43fe47070661519b6",
+        "parentHash": "0xae5f870e1abb02810078c6916ad4d5eda227c75033b3da85a8952c545ae74a1e",
+        "timestamp": "1795717662"
+      },
+      "token": {
+        "address": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+        "proxyCodeBytes": 1798,
+        "proxyCodeKeccak256": "0xedc5281a85c0efecd49999a1ef668390c59b88702f2d4a07029d7f5d63059d6c",
+        "implementation": "0xd74cc5d436923b8ba2c179b4bca2841d8a52c5b5",
+        "implementationCodeBytes": 23464,
+        "implementationCodeKeccak256": "0x1254951e5483b882fd5def9452f58fe786eb3380c0bf9bb2744fa21a0a97a16c",
+        "name": "USDC",
+        "symbol": "USDC",
+        "decimals": 6,
+        "paused": false
+      },
+      "payer": {
+        "address": "0xdd82cceb1d515f2e4fb0432fb5d53138813945d4",
+        "usdcBalanceBaseUnits": "0",
+        "ethBalanceWei": "0"
+      }
+    }
+  ],
+  "limitations": [
+    "Matching provider observations do not establish provider independence or an independently selected trust anchor.",
+    "No Base or Ethereum consensus finality is established.",
+    "Issuer source authentication and source-to-runtime equivalence are not established by this observation.",
+    "ERC-20 transfer behavior has not been tested.",
+    "Balances are observations at this block only and do not establish funding availability for a later run.",
+    "This artifact does not approve a deployment, transaction plan, signing, broadcast, or use of funds."
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "schema": "protocol-deployments.sew-core-monad-live-review.v1",
+  "classification": "read-only, two-provider, exact-block observation; not deployment qualification",
+  "capturedAt": "2026-11-21T14:16:45Z",
+  "network": {
+    "name": "Monad Testnet",
+    "chainId": 10143
+  },
+  "block": {
+    "number": 81595170,
+    "numberHex": "0x4dd0b22",
+    "hash": "0xcf8f53990442930564fd6d41af7078d4eddea9c44351b2af646d21dac26af61a",
+    "timestamp": "2026-11-21T14:14:02Z",
+    "providersAgreeOnBlockHash": true,
+    "providers": [
+      "https://testnet-rpc.monad.xyz",
+      "https://rpc.ankr.com/monad_testnet"
+    ]
+  },
+  "testAssetCandidate": {
+    "address": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+    "proxyRuntimeBytes": 1798,
+    "proxyRuntimeKeccak256": "0x96215e6049ed615cdc22fea7701e85458a8e51a2df3e7d45e8f9fa1d521b5a78",
+    "implementation": "0x21240161521d6854be79f7d3a0a65c6beddb42fb",
+    "implementationRuntimeKeccak256": "0x634d53fa0836dac59ab39f677cedcf9f7b0953960ddb24830b46b6db80aa8e54",
+    "proxyAdmin": "0x667b894bcc6899f5df1eba73c006b94c661a2d95",
+    "symbol": "USDC",
+    "decimals": 6,
+    "paused": false,
+    "totalSupplyBaseUnits": "7034901370900425",
+    "totalSupplyDisplay": "7034901370.900425",
+    "roles": {
+      "owner": "0x7a154ea9156d354504ad9a401380aa548039be8b",
+      "masterMinter": "0x87f2e95621d8f12b83bb4a3e9975c0ead524d437",
+      "pauser": "0x7a154ea9156d354504ad9a401380aa548039be8b",
+      "blacklister": "0xa5a9723c4d658a6f92701ce3a5246fa7d4723c26"
+    },
+    "authorityCodeBytes": {
+      "proxyAdmin": 0,
+      "owner": 0,
+      "masterMinter": 5346,
+      "pauser": 0,
+      "blacklister": 0
+    },
+    "candidateApprovalStatus": "unapproved; no source/runtime equivalence claim",
+    "actorFundingAndAllowanceStatus": "not qualified; only candidate deployer USDC balance checked"
+  },
+  "deployerCandidate": {
+    "address": "0xE8d7Fbd5Db3ad910370Be315f21D4596ed45122f",
+    "codeBytes": 0,
+    "nonce": 0,
+    "balanceWei": "30000000000000000000",
+    "balanceMon": "30",
+    "testAssetBalanceBaseUnits": "0",
+    "approvalStatus": "unapproved candidate; identity and gas budget remain unqualified"
+  },
+  "providersAgreeOnStateReads": true,
+  "sourceVerificationLookup": {
+    "capturedAt": "2026-11-21T14:20:02Z",
+    "service": "https://sourcify-api-monad.blockvision.org",
+    "addresses": {
+      "tokenProxy": {
+        "address": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "httpStatus": 404,
+        "match": null,
+        "creationMatch": null,
+        "runtimeMatch": null
+      },
+      "implementation": {
+        "address": "0x21240161521d6854be79f7d3a0a65c6beddb42fb",
+        "httpStatus": 404,
+        "match": null,
+        "creationMatch": null,
+        "runtimeMatch": null
+      }
+    },
+    "interpretation": "No source/build match was available through this verification service at lookup time; this does not establish that no source is published elsewhere or that deployed bytecode differs from Circle source."
+  },
+  "broadcast": false,
+  "signed": false,
+  "limitations": [
+    "This records a latest-state block observed from two RPC endpoints, not a finalized-block proof or a complete RPC-independence assessment.",
+    "EOA addresses for proxy admin, owner/pauser, and blacklister do not establish key custody, signer separation, or approved authority.",
+    "No selected test actors have approved identities; their token balances and allowances are unknown.",
+    "The observed 30 MON balance is not a complete deployment-plus-bootstrap gas qualification.",
+    "The implementation executable runtime matches the pinned Circle release after live library linking, but the CBOR metadata trailer differs and could not be fetched; exact metadata/source-map equivalence remains unverified.",
+    "The focused Circle release proxy runtime hash differs from the live proxy runtime hash despite equal length; without the complete live proxy bytecode the difference cannot be localized or reconciled."
+  ],
+  "sourceRuntimeComparison": {
+    "sourceRepository": "https://github.com/circlefin/stablecoin-evm",
+    "release": "release-2026-08-12T202509",
+    "commit": "fc85788bc7c23cefe3df1a757133048bfddadeaa",
+    "compiler": "solc 0.6.12",
+    "deployedRuntimeBytes": 23464,
+    "executableBytesBeforeCborMetadata": 23411,
+    "executableBytesMatchingAfterLiveLibraryLinking": 23411,
+    "liveSignatureCheckerLibrary": "0x3f6a0d6a83e50219626aa6a84fd237cb1877884d",
+    "linkReferenceOffsets": [
+      18391,
+      20106
+    ],
+    "metadataTrailerBytes": 53,
+    "metadataTrailerDifferingBytes": 31,
+    "metadataCid": "QmawiFqqtwFYH4Efym53imy35n3VDJqqwva5oDX9FS4PoZ",
+    "metadataRetrieved": false,
+    "interpretation": "Exact executable-runtime match to the pinned Circle release after substituting the observed linked library address. Solidity CBOR metadata differs; full metadata/source-map equivalence is unresolved. This comparison does not establish independent source approval, live library qualification, authority custody, or deployment authorization. The focused Circle release FiatTokenProxy runtime has the same length as the observed live proxy (1,798 bytes) but a different Keccak hash; live proxy bytes were unavailable for localization, so proxy source/build parity remains unresolved.",
+    "buildCommand": "forge build contracts/v2/FiatTokenV2_2.sol contracts/v1/FiatTokenProxy.sol contracts/util/SignatureChecker.sol --offline --out /tmp/circle-stablecoin-focused-out --cache-path /tmp/circle-stablecoin-focused-cache",
+    "fullBuildStatus": "not completed; exact forge-std submodule is absent",
+    "testsRun": false,
+    "proxyBuildRuntimeBytes": 1798,
+    "proxyBuildRuntimeKeccak256": "0xc0108673b34cb3c7574438023d8f2b8a85045b1820cfc3f63c5e1e54438f3993",
+    "liveProxyRuntimeKeccak256": "0x96215e6049ed615cdc22fea7701e85458a8e51a2df3e7d45e8f9fa1d521b5a78",
+    "proxyRuntimeHashesMatch": false,
+    "overallParityStatus": "implementation_executable_runtime_match_metadata_and_proxy_unresolved"
+  },
+  "proxyAdminSourceControl": {
+    "sourceRepository": "https://github.com/circlefin/stablecoin-evm",
+    "release": "release-2026-08-12T202509",
+    "commit": "fc85788bc7c23cefe3df1a757133048bfddadeaa",
+    "adminSource": "contracts/upgradeability/AdminUpgradeabilityProxy.sol",
+    "adminSourceSha256": "d6dc1555e31406e06a5953ea7eab6e688d2ead1ebb5b9a344d55354123c36bc4",
+    "upgradeabilitySourceSha256": "51f3c781cbe1c6556a0c4b795046f5cd12e69b465631f6e85f239f0bf7443036",
+    "proxySourceSha256": "73d8c4146e057604868713c8acd4e19bec97d0b7cc1cedba423b075c66809be5",
+    "powers": [
+      "upgradeTo(any address with code)",
+      "upgradeToAndCall",
+      "changeAdmin"
+    ],
+    "adminFallbackToTokenImplementation": "rejected",
+    "liveAdmin": "0x667b894bcc6899f5df1eba73c006b94c661a2d95",
+    "liveAdminCodeBytes": 0,
+    "custodyQualified": false,
+    "sourceParity": "unresolved_for_live_proxy",
+    "interpretation": "This is a critical implementation-upgrade authority. The observed EOA address and absence of code do not establish key custody or governance."
+  }
+}

@@ -11,8 +11,8 @@
   "scope": {
     "decision": "Standalone SEW escrow core only. Exclude PRF, pro-rata, yield, DR3, Kleros/appeals and Aave. Do not deploy another governance token, Governor or Timelock; reuse the existing Governor-linked Sew Token and TimelockController as external Base Sepolia dependencies. No new TimelockController, Governor, or Sew Token is deployed by this profile.",
     "governance": "Use the existing Base Sepolia GovGovernor (0xa9d598AE5b185dd249A1E4b64c32f18f4500d2fA), its linked Sew Token (0x62BD47154D0b5Fe435F220E1294405040102b2ba), and its linked TimelockController (0xD62A6C62233357B6681F9410218FE53BA931fDD1). The Timelock is the sole lasting SewCoreVault admin and ROLE_TIMELOCK holder.",
-    "governanceStatus": "Existing Governor, token and Timelock addresses are verified from on-chain getters and roles at two providers. Governor has proposer/canceller and the Timelock has self-admin plus open execution. Token voting is not live yet: 999,992,120 SEW is held by its owner and current delegated votes are zero.",
-    "testAsset": "Circle Base Sepolia testnet USDC at 0x036CbD53842c5426634e7929541eC2318f3dCF7e (6 decimals); authorized for Sew core Base Sepolia test use; current two-provider observation at block 52723471 confirms identity; account funding and allowance remain unchecked",
+    "governanceStatus": "Two providers agree at Base Sepolia block 63968706 (captured 2026-11-26). Governor proposer/canceller roles and Timelock self-admin remain present. The token owner delegates 999992120000000000000000000 SEW to 0xE6cCa71447dE25560a3Deea43b06Ab323d557423, enough for the 5,000 SEW proposal threshold and 4,000,000 SEW quorum. This concentrates 99.999212% of supply under a delegate whose authorization and key custody are unreviewed; governance cannot be treated as approved.",
+    "testAsset": "Circle Base Sepolia testnet USDC at 0x036CbD53842c5426634e7929541eC2318f3dCF7e (6 decimals); authorized for Sew core Base Sepolia test use; current two-provider observation at block 63973287 confirms identity; account funding and allowance remain unchecked",
     "operations": [
       {
         "id": "create-fund",
@@ -22,7 +22,9 @@
           "approved ERC-20",
           "allowance and balance",
           "installed EscrowCreationPolicy",
-          "active resolution module"
+          "active resolution module",
+          "customResolver must be zero to use the module-selected resolver, or separately approved; a nonzero value becomes this escrow's sole resolver authority, and resolverMustBeContract checks code presence only",
+          "autoReleaseTime and autoCancelTime are mutually exclusive and may be set per escrow even when global default delays are zero; approve or explicitly exclude these terms"
         ]
       },
       {
@@ -32,6 +34,25 @@
         "requirements": [
           "active DefaultReleaseStrategy",
           "sender or authorized delegated release address"
+        ]
+      },
+      {
+        "id": "automatic-timed-actions",
+        "selected": true,
+        "entrypoint": "SewCoreVault.automateTimedActions",
+        "requirements": [
+          "the escrow snapshot contains an approved autoReleaseTime, autoCancelTime, or eligible dispute timeout",
+          "the sender, recipient, ROLE_KEEPER, or ROLE_TIMELOCK invokes after the snapshotted time",
+          "auto-release or auto-cancel terms are included in the approved createEscrow operation scope"
+        ]
+      },
+      {
+        "id": "pull-withdrawal",
+        "selected": true,
+        "entrypoint": "SewCoreVault.withdrawEscrow",
+        "requirements": [
+          "caller is the beneficiary of a claim credited by release, refund, dispute settlement, or timeout",
+          "selected token supports the exact outbound transfer and claim accounting reconciles to zero"
         ]
       },
       {
@@ -47,7 +68,7 @@
         "selected": true,
         "entrypoint": "SewCoreVault.raiseDispute",
         "requirements": [
-          "approved resolver identity",
+          "approved resolver identity selected at escrow creation, including any per-escrow customResolver override",
           "selected test token and minimum-value policy"
         ]
       },
@@ -64,7 +85,7 @@
       {
         "id": "dispute-timeout",
         "selected": true,
-        "entrypoint": "resolveDisputeByTimeout",
+        "entrypoint": "resolveDisputeByTimeout / autoCancelDisputedEscrow / automateTimedActions dispute-timeout branch",
         "requirements": [
           "90-day maximum dispute duration readback"
         ]
@@ -75,6 +96,16 @@
         "entrypoint": "pause / unpause",
         "requirements": [
           "guardian may stop new escrow intake; Timelock alone may resume; existing settlement stays available"
+        ]
+      },
+      {
+        "id": "role-administration",
+        "selected": true,
+        "entrypoint": "AccessControl.grantRole / revokeRole / renounceRole",
+        "requirements": [
+          "DEFAULT_ADMIN_ROLE administers all vault roles; each holder may renounce its own role",
+          "approve exact role holders and the ordered deployer-to-Timelock handoff",
+          "after handoff, assert the deployer holds no privileged role and the approved Timelock, guardian, keeper, and configuration-admin accounts hold only their intended roles"
         ]
       },
       {
@@ -159,7 +190,7 @@
         }
       },
       "baseSepoliaGovernance": {
-        "evidenceFile": "config/sew-core/observations/base-sepolia-governance-wiring-20261031.json",
+        "evidenceFile": "config/sew-core/observations/base-sepolia-governance-wiring-20261126.json",
         "governor": "0xa9d598AE5b185dd249A1E4b64c32f18f4500d2fA",
         "governanceToken": "0x62BD47154D0b5Fe435F220E1294405040102b2ba",
         "timelockController": "0xD62A6C62233357B6681F9410218FE53BA931fDD1",
@@ -168,11 +199,18 @@
         "openExecutor": true,
         "tokenTotalSupply": "1000000000000000000000000000",
         "tokenOwnerBalance": "999992120000000000000000000",
-        "delegatedVotes": "0",
+        "delegatedVotes": "999992120000000000000000000",
         "pinnedArtifactRuntimeBytes": 5450,
         "existingRuntimeBytes": 5377,
         "existingRuntimeKeccak256": "0x84e66431de7ae75cc22934e986105312a1640ebb89dd4ac566c4302e8e552078",
-        "pinnedArtifactRuntimeKeccak256": "0x76b3b4b56d4c987ab673c029726bb49b7d370dc5e4d3e6c3bcaf0f59e83d84f0"
+        "pinnedArtifactRuntimeKeccak256": "0x76b3b4b56d4c987ab673c029726bb49b7d370dc5e4d3e6c3bcaf0f59e83d84f0",
+        "observationBlock": "63968706",
+        "observationBlockHash": "0x5d8d72a2f529a8d5f7b8f0a179a51a9deb2cec30f8016808fe7296e44f9154e6",
+        "observationsAgree": true,
+        "ownerDelegate": "0xE6cCa71447dE25560a3Deea43b06Ab323d557423",
+        "ownerVotes": "0",
+        "effectiveVotingPowerPercent": "99.999212",
+        "delegateApprovalStatus": "unreviewed; no authorization or custody evidence is established by this read"
       },
       "governanceLivenessFork": {
         "evidenceFile": "config/sew-core/observations/governance-liveness-fork-20261101.json",
@@ -339,7 +377,7 @@
     },
     "governance": {
       "reuseDecision": "Reuse existing Governor-linked governance per user preference; do not deploy a second Timelock, Governor or Sew Token.",
-      "observationFile": "config/sew-core/observations/base-sepolia-governance-wiring-20261031.json",
+      "observationFile": "config/sew-core/observations/base-sepolia-governance-wiring-20261126.json",
       "governor": "0xa9d598AE5b185dd249A1E4b64c32f18f4500d2fA",
       "governanceToken": "0x62BD47154D0b5Fe435F220E1294405040102b2ba",
       "timelockController": "0xD62A6C62233357B6681F9410218FE53BA931fDD1",
@@ -350,7 +388,7 @@
       "votingPeriodBlocks": 45818,
       "executorPolicy": "open executor; zero address has EXECUTOR_ROLE",
       "handoff": "Grant existing Timelock DEFAULT_ADMIN_ROLE and ROLE_TIMELOCK on new SewCoreVault before revoking both from the deployer; existing Timelock itself retains DEFAULT_ADMIN_ROLE.",
-      "governanceReadiness": "Current owner holds 999,992,120 SEW but has delegated zero votes; delegate sufficient votes and verify proposal/quorum liveness before relying on Governor proposals.",
+      "governanceReadiness": "The current two-provider read shows 999992120000000000000000000 SEW delegated to 0xE6cCa71447dE25560a3Deea43b06Ab323d557423, exceeding the proposal threshold and quorum. This is an unapproved delegate holding 99.999212% of token supply; verify the token owner's intent, delegate identity and key custody, and obtain governance-owner and independent-review disposition before relying on this control.",
       "registryDiscrepancy": "The 2026-02-19 registry lists other Timelock and token addresses. Use the addresses returned by GovGovernor getters and cross-checked against the source verification script."
     }
   },
@@ -460,14 +498,15 @@
     "testnetBroadcastAuthorized": false,
     "blockingDecisions": [
       "rotate exposed RPC credentials and secure the current SEW token-owner account before any public signing; its 999,992,120 SEW balance is 99.999212% of supply",
-      "approve a SEW voting delegate or distribution strategy, then delegate enough voting power in an authorized transaction and confirm the checkpoint; current delegated votes are zero",
-      "refresh the pinned governance liveness rehearsal if token ownership, balance, Governor settings or Timelock wiring changes",
+      "review and explicitly approve the token owner's current delegation of 999,992,120 SEW to 0xE6cCa71447dE25560a3Deea43b06Ab323d557423; verify owner intent and delegate identity/key custody, then document acceptance or mitigation of the 99.999212% governance concentration",
+      "retain a fresh pinned local-fork proposal/quorum/Timelock rehearsal and reconcile it with the current observed delegation before using the public Governor; no public governance action is authorized by this observation",
       "wire the observed Governor-linked Timelock runtime hash into the isolated Sew Base Sepolia environment, add live ABI/role assertions, and refresh the two-provider observation at execution time",
       "confirm guardian, single resolver and fee-recipient assignments; existing candidates are EOAs and the GuardianSafe-labelled address has no code",
       "approve minimum dispute value, dispute frequency and remaining initial SewCoreVault configuration values",
       "run a pinned Base Sepolia fork rehearsal at CHAINID 84532 using the existing Governor-linked Timelock and Sew Token, including SewCoreVault role handoff",
       "complete independent review of pinned artifacts, governance concentration, lifecycle, configuration and handoff evidence",
-      "confirm explicit Base Sepolia broadcast authorization after the above inputs and preflight are reviewable"
+      "confirm explicit Base Sepolia broadcast authorization after the above inputs and preflight are reviewable",
+      "qualify deployed source/runtime identity for the existing SEW token, Governor and Timelock: at block 63968706 their observed runtime lengths (7,171 / 13,938 / 5,377 bytes) differ from the selected 0.1.2 fixture artifacts (7,293 / 14,098 / 5,451 bytes); obtain deployed-source/compiler provenance and explain the mismatch"
     ]
   },
   "knownLimitations": [
@@ -486,10 +525,10 @@
       "decimals": 6,
       "status": "approved-for-sew-core-base-sepolia-test-use",
       "observation": {
-        "artifact": "observations/base-sepolia-usdc-read-20261031.json",
+        "artifact": "observations/base-sepolia-usdc-read-20261126.json",
         "classification": "unqualified-read-only-observation",
-        "blockNumber": "52723471",
-        "blockHash": "0x7939e398200f43978b65ab5fae77cae83dfcabf80c436f39da9aca359e1a1e1a",
+        "blockNumber": "63973287",
+        "blockHash": "0x1727bda5b4e81f57cdb47ac76e18a5df5bae3cd3ad0e333cdc3147149db57674",
         "providers": [
           "base-public-rpc",
           "publicnode"
@@ -518,9 +557,19 @@
       "decimals": 18,
       "status": "selected-existing-governance-dependency",
       "observation": {
-        "artifact": "observations/base-sepolia-governance-wiring-20261031.json",
-        "getter": "GovGovernor.token()"
-      }
+        "artifact": "observations/base-sepolia-governance-wiring-20261126.json",
+        "getter": "GovGovernor.token()",
+        "blockNumber": "63968706",
+        "blockHash": "0x5d8d72a2f529a8d5f7b8f0a179a51a9deb2cec30f8016808fe7296e44f9154e6",
+        "owner": "0xE8d7Fbd5Db3ad910370Be315f21D4596ed45122f",
+        "ownerBalance": "999992120000000000000000000",
+        "ownerDelegate": "0xE6cCa71447dE25560a3Deea43b06Ab323d557423",
+        "ownerVotes": "0",
+        "delegateVotes": "999992120000000000000000000"
+      },
+      "limitations": [
+        "Two-provider observation at block 63968706 records 7,171 runtime bytes (Keccak-256 0xf619796a635e17ba7eb61f4b62eabf61421aa39c1fd1f71daddf31af0b9e1fcb), while the selected 0.1.2 SewToken artifact has 7,293 deployed-runtime bytes; exact source/runtime parity is unqualified."
+      ]
     },
     {
       "id": "base-sepolia/sew-governor",
@@ -529,8 +578,14 @@
       "address": "0xa9d598AE5b185dd249A1E4b64c32f18f4500d2fA",
       "status": "selected-existing-governance-dependency",
       "observation": {
-        "artifact": "observations/base-sepolia-governance-wiring-20261031.json",
-        "getter": "GovGovernor.timelock()"
+        "artifact": "observations/base-sepolia-governance-wiring-20261126.json",
+        "getter": "GovGovernor.timelock()",
+        "blockNumber": "63968706",
+        "blockHash": "0x5d8d72a2f529a8d5f7b8f0a179a51a9deb2cec30f8016808fe7296e44f9154e6",
+        "token": "0x62BD47154D0b5Fe435F220E1294405040102b2ba",
+        "timelock": "0xD62A6C62233357B6681F9410218FE53BA931fDD1",
+        "absoluteQuorum": "4000000000000000000000000",
+        "proposalThreshold": "5000000000000000000000"
       }
     },
     {
@@ -540,8 +595,16 @@
       "address": "0xD62A6C62233357B6681F9410218FE53BA931fDD1",
       "status": "selected-existing-governance-dependency",
       "observation": {
-        "artifact": "observations/base-sepolia-governance-wiring-20261031.json",
-        "minimumDelaySeconds": 172800
+        "artifact": "observations/base-sepolia-governance-wiring-20261126.json",
+        "minimumDelaySeconds": 172800,
+        "blockNumber": "63968706",
+        "blockHash": "0x5d8d72a2f529a8d5f7b8f0a179a51a9deb2cec30f8016808fe7296e44f9154e6",
+        "runtimeBytes": 5377,
+        "runtimeKeccak256": "0x84e66431de7ae75cc22934e986105312a1640ebb89dd4ac566c4302e8e552078",
+        "governorProposer": true,
+        "governorCanceller": true,
+        "defaultAdminHeldByTimelockItself": true,
+        "executorRoleOpenToZeroAddress": true
       }
     }
   ]

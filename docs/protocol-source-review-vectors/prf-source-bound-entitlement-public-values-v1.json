@@ -1,0 +1,93 @@
+{
+  "schema": "protocol-source-review.cross-language-vector.v1",
+  "vectorId": "prf-source-bound-entitlement-public-values-v1",
+  "createdAt": "2026-11-26",
+  "purpose": "Compare the exact Rust public-values encoder with the selected Solidity adapter ABI decoder/encoder.",
+  "selectedSources": {
+    "coprocessor": {
+      "repository": "prf-coprocessor",
+      "revision": "18b477b6408f701cafb127072d327c3fc1c52819",
+      "file": "core/src/source_bound_entitlement.rs",
+      "sha256": "ad6768b72b84ccf6bd292a1fd24a08cf235fa2eaee4d1140e78258c49d9c0e36"
+    },
+    "evm": {
+      "repository": "prf-evm",
+      "revision": "0dad4c2790a60ecca9a41c5d518f99522eab94ce",
+      "file": "src/verification/adapters/PrfSourceBoundEntitlementVerifierAdapterV1.sol",
+      "sha256": "5e1a1a6c8f4d0cc9db4b5460b5430838df3a1af148e13a2bb26c2c18559308a9"
+    },
+    "dependencies": {
+      "prfCanonicalCodec": "5e2b520feca812b049ba397b7b3681963c66a48c",
+      "prfProRataAllocation": "48e0b362748cd39d09994a8aa1496c668199aa74"
+    }
+  },
+  "words": [
+    {
+      "index": 0,
+      "field": "schema",
+      "type": "bytes32",
+      "value": "0x876f2aea9124d79f41dbdd389d498430987fa33bbb34408989849c478a7c2bde"
+    },
+    {
+      "index": 1,
+      "field": "preparedOperationRoot",
+      "type": "bytes32",
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "index": 2,
+      "field": "reserveStateCommitment",
+      "type": "bytes32",
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000002"
+    },
+    {
+      "index": 3,
+      "field": "allocationBindingRoot",
+      "type": "bytes32",
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000003"
+    },
+    {
+      "index": 4,
+      "field": "entitlementRepresentationDescriptorRoot",
+      "type": "bytes32",
+      "value": "0x0e8b6d0eb8a46279fee6697366b2bdfa0b4aa514dacf17e9e264744d90d91c1f"
+    },
+    {
+      "index": 5,
+      "field": "evmEntitlementTableRoot",
+      "type": "bytes32",
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000005"
+    },
+    {
+      "index": 6,
+      "field": "entitlementCount",
+      "type": "uint256",
+      "value": "6"
+    },
+    {
+      "index": 7,
+      "field": "entitlementTotal",
+      "type": "uint256",
+      "value": "7"
+    },
+    {
+      "index": 8,
+      "field": "allocationClaimRoot",
+      "type": "bytes32",
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000008"
+    }
+  ],
+  "encodedPublicValues": "0x876f2aea9124d79f41dbdd389d498430987fa33bbb34408989849c478a7c2bde0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000030e8b6d0eb8a46279fee6697366b2bdfa0b4aa514dacf17e9e264744d90d91c1f0000000000000000000000000000000000000000000000000000000000000005000000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000070000000000000000000000000000000000000000000000000000000000000008",
+  "byteLength": 288,
+  "encodedBytesSha256": "7cd292ced62859540a9b3647d1c5f54393c7db80ebeba809caa480a6072b59b3",
+  "verification": {
+    "rust": "PASS: shared vector test passed; full allocation-kernel package passed 84/84 under the exact workspace lock in a disposable JJ workspace. Two existing core fixture include paths were corrected only in that disposable workspace.",
+    "solidity": "PASS: exact selected adapter decoded all nine fields and abi.encode(values) reproduced this vector byte-for-byte; temporary Foundry suite passed 1/1 after compiling with solc 0.8.33.",
+    "abiEncoder": "Foundry cast abi-encode for f(bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,uint256,uint256,bytes32)."
+  },
+  "limitations": [
+    "This is one synthetic encoding vector; it does not exercise entitlement derivation or a real proof.",
+    "The temporary tests were not added to either protocol source repository.",
+    "This vector does not qualify the configured ELF/VKey, guest build, verifier runtime, or deployment."
+  ]
+}

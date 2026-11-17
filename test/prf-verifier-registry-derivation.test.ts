@@ -11,7 +11,8 @@ const entry = {
   publicValuesSchema: `0x${'05'.repeat(32)}`,
   active: true,
 };
-const root = '0xd54c9e5d18fa33ec45ca13f6eca6113a9ee5b07b6e1f37c440ab3343450fe949';
+// Canonical root for this entry from the pinned PRF integration implementation.
+const root = '0x916467e6c603c8e842113e925d85f319277f7d423387db641c3d93dcccd50511';
 
 describe('PRF successor verifier-registry derivation', () => {
   it('retains the PRF derivation and requires equality with the Solidity root at a pinned block', () => {

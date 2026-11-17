@@ -43,8 +43,15 @@ controller, reserve, and allocator roots, and is marked `localOnly: true`.
 
 ## Completion status
 
-This profile is complete at the contract-conformance and deployable-local-topology
-levels. It is not an operational production proof-admission configuration.
+This profile is a local deployment candidate, not a complete operational
+ratification topology. The selected bootstrap does not bind the prepared
+controller back to the ratification controller or bind an execution caller,
+and the selected ratification controller funds a legacy allocator record that
+has no beneficiary activation or claim path. The reserve's pre-binding funding
+routes also do not enforce `ratificationAuthorityBound`. These source and
+composition gaps are documented in the protocol source review; do not treat
+local contract deployment or binding assertions as evidence of an executable
+beneficiary payout lifecycle or production readiness.
 
 ## Real-verifier identity
 

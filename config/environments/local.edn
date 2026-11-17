@@ -20,6 +20,10 @@
     { :name   {:value "Local Governance Token"}
       :symbol {:value "LOCAL"}}}
 
+   :shared/governor
+   {:parameters
+    { :quorum {:value 100000000000000000000000N}}}
+
    :sew/escrow-vault
    {:parameters
     { :interestRateBps {:value 300N} } } }
@@ -29,7 +33,13 @@
     :target :shared/timelock
     :function "grantRole"
     :args [{:literal "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1"}
-           {:contractAddress :shared/governor}]} ]
+           {:contractAddress :shared/governor}]}
+   {:id :timelock/grant-governor-canceller
+    :target :shared/timelock
+    :function "grantRole"
+    :args [{:literal "0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783"}
+           {:contractAddress :shared/governor}]
+    :afterAction {:id :timelock/grant-governor-proposer :delaySeconds 0}} ]
 
  :bootstrapAssertions
  [ {:id :timelock/governor-proposer
@@ -37,13 +47,30 @@
     :function "hasRole"
     :args [{:literal "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1"}
            {:contractAddress :shared/governor}]
-    :expected true} ]
+    :expected true}
+   {:id :timelock/governor-canceller
+    :target :shared/timelock
+    :function "hasRole"
+    :args [{:literal "0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783"}
+           {:contractAddress :shared/governor}]
+    :expected true}
+   {:id :governor/local-feasible-quorum
+    :target :shared/governor
+    :function "quorum"
+    :args [{:literal 0}]
+    :expected 100000000000000000000000N}
+   {:id :governance/local-token-supply
+    :target :shared/governance-token
+    :function "totalSupply"
+    :args []
+    :expected 1000000000000000000000000N} ]
 
  :deploymentOrder
  [ :shared/governance-token
    :shared/timelock
    :shared/governor
    :prf/verifier-registry
+   :prf/sp1-verifier-groth16
    :prf/allocation-verifier
    :prf/statement-admission
    :sew/escrow-vault

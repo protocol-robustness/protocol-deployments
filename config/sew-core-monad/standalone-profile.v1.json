@@ -14,6 +14,7 @@
     "runtimeFeeBasis": "gas-limit"
   },
   "deployerObservationFile": "observations/deployer-read-20261027.json",
+  "currentStateObservationFile": "observations/monad-live-review-20261121.json",
   "deploymentGasEstimateFile": "observations/deployment-gas-estimate-20261027.json",
   "sourceEnvironmentCompatibilityFile": "observations/source-env-compatibility-20261027.json",
   "runtimeCredentialCheckFile": "observations/runtime-credential-check-20261027.json",
@@ -28,8 +29,80 @@
     "governance": "New OpenZeppelin TimelockController as sole ongoing SEW core authority.",
     "governanceStatus": "topology selected; proposer, executor, admin, threshold, initial delay, and signer identities unresolved",
     "testAsset": "Circle USDC on Monad Testnet, observed candidate only; approval and funded actors unresolved",
-    "operations": ["create-fund", "release", "cancel-refund", "dispute", "resolve-settle", "dispute-timeout", "intake-pause"],
-    "excluded": ["appeal-escalation", "yield", "Aave", "DR3", "Kleros"]
+    "operations": [
+      "create-fund",
+      "release",
+      "pull-withdrawal",
+      "cancel-refund",
+      "dispute",
+      "resolve-settle",
+      "dispute-timeout",
+      "intake-pause"
+    ],
+    "excluded": [
+      "appeal-escalation",
+      "yield",
+      "Aave",
+      "DR3",
+      "Kleros"
+    ],
+    "operationScopeMatrix": "config/sew-core-monad/operation-matrix.md",
+    "unresolvedOperationDispositions": [
+      {
+        "id": "automatic-timed-actions",
+        "entrypoints": ["automateTimedActions", "autoCancelDisputedEscrow"],
+        "disposition": "owner-decision-required",
+        "reason": "Explicit per-escrow auto-release/auto-cancel terms are accepted despite zero global defaults; keeper/participant/Timelock authority and timer refund postconditions are not approved for Monad."
+      },
+      {
+        "id": "partial-release",
+        "entrypoints": ["EscrowVault.partialRelease"],
+        "disposition": "owner-decision-required",
+        "reason": "Callable selected-artifact payout path; profile has no limits, actor approval, or Monad rehearsal."
+      },
+      {
+        "id": "mutual-split",
+        "entrypoints": ["proposeSplit", "acceptSplit", "cancelSplit"],
+        "disposition": "owner-decision-required",
+        "reason": "Settlement route is implemented but neither selected nor excluded; participant and guardian authority plus pull-claim outcomes need explicit scope."
+      },
+      {
+        "id": "fee-withdrawal",
+        "entrypoints": ["withdrawFees"],
+        "disposition": "owner-decision-required",
+        "reason": "ROLE_FEE_RECIPIENT, destination, token scope, and zero-fee policy are unresolved."
+      },
+      {
+        "id": "governance-configuration",
+        "entrypoints": ["setFeeRecipient", "setEscrowFeeBps", "setYieldProtocolFeeBps", "setAppealBondProtocolFeeBps", "setResolutionModule", "setTimeoutConfig", "setMinDisputeEscrowValue", "setMaxDisputesPerSenderPerDay", "setEscalationCooldown", "setCreationPolicy", "setBondCollector", "pause", "unpause"],
+        "disposition": "role-and-policy-approval-required",
+        "reason": "Immediate ROLE_ADMIN_CONTRACT setters and Timelock/guardian recovery powers lack approved holders, delay policy, exact target calldata, or recovery assertions."
+      },
+      {
+        "id": "module-registry-administration",
+        "entrypoints": ["registerEscrowContract", "queueModule", "activateModule"],
+        "disposition": "role-and-policy-approval-required",
+        "reason": "Timelock/admin holders, module identities/interfaces, queue delay, and existing escrow snapshot effects are not qualified."
+      },
+      {
+        "id": "role-administration",
+        "entrypoints": ["grantRole", "revokeRole", "renounceRole"],
+        "disposition": "role-handoff-approval-required",
+        "reason": "DEFAULT_ADMIN_ROLE administers the role graph; initial deployer role removal and final Timelock/guardian/keeper/fee-recipient assignments are not specified in the profile."
+      },
+      {
+        "id": "conditional-bond-claims",
+        "entrypoints": ["claimBondProtocolFees", "claimExcessEthRefund"],
+        "disposition": "excluded-while-appeals-disabled",
+        "reason": "Selected DefaultResolutionModule rejects appeal transitions before these claim ledgers can be credited; reopen this disposition if the selected module or appeal policy changes."
+      },
+      {
+        "id": "explicit-resolution-configuration",
+        "entrypoints": ["createEscrowWithResolutionConfig"],
+        "disposition": "unavailable-with-current-module",
+        "reason": "The selected DefaultResolutionModule does not implement isResolutionConfigSelectable, so this alternate creation entrypoint reverts with current wiring. Reassess if a different module is selected."
+      }
+    ]
   },
   "artifacts": {
     "package": "@sew/deployables",
@@ -77,16 +150,41 @@
       "symbol": "USDC",
       "decimals": 6,
       "status": "observed-candidate-not-approved",
-      "observationFile": "observations/monad-usdc-read-20261027.json"
+      "observationFile": "observations/monad-usdc-read-20261027.json",
+      "currentObservationFile": "observations/monad-live-review-20261121.json"
     }
   ],
   "authorityMatrix": [
-    { "role": "timelock-proposer", "address": null, "status": "unresolved" },
-    { "role": "timelock-executor", "address": null, "status": "unresolved" },
-    { "role": "timelock-admin", "address": null, "status": "unresolved" },
-    { "role": "guardian", "address": null, "status": "unresolved" },
-    { "role": "resolver", "address": null, "status": "unresolved" },
-    { "role": "fee-recipient", "address": null, "status": "unresolved" }
+    {
+      "role": "timelock-proposer",
+      "address": null,
+      "status": "unresolved"
+    },
+    {
+      "role": "timelock-executor",
+      "address": null,
+      "status": "unresolved"
+    },
+    {
+      "role": "timelock-admin",
+      "address": null,
+      "status": "unresolved"
+    },
+    {
+      "role": "guardian",
+      "address": null,
+      "status": "unresolved"
+    },
+    {
+      "role": "resolver",
+      "address": null,
+      "status": "unresolved"
+    },
+    {
+      "role": "fee-recipient",
+      "address": null,
+      "status": "unresolved"
+    }
   ],
   "statusGates": {
     "profileExecutable": false,
@@ -97,5 +195,6 @@
       "Make the authorized TESTNET_MONAD_DEPLOY_KEY available in the runner; its envsec context is currently absent.",
       "Complete independent reviewer sign-off and a live execution preflight, including the full bootstrap MON gas budget under Monad gas-limit fee accounting."
     ]
-  }
+  },
+  "operationMatrixFile": "config/sew-core-monad/operation-matrix.md"
 }

@@ -1,0 +1,43 @@
+{
+  "schema": "protocol-deployments.sew-core-usdc-observation.v1",
+  "classification": "unqualified-read-only-observation",
+  "capturedAt": "2026-11-26T18:08:46.936Z",
+  "network": {
+    "name": "Base Sepolia",
+    "chainId": 84532
+  },
+  "providerHeads": [
+    {
+      "provider": "base-public-rpc",
+      "endpoint": "https://sepolia.base.org",
+      "chainId": 84532,
+      "head": "63973290"
+    },
+    {
+      "provider": "publicnode",
+      "endpoint": "https://base-sepolia-rpc.publicnode.com",
+      "chainId": 84532,
+      "head": "63973290"
+    }
+  ],
+  "observationBlock": "63973287",
+  "observationBlockHash": "0x1727bda5b4e81f57cdb47ac76e18a5df5bae3cd3ad0e333cdc3147149db57674",
+  "observationsAgree": true,
+  "token": {
+    "address": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+    "proxyCodeBytes": 1798,
+    "proxyCodeKeccak256": "0xedc5281a85c0efecd49999a1ef668390c59b88702f2d4a07029d7f5d63059d6c",
+    "implementation": "0xd74cc5d436923b8ba2c179b4bca2841d8a52c5b5",
+    "implementationCodeBytes": 23464,
+    "implementationCodeKeccak256": "0x1254951e5483b882fd5def9452f58fe786eb3380c0bf9bb2744fa21a0a97a16c",
+    "name": "USDC",
+    "symbol": "USDC",
+    "decimals": 6,
+    "paused": false
+  },
+  "limitations": [
+    "Two RPC providers agreed on the selected observation values; this does not establish consensus finality or cryptographic provider independence.",
+    "This artifact is read-only and does not exercise token transfers, approve the asset, or establish balances/allowances for selected accounts.",
+    "A separate local Anvil fork rehearsal exercises token transfer and escrow accounting at its own pinned block; no Base Sepolia transaction was sent."
+  ]
+}

@@ -66,14 +66,22 @@ receipt inclusion under an independently reviewed external header pin.
 
 ## Current read-only token observation
 
-[`observations/usdc-read-only-20261025.json`](./observations/usdc-read-only-20261025.json)
-records matching reads from the Base public RPC and PublicNode at one common
-block. It records the token proxy and implementation code hashes, pointer,
-metadata, pause state, and the approved test payer's block-scoped balances.
-This is an unqualified observation: matching responses do not establish
-provider independence, issuer source authentication, transfer behavior,
-finality, future funding, or approval to deploy or transact. Reproduce a fresh
-observation with:
+[`observations/usdc-read-only-20261126.json`](./observations/usdc-read-only-20261126.json)
+records matching reads from the Base public RPC and PublicNode at block
+63978968 (hash
+`0xfe536b881f1496e2e31de3b699dd138f3924339afde3c1e43fe47070661519b6`). The
+proxy and implementation code hashes match the 2026-11-23 observation; the
+token reports USDC, 6 decimals, and `paused=false`. The fixed test payer had
+zero USDC and ETH at that block. This observer does not read roles, allowances,
+or blacklist state. A separate Circle authority/blacklist read at block
+63980016 is retained in
+[`observations/circle-base-sepolia-usdc-authority-read-20261126.json`](../../observations/circle-base-sepolia-usdc-authority-read-20261126.json);
+it confirms the named payer is not blacklisted, but does not establish key
+custody or status for other accounts. The result remains unqualified: matching responses do not
+establish provider independence, issuer source authentication, transfer
+behavior, finality, future funding, or approval to deploy or transact. The
+2026-10-25 observations remain historical funding preflight evidence. Reproduce
+a fresh observation with:
 
 ```bash
 npm run observe:pro-95-base-sepolia-usdc -- /tmp/pro-95-usdc-observation.json

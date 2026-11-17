@@ -1,0 +1,74 @@
+{
+  "schema": "protocol-deployments.sew-core-existing-governance-observation.v2",
+  "capturedAt": "2026-11-26T17:53:31.216Z",
+  "classification": "unqualified-two-provider-read-only-observation",
+  "observationBlock": "63968706",
+  "observationBlockHash": "0x5d8d72a2f529a8d5f7b8f0a179a51a9deb2cec30f8016808fe7296e44f9154e6",
+  "providers": [
+    {
+      "provider": "base-public-rpc",
+      "endpoint": "https://sepolia.base.org",
+      "chainId": 84532,
+      "head": "63968709"
+    },
+    {
+      "provider": "publicnode",
+      "endpoint": "https://base-sepolia-rpc.publicnode.com",
+      "chainId": 84532,
+      "head": "63968709"
+    }
+  ],
+  "observationsAgree": true,
+  "contracts": {
+    "governor": {
+      "address": "0xa9d598AE5b185dd249A1E4b64c32f18f4500d2fA",
+      "runtimeBytes": 13938,
+      "runtimeKeccak256": "0x51224591e318d93e712d8c495b8c396d7f634803d926986cccf586dd2ab1d643"
+    },
+    "token": {
+      "address": "0x62BD47154D0b5Fe435F220E1294405040102b2ba",
+      "runtimeBytes": 7171,
+      "runtimeKeccak256": "0xf619796a635e17ba7eb61f4b62eabf61421aa39c1fd1f71daddf31af0b9e1fcb"
+    },
+    "timelock": {
+      "address": "0xD62A6C62233357B6681F9410218FE53BA931fDD1",
+      "runtimeBytes": 5377,
+      "runtimeKeccak256": "0x84e66431de7ae75cc22934e986105312a1640ebb89dd4ac566c4302e8e552078"
+    }
+  },
+  "governor": {
+    "token": "0x62BD47154D0b5Fe435F220E1294405040102b2ba",
+    "timelock": "0xD62A6C62233357B6681F9410218FE53BA931fDD1",
+    "votingDelay": "1",
+    "votingPeriod": "45818",
+    "proposalThreshold": "5000000000000000000000",
+    "absoluteQuorum": "4000000000000000000000000"
+  },
+  "token": {
+    "owner": "0xE8d7Fbd5Db3ad910370Be315f21D4596ed45122f",
+    "totalSupply": "1000000000000000000000000000",
+    "ownerBalance": "999992120000000000000000000",
+    "ownerDelegate": "0xE6cCa71447dE25560a3Deea43b06Ab323d557423",
+    "ownerVotes": "0",
+    "delegateVotes": "999992120000000000000000000",
+    "delegatePastVotesAtPriorBlock": "999992120000000000000000000"
+  },
+  "timelock": {
+    "minimumDelaySeconds": "172800",
+    "defaultAdminHeldByTimelockItself": true,
+    "governorHasProposerRole": true,
+    "governorHasCancellerRole": true,
+    "executorRoleOpenToZeroAddress": true,
+    "tokenOwnerHasDefaultAdminRole": false
+  },
+  "interpretation": {
+    "delegateHasProposalThresholdAndQuorum": true,
+    "effectiveVotingPowerPercent": "99.999212",
+    "delegateApprovalStatus": "unreviewed; no authorization or custody evidence is established by this read"
+  },
+  "limitations": [
+    "Two RPC providers agreed on this block and these state reads; provider independence and consensus finality are not established.",
+    "This observation does not prove token-owner authorization, delegate key custody, future governance availability, or proposal execution.",
+    "No transaction was signed or broadcast; on-chain state may change after the observation block."
+  ]
+}

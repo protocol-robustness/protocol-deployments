@@ -1,0 +1,87 @@
+{
+  "schema": "protocol-deployments.external-contract-runtime-observation.v1",
+  "profileId": "prf/pro-rata-v2-entitlement/base-sepolia",
+  "dependencyId": "Circle Base Sepolia USDC",
+  "chain": {
+    "chainId": 84532,
+    "network": "base-sepolia",
+    "rpc": "https://sepolia.base.org",
+    "providerCount": 2,
+    "finalized": false,
+    "rpcs": [
+      "https://sepolia.base.org",
+      "https://base-sepolia-rpc.publicnode.com"
+    ]
+  },
+  "observedBlock": {
+    "number": 62668400,
+    "hash": "0xf6747e4e33189a5384caea22acd63c51360abd4b46b3b7ceb21275a8d03a610d",
+    "timestamp": "2026-11-23T17:39:08Z"
+  },
+  "transactionBroadcast": false,
+  "proxy": {
+    "address": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+    "runtimeBytes": 1798,
+    "runtimeKeccak256": "0xedc5281a85c0efecd49999a1ef668390c59b88702f2d4a07029d7f5d63059d6c",
+    "implementationStorageSlot": "0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3",
+    "implementationAddress": "0xd74cc5d436923b8ba2c179b4bCA2841D8A52C5B5",
+    "adminStorageSlot": "0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b",
+    "adminAddress": "0xD48f3032f64e3127883FDa62BC2C47C698d6Baf7",
+    "adminCodeBytes": 0
+  },
+  "implementation": {
+    "address": "0xd74cc5d436923b8ba2c179b4bCA2841D8A52C5B5",
+    "runtimeBytes": 23464,
+    "runtimeKeccak256": "0x1254951e5483b882fd5def9452f58fe786eb3380c0bf9bb2744fa21a0a97a16c"
+  },
+  "linkedLibrary": {
+    "name": "SignatureChecker",
+    "address": "0xba3b60c21e28c41df4babd90f228e1d368627da6",
+    "runtimeBytes": 1741,
+    "runtimeKeccak256": "0x0855e691adf48a1a47437ec347119ebfea7d3997af9a17f253178569753665c0"
+  },
+  "tokenState": {
+    "name": "USDC",
+    "symbol": "USDC",
+    "decimals": 6,
+    "paused": false,
+    "owner": "0xaB7Dbf0Fc9d32349c484419073098DcD52C14798",
+    "ownerCodeBytes": 0,
+    "masterMinter": "0xD52081E444544C744B3ECbb0dE7fF06e63ef4E1c",
+    "masterMinterCodeBytes": 5346,
+    "masterMinterRuntimeKeccak256": "0x2cee5201444a81dfd35f15402f3e9dfe1f0494c950e4d84d7999c06799dfd2d0",
+    "pauser": "0xaB7Dbf0Fc9d32349c484419073098DcD52C14798",
+    "blacklister": "0xC8FB65310937cC8790C04Bd85f30Dbacea2E34b1",
+    "blacklisterCodeBytes": 0
+  },
+  "limitations": [
+    "Two RPC providers returned the same block header; Publicnode corroborated the implementation/admin/paused/owner getters at that block.",
+    "Runtime hashes, token metadata, remaining issuer-role getters and role-address code presence were read only through the official Base RPC.",
+    "The block is not finalized.",
+    "Authority key custody, selected-account blacklist status, payer balances, and allowances were not checked.",
+    "Implementation executable runtime matches the recorded source parity hash, but complete metadata/source equivalence remains unresolved.",
+    "Circle source uses org.zeppelinos.proxy storage slots; EIP-1967 slots are not the relevant implementation/admin locations."
+  ],
+  "sourceReference": {
+    "repository": "https://github.com/circlefin/stablecoin-evm",
+    "commit": "fc85788bc7c23cefe3df1a757133048bfddadeaa",
+    "contracts": [
+      "contracts/v1/FiatTokenProxy.sol",
+      "contracts/upgradeability/AdminUpgradeabilityProxy.sol",
+      "contracts/upgradeability/UpgradeabilityProxy.sol"
+    ]
+  },
+  "corroboration": {
+    "rpc": "https://base-sepolia-rpc.publicnode.com",
+    "chainId": 84532,
+    "blockNumber": 62668400,
+    "blockHash": "0xf6747e4e33189a5384caea22acd63c51360abd4b46b3b7ceb21275a8d03a610d",
+    "matchesOfficialRpcBlockHeader": true,
+    "verifiedGetters": {
+      "implementation": "0xd74cc5d436923b8ba2c179b4bCA2841D8A52C5B5",
+      "admin": "0xD48f3032f64e3127883FDa62BC2C47C698d6Baf7",
+      "paused": false,
+      "owner": "0xaB7Dbf0Fc9d32349c484419073098DcD52C14798"
+    }
+  }
+}

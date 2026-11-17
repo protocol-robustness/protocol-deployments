@@ -8,13 +8,13 @@ const profile = JSON.parse(fs.readFileSync(file, 'utf8')) as Record<string, any>
 const evidenceRoot = path.resolve(__dirname, '../config/sew-core/observations');
 function retainedEvidence() {
   return {
-    usdcObservation: JSON.parse(fs.readFileSync(path.join(evidenceRoot, 'base-sepolia-usdc-read-20261031.json'), 'utf8')),
+    usdcObservation: JSON.parse(fs.readFileSync(path.join(evidenceRoot, 'base-sepolia-usdc-read-20261126.json'), 'utf8')),
     codeSizeProbe: JSON.parse(fs.readFileSync(path.join(evidenceRoot, 'base-sepolia-code-size-probe-20261031.json'), 'utf8')),
     localRehearsal: JSON.parse(fs.readFileSync(path.join(evidenceRoot, 'local-rehearsal-20261027.json'), 'utf8')),
     forkRehearsal: JSON.parse(fs.readFileSync(path.join(evidenceRoot, 'local-fork-usdc-rehearsal-20261027.json'), 'utf8')),
     engineRehearsal: JSON.parse(fs.readFileSync(path.join(evidenceRoot, 'engine-rehearsal-20261031.json'), 'utf8')),
     engineForkRehearsal: JSON.parse(fs.readFileSync(path.join(evidenceRoot, 'engine-fork-rehearsal-20261031.json'), 'utf8')),
-    governanceWiring: JSON.parse(fs.readFileSync(path.join(evidenceRoot, 'base-sepolia-governance-wiring-20261031.json'), 'utf8')),
+    governanceWiring: JSON.parse(fs.readFileSync(path.join(evidenceRoot, 'base-sepolia-governance-wiring-20261126.json'), 'utf8')),
   };
 }
 
@@ -25,7 +25,7 @@ describe('standalone SewCoreVault Base Sepolia candidate profile', () => {
     expect(profile.artifacts.entries.find((entry: { id: string }) => entry.id === 'shared/timelock').kind).toBe('external-existing');
     expect(profile.authorityMatrix.find((entry: { role: string }) => entry.role === 'governance-timelock').address).toBe('0xD62A6C62233357B6681F9410218FE53BA931fDD1');
     expect(profile.scope.operations.filter((operation: { selected: boolean }) => operation.selected).map((operation: { id: string }) => operation.id)).toEqual([
-      'create-fund', 'release', 'cancel-refund', 'dispute', 'resolve-settle', 'dispute-timeout', 'intake-pause',
+      'create-fund', 'release', 'automatic-timed-actions', 'pull-withdrawal', 'cancel-refund', 'dispute', 'resolve-settle', 'dispute-timeout', 'intake-pause', 'role-administration',
     ]);
     expect(profile.statusGates.testnetBroadcastAuthorized).toBe(false);
   });
@@ -59,7 +59,7 @@ describe('standalone SewCoreVault Base Sepolia candidate profile', () => {
     expect(validateSewCoreEvidence(alteredProfile, retainedEvidence()).join(' ')).toContain('USDC evidence pointer');
 
     const evidence = retainedEvidence();
-    evidence.governanceWiring.existingContracts.governor.timelock = '0x0000000000000000000000000000000000000001';
+    evidence.governanceWiring.governor.timelock = '0x0000000000000000000000000000000000000001';
     expect(validateSewCoreEvidence(profile, evidence).join(' ')).toContain('existing Base Sepolia Governor/token/Timelock');
   });
 });

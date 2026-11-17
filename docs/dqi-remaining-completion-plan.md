@@ -8,38 +8,41 @@ authorize deployment, signing, funding or activation.
 
 ## Current position
 
-The current handoff records DQI-2A through DQI-2F implementation. Safe, USDC,
-SP1 and PRF observers have fixture-backed tests; live qualification remains
-limited by unresolved selections and evidence. The operation gate consumes
-qualification and approval evidence, and read-only resume reconciliation is
-exercised through the gate in local tests. Base profile validation remains
-integrity-valid and readiness-blocked.
+The DQI implementation and subsequent qualification-scope fixes are present on
+`main` through commit `af16618ea39c07b609a4103f7f0ba7570631cc95` (tree
+`15ecdea0534c12421ce0769539fcab5946704f7e`). A clean detached checkout of this
+commit passed typecheck and the full non-opt-in test suite (483 passed, 5
+skipped); retained replay passed (5 tests). The PRF adapter integration passes
+through `npm run test:prf-adapter`, which runs its blocking Clojure verifier
+calls serially in a thread worker with a 120-second timeout. Base profile
+validation remains integrity-valid and readiness-blocked with 12 reasons.
 
-R1 clean-checkout verification was completed on 2026-11-15 at protocol-
-deployments commit `4521a2feb9378bb8cd57762f0f63a923e5c47f08` (tree
-`43a2e0f7267cb78211efa69d580ecab94dc05bc3`); results are recorded at the end of
-this plan. This is a committed local source snapshot, but it has not been
-published or maintainer-reviewed. The pinned PRF verifier rejects DQI records
-as `hash-linked`; the tested PRF candidate accepts the signed fixtures as
-`fully-verified`, but remains unreviewed, unreleased and unpinned for production.
-Generic `deploy.ts --resume` still does not consume the DQI reconciliation
-report or gate, and the protected Base resume path remains refused.
+The source snapshot is referenced by the repository's `main`/`origin/main`.
+The current checkout is detached at that commit. The pinned
+PRF verifier and production trust limitation remain unresolved: no approved
+PRF owner release/pin is established by this replay. Generic `deploy.ts
+--resume` still does not consume the DQI reconciliation report or gate, and the
+protected Base resume path remains refused pending an approved Base plan/trust
+binding.
 
 ## Ordered work
 
-### DQI-R1 — Establish a reviewable source snapshot
+### DQI-R1 — Maintain a reviewable source snapshot
 
-1. Review and classify the current workspace changes; preserve unrelated work.
-2. Commit the intended DQI implementation and retained evidence through the
-   repository's normal review process. Do not treat the temporary replay commit
-   as the project commit.
-3. Re-run clean-checkout replay and focused tests from that reviewed source
-   revision, recording its exact commit/tree, PRF revision and commands.
+1. Keep DQI source changes on the reviewed project branch; preserve unrelated
+   protocol source-review drafts and worktree changes separately.
+2. Re-run clean-checkout replay and focused tests from the current reviewed
+   source revision whenever DQI code changes, recording the exact commit/tree,
+   PRF revision and commands.
 
 **Exit:** Independent replay uses a clean, reviewable source revision and
 reproduces the same policy, observation, qualification and gate roots. The
 replay report continues to distinguish deterministic evidence reproduction
 from live chain authenticity, canonicality and finality.
+
+**Status:** The clean replay at `af16618` is established. Results are recorded
+in the [current handoff verification record](pro-rata-dependency-qualification-handoff.md#clean-checkout-verification-on-current-main-2026-11-17);
+the PRF adapter worker issue is resolved by the dedicated serial test command.
 
 ### DQI-R2 — Resolve the PRF evidence-verifier trust boundary
 
@@ -240,9 +243,9 @@ owner review/release and an explicit production pin decision. R3 still requires
 an approved Base plan/trust binding before safe positive runner integration can
 be implemented. Base readiness and execution remain blocked.
 
-**Supersession note (2026-11-15):** The review fixes recorded in the
-[handoff](pro-rata-dependency-qualification-handoff.md#review-findings-addressed-2026-11-15)
-were applied after this replay. Typecheck, focused operation/observer/resume
-suites, deterministic replay, Base profile validation and diff checks now pass
-against the updated source. The full repository suite has not been rerun after
-these fixes; the earlier full-suite count above is historical.
+**Supersession note (2026-11-17):** The scope fixes and clean-checkout
+verification on current `main` supersede the historical 2026-11-15 results.
+See the [current handoff verification record](pro-rata-dependency-qualification-handoff.md#clean-checkout-verification-on-current-main-2026-11-17)
+for the latest exact commit/tree and test results. The full non-opt-in suite
+and PRF adapter integration both passed; the latter requires the dedicated
+serial test command.

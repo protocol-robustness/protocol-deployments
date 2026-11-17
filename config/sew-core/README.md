@@ -25,7 +25,7 @@ local-only ERC-20 fixture:
 | 9 | `sew/state-management-library` | Escrow state transitions linked into the vault |
 | 10 | `sew/module-snapshot-registry` | Slow-lane registry for selected runtime modules |
 | 11 | `sew/escrow-creation-policy` | Vault creation policy |
-| 12 | `sew/default-resolution-module` | Single approved resolver; no appeals/escalation |
+| 12 | `sew/default-resolution-module` | Module-selected default resolver; per-escrow `customResolver` can override it as the sole authority. No appeals/escalation. |
 | 13 | `sew/default-release-strategy` | Default release rules |
 | 14 | `sew/sew-core-vault` | Core custody, escrow lifecycle, configuration and accounting |
 
@@ -42,13 +42,57 @@ core refund accounting. The zero cancellation module is intentional.
 
 | Operation | Selected call path and configuration | Rehearsal result |
 | --- | --- | --- |
-| Create and fund | ERC-20 `approve`; `SewCoreVault.createEscrow`; installed creation policy; active registry snapshots | Passed with non-deployer sender |
-| Release and pay | Sender-authorized `release`; recipient `withdrawEscrow` pulls the credited claim | Passed; custody and claim totals reconciled |
+| Create and fund | ERC-20 `approve`; `SewCoreVault.createEscrow`; installed creation policy; active registry snapshots. The supplied `EscrowSettings` may include a nonzero `customResolver`, which becomes that escrow's sole resolver authority, plus one explicit `autoReleaseTime` or `autoCancelTime` even though global defaults are zero. Each term must be approved or explicitly excluded. `resolverMustBeContract` only checks for code; it does not enforce an address allowlist. | Passed with non-deployer sender; custom-resolver and explicit timed settings were not part of the Base candidate rehearsal |
+| Release and pay | Sender-authorized `release` credits a pull claim; separately, an approved per-escrow auto-release may be executed through `automateTimedActions`; recipient then calls `withdrawEscrow`. | Manual path passed; timed auto-release is source-callable but not approved/rehearsed for the Base candidate |
+| Automatic timed actions | `automateTimedActions` executes a snapshotted auto-release, auto-cancel, or eligible dispute timeout; sender, recipient, `ROLE_KEEPER`, or `ROLE_TIMELOCK` may invoke after the time. Explicit auto-release and auto-cancel times are mutually exclusive and capped at one year. | Defaults are zero; explicit per-escrow values remain accepted. No Base operation approval or rehearsal covers these branches. |
+| Pull claims | Beneficiary calls `withdrawEscrow` after release, bilateral refund, resolver settlement, or timeout credits a claim | Five successful recipient withdrawals in the local and Base-fork rehearsals; all 13,900 claimable units cleared |
+| Fee withdrawal | `ROLE_FEE_RECIPIENT` calls `SewCoreVault.withdrawFees(token)`; proceeds go to the configured `escrowFeeAddress` | A separate local 100 bps fee-path rehearsal withdrew the 1% fee and then restored the configured rate to 0. The Base candidate has no explicit approved fee recipient, actor, token scope, or fee-withdrawal operation disposition; resolve these before using a nonzero fee. |
 | Cancel and refund | Sender and recipient consent through `senderCancel` / `recipientCancel`; sender withdraws refund claim | Passed |
-| Open dispute | Participant calls `raiseDispute`; vault snapshots the active `DefaultResolutionModule` | Passed |
-| Resolve and settle | Configured resolver calls `releaseAsDisputeResolver`; recipient withdraws settlement claim | Passed; unauthorized resolver rejected |
-| Dispute timeout | Snapshotted maximum duration is 7,776,000 seconds; participant or authorized keeper/governance triggers `resolveDisputeByTimeout`; sender withdraws refund | Passed by sender after advancing local time; unrelated account rejected |
+| Open dispute | Participant calls `raiseDispute`; vault snapshots the active `DefaultResolutionModule`; a nonzero per-escrow `customResolver` instead selects the sole authority for that escrow | Default module path passed; Base resolver and custom-resolver approval remain unresolved |
+| Resolve and settle | The escrow's selected resolver calls `releaseAsDisputeResolver` or `cancelAsDisputeResolver`; if the snapshotted appeal window leaves a pending ruling, an authorized participant/keeper/Timelock calls `executePendingSettlement`; each beneficiary then calls `withdrawEscrow` | Default resolver path and pull payouts passed locally; Base resolver, per-escrow override policy, delay, and operation approval remain unqualified |
+| Dispute timeout | Snapshotted maximum duration is 7,776,000 seconds; participant or authorized keeper/governance may trigger `resolveDisputeByTimeout`, its `autoCancelDisputedEscrow` alias, or the dispute-timeout branch of `automateTimedActions`; sender withdraws refund | The direct path passed locally; alias and automated-timer branches are not separately rehearsed for the Base candidate |
 | Pause and recover | Guardian may pause intake; guardian cannot unpause; Timelock can restore operation | Passed |
+
+### Callable configuration and registry operations
+
+The selected vault also exposes protocol-wide configuration selectors that are
+not user escrow operations. `ROLE_ADMIN_CONTRACT` controls
+`setFeeRecipient`, `setEscrowFeeBps`, `setYieldProtocolFeeBps`,
+`setAppealBondProtocolFeeBps`, `setResolutionModule`, `setTimeoutConfig`,
+`setMinDisputeEscrowValue`, `setMaxDisputesPerSenderPerDay`, and
+`setEscalationCooldown`. `ROLE_TIMELOCK` controls `setCreationPolicy` and
+`setBondCollector`; the guardian or Timelock can call `pause`, while only the
+Timelock can call `unpause`. `ModuleSnapshotRegistry.registerEscrowContract`
+accepts its default admin or Timelock, and `queueModule` / `activateModule`
+require Timelock. The selected profile uses the registry for its release and
+resolution modules. Resolution lookup prefers a nonzero per-escrow snapshot,
+then the registry's current default, and only then the vault's legacy
+`disputeResolutionModule` fallback. `setResolutionModule` writes that fallback
+immediately after a code check; it does not use the registry's seven-day queue.
+It cannot replace a nonzero snapshot or active registry default, but it can
+select the resolver for new workflows while both are zero. Approve this role,
+holder and delay policy explicitly, and sequence module activation before
+dispute intake. The Base candidate still needs explicit final role holders,
+Timelock calldata/postconditions, the fee-recipient policy above, and recovery
+authorization before this control plane is operationally qualified.
+
+The selected vault also exposes inherited `grantRole`, `revokeRole`, and
+`renounceRole`. At the selected SEW 0.1.2 source pin, the vault inherits
+OpenZeppelin `AccessControl` without overriding role administrators, so
+`DEFAULT_ADMIN_ROLE` administers the other roles and each account can renounce
+its own role. The constructor initially grants both `DEFAULT_ADMIN_ROLE` and
+`ROLE_TIMELOCK` to the deployer. The Base candidate therefore needs an explicit
+role-transition sequence and assertions proving the approved Timelock,
+guardian, keeper and configuration-admin holders, plus removal of deployer
+authority. The local rehearsal's role selectors do not establish Base calldata
+or postconditions.
+
+The selected artifact has no `partialRelease` or mutual-split selectors.
+Inherited `claimBondProtocolFees` and `claimExcessEthRefund` exist, but this
+profile deploys no BondCollector or appeal-bond stack in its current configuration.
+The Timelock can later bind a collector through `setBondCollector`, so keep the
+claim exclusion conditional on that configuration and do not treat the selectors
+as rehearsed or Base-qualified.
 
 Bonded disputes, appeals, Kleros, Aave/yield, staking/slashing, incentives,
 multi-L2 aggregation, EAE assurance, and a Sew Governor/token are outside this
@@ -226,7 +270,7 @@ recorded in `observations/local-qualification-tests-20261031.json`.
 
 The local Sew repository environment also derives the prior deployer/test-admin (`0xE8d7…122f`), guardian/fee candidate (`0x5F13…09bC`), and test resolver (`0x9dA6…76C9`) from named key variables. Read-only balance snapshots for those public addresses and the test buyer/seller are retained in `observations/base-sepolia-signer-preflight-20261031.json`; those values are candidates, not role approvals, and balances can change. The local config repeats the guardian EOA in all five Safe-owner slots with a 3-of-5 threshold, so it is not a valid multisig owner set.
 
-Base Sepolia has two Timelock addresses in its old records. The selected controller is the one returned by `GovGovernor.timelock()` (`0xD62A…1fDD1`), paired with the token returned by `GovGovernor.token()` (`0x62BD…b2ba`). Two providers confirmed a 172,800-second delay, Governor proposer/canceller roles, self-admin, and open execution. The older registry lists different addresses (`0xF610…305F6a` and `0x7991…2a14`); that alternate Timelock still has the deployer as admin/proposer, and is not selected. The Governor-linked token currently has zero delegated votes: its owner holds 999,992,120 SEW. A voting-power delegation and proposal/quorum liveness check remain necessary before relying on Governor operations. See `observations/base-sepolia-governance-wiring-20261031.json`. The GuardianSafe-labelled address still has no runtime code.
+Base Sepolia has two Timelock addresses in its old records. The selected controller is the one returned by `GovGovernor.timelock()` (`0xD62A…1fDD1`), paired with the token returned by `GovGovernor.token()` (`0x62BD…b2ba`). The latest two-provider observation at block 63968706 confirms a 172,800-second delay, Governor proposer/canceller roles, self-admin, open execution, and the same linked addresses. The older registry lists different addresses (`0xF610…305F6a` and `0x7991…2a14`); that alternate Timelock still has the deployer as admin/proposer, and is not selected. The token owner now delegates 999,992,120 SEW (99.999212% of supply) to `0xE6cCa71447dE25560a3Deea43b06Ab323d557423`, enough to exceed the proposal threshold and quorum. The delegation's authorization, delegate identity and key custody remain unreviewed, so governance is not approved for use. See `observations/base-sepolia-governance-wiring-20261126.json`. The GuardianSafe-labelled address still has no runtime code.
 
 The deployment engine now accepts an external contract's explicitly declared
 `runtimeCodeKeccak256` pin and checks it both before deployment and during live
@@ -235,18 +279,19 @@ weakening default artifact matching for other dependencies. The Sew Base
 Sepolia environment still needs to bind that pin and assert the live Timelock
 interface and roles before the external controller can be used by the runner.
 
-Base Sepolia execution remains blocked pending credential rotation and secure token-owner custody, an approved public delegate/distribution and delegation transaction, guardian/resolver/fee-recipient confirmation, approved initial policy values, a chain-ID-84532 fork rehearsal for SewCoreVault role handoff, independent review, and explicit broadcast authorization. Governor voting liveness after simulated delegation is demonstrated on a pinned local fork. The USDC candidate is approved for test use. No public-network transactions were sent. The local governance result is not a Base Sepolia deployment.
+Base Sepolia execution remains blocked pending credential rotation and secure token-owner custody, explicit review of the current delegate and its key custody, owner-intent and concentration-risk disposition, guardian/resolver/fee-recipient confirmation, approved initial policy values, a chain-ID-84532 fork rehearsal for SewCoreVault role handoff, independent review, and explicit broadcast authorization. The current public delegate has enough votes to exceed proposal threshold and quorum, but no public proposal or execution has been tested or authorized. The USDC candidate is approved for test use. The observation scripts sent no transactions.
 
 ### Voting delegation and liveness
 
-The retained observation shows the token owner holds `999,992,120 SEW`,
-delegates to the zero address, and has zero votes. That balance exceeds the
-Governor's observed `5,000 SEW` proposal threshold and `4,000,000 SEW` quorum.
-Under `ERC20Votes`, those tokens do not count until their owner calls
-`delegate(delegatee)`; the delegatee then needs a later block checkpoint before
-its votes can satisfy proposal threshold and voting snapshots. Delegating the
-entire balance to one account would make governance technically live while
-concentrating proposal and voting power in that account.
+The current two-provider observation at block `63968706` shows the owner holds
+`999,992,120 SEW` and delegates it to
+`0xE6cCa71447dE25560a3Deea43b06Ab323d557423`. The prior-block checkpoint gives
+that address 99.999212% of total supply, enough for the Governor's 5,000 SEW
+proposal threshold and 4,000,000 SEW quorum. This supersedes the October
+zero-delegation observation. The owner’s intent, the delegate’s identity and
+key custody, and the acceptability of this concentration remain unreviewed;
+therefore the existing Governor is not approved as a control until those are
+resolved.
 
 `ExistingSewGovernorForkLiveness.t.sol` in the Sew source repository is the
 local fork rehearsal; its result is recorded in

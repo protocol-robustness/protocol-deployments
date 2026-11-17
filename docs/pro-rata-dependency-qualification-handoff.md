@@ -1386,6 +1386,44 @@ trust binding; the existing protected Base resume refusal remains in place.
 Base dependency qualification, authority approval and operation authorization
 remain outstanding.
 
+## Clean-checkout verification on current main (2026-11-17)
+
+The current source is `af16618ea39c07b609a4103f7f0ba7570631cc95` (tree
+`15ecdea0534c12421ce0769539fcab5946704f7e`), verified from a clean detached
+clone. The qualification-scope finding reported after the earlier replay is
+addressed in commits `fd72053` and `ae94d94`: the signed dependency
+qualification record includes `profileId`, `operation`, `pendingOperation`,
+and `observationBundleRoot`; the operation gate supplies the requested scope
+to the PRF evidence verifier, which checks those fields before accepting the
+attestation. The observation bundle itself is also checked against the
+requested operation and, for RESUME, pending operation. This prevents reuse
+of an attested qualification across profiles, operations, or observation
+bundles, assuming the configured PRF verifier and trusted-attestor policy.
+
+Clean-checkout verification results:
+
+- `npm run typecheck` — passed.
+- `npm test -- --reporter=dot` — passed; 63 files, 483 passed, 5 skipped.
+- PRF-enabled `test/operation-replay-package.test.ts` — 5 passed; retained
+  replay remained deterministic and BLOCKED.
+- `npm run validate:base-sepolia-entitlement-profile` — integrity VALID;
+  deployment BLOCKED with 12 readiness reasons.
+- `git diff --check` — passed.
+- `PRF_DQI_TEST_REPOSITORY=/home/user/Code/.workspaces/prf-dqi-clean
+  PRF_DQI_TEST_COMMIT=01570a2cf6ae78b49b7379d14a5ac636ae6530c2
+  JAVA_TOOL_OPTIONS=-Duser.home=/tmp/dqi-java-home npm run test:prf-adapter` —
+  passed; 1 file, 5 tests. The default fork pool had raised an
+  `onTaskUpdate` worker error because verifier calls synchronously block while
+  Clojure/Maven runs. The dedicated command uses a single thread worker and a
+  120-second test timeout; the earlier timeout/worker-error results are
+  superseded by this clean run.
+
+The earlier 2026-11-15 note that the full suite had not been rerun is
+superseded by this run. Base readiness remains blocked by the 12 listed
+reasons; no live dependency observation, owner approval, or deployment was
+performed. PRF owner review/release and the approved Base plan/trust binding
+remain external blockers. Protected Base resume remains refused.
+
 ## Review findings addressed (2026-11-15)
 
 The operation qualification boundary now requires the observation bundle's
@@ -1422,3 +1460,17 @@ The full repository suite has not been rerun after these review fixes. Earlier
 R1 full-suite results predate them. No live observation was performed or
 canonicality rechecked for the derived fixture. Base remains blocked and
 protected Base resume remains disabled.
+
+## Fresh Base dependency observation (2026-11-26)
+
+A single-provider read-only observation at Base Sepolia block `63968732`
+(`0xd08a56e4fba114a2a198e31ae7306596950718dbce31857725f4bdec1ede87e7`)
+passed the observer's canonical block recheck. The retained bundle is
+`observations/base-pro-rata-dependency-review-20261126.json` with verified
+bundle root
+`0x5b5917e2f69d10ccff1fbe2f9ece8b931e8adad45dd75d9efdf4857b5f549477`. It reports 16 of
+18 dependencies `UNRESOLVED`; Circle USDC implementation and signature-checker
+transitive rows are `QUALIFIED` subject to unresolved-input caveats. This is
+not a multi-provider or finality-qualified observation and does not qualify
+funding actors, external authorities, or selected PRF runtime contracts. No
+transaction was signed or broadcast.

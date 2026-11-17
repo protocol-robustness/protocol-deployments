@@ -50,6 +50,7 @@ import { genesisRuntimeCodeHashFromPreflight, verifyPrfGenesisSealPreflight, ver
 import { verifyPrfAuthorityTransition, type PrfAuthorityTransitionEvidence } from '../deployment/prf-authority-transition';
 import { retainedResolvedSpecEvidence, retainedResolvedSpecSha256 } from '../deployment/live-verification-input';
 import { assertProtectedProRataResumeIsBound } from '../deployment/protected-pro-rata-resume-guard';
+import { assertZeroGenesisSealRequiresPrfApproval } from '../deployment/genesis-seal-plan-gate';
 
 interface DeployOptions {
   bundle: BundleConsumer;
@@ -258,6 +259,12 @@ async function main(): Promise<void> {
   // non-local runs require pinned packages with clean-git provenance.
   const config = loadConfig({ configDir, profileDir });
   const environmentConfig = loadEnvironment(configDir, environment, profileDir);
+  assertZeroGenesisSealRequiresPrfApproval({
+    environment: environmentConfig,
+    hasPlan: Boolean(planArg),
+    planRequiresPrfApproval,
+    dryRun,
+  });
   if (keepDevnet && (environmentConfig.chain.kind !== 'local' || !['anvil', 'anvil-fork'].includes(loadRuntime(configDir, environment).provider))) {
     throw new ConfigError('KEEP_DEVNET_LOCAL_ONLY', '--keep-devnet is allowed only for a local Anvil environment or local Anvil fork');
   }

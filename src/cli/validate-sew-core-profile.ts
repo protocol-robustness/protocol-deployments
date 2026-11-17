@@ -7,13 +7,13 @@ const file = path.join(root, 'config/sew-core/standalone-profile.v1.json');
 const profile = JSON.parse(fs.readFileSync(file, 'utf8'));
 const result = validateSewCoreProfile(profile);
 const evidenceFiles = {
-  usdcObservation: 'base-sepolia-usdc-read-20261031.json',
+  usdcObservation: 'base-sepolia-usdc-read-20261126.json',
   codeSizeProbe: 'base-sepolia-code-size-probe-20261031.json',
   localRehearsal: 'local-rehearsal-20261027.json',
   forkRehearsal: 'local-fork-usdc-rehearsal-20261027.json',
   engineRehearsal: 'engine-rehearsal-20261031.json',
   engineForkRehearsal: 'engine-fork-rehearsal-20261031.json',
-  governanceWiring: 'base-sepolia-governance-wiring-20261031.json',
+  governanceWiring: 'base-sepolia-governance-wiring-20261126.json',
   governanceLivenessFork: 'governance-liveness-fork-20261101.json',
 };
 const evidence = Object.fromEntries(Object.entries(evidenceFiles).map(([key, name]) => [

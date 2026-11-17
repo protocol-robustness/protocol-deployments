@@ -95,24 +95,31 @@
    {:scope :prf
     :artifactSource :prf/deployables
     :artifact "PrfVerifierRegistry"
+    :relationships {:dependsOn [:shared/timelock]}
     :parameters
     { :entryFee {:value 0N :mutability :governed :constraint {:range [0N 1000000000000000000N]}}
       }
     :constructorBindings
-    { :governor_ {:contractAddress :shared/governor}}}
+    { :governor_ {:contractAddress :shared/timelock}}}
+
+   :prf/sp1-verifier-groth16
+   {:scope :prf
+    :artifactSource :prf/deployables
+    :artifact "SP1VerifierGroth16"}
 
    :prf/allocation-verifier
    {:scope :prf
     :artifactSource :prf/deployables
     :artifact "PrfRealizedAllocationVerifierAdapter"
+    :relationships {:dependsOn [:prf/sp1-verifier-groth16]}
     :parameters
     { :verifierVersion {:value "v1.0.0" :mutability :immutable}}
     :constructorBindings
-    { :sp1Verifier_ {:deployer true}
+    { :sp1Verifier_ {:contractAddress :prf/sp1-verifier-groth16}
       :programVKey_ {:literal "0x0097f2d566143b47a25422049354e1610cfebf67594d57d151eb4296a7f44aee"}
       :programElfSha256_ {:literal "0x0dbe4340e3c0cc83f42c162349f64099c92eebec3becbdefb8ccdace3b040890"}
       :statementSchemaVersion_ {:parameter :verifierVersion}
-      :publicValuesSchema_ {:literal "v1"}}}
+      :publicValuesSchema_ {:literal "evm-bytes32-v1"}}}
 
    :prf/statement-admission
    {:scope :prf
