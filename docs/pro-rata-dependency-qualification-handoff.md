@@ -1514,3 +1514,32 @@ profile, completed work, exact test commands/results and unresolved blockers.
 This is a documentation convention; no automatic session orchestration is
 claimed. The earlier sections describe implementation increments and should be
 read with this current status summary.
+
+## Independent verifier and Base-binding disposition (2026-11-27)
+
+**PRF evidence verifier: needs more evidence; do not pin.** The adapter's
+fail-closed boundary checks the expected PRF commit and clean checkout, accepts
+only fully verified bundles, recomputes the DQI record root, and requires a
+signed attestation for the exact record and scope. At the clean pinned PRF
+revision `01570a2cf6ae78b49b7379d14a5ac636ae6530c2`, the verifier reportedly
+returns `hash-linked` for DQI records, which the adapter rejects. Candidate
+`b381ec0aab3b2429efc956a81640b03e75810e84` reportedly verifies retained
+fixtures and rejects mutations. This supports a verifier change, but candidate
+results are not PRF owner approval, a release, or a production pin decision.
+Keep the production pin unchanged pending owner review, release and explicit
+reviewed pin selection.
+
+**Base resume bindings: not reviewable as approvals; remain blocked.** The
+selected Base profile has an empty `trustedApprovalAuthorityRoots` set, no
+selected Base deployment plan, and no runner resume/replay trust binding. The
+local 0.4.2 successor-fork plan does not authorize Base 0.4.0. Further, the
+`deploy.ts --resume` path does not consume the reconciliation report and gate.
+Do not infer trust roots or operation authorizations from local artifacts,
+caller-supplied replay inputs or test fixtures. After bindings are selected
+and approved, executor integration and positive resume qualification are still
+required.
+
+This review ran no tests or replay and grants no deployment approval. Evidence
+references are the adapter implementation, replay CLI, this handoff, the
+recorded pinned/candidate PRF checks, the Base operation trust configuration,
+and the remaining completion plan.
