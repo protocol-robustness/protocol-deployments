@@ -8,14 +8,18 @@ authorize deployment, signing, funding or activation.
 
 ## Current position
 
-The DQI implementation and subsequent qualification-scope fixes are present on
-`main` through commit `af16618ea39c07b609a4103f7f0ba7570631cc95` (tree
-`15ecdea0534c12421ce0769539fcab5946704f7e`). A clean detached checkout of this
-commit passed typecheck and the full non-opt-in test suite (483 passed, 5
-skipped); retained replay passed (5 tests). The PRF adapter integration passes
-through `npm run test:prf-adapter`, which runs its blocking Clojure verifier
-calls serially in a thread worker with a 120-second timeout. Base profile
-validation remains integrity-valid and readiness-blocked with 12 reasons.
+The DQI implementation and subsequent qualification-scope fixes were reviewed
+at `af16618ea39c07b609a4103f7f0ba7570631cc95` (tree
+`15ecdea0534c12421ce0769539fcab5946704f7e`) and are included in the current
+published `main` commit `3904b700762c` (which also contains the review packet
+and other deployment-profile work). At the reviewed `af16618` snapshot, a
+clean detached checkout passed typecheck and the full non-opt-in test suite
+(483 passed, 5 skipped); retained replay passed (5 tests). The PRF adapter
+integration passes through `npm run test:prf-adapter`, which runs its blocking
+Clojure verifier calls serially in a thread worker with a 120-second timeout.
+Base profile validation remains integrity-valid and readiness-blocked with 12
+reasons. The complete positive protected Base resume path was not tested
+because it remains deliberately guarded.
 
 The source snapshot is referenced by the repository's `main`/`origin/main`.
 The current checkout is detached at that commit. The pinned

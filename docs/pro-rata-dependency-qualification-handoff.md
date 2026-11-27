@@ -1474,3 +1474,43 @@ transitive rows are `QUALIFIED` subject to unresolved-input caveats. This is
 not a multi-provider or finality-qualified observation and does not qualify
 funding actors, external authorities, or selected PRF runtime contracts. No
 transaction was signed or broadcast.
+
+## Repeat-session support status (2026-11-27)
+
+The implementation supports repeat verification and read-only transaction
+reconciliation; it does not yet support safely continuing the protected Base
+Sepolia pro-rata deployment end to end.
+
+- **Implemented and tested:** stable deployment/session identity; append-only
+  dependency verification attempts; deterministic repeat checks for pinned
+  inputs; dependency baseline comparison, invalidation and operation-scoped
+  policies; and read-only reconciliation of retained transaction attempts,
+  receipts, state expectations and canonicality. Unknown or ambiguous
+  transaction outcomes and reorg-sensitive observations fail closed.
+- **Partial:** the read-only resume CLI re-evaluates dependencies and produces
+  a gate report, but `deploy.ts --resume` does not consume that report to
+  continue the protected deployment. There is no approved Base deployment plan
+  or trust binding to authorize that integration. Handoff documentation is
+  retained, but automatic cross-session agent orchestration is not implemented
+  or demonstrated.
+- **Blocked:** the selected PRF evidence verifier still needs owner review,
+  release and an explicit production pin decision. Base needs an approved
+  deployment plan, trusted approval/replay roots and operation authorizations.
+  Independent live Base qualification has not been demonstrated.
+
+Completion is limited to these three gates:
+
+1. Approve, release and pin a PRF verifier that verifies the DQI evidence
+   records.
+2. Bind protected resume to the approved Base deployment plan, trusted roots
+   and operation authorizations; keep the existing fail-closed guard until
+   those bindings are accepted.
+3. Qualify the positive resume path: resume only the exact pending action,
+   never repeat completed transactions, and refuse continuation after
+   dependency, canonicality or authorization changes.
+
+For another agent session, carry a short handoff with source revision, selected
+profile, completed work, exact test commands/results and unresolved blockers.
+This is a documentation convention; no automatic session orchestration is
+claimed. The earlier sections describe implementation increments and should be
+read with this current status summary.
