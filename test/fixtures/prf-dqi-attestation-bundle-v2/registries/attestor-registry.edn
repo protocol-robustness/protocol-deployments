@@ -6,6 +6,6 @@
      :algorithm :ed25519,
      :public-key-encoding :hex,
      :public-key
-     "7e300c55f985a6703f097074b2f23bd2226e21a8077dd6c387d91ec32de89dff",
+     "d5ba8ad3f31effa133694d93e360749cf86ca86a41b24675704d79298a924bb1",
      :status :active,
      :valid-from "2025-01-01T00:00:00Z"}]}]}

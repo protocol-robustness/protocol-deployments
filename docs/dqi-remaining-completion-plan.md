@@ -10,11 +10,11 @@ authorize deployment, signing, funding or activation.
 
 The DQI implementation and subsequent qualification-scope fixes were reviewed
 at `af16618ea39c07b609a4103f7f0ba7570631cc95` (tree
-`15ecdea0534c12421ce0769539fcab5946704f7e`) and are included in the current
-published `main` commit `3904b700762c` (which also contains the review packet
-and other deployment-profile work). At the reviewed `af16618` snapshot, a
-clean detached checkout passed typecheck and the full non-opt-in test suite
-(483 passed, 5 skipped); retained replay passed (5 tests). The PRF adapter
+`15ecdea0534c12421ce0769539fcab5946704f7e`) and carried forward in the
+published `main` history. At the reviewed
+`af16618` snapshot, a clean detached checkout passed typecheck and the full
+non-opt-in test suite (483 passed, 5 skipped); retained replay passed (5 tests).
+The PRF adapter
 integration passes through `npm run test:prf-adapter`, which runs its blocking
 Clojure verifier calls serially in a thread worker with a 120-second timeout.
 Base profile validation remains integrity-valid and readiness-blocked with 12
@@ -67,6 +67,65 @@ must never be represented as production trust.
 
 **Owner boundary:** PRF review/release belongs to PRF maintainers. The
 protocol-deployments change must not self-approve or silently repin it.
+
+#### Review and release checklist
+
+Keep the production verifier pin at `01570a2cf6ae78b49b7379d14a5ac636ae6530c2`
+and the DQI operation gate fail-closed until every gate below is recorded.
+The current candidate is
+`b381ec0aab3b2429efc956a81640b03e75810e84`; it is review input, not a release
+or production trust decision.
+
+1. **Freeze review input.** PRF maintainers identify the candidate commit, its
+   parent, source tree hash, changed files, and release target in the review
+   record. Confirm the candidate is based on the currently pinned verifier and
+   contains only the intended attestation-record projection/empty-set changes.
+   Any follow-up fix gets a new candidate revision and restarts review of the
+   changed scope.
+2. **Review the trust-boundary change.** PRF reviewers trace the registered
+   `:attestation-record` projection from object hashing through bundle
+   verification and confirm the attestation ID, subject hash/kind, claim,
+   signature, integrity, registry root, and object-integrity results remain
+   bound. Review empty-attestation behavior and malformed/duplicate records.
+   Record reviewer identities, findings, disposition, and the exact source
+   revision reviewed.
+3. **Run PRF-owned tests on a clean checkout.** Run the focused bundle and
+   completeness suites at the frozen candidate revision and retain command,
+   tool versions, test/assertion counts, and logs. Include positive signed DQI
+   qualification, invalidation, approval, and resume records; negative cases
+   for wrong registry, identity, purpose, subject, attestor, signature,
+   integrity, malformed records, and empty attestations. Candidate-only
+   focused-suite results do not replace the release-candidate run.
+4. **Run the consumer adapter integration.** In a clean protocol-deployments
+   checkout, run `test/prf-evidence-adapter.test.ts` against the exact frozen
+   PRF candidate commit. Confirm all four DQI record kinds return
+   `fully-verified` only for the expected signed records and all negative
+   cases remain rejected. The recent adapter rerun did not complete because
+   Node could not invoke `jj` (EPERM, then ETIMEDOUT); treat it as inconclusive,
+   fix or isolate that execution environment, and rerun. Do not count an
+   isolated PRF bundle suite as adapter evidence.
+5. **Release through PRF's normal process.** PRF maintainers approve the
+   reviewed revision, publish the release, and record the immutable release
+   commit/tag plus artifact/package provenance. If review requires changes,
+   return to step 1 with the new revision. No protocol-deployments pin change
+   is part of PRF release approval.
+6. **Make the consumer pin decision explicitly.** The protocol-deployments
+   owner records approval to consume that released revision, then updates the
+   verifier pin in a separate reviewed change. The change must name the PRF
+   release, exact commit, and why it is the approved production verifier;
+   it must not point at an isolated workspace or mutable branch.
+7. **Verify the pinned consumer snapshot.** From a clean reviewed
+   protocol-deployments revision, rerun the adapter integration and retained
+   operation replay with the released commit. Confirm expected DQI records
+   verify, negative mutations fail closed, and replay roots/results are
+   deterministic. Record skipped or environment-blocked runs as incomplete.
+
+**Release exit evidence:** PRF review disposition and release reference;
+clean candidate test logs; successful adapter integration for the exact
+released commit; consumer pin review; and a clean retained replay report.
+Until all are present, keep the current pin and blocker unchanged. This
+checklist does not approve Base authority roots, operation authorizations, or
+deployment.
 
 ### DQI-R3 — Integrate read-only resume reconciliation at the execution boundary
 
@@ -253,3 +312,51 @@ See the [current handoff verification record](pro-rata-dependency-qualification-
 for the latest exact commit/tree and test results. The full non-opt-in suite
 and PRF adapter integration both passed; the latter requires the dedicated
 serial test command.
+
+## Frozen-candidate review evidence refresh (2026-11-30)
+
+The frozen PRF candidate remains `b381ec0aab3b2429efc956a81640b03e75810e84`,
+parent `01570a2cf6ae78b49b7379d14a5ac636ae6530c2`. Its source change is limited
+to `src/resolver_sim/evidence/attestation_bundle.clj`: persisted attestation
+objects now use the registered `:attestation-record` projection, and an empty
+attestation-integrity result is warning rather than accidentally passing via
+`every?` on an empty set. Source review found this consistent with PRF's
+attestation ID and signature projection. This is a local source review, not
+PRF maintainer approval.
+
+In a clean JJ workspace at the exact frozen candidate, the focused bundle and
+completeness tests passed: 59 tests, 120 assertions, 0 failures/errors. The
+consumer fixture had become stale after DQI qualification roots gained
+profile/operation/pending-operation/observation scope: its signature named old
+root `0x899859…`, while the current record computes `0x0aab5a…`. I regenerated
+the test-only attestation with a fresh local Ed25519 key and updated the V2
+fixture. New bundle root:
+`sha256:f45876513545be70aa2d8e28889b98dd9f7426ea39723d4534480ce5d3811029`;
+attestor registry root:
+`sha256:dc25c076384b6a165a374895f9e54783b6d72822a454c459d7a83e2bfb0bf02a`;
+attestation ID:
+`3ad760f377b7df7705ba815605a588d386dce85b0c29f2703ff943117fa66953`.
+The private test key was not retained. Candidate PRF direct bridge verification
+reports `fully-verified`, with bundle, registry, signature, record integrity
+and object integrity passing. The pinned `01570a2…` direct bridge reports
+`hash-linked` and fails persisted-object integrity for the same signed record.
+A malformed-record mutation against the candidate reports `invalid`,
+`verified=false`, with integrity/signature failures.
+
+The consumer adapter integration still has not run end to end in this sandbox:
+Node child-process invocation is denied (`EPERM`; retry under elevated command
+access timed out) even though direct shell `jj` and direct Clojure verification
+work. A temporary test-only harness supplied the actual candidate PRF JSON
+outputs to the adapter and exercised all five adapter assertions successfully;
+this is useful adapter logic evidence, but it is not counted as the required
+subprocess integration run. The checked-in focused test without integration
+environment passes its unit case and skips the four PRF integration cases.
+`npm run typecheck` passes. Step 4 remains incomplete until the adapter suite
+runs in an environment that permits Node to spawn JJ and Clojure.
+
+PRF owner source review/release and the consumer's explicit release pin decision
+remain outstanding (steps 5–6); verification against a released pin (step 7)
+therefore cannot start. Keep the production pin at `01570a2…` and the Base
+resume gate fail-closed. No Base deployment plan, trust roots, operation
+authorizations, or deployment approval were inferred or added. This refresh ran
+no live-chain checks and does not itself constitute deployment approval.

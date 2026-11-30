@@ -22,7 +22,7 @@ const qualificationBody = {
 const qualificationRoot = operationQualificationRoot(qualificationBody);
 const qualification = { ...qualificationBody, qualificationRoot };
 const qualificationBundle = {
-  bundleRoot: 'sha256:ea2ef6f3892e6c6b1b4dc95d7ee4330dbceb133d3db4569032c88697dda9f4f0',
+  bundleRoot: 'sha256:f45876513545be70aa2d8e28889b98dd9f7426ea39723d4534480ce5d3811029',
   bundlePath: `${__dirname}/fixtures/prf-dqi-attestation-bundle-v2`,
 };
 const identity = { chainId: 84532, releaseRoot: `0x${'33'.repeat(32)}`, deploymentId: 'fixture-deployment', sessionId: 'fixture-session' };
@@ -49,7 +49,7 @@ const authorityBundle = {
   bundleRoot: 'sha256:f0e31afc3239e8d811b9df6ce7f6cd616b985a9e9af498fb8cc3e0a1d49846c8',
   bundlePath: `${__dirname}/fixtures/prf-dqi-attestation-bundle-v3`,
 };
-const authorityEvidenceRoots = ['sha256:e7916dee60b1c4b8c39d0e66b8757b9f8ae3c6279bf0ce1d673612255fea2c6d', 'sha256:b5a9a37d94ba4ed67775c1961fc71d5df178a77f77f2c3d75365e85291db922f'];
+const authorityEvidenceRoots = ['sha256:dc25c076384b6a165a374895f9e54783b6d72822a454c459d7a83e2bfb0bf02a', 'sha256:b5a9a37d94ba4ed67775c1961fc71d5df178a77f77f2c3d75365e85291db922f'];
 const baseConfig = {
   prfRepositoryPath: prfRepositoryPath ?? '/missing/prf-repository',
   expectedPrfCommit: prfCommit,
@@ -93,7 +93,7 @@ describe('PRF DQI evidence adapter', () => {
       expect(first).toEqual({
         verified: true,
         bundleRoot: qualificationBundle.bundleRoot,
-        attestationId: '47f650518202016fd61a4be2e5d54579803cd4929cbee69e6b9fa91a2050847f',
+        attestationId: '3ad760f377b7df7705ba815605a588d386dce85b0c29f2703ff943117fa66953',
         attestorId: 'dqi-reviewer',
         verifierCommit: prfCommit,
         bundleStatus: 'fully-verified',

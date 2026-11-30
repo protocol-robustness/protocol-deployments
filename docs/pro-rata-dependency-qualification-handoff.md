@@ -1543,3 +1543,36 @@ This review ran no tests or replay and grants no deployment approval. Evidence
 references are the adapter implementation, replay CLI, this handoff, the
 recorded pinned/candidate PRF checks, the Base operation trust configuration,
 and the remaining completion plan.
+
+## Frozen PRF verifier candidate evidence refresh (2026-11-30)
+
+At frozen candidate `b381ec0aab3b2429efc956a81640b03e75810e84` (parent
+`01570a2cf6ae78b49b7379d14a5ac636ae6530c2`), PRF's focused bundle and
+completeness suites pass 59 tests / 120 assertions. The source diff is one file
+and applies the registered `:attestation-record` projection when checking
+persisted attestation hashes; the empty-set integrity status no longer masks
+an empty set as a passing integrity check. This local review is not PRF owner
+approval.
+
+The signed qualification fixture was stale after DQI qualification records
+became scope-bound. It is regenerated with a fresh test-only Ed25519 key for
+root `0x0aab5abd14c70513907755119f43e955e3a1488e23323596f33c6f3a645110d2`.
+Updated bundle root is
+`sha256:f45876513545be70aa2d8e28889b98dd9f7426ea39723d4534480ce5d3811029`;
+registry root is
+`sha256:dc25c076384b6a165a374895f9e54783b6d72822a454c459d7a83e2bfb0bf02a`.
+The private test key was not retained. The exact frozen candidate's direct PRF
+bridge verifies it as `fully-verified`; the pinned verifier still returns
+`hash-linked` on the same record, and a malformed-record mutation is invalid.
+
+The Node consumer adapter subprocess test remains inconclusive in this
+sandbox: `execFileSync` cannot launch child processes here (`EPERM`, then
+`ETIMEDOUT` for JJ), although direct JJ and Clojure shell commands work. A
+temporary harness using the actual candidate PRF verifier outputs passed the
+adapter's five assertions, but does not replace the required unsandboxed
+adapter integration. Protocol-deployments typecheck passed and the focused
+adapter test's non-integration case passed; four integration cases were
+skipped without the PRF environment. PRF owner review/release and an explicit
+consumer pin decision remain outstanding; the production pin is unchanged.
+Base plan/trust bindings remain absent, the protected resume gate remains
+fail-closed, and this work provides no deployment approval.
