@@ -1576,3 +1576,29 @@ skipped without the PRF environment. PRF owner review/release and an explicit
 consumer pin decision remain outstanding; the production pin is unchanged.
 Base plan/trust bindings remain absent, the protected resume gate remains
 fail-closed, and this work provides no deployment approval.
+
+## Testnet integration refresh (2026-12-03)
+
+This update supersedes the Nov 30 adapter-integration status above. A clean JJ
+workspace was created at the exact PRF candidate
+`b381ec0aab3b2429efc956a81640b03e75810e84`. The consumer adapter integration
+then passed all 6 tests with no skips, including exact-commit checks, dirty
+checkout rejection, scope/root/registry/attestor rejection, and signed record
+verification. Candidate-backed retained operation replay passed 5/5 and still
+reported Base BLOCKED. Typecheck passed; authority policy validation reported
+VALID / BLOCKED; the focused authority and successor-profile suites passed
+16/16; Base profile validation reported integrity VALID and 12 unresolved
+readiness reasons. The full non-opt-in suite passed 488 tests with 6 skipped.
+One earlier full-suite run had a missing replacement receipt; the affected test
+passed alone and two subsequent full-suite runs passed.
+
+The testnet verifier owner review/release and the protocol-deployments owner's
+separate testnet pin decision remain open. The profile still has no approved
+Base Sepolia deployment plan, genesis/registry orchestration, Safe address or
+signer set, trusted approval roots, execution caller, funding/recipient
+assignments, or FUND/ACTIVATE approvals. The proposed 2-of-3 Safe is only a
+recommendation. The configured proof ELF/VKey identity still requires a
+protocol-owner selection tied to an exact reproducible source build; current
+Base USDC source/artifact equivalence is incomplete. No Base Sepolia
+transaction was sent. These are testnet readiness blockers; mainnet authority
+and deployment approval are outside this scope.

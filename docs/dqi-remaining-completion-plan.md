@@ -76,6 +76,24 @@ The current candidate is
 `b381ec0aab3b2429efc956a81640b03e75810e84`; it is review input, not a release
 or production trust decision.
 
+**Gate status snapshot (2026-12-01):** This checklist is reviewable, but it is
+not complete for release or production pinning. The status below distinguishes
+local evidence from decisions that only the relevant owners can make.
+
+| Step | Status | Evidence or remaining action |
+|---|---|---|
+| 1. Freeze review input | Partial | Candidate and parent are fixed and the changed source file is identified below. PRF maintainers still need to record the source tree hash and intended release target in their review record. |
+| 2. Review trust-boundary change | Local review recorded; owner review pending | The projection and integrity behavior were traced below. PRF reviewers must record reviewer identities, findings, disposition, and reviewed revision. |
+| 3. PRF-owned tests | Candidate suites passed; release-candidate run pending | The clean candidate bundle/completeness suites passed 59 tests and 120 assertions. PRF maintainers must retain the required negative-case and release-candidate logs. |
+| 4. Consumer adapter integration | Passed against frozen candidate (2026-12-03) | Exact candidate JJ workspace; adapter integration 6/6 passed with no skips, including dirty-checkout rejection; candidate-backed retained replay 5/5 passed. This is candidate evidence, not release or pin approval. |
+| 5. PRF release | Blocked on PRF maintainers | No owner disposition, immutable release reference, or artifact/package provenance is recorded. |
+| 6. Consumer pin decision | Blocked on protocol-deployments owner | No released revision has been approved for testnet consumption. Keep the selected testnet pin unchanged. |
+| 7. Verify released consumer snapshot | Blocked by steps 5–6 | No released, reviewed pin exists to test. |
+
+Do not mark a row complete based on candidate-only evidence. Completing local
+review work does not substitute for PRF owner approval, release, or the
+consumer's separate pin decision.
+
 1. **Freeze review input.** PRF maintainers identify the candidate commit, its
    parent, source tree hash, changed files, and release target in the review
    record. Confirm the candidate is based on the currently pinned verifier and
@@ -100,10 +118,10 @@ or production trust decision.
    checkout, run `test/prf-evidence-adapter.test.ts` against the exact frozen
    PRF candidate commit. Confirm all four DQI record kinds return
    `fully-verified` only for the expected signed records and all negative
-   cases remain rejected. The recent adapter rerun did not complete because
-   Node could not invoke `jj` (EPERM, then ETIMEDOUT); treat it as inconclusive,
-   fix or isolate that execution environment, and rerun. Do not count an
-   isolated PRF bundle suite as adapter evidence.
+   cases remain rejected. The candidate integration passed on 2026-12-03 with
+   all six adapter tests passing, including the dirty-checkout regression.
+   Retained candidate-backed replay passed 5/5. This does not substitute for
+   owner approval or verification against a released PRF revision.
 5. **Release through PRF's normal process.** PRF maintainers approve the
    reviewed revision, publish the release, and record the immutable release
    commit/tag plus artifact/package provenance. If review requires changes,
@@ -343,20 +361,217 @@ and object integrity passing. The pinned `01570a2…` direct bridge reports
 A malformed-record mutation against the candidate reports `invalid`,
 `verified=false`, with integrity/signature failures.
 
-The consumer adapter integration still has not run end to end in this sandbox:
-Node child-process invocation is denied (`EPERM`; retry under elevated command
-access timed out) even though direct shell `jj` and direct Clojure verification
-work. A temporary test-only harness supplied the actual candidate PRF JSON
-outputs to the adapter and exercised all five adapter assertions successfully;
-this is useful adapter logic evidence, but it is not counted as the required
-subprocess integration run. The checked-in focused test without integration
-environment passes its unit case and skips the four PRF integration cases.
-`npm run typecheck` passes. Step 4 remains incomplete until the adapter suite
-runs in an environment that permits Node to spawn JJ and Clojure.
+The exact-candidate consumer adapter integration completed on 2026-12-03 from
+a clean JJ workspace whose parent was
+`b381ec0aab3b2429efc956a81640b03e75810e84`. With
+`PRF_DQI_TEST_COMMIT=b381ec0aab3b2429efc956a81640b03e75810e84`, all six
+adapter tests passed with no skips, including the dirty-checkout regression.
+The candidate-backed `test/operation-replay-package.test.ts` run passed all
+five tests and retained the Base BLOCK result. `npm run typecheck` passed;
+Base authority policy validation reported VALID / BLOCKED; the focused
+authority-policy and successor-profile suites passed 16/16.
 
-PRF owner source review/release and the consumer's explicit release pin decision
-remain outstanding (steps 5–6); verification against a released pin (step 7)
-therefore cannot start. Keep the production pin at `01570a2…` and the Base
-resume gate fail-closed. No Base deployment plan, trust roots, operation
-authorizations, or deployment approval were inferred or added. This refresh ran
-no live-chain checks and does not itself constitute deployment approval.
+The first sandboxed adapter attempt failed because Node could not spawn JJ
+(`EPERM`); rerunning the same test with approved command access completed.
+This records candidate integration, not PRF owner approval, release, consumer
+pin approval, or verification against a released revision.
+
+PRF owner source review/release and the consumer's explicit testnet verifier pin
+decision remain outstanding (steps 5–6); verification against a released pin
+(step 7) therefore cannot start. Keep the selected verifier at `01570a2…` and
+the Base resume gate fail-closed. No Base deployment plan, trust roots,
+operation authorizations, or deployment approval were inferred or added. This
+refresh ran no live-chain checks and does not itself constitute deployment
+approval.
+
+## Execution plan for remaining integration and approvals (2026-12-01)
+
+Run these phases in order. A later phase cannot waive an earlier gate. The
+production PRF pin remains
+`01570a2cf6ae78b49b7379d14a5ac636ae6530c2`; Base deployment and protected
+resume remain fail-closed.
+
+### A. Complete the consumer integration run
+
+**Owner:** protocol-deployments maintainer or CI operator.
+
+1. Use clean checkouts of the reviewed protocol-deployments revision and PRF
+   candidate `b381ec0aab3b2429efc956a81640b03e75810e84`. Record both immutable
+   revisions and tree identities.
+2. In a runner that permits Node child processes to invoke JJ and Clojure, run:
+
+   ```sh
+   npm ci
+   npm run typecheck
+   PRF_DQI_TEST_REPOSITORY=/absolute/path/to/clean/prf PRF_DQI_TEST_COMMIT=b381ec0aab3b2429efc956a81640b03e75810e84 npm run test:prf-adapter
+   ```
+
+   Give Java/Maven a writable temporary cache if required. Do not weaken
+   checkout, signature, scope, or integrity checks to accommodate the runner.
+3. Require all adapter integration cases to execute with no integration skips.
+   Retain commands, tool versions, exit status, and complete output. Confirm
+   all four DQI record kinds verify only for the matching signed scope, while
+   wrong commit, dirty checkout, malformed/tampered record, invalid signature,
+   untrusted registry/identity, wrong attestor, and scope mutations fail closed.
+   The checked-in adapter suite currently has no explicit dirty-checkout
+   regression; add and run one using a disposable candidate clone with an
+   untracked marker, and confirm verifier construction rejects it without
+   changing the frozen clean checkout.
+4. Run retained operation replay with the same candidate using:
+
+   ~~~sh
+   PRF_DQI_TEST_REPOSITORY=/absolute/path/to/clean/prf PRF_DQI_TEST_COMMIT=b381ec0aab3b2429efc956a81640b03e75810e84 npm test -- --pool=threads --maxWorkers=1 --minWorkers=1 --testTimeout=120000 test/operation-replay-package.test.ts
+   ~~~
+
+   Record replay roots and results. Base must remain BLOCKED. If a case fails
+   or skips, fix the runner setup and repeat from clean checkouts. Direct bridge
+   output and the temporary test harness are supporting evidence, not a
+   substitute for this integration.
+
+**Exit evidence:** successful adapter and replay logs from the exact clean
+revisions, with every required integration case executed and trust checks
+unchanged.
+
+### B. Obtain PRF review and release
+
+**Owner:** PRF maintainers. The consumer can provide evidence but cannot approve
+on PRF's behalf.
+
+1. Submit a review packet with the frozen candidate and parent, source tree
+   hash, changed-file summary, trust-boundary analysis, candidate test logs, and
+   completed consumer integration evidence from phase A.
+2. PRF reviewers record reviewer identities, reviewed commit, findings,
+   disposition, and required fixes. A changed candidate restarts review and
+   phases A/B against the new immutable revision.
+3. If accepted, PRF maintainers publish through their normal release process
+   and record the immutable release tag/commit and artifact/package provenance.
+   If rejected or unreleased, keep the production pin unchanged and record the
+   blocker; do not consume the candidate in production.
+
+**Exit evidence:** explicit PRF owner approval and an immutable released
+revision with provenance. Local test success is not approval.
+
+### C. Make and verify the consumer pin decision
+
+**Owner:** protocol-deployments owner and reviewer.
+
+1. Review PRF's disposition and release evidence. Record a separate explicit
+   decision naming the release, exact commit, and production rationale.
+2. Only after approval, update the verifier pin in a separately reviewed
+   change. Pin the immutable release, never a local workspace or mutable branch.
+3. From a clean checkout of the reviewed pin change, rerun typecheck, the full
+   non-opt-in suite, adapter integration, and retained replay against the
+   released PRF commit. Require no skipped required integration cases,
+   deterministic replay roots, expected positive verification, and rejection
+   of negative mutations. Validate Base profile integrity and retain its
+   BLOCKED readiness reasons.
+
+**Exit evidence:** reviewed pin decision/change and clean release-pinned test
+report. Until then, production remains pinned to `01570a2…`.
+
+### D. Resolve Base bindings before positive resume integration
+
+**Owners:** protocol/release owner and designated Base approval authority.
+
+Obtain and review through the approved authority process: a coherent Base
+release/proof/schema selection, deployment plan, Safe and trusted approval
+roots, execution caller, verifier/key/schema bindings, dependency provenance,
+funding/recipient/amount intent, canonical live observation and finality policy,
+and separate fresh FUND and ACTIVATE approvals. Record the authoritative
+source and immutable scope for each. Do not derive values from local fixtures,
+the successor-fork plan, replay inputs, or this implementation work.
+
+Only after those inputs are selected, connect read-only reconciliation to a
+local/dry-run resume evaluator. Test that completed actions are not repeated
+and that changed dependencies, missing or changed approvals, unknown or
+replaced transactions, receipt reorganizations, and gate failures stop without
+continuation. Keep Base transaction execution disabled; reconciliation is not
+approval.
+
+**Exit evidence:** independently approved Base plan and trust bindings,
+positive and negative local resume-gate tests, and review confirming no
+transaction path was enabled. Without the owner inputs, R3 stays blocked and
+`deploy.ts --resume` must continue refusing protected Base resume.
+
+### E. Final acceptance and handoff
+
+After A–D, run the R4 acceptance list from one clean reviewed snapshot. Record
+source and dependency revisions, test commands/results, policy and evidence
+roots, skipped tests, approval/release references, Base readiness reasons, and
+remaining limitations in the handoff. An independent reviewer must be able to
+reproduce released-pin verification and the fail-closed Base decision.
+Engineering acceptance does not itself authorize deployment.
+
+**Current status (2026-12-03):** A passed against the frozen candidate. B still
+needs PRF owner review/release; C needs the protocol-deployments owner's
+testnet-specific verifier pin decision; D needs the approved Base Sepolia plan
+and scoped testnet authority/operation inputs; E needs the final clean
+acceptance after those inputs and decisions exist. This plan supplies no
+approval, release, trust root, plan, or deployment authorization.
+
+## Recommended bounded testnet defaults (proposal only)
+
+These are planning defaults for a small Base Sepolia demonstration, not
+selected trusted inputs. They do not change the profile's blocked status,
+authorize deployment, or populate approval roots.
+
+| Setting | Proposed default | Boundary |
+|---|---|---|
+| Network | Base Sepolia, chain ID 84532 | Fixed testnet scope; no mainnet use. |
+| Artifact scope | Existing Base profile's 0.4.0 bundle | Use only to review/reproduce this profile. Do not substitute the separate local 0.4.2 successor-fork bundle or claim the 0.4.0 findings are fixed. |
+| Deployment graph | The 13 contracts enumerated in config/pro-rata-v2-entitlement/base-sepolia.profile.json | Scope only. Circle USDC is an external token; the authority Safe is selected externally. Do not deploy a token, Safe, Governor, or Timelock under this proposal. |
+| Test asset | Circle Base Sepolia USDC, 0x036CbD53842c5426634e7929541eC2318f3dCF7e | Proposed test asset only. Recheck code/metadata at the selected block and resolve the recorded full source/artifact equivalence gap before funding. |
+| Demonstration cap | 80 USDC total reserve; 10 protected; 70 allocatable | Proposed upper bound, using 6-decimal base units. |
+| Beneficiary split | 35 / 21 / 14 USDC | Existing profile example; actual recipients and a separate operation approval are still required. |
+| Governance authority model | One dedicated Safe, proposed threshold 2-of-3 | Require authority-owner selection, independent signer/custody review, recovery and revocation plan. No Safe address, owners, signer root, or trust root is selected here. |
+| Role separation | Reviewer distinct from deployer, governance/registry authority, operator, and funding authority; operator distinct from reviewer and governance/registry authority | Retain the existing authority-policy separation rules; document any exception through the approved governance process before use. |
+| Execution caller | A separately reviewed contract with pinned runtime identity and exact approved-plan binding | No EOA or arbitrary caller default; leave unset until the deployment owner selects and approves it. |
+| Proof identity/schema | No default until an exact-source reproducible build agrees with ELF, VKey, and schema pins | Keep admission disabled while the recorded source/build mismatch remains unresolved. |
+| Finality | Require block-hash-pinned observations, independent RPC agreement, and an owner-approved Base finality policy | No fixed confirmation count is proposed; record the policy before qualification. |
+| Operation approvals | Fresh, separate FUND and ACTIVATE approvals bound to the exact profile, release, operation, amount, recipients, policy, and evidence roots | Never reuse an approval across operations or sessions. Leave trustedApprovalAuthorityRoots empty until the authority and trust roots are independently approved. |
+| PRF verifier | Retain production pin 01570a2… until PRF review/release and a separate consumer pin decision | Candidate b381ec0… remains review input only. |
+
+Applying the defaults means recording this proposal for owner review. It does
+not mean filling unresolved addresses or roots with fixture values. The profile
+must continue reporting deploymentEnabled: false and BLOCKED until each
+required owner supplies and approves its own scoped inputs.
+
+## Testnet verification update (2026-12-03)
+
+The exact frozen PRF candidate was checked out in a clean JJ workspace at
+b381ec0aab3b2429efc956a81640b03e75810e84. From this protocol-deployments
+working tree:
+
+- PRF_DQI_TEST_REPOSITORY=/tmp/prf-dqi-candidate-20261203
+  PRF_DQI_TEST_COMMIT=b381ec0aab3b2429efc956a81640b03e75810e84
+  npm run test:prf-adapter — 6 passed, 0 skipped. This includes the new
+  dirty-checkout regression and verifies signed qualification, invalidation,
+  approval, and resume evidence.
+- PRF_DQI_TEST_REPOSITORY=/tmp/prf-dqi-candidate-20261203
+  PRF_DQI_TEST_COMMIT=b381ec0aab3b2429efc956a81640b03e75810e84
+  npm test -- --pool=threads --maxWorkers=1 --minWorkers=1 --testTimeout=120000
+  test/operation-replay-package.test.ts — 5 passed; retained replay remained
+  deterministic and BLOCKED.
+- npm run typecheck — passed.
+- Authority policy validation — VALID / BLOCKED; focused authority-policy and
+  successor-profile suites — 16 passed.
+- npm run validate:base-sepolia-entitlement-profile — integrity VALID;
+  deployment BLOCKED with the 12 unresolved reasons listed above.
+- Full non-opt-in suite — 488 passed, 6 skipped. An earlier run had one
+  missing-replacement-receipt assertion; that test passed alone, and two
+  subsequent full-suite runs passed (487/6 and 488/6). Monitor this intermittent
+  deployment-engine test timing issue; it is not consistently reproduced.
+
+The sandboxed first adapter invocation could not spawn JJ (EPERM); the same
+test passed when run with command access that permits its JJ/Clojure subprocesses.
+This resolves the candidate adapter integration gap, but not PRF owner review
+or release, a separate testnet verifier pin decision, or verification against
+that released pin. The full-suite runs and one intermittent test failure are
+recorded above.
+
+No Base Sepolia transaction was sent. The Safe 2-of-3 remains a recommendation,
+not an approved signer configuration. Testnet deployment still requires an
+approved Base plan and genesis/registry orchestration, exact-source proof
+identity, testnet authority assignments and operation approvals, fresh asset
+qualification and funding readiness. These are testnet blockers; no mainnet
+authority or deployment approval is claimed or required by this plan.

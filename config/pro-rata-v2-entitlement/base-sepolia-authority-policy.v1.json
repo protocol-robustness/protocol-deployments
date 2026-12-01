@@ -17,6 +17,15 @@
     "productionAuthorityAllowed": false,
     "check": "Before signing, compare every proposed production authority and signer custody record with the approved production key inventory; reject any developer/workstation/CI/local-Anvil key. Retain the comparison result without key material."
   },
+  "testnetSafeRecommendation": {
+    "status": "recommendation-only",
+    "ownerCount": 3,
+    "threshold": 2,
+    "governedRoles": ["governanceAdministrator", "registryGovernor"],
+    "address": null,
+    "signerSetId": null,
+    "note": "Proposed dedicated 2-of-3 Safe for bounded Base Sepolia demonstrations. It is not selected, deployed, approved, or a trusted root."
+  },
   "principals": {
     "deployer": { "address": null, "signerSetId": null, "custodyLocation": null, "recovery": null, "revocation": null, "status": "unresolved", "scope": "testnet deployment only; no governance privilege" },
     "governanceAdministrator": { "address": null, "signerSetId": null, "custodyLocation": null, "recovery": null, "revocation": null, "status": "unresolved", "scope": "approved bootstrap/configuration authority only" },

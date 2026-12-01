@@ -12,6 +12,20 @@ describe('Base Sepolia authority and signer segregation policy', () => {
     expect(policy.production.enabled).toBe(false);
     expect(policy.production.authorities).toEqual([]);
     expect(policy.evidence.pinnedArtifact.bundleRoot).toMatch(/^0x[0-9a-f]{64}$/);
+    expect(policy.testnetSafeRecommendation).toMatchObject({
+      status: 'recommendation-only',
+      ownerCount: 3,
+      threshold: 2,
+      governedRoles: ['governanceAdministrator', 'registryGovernor'],
+      address: null,
+      signerSetId: null,
+    });
+  });
+
+  it('keeps the recommended Safe non-authoritative until an owner approves an actual selection', () => {
+    const altered = structuredClone(policy);
+    altered.testnetSafeRecommendation.address = '0x1111111111111111111111111111111111111111';
+    expect(validateAuthorityPolicy(altered).valid).toBe(false);
   });
 
   it('rejects enabling production or assigning a production deployer', () => {

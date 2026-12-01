@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import * as fs from 'fs';
+import * as path from 'path';
 import { createPrfDqiEvidenceVerifierV1, type PrfDqiEvidenceKind } from '../src/deployment/prf-evidence-adapter';
 import { operationApprovalRoot, operationInvalidationRoot, operationQualificationRoot, operationResumeReconciliationRoot } from '../src/deployment/operation-policies';
 
@@ -73,6 +75,16 @@ describe('PRF DQI evidence adapter', () => {
   const integration = prfRepositoryPath ? it : it.skip;
   integration('fails closed if the expected PRF source commit differs from the clean checkout', () => {
     expect(() => createPrfDqiEvidenceVerifierV1({ ...baseConfig, expectedPrfCommit: '0'.repeat(40) })).toThrow(/PRF_COMMIT_MISMATCH/);
+  });
+
+  integration('rejects a dirty PRF checkout before invoking the verifier', () => {
+    const marker = path.join(prfRepositoryPath!, '.dqi-dirty-checkout-test-' + process.pid);
+    fs.writeFileSync(marker, 'dirty');
+    try {
+      expect(() => createPrfDqiEvidenceVerifierV1(baseConfig)).toThrow(/PRF_CHECKOUT_DIRTY/);
+    } finally {
+      fs.rmSync(marker, { force: true });
+    }
   });
 
   integration('verifies the signed DQI record with PRF and returns reproducible evidence references', () => {

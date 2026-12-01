@@ -15,6 +15,15 @@ const policySchema = z.object({
   chain: z.object({ id: z.literal('base-sepolia'), chainId: z.literal(84532) }),
   production: z.object({ enabled: z.literal(false), deployerAddress: z.null(), authorities: z.array(z.unknown()) }),
   developerKeyPolicy: z.object({ productionAuthorityAllowed: z.literal(false), check: z.string().min(1) }),
+  testnetSafeRecommendation: z.object({
+    status: z.literal('recommendation-only'),
+    ownerCount: z.literal(3),
+    threshold: z.literal(2),
+    governedRoles: z.tuple([z.literal('governanceAdministrator'), z.literal('registryGovernor')]),
+    address: z.null(),
+    signerSetId: z.null(),
+    note: z.string().min(1),
+  }),
   principals: z.record(z.string(), principal),
   separation: z.object({
     reviewerMustDifferFrom: z.array(z.string()),
@@ -42,6 +51,13 @@ export function validateAuthorityPolicy(raw: unknown): AuthorityPolicyCheck {
   const errors: string[] = [];
   const authorities = policy.production.authorities as Array<{ address?: unknown; signerSetId?: unknown; role?: unknown }>;
   if (policy.production.enabled || policy.production.deployerAddress !== null || authorities.length !== 0) errors.push('production authority must remain disabled and unassigned');
+  if (policy.testnetSafeRecommendation.threshold > policy.testnetSafeRecommendation.ownerCount) errors.push('recommended Safe threshold cannot exceed owner count');
+  for (const role of policy.testnetSafeRecommendation.governedRoles) {
+    const principal = policy.principals[role];
+    if (principal?.status !== 'unresolved' || principal.address !== null || principal.signerSetId !== null) {
+      errors.push('recommended Safe role ' + role + ' must remain unselected until authority approval');
+    }
+  }
   for (const [name, entry] of Object.entries(policy.principals)) {
     if (entry.status === 'approved' && (!entry.address || !entry.signerSetId || !entry.custodyLocation || !entry.recovery || !entry.revocation)) errors.push(`${name} cannot be approved with incomplete identity or custody controls`);
     if (entry.status === 'unresolved' && (entry.address !== null || entry.signerSetId !== null)) errors.push(`${name} unresolved identity must not carry an address or signer-set id`);
