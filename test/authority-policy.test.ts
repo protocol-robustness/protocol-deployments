@@ -13,7 +13,8 @@ describe('Base Sepolia authority and signer segregation policy', () => {
     expect(policy.production.authorities).toEqual([]);
     expect(policy.evidence.pinnedArtifact.bundleRoot).toMatch(/^0x[0-9a-f]{64}$/);
     expect(policy.testnetSafeRecommendation).toMatchObject({
-      status: 'recommendation-only',
+      status: 'accepted-for-testnet-planning',
+      acceptedOn: '2026-12-03',
       ownerCount: 3,
       threshold: 2,
       governedRoles: ['governanceAdministrator', 'registryGovernor'],
@@ -22,7 +23,7 @@ describe('Base Sepolia authority and signer segregation policy', () => {
     });
   });
 
-  it('keeps the recommended Safe non-authoritative until an owner approves an actual selection', () => {
+  it('keeps the accepted Safe model non-authoritative until an owner selects actual identities', () => {
     const altered = structuredClone(policy);
     altered.testnetSafeRecommendation.address = '0x1111111111111111111111111111111111111111';
     expect(validateAuthorityPolicy(altered).valid).toBe(false);

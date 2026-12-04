@@ -87,7 +87,7 @@ local evidence from decisions that only the relevant owners can make.
 | 3. PRF-owned tests | Candidate suites passed; release-candidate run pending | The clean candidate bundle/completeness suites passed 59 tests and 120 assertions. PRF maintainers must retain the required negative-case and release-candidate logs. |
 | 4. Consumer adapter integration | Passed against frozen candidate (2026-12-03) | Exact candidate JJ workspace; adapter integration 6/6 passed with no skips, including dirty-checkout rejection; candidate-backed retained replay 5/5 passed. This is candidate evidence, not release or pin approval. |
 | 5. PRF release | Blocked on PRF maintainers | No owner disposition, immutable release reference, or artifact/package provenance is recorded. |
-| 6. Consumer pin decision | Blocked on protocol-deployments owner | No released revision has been approved for testnet consumption. Keep the selected testnet pin unchanged. |
+| 6. Consumer pin decision | Policy approved conditionally (2026-12-04); released pin pending | Protocol-deployments owner approved a separate Base Sepolia testnet pin to an immutable PRF release after PRF approval, provenance, and released-pin verification. No candidate or unreleased revision is approved or configured. |
 | 7. Verify released consumer snapshot | Blocked by steps 5–6 | No released, reviewed pin exists to test. |
 
 Do not mark a row complete based on candidate-only evidence. Completing local
@@ -128,10 +128,11 @@ consumer's separate pin decision.
    return to step 1 with the new revision. No protocol-deployments pin change
    is part of PRF release approval.
 6. **Make the consumer pin decision explicitly.** The protocol-deployments
-   owner records approval to consume that released revision, then updates the
-   verifier pin in a separate reviewed change. The change must name the PRF
-   release, exact commit, and why it is the approved production verifier;
-   it must not point at an isolated workspace or mutable branch.
+   owner has approved the policy to use a separate Base Sepolia testnet pin
+   after PRF release and verification. The actual pin remains pending: record
+   approval for the exact released commit, registry root(s), and attestor
+   identities in a separate reviewed change. Do not point at an isolated
+   workspace or mutable branch, and do not change the general/production pin.
 7. **Verify the pinned consumer snapshot.** From a clean reviewed
    protocol-deployments revision, rerun the adapter integration and retained
    operation replay with the released commit. Confirm expected DQI records
@@ -466,8 +467,11 @@ revision with provenance. Local test success is not approval.
    of negative mutations. Validate Base profile integrity and retain its
    BLOCKED readiness reasons.
 
-**Exit evidence:** reviewed pin decision/change and clean release-pinned test
-report. Until then, production remains pinned to `01570a2…`.
+**Exit evidence:** reviewed testnet pin decision/change and clean
+release-pinned test report. Until those exist, retain the current recorded
+commit `01570a2…` and keep DQI evidence gates fail-closed. This conditional
+testnet policy does not approve the candidate, authorize a release, or change
+any production pin.
 
 ### D. Resolve Base bindings before positive resume integration
 
@@ -502,39 +506,41 @@ remaining limitations in the handoff. An independent reviewer must be able to
 reproduce released-pin verification and the fail-closed Base decision.
 Engineering acceptance does not itself authorize deployment.
 
-**Current status (2026-12-03):** A passed against the frozen candidate. B still
-needs PRF owner review/release; C needs the protocol-deployments owner's
-testnet-specific verifier pin decision; D needs the approved Base Sepolia plan
-and scoped testnet authority/operation inputs; E needs the final clean
-acceptance after those inputs and decisions exist. This plan supplies no
-approval, release, trust root, plan, or deployment authorization.
+**Current status (2026-12-04):** A passed against the frozen candidate. B still
+needs PRF owner review/release. C's conditional testnet-only pin policy is
+approved, but the exact released commit, trusted registry root(s), attestor
+identities, and clean released-pin verification remain outstanding. No
+candidate is pinned. D needs the approved Base Sepolia plan and scoped testnet
+authority/operation inputs; E needs final clean acceptance after those inputs
+and decisions exist. This plan does not approve a release, supply trust roots,
+or authorize deployment.
 
-## Recommended bounded testnet defaults (proposal only)
+## Accepted bounded testnet planning defaults (2026-12-03)
 
-These are planning defaults for a small Base Sepolia demonstration, not
-selected trusted inputs. They do not change the profile's blocked status,
-authorize deployment, or populate approval roots.
+The user accepted these defaults for planning. This records scope and review
+criteria only; it does not select trusted inputs, change the profile's blocked
+status, authorize deployment, or populate approval roots.
 
 | Setting | Proposed default | Boundary |
 |---|---|---|
 | Network | Base Sepolia, chain ID 84532 | Fixed testnet scope; no mainnet use. |
 | Artifact scope | Existing Base profile's 0.4.0 bundle | Use only to review/reproduce this profile. Do not substitute the separate local 0.4.2 successor-fork bundle or claim the 0.4.0 findings are fixed. |
 | Deployment graph | The 13 contracts enumerated in config/pro-rata-v2-entitlement/base-sepolia.profile.json | Scope only. Circle USDC is an external token; the authority Safe is selected externally. Do not deploy a token, Safe, Governor, or Timelock under this proposal. |
-| Test asset | Circle Base Sepolia USDC, 0x036CbD53842c5426634e7929541eC2318f3dCF7e | Proposed test asset only. Recheck code/metadata at the selected block and resolve the recorded full source/artifact equivalence gap before funding. |
-| Demonstration cap | 80 USDC total reserve; 10 protected; 70 allocatable | Proposed upper bound, using 6-decimal base units. |
-| Beneficiary split | 35 / 21 / 14 USDC | Existing profile example; actual recipients and a separate operation approval are still required. |
-| Governance authority model | One dedicated Safe, proposed threshold 2-of-3 | Require authority-owner selection, independent signer/custody review, recovery and revocation plan. No Safe address, owners, signer root, or trust root is selected here. |
+| Test asset | Circle Base Sepolia USDC, 0x036CbD53842c5426634e7929541eC2318f3dCF7e | Planning selection only. Recheck code/metadata at the selected block and resolve the recorded full source/artifact equivalence gap before funding. |
+| Demonstration cap | 80 USDC total reserve; 10 protected; 70 allocatable | Accepted planning cap, using 6-decimal base units; a separate exact-amount operation approval remains required. |
+| Beneficiary split | 35 / 21 / 14 USDC | Accepted planning split; actual recipients and a separate operation approval are still required. |
+| Governance authority model | One dedicated Safe, 2-of-3 threshold | Accepted topology only. Require authority-owner selection, independent signer/custody review, recovery and revocation plan. No Safe address, owners, signer root, or trust root is selected here. |
 | Role separation | Reviewer distinct from deployer, governance/registry authority, operator, and funding authority; operator distinct from reviewer and governance/registry authority | Retain the existing authority-policy separation rules; document any exception through the approved governance process before use. |
 | Execution caller | A separately reviewed contract with pinned runtime identity and exact approved-plan binding | No EOA or arbitrary caller default; leave unset until the deployment owner selects and approves it. |
 | Proof identity/schema | No default until an exact-source reproducible build agrees with ELF, VKey, and schema pins | Keep admission disabled while the recorded source/build mismatch remains unresolved. |
 | Finality | Require block-hash-pinned observations, independent RPC agreement, and an owner-approved Base finality policy | No fixed confirmation count is proposed; record the policy before qualification. |
 | Operation approvals | Fresh, separate FUND and ACTIVATE approvals bound to the exact profile, release, operation, amount, recipients, policy, and evidence roots | Never reuse an approval across operations or sessions. Leave trustedApprovalAuthorityRoots empty until the authority and trust roots are independently approved. |
-| PRF verifier | Retain production pin 01570a2… until PRF review/release and a separate consumer pin decision | Candidate b381ec0… remains review input only. |
+| PRF verifier | Retain production pin 01570a2… until PRF review/release and a separate consumer pin decision | Candidate b381ec0… remains review input only; acceptance of planning defaults is not a pin decision. |
 
-Applying the defaults means recording this proposal for owner review. It does
-not mean filling unresolved addresses or roots with fixture values. The profile
-must continue reporting deploymentEnabled: false and BLOCKED until each
-required owner supplies and approves its own scoped inputs.
+Applying these defaults records the user's planning choices. It does not mean
+filling unresolved addresses or roots with fixture values. The profile must
+continue reporting deploymentEnabled: false and BLOCKED until each required
+owner supplies and approves its own scoped inputs.
 
 ## Testnet verification update (2026-12-03)
 
@@ -569,8 +575,8 @@ or release, a separate testnet verifier pin decision, or verification against
 that released pin. The full-suite runs and one intermittent test failure are
 recorded above.
 
-No Base Sepolia transaction was sent. The Safe 2-of-3 remains a recommendation,
-not an approved signer configuration. Testnet deployment still requires an
+No Base Sepolia transaction was sent. The Safe 2-of-3 topology is accepted for
+planning, but is not an approved signer configuration. Testnet deployment still requires an
 approved Base plan and genesis/registry orchestration, exact-source proof
 identity, testnet authority assignments and operation approvals, fresh asset
 qualification and funding readiness. These are testnet blockers; no mainnet
