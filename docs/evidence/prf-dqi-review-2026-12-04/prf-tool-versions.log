@@ -1,0 +1,7 @@
+{:version "1.12.5.1654"
+ :config-files ["/usr/local/lib/clojure/deps.edn" "/home/user/.clojure/deps.edn" ]
+ :config-user "/home/user/.clojure/deps.edn"
+ :config-project "deps.edn"
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-24.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)

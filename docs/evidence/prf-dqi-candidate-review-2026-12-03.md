@@ -29,4 +29,4 @@ This reproduces the focused PRF bundle/completeness suite only. The PRF-owned re
 
 ## Local source review note
 
-The candidate changes on-disk object rehashing to use the registered `:attestation-record` hash projection and prevents an empty attestation-integrity result from passing vacuously. This is a local review observation, not independent PRF approval. The consumer's testnet pin decision and released-pin verification remain separate gates. Keep the existing pin unchanged until those gates are recorded.
+The candidate changes on-disk object rehashing to use the registered `:attestation-record` hash projection and prevents an empty attestation-integrity result from passing vacuously. This is a local review observation, not independent PRF approval. The conditional Base Sepolia pin policy is approved, but approval of an exact released commit, its trusted registry root(s) and attestor identities, and released-pin verification remain outstanding. The Base deployment executor is not wired to this verifier; no Base runtime pin has been selected. Keep existing replay trust inputs unchanged until those gates are recorded.

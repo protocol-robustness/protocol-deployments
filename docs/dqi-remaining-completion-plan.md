@@ -22,9 +22,9 @@ reasons. The complete positive protected Base resume path was not tested
 because it remains deliberately guarded.
 
 The source snapshot is referenced by the repository's `main`/`origin/main`.
-The current checkout is detached at that commit. The pinned
-PRF verifier and production trust limitation remain unresolved: no approved
-PRF owner release/pin is established by this replay. Generic `deploy.ts
+The current checkout is detached at that commit. The PRF verifier trust
+limitation remains unresolved: no approved PRF owner release or Base testnet
+trust record is established by this replay. Generic `deploy.ts
 --resume` still does not consume the DQI reconciliation report or gate, and the
 protected Base resume path remains refused pending an approved Base plan/trust
 binding.
@@ -50,42 +50,52 @@ the PRF adapter worker issue is resolved by the dedicated serial test command.
 
 ### DQI-R2 — Resolve the PRF evidence-verifier trust boundary
 
-1. Submit the isolated PRF candidate `b381ec0aab3b2429efc956a81640b03e75810e84`
-   for PRF owner review; do not change the production verifier pin meanwhile.
-2. If accepted, publish it through PRF's normal release process and make an
-   explicit reviewed pin update in protocol-deployments. If declined, implement
-   an approved compatible fix through that same process.
+1. Submit the current PRF candidate
+   `a2cb8876a82e1ce3daf7ad6de92b2a1c4837d139` (parent
+   `9c964eb56b1c553688ee896b5039aa7447990744`) for PRF owner review; do not
+   add it to Base Sepolia testnet trust meanwhile. The prior `b381ec0…`
+   candidate is superseded for release review.
+2. If accepted, publish it through PRF's normal release process; the consumer
+   then makes the separate Base Sepolia trust decision described below. If
+   declined, implement an approved compatible fix through that same process.
 3. Against the resulting released revision, verify the exact DQI qualification,
    invalidation, approval and resume records as `fully-verified`; retain
    negative cases for wrong registry, identity, purpose, subject and attestor.
 4. Re-run the gate and replay from the reviewed protocol-deployments snapshot.
 
-**Exit:** Production configuration names an approved PRF verifier revision
-that verifies the required evidence end to end, or the limitation remains an
-explicit blocker and the system continues failing closed. A local candidate
-must never be represented as production trust.
+**Exit:** A separately reviewed Base Sepolia testnet trust record names an
+approved PRF release and verifies required evidence end to end, or the
+limitation remains an explicit blocker and the gate continues failing closed.
+A local candidate must never be represented as a released verifier.
 
 **Owner boundary:** PRF review/release belongs to PRF maintainers. The
 protocol-deployments change must not self-approve or silently repin it.
 
 #### Review and release checklist
 
-Keep the production verifier pin at `01570a2cf6ae78b49b7379d14a5ac636ae6530c2`
-and the DQI operation gate fail-closed until every gate below is recorded.
-The current candidate is
-`b381ec0aab3b2429efc956a81640b03e75810e84`; it is review input, not a release
-or production trust decision.
+Keep the existing verifier reference at
+`01570a2cf6ae78b49b7379d14a5ac636ae6530c2` in retained replay trust inputs,
+and keep the DQI operation gate fail-closed until every gate below is recorded.
+The Base deployment executor is not wired to this verifier yet, so there is no
+active Base testnet runtime pin to change in this step.
+The current review candidate is
+`a2cb8876a82e1ce3daf7ad6de92b2a1c4837d139` (source tree
+`c25506f6b46664aba427cf8528f4963a3c743a1a`), based on PRF `main` at
+   `9c964eb56b1c553688ee896b5039aa7447990744`. It is review input, not a release
+   or an approved testnet trust decision. The earlier `b381ec0…` candidate is
+historical and superseded for release review.
 
-**Gate status snapshot (2026-12-01):** This checklist is reviewable, but it is
-not complete for release or production pinning. The status below distinguishes
-local evidence from decisions that only the relevant owners can make.
+**Gate status snapshot (2026-12-04):** This checklist is reviewable, but it is
+not complete for PRF release or Base Sepolia testnet trust selection. The
+status below distinguishes local evidence from decisions that only the relevant
+owners can make.
 
 | Step | Status | Evidence or remaining action |
 |---|---|---|
-| 1. Freeze review input | Partial | Candidate and parent are fixed and the changed source file is identified below. PRF maintainers still need to record the source tree hash and intended release target in their review record. |
-| 2. Review trust-boundary change | Local review recorded; owner review pending | The projection and integrity behavior were traced below. PRF reviewers must record reviewer identities, findings, disposition, and reviewed revision. |
-| 3. PRF-owned tests | Candidate suites passed; release-candidate run pending | The clean candidate bundle/completeness suites passed 59 tests and 120 assertions. PRF maintainers must retain the required negative-case and release-candidate logs. |
-| 4. Consumer adapter integration | Passed against frozen candidate (2026-12-03) | Exact candidate JJ workspace; adapter integration 6/6 passed with no skips, including dirty-checkout rejection; candidate-backed retained replay 5/5 passed. This is candidate evidence, not release or pin approval. |
+| 1. Freeze review input | Frozen locally; release target pending | Candidate `a2cb887…`, parent `9c964eb…`, tree `c25506f…`, and both changed files are recorded in [review status](evidence/prf-dqi-review-2026-12-04/review-status.md). PRF maintainers still need to select the intended release target. |
+| 2. Review trust-boundary change | Local review recorded; independent PRF review pending | The projection and integrity behavior were traced locally. PRF reviewers must record identities, exact reviewed revision, findings, and disposition. No PR or reviewer request has been created. |
+| 3. PRF-owned tests | Focused candidate tests passed; release-candidate run incomplete | Current candidate focused bundle/completeness suites passed 60 tests and 124 assertions. The broad CI run failed/incompletely ran in this environment; required release-candidate negative-case evidence remains outstanding. |
+| 4. Consumer adapter integration | Passed against current candidate (2026-12-04) | Exact `a2cb887…` candidate: adapter integration 6/6, no skips; retained replay 5/5; full non-opt-in consumer suite 488 passed, 6 skipped. Logs are linked from [review status](evidence/prf-dqi-review-2026-12-04/review-status.md). This is candidate evidence, not release or pin approval. |
 | 5. PRF release | Blocked on PRF maintainers | No owner disposition, immutable release reference, or artifact/package provenance is recorded. |
 | 6. Consumer pin decision | Policy approved conditionally (2026-12-04); released pin pending | Protocol-deployments owner approved a separate Base Sepolia testnet pin to an immutable PRF release after PRF approval, provenance, and released-pin verification. No candidate or unreleased revision is approved or configured. |
 | 7. Verify released consumer snapshot | Blocked by steps 5–6 | No released, reviewed pin exists to test. |
@@ -94,12 +104,12 @@ Do not mark a row complete based on candidate-only evidence. Completing local
 review work does not substitute for PRF owner approval, release, or the
 consumer's separate pin decision.
 
-1. **Freeze review input.** PRF maintainers identify the candidate commit, its
-   parent, source tree hash, changed files, and release target in the review
-   record. Confirm the candidate is based on the currently pinned verifier and
-   contains only the intended attestation-record projection/empty-set changes.
-   Any follow-up fix gets a new candidate revision and restarts review of the
-   changed scope.
+1. **Freeze review input.** The current local packet records candidate
+   `a2cb8876a82e1ce3daf7ad6de92b2a1c4837d139`, parent
+   `9c964eb56b1c553688ee896b5039aa7447990744`, source tree
+   `c25506f6b46664aba427cf8528f4963a3c743a1a`, and the two changed files.
+   PRF maintainers still need to select the release target. Any follow-up fix
+   gets a new candidate revision and restarts review of the changed scope.
 2. **Review the trust-boundary change.** PRF reviewers trace the registered
    `:attestation-record` projection from object hashing through bundle
    verification and confirm the attestation ID, subject hash/kind, claim,
@@ -114,14 +124,13 @@ consumer's separate pin decision.
    for wrong registry, identity, purpose, subject, attestor, signature,
    integrity, malformed records, and empty attestations. Candidate-only
    focused-suite results do not replace the release-candidate run.
-4. **Run the consumer adapter integration.** In a clean protocol-deployments
-   checkout, run `test/prf-evidence-adapter.test.ts` against the exact frozen
-   PRF candidate commit. Confirm all four DQI record kinds return
-   `fully-verified` only for the expected signed records and all negative
-   cases remain rejected. The candidate integration passed on 2026-12-03 with
-   all six adapter tests passing, including the dirty-checkout regression.
-   Retained candidate-backed replay passed 5/5. This does not substitute for
-   owner approval or verification against a released PRF revision.
+4. **Run the consumer adapter integration.** The clean consumer checkout has
+   passed adapter integration 6/6 with no skips against exact candidate
+   `a2cb8876a82e1ce3daf7ad6de92b2a1c4837d139`, including signed DQI record
+   kinds and fail-closed negative cases. Retained replay passed 5/5 and the
+   full non-opt-in suite passed 488 tests with 6 opt-in skips. Re-run these
+   against the released PRF revision after PRF release; candidate results do
+   not substitute for owner approval or released-pin verification.
 5. **Release through PRF's normal process.** PRF maintainers approve the
    reviewed revision, publish the release, and record the immutable release
    commit/tag plus artifact/package provenance. If review requires changes,
@@ -131,8 +140,9 @@ consumer's separate pin decision.
    owner has approved the policy to use a separate Base Sepolia testnet pin
    after PRF release and verification. The actual pin remains pending: record
    approval for the exact released commit, registry root(s), and attestor
-   identities in a separate reviewed change. Do not point at an isolated
-   workspace or mutable branch, and do not change the general/production pin.
+   identities in a separate reviewed change. The trust record must be scoped to
+   Base Sepolia and the selected profile/release. Do not point at an isolated
+   workspace or mutable branch, and do not change unrelated trust inputs.
 7. **Verify the pinned consumer snapshot.** From a clean reviewed
    protocol-deployments revision, rerun the adapter integration and retained
    operation replay with the released commit. Confirm expected DQI records
@@ -142,9 +152,9 @@ consumer's separate pin decision.
 **Release exit evidence:** PRF review disposition and release reference;
 clean candidate test logs; successful adapter integration for the exact
 released commit; consumer pin review; and a clean retained replay report.
-Until all are present, keep the current pin and blocker unchanged. This
-checklist does not approve Base authority roots, operation authorizations, or
-deployment.
+Until all are present, keep retained replay trust inputs unchanged and the
+DQI gate fail-closed. This checklist does not approve Base authority roots,
+operation authorizations, or deployment.
 
 ### DQI-R3 — Integrate read-only resume reconciliation at the execution boundary
 
@@ -262,13 +272,13 @@ R1 now has a committed local review snapshot based on current workspace base
 passed typecheck, the full suite (477 passed, 5 opt-in skips), Base profile
 validation and diff checks. This is not a remote branch or maintainer review.
 
-R2 was tested against clean worktrees at the configured PRF verifier pin
+R2 was tested against clean worktrees at the configured PRF replay trust pin
 `01570a2cf6ae78b49b7379d14a5ac636ae6530c2` and local candidate
 `b381ec0aab3b2429efc956a81640b03e75810e84`. The pinned verifier returns false
 for the DQI records (`hash-linked`); the candidate returns fully verified for
 the signed fixtures while rejecting mutations. Read-only GitHub inspection
 found no remote candidate branch or PR. Owner review, release and a reviewed
-pin decision remain outstanding; the production pin was not changed.
+pin decision remain outstanding; existing replay trust inputs were not changed.
 
 R3's missing binding is now confirmed in the actual profile: it declares no
 Base deployment plan, has an empty `trustedApprovalAuthorityRoots` list, and
@@ -321,9 +331,9 @@ the read-only home directory.
 
 R1 reproducibility is now satisfied for this committed local snapshot. Remote
 publication and maintainer review remain outstanding. R2 still requires PRF
-owner review/release and an explicit production pin decision. R3 still requires
-an approved Base plan/trust binding before safe positive runner integration can
-be implemented. Base readiness and execution remain blocked.
+owner review/release and an exact released Base testnet trust decision. R3
+still requires an approved Base plan/trust binding before safe positive runner
+integration can be implemented. Base readiness and execution remain blocked.
 
 **Supersession note (2026-11-17):** The scope fixes and clean-checkout
 verification on current `main` supersede the historical 2026-11-15 results.
@@ -332,9 +342,10 @@ for the latest exact commit/tree and test results. The full non-opt-in suite
 and PRF adapter integration both passed; the latter requires the dedicated
 serial test command.
 
-## Frozen-candidate review evidence refresh (2026-11-30)
+## Historical candidate evidence refresh (2026-11-30; superseded 2026-12-04)
 
-The frozen PRF candidate remains `b381ec0aab3b2429efc956a81640b03e75810e84`,
+At the time of this record, the PRF review candidate was
+`b381ec0aab3b2429efc956a81640b03e75810e84`,
 parent `01570a2cf6ae78b49b7379d14a5ac636ae6530c2`. Its source change is limited
 to `src/resolver_sim/evidence/attestation_bundle.clj`: persisted attestation
 objects now use the registered `:attestation-record` projection, and an empty
@@ -377,10 +388,11 @@ The first sandboxed adapter attempt failed because Node could not spawn JJ
 This records candidate integration, not PRF owner approval, release, consumer
 pin approval, or verification against a released revision.
 
-PRF owner source review/release and the consumer's explicit testnet verifier pin
-decision remain outstanding (steps 5–6); verification against a released pin
-(step 7) therefore cannot start. Keep the selected verifier at `01570a2…` and
-the Base resume gate fail-closed. No Base deployment plan, trust roots,
+PRF owner source review/release remains outstanding (step 5). The conditional
+testnet pin policy is approved, but selection of an exact released revision
+and its trust roots (step 6), followed by released-pin verification (step 7),
+cannot start yet. Keep existing replay trust inputs unchanged and the Base
+resume gate fail-closed. No Base deployment plan, trust roots,
 operation authorizations, or deployment approval were inferred or added. This
 refresh ran no live-chain checks and does not itself constitute deployment
 approval.
@@ -388,7 +400,7 @@ approval.
 ## Execution plan for remaining integration and approvals (2026-12-01)
 
 Run these phases in order. A later phase cannot waive an earlier gate. The
-production PRF pin remains
+existing replay trust reference remains
 `01570a2cf6ae78b49b7379d14a5ac636ae6530c2`; Base deployment and protected
 resume remain fail-closed.
 
@@ -397,14 +409,14 @@ resume remain fail-closed.
 **Owner:** protocol-deployments maintainer or CI operator.
 
 1. Use clean checkouts of the reviewed protocol-deployments revision and PRF
-   candidate `b381ec0aab3b2429efc956a81640b03e75810e84`. Record both immutable
-   revisions and tree identities.
+   current PRF candidate `a2cb8876a82e1ce3daf7ad6de92b2a1c4837d139`. Record
+   both immutable revisions and tree identities.
 2. In a runner that permits Node child processes to invoke JJ and Clojure, run:
 
    ```sh
    npm ci
    npm run typecheck
-   PRF_DQI_TEST_REPOSITORY=/absolute/path/to/clean/prf PRF_DQI_TEST_COMMIT=b381ec0aab3b2429efc956a81640b03e75810e84 npm run test:prf-adapter
+   PRF_DQI_TEST_REPOSITORY=/absolute/path/to/clean/prf PRF_DQI_TEST_COMMIT=a2cb8876a82e1ce3daf7ad6de92b2a1c4837d139 npm run test:prf-adapter
    ```
 
    Give Java/Maven a writable temporary cache if required. Do not weaken
@@ -414,14 +426,13 @@ resume remain fail-closed.
    all four DQI record kinds verify only for the matching signed scope, while
    wrong commit, dirty checkout, malformed/tampered record, invalid signature,
    untrusted registry/identity, wrong attestor, and scope mutations fail closed.
-   The checked-in adapter suite currently has no explicit dirty-checkout
-   regression; add and run one using a disposable candidate clone with an
-   untracked marker, and confirm verifier construction rejects it without
-   changing the frozen clean checkout.
+   The current adapter suite includes the dirty-checkout regression; the
+   recorded 6/6 candidate run passed it. Retain a clean checkout and preserve
+   that negative case in any follow-up candidate.
 4. Run retained operation replay with the same candidate using:
 
    ~~~sh
-   PRF_DQI_TEST_REPOSITORY=/absolute/path/to/clean/prf PRF_DQI_TEST_COMMIT=b381ec0aab3b2429efc956a81640b03e75810e84 npm test -- --pool=threads --maxWorkers=1 --minWorkers=1 --testTimeout=120000 test/operation-replay-package.test.ts
+   PRF_DQI_TEST_REPOSITORY=/absolute/path/to/clean/prf PRF_DQI_TEST_COMMIT=a2cb8876a82e1ce3daf7ad6de92b2a1c4837d139 npm test -- --pool=threads --maxWorkers=1 --minWorkers=1 --testTimeout=120000 test/operation-replay-package.test.ts
    ~~~
 
    Record replay roots and results. Base must remain BLOCKED. If a case fails
@@ -446,8 +457,8 @@ on PRF's behalf.
    phases A/B against the new immutable revision.
 3. If accepted, PRF maintainers publish through their normal release process
    and record the immutable release tag/commit and artifact/package provenance.
-   If rejected or unreleased, keep the production pin unchanged and record the
-   blocker; do not consume the candidate in production.
+   If rejected or unreleased, leave existing replay trust inputs unchanged and
+   record the blocker; do not consume the candidate in Base testnet trust.
 
 **Exit evidence:** explicit PRF owner approval and an immutable released
 revision with provenance. Local test success is not approval.
@@ -457,9 +468,11 @@ revision with provenance. Local test success is not approval.
 **Owner:** protocol-deployments owner and reviewer.
 
 1. Review PRF's disposition and release evidence. Record a separate explicit
-   decision naming the release, exact commit, and production rationale.
-2. Only after approval, update the verifier pin in a separately reviewed
-   change. Pin the immutable release, never a local workspace or mutable branch.
+   decision naming the Base Sepolia profile, release, exact commit, registry
+   root(s), trusted evidence attestors, and testnet-only rationale.
+2. Only after approval, add the verifier reference to a separately reviewed
+   Base Sepolia trust configuration. Pin the immutable release, never a local
+   workspace or mutable branch; leave unrelated trust inputs unchanged.
 3. From a clean checkout of the reviewed pin change, rerun typecheck, the full
    non-opt-in suite, adapter integration, and retained replay against the
    released PRF commit. Require no skipped required integration cases,
@@ -468,10 +481,12 @@ revision with provenance. Local test success is not approval.
    BLOCKED readiness reasons.
 
 **Exit evidence:** reviewed testnet pin decision/change and clean
-release-pinned test report. Until those exist, retain the current recorded
-commit `01570a2…` and keep DQI evidence gates fail-closed. This conditional
+release-pinned test report. Until those exist, leave retained replay trust
+inputs unchanged and keep DQI evidence gates fail-closed. This conditional
 testnet policy does not approve the candidate, authorize a release, or change
-any production pin.
+any production pin. The deployment executor still needs a separately reviewed
+integration with the approved testnet trust record before the gate can protect
+deployment or resume.
 
 ### D. Resolve Base bindings before positive resume integration
 
@@ -510,7 +525,8 @@ Engineering acceptance does not itself authorize deployment.
 needs PRF owner review/release. C's conditional testnet-only pin policy is
 approved, but the exact released commit, trusted registry root(s), attestor
 identities, and clean released-pin verification remain outstanding. No
-candidate is pinned. D needs the approved Base Sepolia plan and scoped testnet
+candidate is pinned, and the Base executor has no selected DQI verifier
+configuration. D needs the approved Base Sepolia plan and scoped testnet
 authority/operation inputs; E needs final clean acceptance after those inputs
 and decisions exist. This plan does not approve a release, supply trust roots,
 or authorize deployment.
@@ -535,7 +551,7 @@ status, authorize deployment, or populate approval roots.
 | Proof identity/schema | No default until an exact-source reproducible build agrees with ELF, VKey, and schema pins | Keep admission disabled while the recorded source/build mismatch remains unresolved. |
 | Finality | Require block-hash-pinned observations, independent RPC agreement, and an owner-approved Base finality policy | No fixed confirmation count is proposed; record the policy before qualification. |
 | Operation approvals | Fresh, separate FUND and ACTIVATE approvals bound to the exact profile, release, operation, amount, recipients, policy, and evidence roots | Never reuse an approval across operations or sessions. Leave trustedApprovalAuthorityRoots empty until the authority and trust roots are independently approved. |
-| PRF verifier | Retain production pin 01570a2… until PRF review/release and a separate consumer pin decision | Candidate b381ec0… remains review input only; acceptance of planning defaults is not a pin decision. |
+| PRF verifier | Leave existing replay trust references unchanged until PRF review/release and a separate consumer pin decision | Current candidate a2cb887… remains review input only; b381ec0… is superseded. Acceptance of planning defaults or the conditional testnet pin policy does not approve an exact commit. |
 
 Applying these defaults records the user's planning choices. It does not mean
 filling unresolved addresses or roots with fixture values. The profile must
@@ -570,10 +586,11 @@ working tree:
 
 The sandboxed first adapter invocation could not spawn JJ (EPERM); the same
 test passed when run with command access that permits its JJ/Clojure subprocesses.
-This resolves the candidate adapter integration gap, but not PRF owner review
-or release, a separate testnet verifier pin decision, or verification against
-that released pin. The full-suite runs and one intermittent test failure are
-recorded above.
+This resolves the candidate adapter integration gap, but PRF owner review and
+release, selection of the exact testnet pin, and verification against that
+released pin remain pending. The conditional pin policy is approved; no Base
+runtime verifier binding is selected. The full-suite runs and one intermittent
+test failure are recorded above.
 
 No Base Sepolia transaction was sent. The Safe 2-of-3 topology is accepted for
 planning, but is not an approved signer configuration. Testnet deployment still requires an
@@ -581,3 +598,39 @@ approved Base plan and genesis/registry orchestration, exact-source proof
 identity, testnet authority assignments and operation approvals, fresh asset
 qualification and funding readiness. These are testnet blockers; no mainnet
 authority or deployment approval is claimed or required by this plan.
+
+## PRF trust-boundary update (2026-12-04)
+
+The frozen `b381ec0…` review input was based on the older pin commit and is not
+present on the public PRF remote. Current PRF `main` is
+`9c964eb56b1c553688ee896b5039aa7447990744`; the same source fix and a persisted
+object-integrity regression test were reapplied there as review candidate
+`a2cb8876a82e1ce3daf7ad6de92b2a1c4837d139` (tree
+`c25506f6b46664aba427cf8528f4963a3c743a1a`). Changed files:
+`src/resolver_sim/evidence/attestation_bundle.clj` and
+`test/resolver_sim/evidence/attestation_bundle_test.clj`.
+
+The candidate focused bundle and completeness suites passed 60 tests and 124
+assertions. The public review branch is
+[`codex/dqi-attestation-projection-review-20261204`](https://github.com/protocol-robustness/protocol-robustness-framework/tree/codex/dqi-attestation-projection-review-20261204).
+The GitHub pull-request creation action was rejected by the active approval
+gate, so no PR or reviewer request was created. The broad PRF CI run did not
+complete successfully in this runner: its artifact leak checks and Clojure
+cache write failed, later suite artifacts had hash mismatches, and the run was
+stopped during Monte Carlo. Do not count it as release-candidate acceptance.
+
+Against this new exact candidate, protocol-deployments passed typecheck, the
+full non-opt-in suite (488 passed, 6 skipped), adapter integration (6/6, no
+skips), and retained replay (5/5). Base profile and authority-policy validation
+remain VALID / BLOCKED, and `git diff --check` passed. Full command output is
+retained in [consumer-acceptance.log](evidence/prf-dqi-review-2026-12-04/consumer-acceptance.log);
+the focused PRF test output is in
+[prf-focused-tests.log](evidence/prf-dqi-review-2026-12-04/prf-focused-tests.log).
+
+PRF independent owner review, intended release target, release approval and
+artifact provenance remain outstanding. The conditional consumer policy does
+not authorize pinning this candidate. The existing pin remains unchanged, and
+verification against a released pin cannot begin until PRF release and the
+separate consumer decision exist. The Base executor still does not consume the
+DQI gate; protected Base resume remains disabled. No Base approvals, roots,
+plan, or deployment authorization were supplied or inferred.
