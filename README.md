@@ -1,3 +1,9 @@
+>⚠️ Experimental deployment tooling
+>
+>Deployment configurations and generated artifacts may affect privileged accounts, governance authority and deployed contracts.
+>
+>Do not use production credentials, signing keys or real assets with experimental configurations. Independently verify all target networks, contract addresses, permissions and transaction contents before signing or broadcasting.
+
 # Protocol Deployments
 
 Deployment composition and governance/deployment configuration for PRF, SEW,

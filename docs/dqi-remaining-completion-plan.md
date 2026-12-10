@@ -85,24 +85,24 @@ The current review candidate is
    or an approved testnet trust decision. The earlier `b381ec0…` candidate is
 historical and superseded for release review.
 
-**Gate status snapshot (2026-12-04):** This checklist is reviewable, but it is
+**Gate status snapshot (2026-12-08):** This checklist is reviewable, but it is
 not complete for PRF release or Base Sepolia testnet trust selection. The
 status below distinguishes local evidence from decisions that only the relevant
 owners can make.
 
 | Step | Status | Evidence or remaining action |
 |---|---|---|
-| 1. Freeze review input | Frozen locally; release target pending | Candidate `a2cb887…`, parent `9c964eb…`, tree `c25506f…`, and both changed files are recorded in [review status](evidence/prf-dqi-review-2026-12-04/review-status.md). PRF maintainers still need to select the intended release target. |
-| 2. Review trust-boundary change | Local review recorded; independent PRF review pending | The projection and integrity behavior were traced locally. PRF reviewers must record identities, exact reviewed revision, findings, and disposition. No PR or reviewer request has been created. |
-| 3. PRF-owned tests | Focused candidate tests passed; release-candidate run incomplete | Current candidate focused bundle/completeness suites passed 60 tests and 124 assertions. The broad CI run failed/incompletely ran in this environment; required release-candidate negative-case evidence remains outstanding. |
+| 1. Freeze review input | Frozen locally; release target pending | Candidate `a2cb887…`, parent `9c964eb…`, tree `c25506f…`, both changed files, and the JJ bookmark handoff are recorded in [review status](evidence/prf-dqi-review-2026-12-04/review-status.md). PRF maintainers still need to select the intended release target. |
+| 2. Review trust-boundary change | Consumer-side technical review complete; PRF owner review pending | The consumer review found no blocking defect in the narrow diff and reproduced the focused suites. PRF reviewers must record their identities, exact revision, findings, and disposition. Review is handed off through the JJ bookmark; no GitHub PR is required. |
+| 3. PRF-owned tests | Focused candidate tests passed; conformance workflow failed | Focused bundle/completeness suites passed 60 tests and 124 assertions. Conformance run [47309201918](https://github.com/protocol-robustness/protocol-robustness-framework/actions/runs/47309201918) failed because `prf-runner/artifact-lock.json` was missing. PRF maintainers must diagnose and resolve this before release acceptance. |
 | 4. Consumer adapter integration | Passed against current candidate (2026-12-04) | Exact `a2cb887…` candidate: adapter integration 6/6, no skips; retained replay 5/5; full non-opt-in consumer suite 488 passed, 6 skipped. Logs are linked from [review status](evidence/prf-dqi-review-2026-12-04/review-status.md). This is candidate evidence, not release or pin approval. |
 | 5. PRF release | Blocked on PRF maintainers | No owner disposition, immutable release reference, or artifact/package provenance is recorded. |
 | 6. Consumer pin decision | Policy approved conditionally (2026-12-04); released pin pending | Protocol-deployments owner approved a separate Base Sepolia testnet pin to an immutable PRF release after PRF approval, provenance, and released-pin verification. No candidate or unreleased revision is approved or configured. |
 | 7. Verify released consumer snapshot | Blocked by steps 5–6 | No released, reviewed pin exists to test. |
 
-Do not mark a row complete based on candidate-only evidence. Completing local
-review work does not substitute for PRF owner approval, release, or the
-consumer's separate pin decision.
+Candidate tests and consumer review do not substitute for PRF owner approval,
+release, or the consumer's separate exact-release pin decision. The review
+handoff uses JJ bookmarks; GitHub PR creation is not a gate in this workflow.
 
 1. **Freeze review input.** The current local packet records candidate
    `a2cb8876a82e1ce3daf7ad6de92b2a1c4837d139`, parent
@@ -611,13 +611,14 @@ object-integrity regression test were reapplied there as review candidate
 `test/resolver_sim/evidence/attestation_bundle_test.clj`.
 
 The candidate focused bundle and completeness suites passed 60 tests and 124
-assertions. The public review branch is
+assertions. The review handoff uses the JJ bookmark
 [`codex/dqi-attestation-projection-review-20261204`](https://github.com/protocol-robustness/protocol-robustness-framework/tree/codex/dqi-attestation-projection-review-20261204).
-The GitHub pull-request creation action was rejected by the active approval
-gate, so no PR or reviewer request was created. The broad PRF CI run did not
-complete successfully in this runner: its artifact leak checks and Clojure
-cache write failed, later suite artifacts had hash mismatches, and the run was
-stopped during Monte Carlo. Do not count it as release-candidate acceptance.
+JJ bookmarks are the review handoff; a GitHub PR is not required. A prior PR
+creation attempt was rejected by the active approval gate, but that is not a
+blocker for the bookmark review process. The broad PRF CI run did not complete
+successfully in this runner: its artifact leak checks and Clojure cache write
+failed, later suite artifacts had hash mismatches, and the run was stopped
+during Monte Carlo. Do not count it as release-candidate acceptance.
 
 Against this new exact candidate, protocol-deployments passed typecheck, the
 full non-opt-in suite (488 passed, 6 skipped), adapter integration (6/6, no
@@ -627,10 +628,49 @@ retained in [consumer-acceptance.log](evidence/prf-dqi-review-2026-12-04/consume
 the focused PRF test output is in
 [prf-focused-tests.log](evidence/prf-dqi-review-2026-12-04/prf-focused-tests.log).
 
-PRF independent owner review, intended release target, release approval and
-artifact provenance remain outstanding. The conditional consumer policy does
-not authorize pinning this candidate. The existing pin remains unchanged, and
-verification against a released pin cannot begin until PRF release and the
-separate consumer decision exist. The Base executor still does not consume the
-DQI gate; protected Base resume remains disabled. No Base approvals, roots,
-plan, or deployment authorization were supplied or inferred.
+## Consumer review and conformance workflow update (2026-12-12)
+
+The consumer-side technical review of exact candidate `a2cb887…` found no
+blocking defect in the narrow diff and reproduced its focused bundle and
+completeness tests in a clean checkout: 60 tests, 124 assertions, 0 failures.
+This is not PRF owner disposition or release approval.
+
+The PRF conformance workflow [run 47309201918](https://github.com/protocol-robustness/protocol-robustness-framework/actions/runs/47309201918)
+failed in its Rust/Clojure/Forge job at the artifact check because the candidate
+branch, based on PRF `main` at `9c964eb…`, has neither
+`prf-runner/artifact-lock.json` nor the PRF runner directory even though its
+workflow expects that path. This is a branch/workflow mismatch outside the
+candidate's two-file diff.
+
+The repository default branch is `integration-dev`, currently at
+`1b78c9a1d18be920539a40eb10130a3428a66376`. Its [conformance run
+48857376146](https://github.com/protocol-robustness/protocol-robustness-framework/actions/runs/48857376146)
+failed at “Set deterministic distribution timestamp” because the workflow
+used the stale `prf-runner/artifact-lock.json` path; the lock is at
+`scripts/prf-runner/artifact-lock.json`. The local workflow and artifact-lock
+repair is preserved in [the PRF conformance repair packet](evidence/prf-dqi-review-2026-12-04/prf-conformance-repair/README.md).
+The GitHub branch-creation action was rejected by the active approval gate, so
+the repair is unpublished and has not had a remote rerun.
+
+Full-history inspection confirms locked source commit
+`8b4ea276cee3395e95598f8aae3b155b60d104f9` **is an ancestor** of
+`integration-dev` at `1b78c9a…`; the earlier contrary statement came from a
+shallow checkout and was incorrect. After locally correcting the workflow and
+artifact lock, conformance exposed a cross-implementation mismatch: Rust
+accepted a stale committed result root while PRF rejected it. The Rust
+reconciliation and assertion-reason projection are repaired in the local
+packet. The allocation crate's 53 tests passed, coprocessor formatting,
+clippy, tests, and release build passed, and the conformance script matched
+**23/23 vectors**. These local results do not substitute for publishing the
+repair or a successful remote workflow run.
+
+The review is handed off through JJ bookmark
+`codex/dqi-attestation-projection-review-20261204`; no GitHub PR is expected.
+PRF owner disposition, intended release target, successful remote conformance
+rerun, release approval, and artifact provenance remain outstanding. The conditional
+consumer policy does not authorize pinning this candidate. Existing replay
+trust inputs remain unchanged, and verification against a released pin cannot
+begin until PRF release and the exact consumer decision exist. The Base executor
+still does not consume the DQI gate; protected Base resume remains disabled. No
+Base approvals, roots, plan, or deployment authorization were supplied or
+inferred.

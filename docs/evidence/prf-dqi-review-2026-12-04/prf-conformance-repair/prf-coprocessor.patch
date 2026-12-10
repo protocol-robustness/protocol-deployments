@@ -1,0 +1,53 @@
+diff --git a/core/src/json_projection.rs b/core/src/json_projection.rs
+index fcfa199..7052b28 100644
+--- a/core/src/json_projection.rs
++++ b/core/src/json_projection.rs
+@@ -23,10 +23,17 @@ fn norm_hash(h: &str) -> String {
+ pub fn public_result_to_json(result: &PublicResult) -> Value {
+     let mut assertions = Vec::new();
+     for a in &result.assertions {
+-        assertions.push(json!({
++        let mut assertion = json!({
+             "assertion/id": a.id,
+             "assertion/result": a.result,
+-        }));
++        });
++        if let Some(reason) = a.reason {
++            assertion
++                .as_object_mut()
++                .expect("assertion projection is an object")
++                .insert("assertion/reason".into(), Value::String(reason.into()));
++        }
++        assertions.push(assertion);
+     }
+ 
+     let mut m = Map::new();
+diff --git a/core/src/kernel.rs b/core/src/kernel.rs
+index 4af56ff..3ff2e5e 100644
+--- a/core/src/kernel.rs
++++ b/core/src/kernel.rs
+@@ -127,7 +127,7 @@ pub fn run_kernel(
+                 assertions
+                     .iter()
+                     .map(|a| {
+-                        CanonValue::map(vec![
++                        let mut fields = vec![
+                             (
+                                 CanonValue::keyword("assertion/id"),
+                                 CanonValue::keyword(a.id.to_string()),
+@@ -136,7 +136,14 @@ pub fn run_kernel(
+                                 CanonValue::keyword("assertion/result"),
+                                 CanonValue::bool(a.result),
+                             ),
+-                        ])
++                        ];
++                        if let Some(reason) = a.reason {
++                            fields.push((
++                                CanonValue::keyword("assertion/reason"),
++                                CanonValue::keyword(reason),
++                            ));
++                        }
++                        CanonValue::map(fields)
+                     })
+                     .collect(),
+             ),

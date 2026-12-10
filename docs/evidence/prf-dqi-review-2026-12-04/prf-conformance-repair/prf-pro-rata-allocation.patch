@@ -1,0 +1,158 @@
+diff --git a/rust/src/validation.rs b/rust/src/validation.rs
+index e2b31d2..44abc04 100644
+--- a/rust/src/validation.rs
++++ b/rust/src/validation.rs
+@@ -45,6 +45,7 @@ pub struct Committed {
+ pub struct AssertionResult {
+     pub id: &'static str,
+     pub result: bool,
++    pub reason: Option<&'static str>,
+ }
+ 
+ impl AssertionResult {
+@@ -187,64 +188,144 @@ pub fn run_assertions(
+ ) -> Vec<AssertionResult> {
+     let selection_ok = !ctx.outcomes.is_empty() && !selection.selected_index.is_negative();
+     let membership_ok = selected_outcome_membership(ctx, committed, selection);
+-    let capacity_reconcile_ok = total_allocated == &ctx.capacity && residual.is_zero();
++    let capacity_reconcile_reason = if total_allocated != &ctx.capacity {
++        Some("result-total-capacity-mismatch")
++    } else if !residual.is_zero() {
++        Some("result-nonzero-residual")
++    } else if !root_eq(&roots.result_root, &committed.result_root) {
++        Some("result-root-mismatch")
++    } else {
++        None
++    };
++    let capacity_reconcile_ok = capacity_reconcile_reason.is_none();
+ 
+     vec![
+         AssertionResult {
+             id: ASSERTION_IDS[0],
+             result: root_eq(&roots.claim_root, &committed.claimant_set_root),
++            reason: None,
+         },
+         AssertionResult {
+             id: ASSERTION_IDS[1],
+             result: root_eq(&roots.outcome_root, &committed.outcome_set_root),
++            reason: None,
+         },
+         AssertionResult {
+             id: ASSERTION_IDS[2],
+             result: root_eq(&roots.rates_root, &committed.proposed_rates_root),
++            reason: None,
+         },
+         AssertionResult {
+             id: ASSERTION_IDS[3],
+             result: rates_canonical_exact(&ctx.rates),
++            reason: None,
+         },
+         AssertionResult {
+             id: ASSERTION_IDS[4],
+             result: rates_sum_to_one(&ctx.rates),
++            reason: None,
+         },
+         AssertionResult {
+             id: ASSERTION_IDS[5],
+             result: outcomes_eligible_only(ctx),
++            reason: None,
+         },
+         AssertionResult {
+             id: ASSERTION_IDS[6],
+             result: outcomes_no_duplicate_claims(ctx),
++            reason: None,
+         },
+         AssertionResult {
+             id: ASSERTION_IDS[7],
+             result: outcomes_all_or_nothing(ctx),
++            reason: None,
+         },
+         AssertionResult {
+             id: ASSERTION_IDS[8],
+             result: outcomes_exact_capacity(ctx),
++            reason: None,
+         },
+         AssertionResult {
+             id: ASSERTION_IDS[9],
+             result: proportional_proposed(ctx),
++            reason: None,
+         },
+         AssertionResult {
+             id: ASSERTION_IDS[10],
+             result: selection_ok,
++            reason: None,
+         },
+         AssertionResult {
+             id: ASSERTION_IDS[11],
+             result: membership_ok,
++            reason: None,
+         },
+         AssertionResult {
+             id: ASSERTION_IDS[12],
+             result: root_eq(&roots.result_root, &committed.result_root),
++            reason: None,
+         },
+         AssertionResult {
+             id: ASSERTION_IDS[13],
+             result: capacity_reconcile_ok,
++            reason: capacity_reconcile_reason,
+         },
+     ]
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::kernel_types::Policy;
++
++    #[test]
++    fn result_capacity_reconciliation_rejects_a_stale_result_root() {
++        let ctx = Context {
++            allocation_id: "allocation/test".into(),
++            kernel_version: "allocation-kernel.v1".into(),
++            policy: Policy {
++                policy_id: "policy/test".into(),
++                policy_hash: "policy-hash".into(),
++                forbid_duplicate_owners: false,
++            },
++            claimants: vec![],
++            outcomes: vec![],
++            rates: vec![],
++            capacity: BigInt::from(0),
++            total_eligible_weight: BigInt::from(0),
++            exact_pro_rata_denominator: BigInt::from(0),
++            randomness: vec![0; 32],
++        };
++        let committed = Committed {
++            result_root: Some(format!("0x{}", "11".repeat(32))),
++            ..Committed::default()
++        };
++        let roots = RecomputedRoots {
++            claim_root: String::new(),
++            outcome_root: String::new(),
++            rates_root: String::new(),
++            result_root: format!("0x{}", "22".repeat(32)),
++        };
++        let selection = SelectionReceipt {
++            algorithm: "domain-hash-rejection-v1".into(),
++            outcome_count: BigInt::from(0),
++            accepted_counter: BigInt::from(0),
++            candidate_digest: String::new(),
++            selected_index: BigInt::from(0),
++            selected_outcome_id: String::new(),
++            selected_outcome_hash: String::new(),
++        };
++
++        let assertions = run_assertions(
++            &ctx,
++            &committed,
++            &roots,
++            &selection,
++            &BigInt::from(0),
++            &BigInt::from(0),
++        );
++
++        assert!(!assertions[13].result);
++        assert_eq!(assertions[13].reason, Some("result-root-mismatch"));
++    }
++}

@@ -1,0 +1,55 @@
+diff --git a/.github/workflows/conformance.yml b/.github/workflows/conformance.yml
+index 06c2aa8..8f4befb 100644
+--- a/.github/workflows/conformance.yml
++++ b/.github/workflows/conformance.yml
+@@ -41,7 +41,7 @@ jobs:
+       - name: Set deterministic distribution timestamp
+         run: |
+           set -euo pipefail
+-          source_commit="$(python3 -c "import json; print(json.load(open('prf-runner/artifact-lock.json'))['prf_source_commit'])")"
++          source_commit="$(python3 -c "import json; print(json.load(open('scripts/prf-runner/artifact-lock.json'))['prf_source_commit'])")"
+           source_date_epoch="$(git show -s --format=%ct "$source_commit")"
+           test -n "$source_date_epoch"
+           echo "SOURCE_DATE_EPOCH=$source_date_epoch" >> "$GITHUB_ENV"
+@@ -69,7 +69,7 @@ jobs:
+           echo "Verifying PRF JAR content root..."
+           python3 -c "
+           import json, subprocess
+-          lock = json.load(open('prf-runner/artifact-lock.json'))
++          lock = json.load(open('scripts/prf-runner/artifact-lock.json'))
+           actual = subprocess.check_output(['python3', 'scripts/conformance/artifact-content-root.py', 'target/prf-runner-sew-0.1.0-uber.jar'], text=True).strip()
+           assert actual == lock['artifact_content_root'], f'JAR content root mismatch: expected {lock[\"artifact_content_root\"]}, got {actual}'
+           print(f'  JAR content root verified: {actual}')
+@@ -78,7 +78,7 @@ jobs:
+           ./scripts/conformance/vector-set-root.sh | python3 -c "
+           import json, sys
+           vsroot, count = sys.stdin.read().split()
+-          lock = json.load(open('prf-runner/artifact-lock.json'))
++          lock = json.load(open('scripts/prf-runner/artifact-lock.json'))
+           assert vsroot == lock['vector_set_root'], f'vector-set root mismatch: expected {lock[\"vector_set_root\"]}, got {vsroot}'
+           assert int(count) == lock['vector_count'], f'vector count mismatch: expected {lock[\"vector_count\"]}, got {count}'
+           print(f'  vector-set root verified: {vsroot} ({count} vectors)')
+diff --git a/scripts/prf-runner/artifact-lock.json b/scripts/prf-runner/artifact-lock.json
+index b58f9b8..9c860a0 100644
+--- a/scripts/prf-runner/artifact-lock.json
++++ b/scripts/prf-runner/artifact-lock.json
+@@ -1,8 +1,8 @@
+ {
+   "artifact_filename": "prf-runner-sew-0.1.0-uber.jar",
+   "artifact_variant": "sew",
+-  "prf_source_commit": "8b4ea276cee3395e95598f8aae3b155b60d104f9",
+-  "prf_source_commit_short": "8b4ea276",
++  "prf_source_commit": "1b78c9a1d18be920539a40eb10130a3428a66376",
++  "prf_source_commit_short": "1b78c9a1",
+   "allocation_kernel_version": "allocation-kernel.v1",
+   "certificate_assertions_projection_version": "CERTIFICATE_ASSERTIONS_V2",
+   "canonical_abi_version": "CANONICAL_HASH_SPEC_V1_BINARY_ENCODING_ABI",
+@@ -13,6 +13,6 @@
+   "main_class": "clojure.main",
+   "invocation": "java -cp <jar> clojure.main -m resolver-sim.cli.main <command>",
+   "lock_schema": "prf-allocation-artifact-lock.v4",
+-  "artifact_content_root": "c291eb56788cd51faf1dc610c0b892f1e7de02d99990c3305a3056deee057e40",
+-  "artifact_content_root_hex": "0xc291eb56788cd51faf1dc610c0b892f1e7de02d99990c3305a3056deee057e40"
++  "artifact_content_root": "9ac0025e423d656f8f05a3eccdfe9c4d9762c5295a3f6e29bdb26ca554993918",
++  "artifact_content_root_hex": "0x9ac0025e423d656f8f05a3eccdfe9c4d9762c5295a3f6e29bdb26ca554993918"
+ }
