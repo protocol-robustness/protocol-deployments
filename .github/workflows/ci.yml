@@ -20,6 +20,9 @@ jobs:
       - name: Install Foundry (anvil)
         uses: foundry-rs/foundry-toolchain@v1
 
+      - name: Prebuild offline Solidity fixture
+        run: forge build --root test/fixtures/dqi-circle-proxy
+
       - name: Install dependencies
         run: npm ci
 
