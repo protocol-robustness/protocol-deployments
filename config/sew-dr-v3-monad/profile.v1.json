@@ -152,6 +152,23 @@
       "proposalThresholdWei": null,
       "absoluteQuorumWei": null
     },
+    "recommendedParameters": {
+      "status": "proposed-not-approved",
+      "timelockMinimumDelaySeconds": 172800,
+      "votingDelayBlocks": 40,
+      "votingPeriodBlocks": 2016000,
+      "proposalThresholdWei": "500000000000000000000000",
+      "absoluteQuorumWei": "4000000000000000000000000",
+      "initialNonCirculatingAddresses": [],
+      "rationale": {
+        "timelockMinimumDelaySeconds": "Preserves the existing 48-hour governance delay.",
+        "votingDelayBlocks": "Approximately 12 seconds at Monad's documented 300 ms block cadence, matching the existing one-block Ethereum delay.",
+        "votingPeriodBlocks": "Approximately seven days at Monad's documented 300 ms block cadence; the existing 45,818-block setting would be about 3.8 hours.",
+        "proposalThresholdWei": "Preserves the current 500,000 SEW threshold (0.05% of the 1 billion SEW supply).",
+        "absoluteQuorumWei": "Preserves the current 4,000,000 SEW absolute quorum (0.4% of the 1 billion SEW supply).",
+        "initialNonCirculatingAddresses": "No addresses are approved for this classification yet."
+      }
+    },
     "status": "blocked-until-parameters-and-authorities-are-approved"
   },
   "externalDependencies": {

@@ -18,6 +18,9 @@ describe('Sew DR v3 Monad candidate profile', () => {
     expect(profile.scope.artifacts).toContain('ResolverSlashingModule');
     expect(profile.scope.artifacts).toContain('InsurancePoolVault');
     expect(profile.governance.mode).toBe('fresh-deployment');
+    expect(profile.governance.recommendedParameters.status).toBe('proposed-not-approved');
+    expect(profile.governance.recommendedParameters.votingPeriodBlocks).toBe(2016000);
+    expect(profile.governance.governor.votingPeriodBlocks).toBeNull();
     expect(profile.economicControls.reversalSlashBps).toBe(0);
     expect(profile.readiness.broadcastAllowed).toBe(false);
   });

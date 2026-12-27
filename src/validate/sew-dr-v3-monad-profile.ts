@@ -127,6 +127,15 @@ export function validateSewDrV3MonadProfile(p: Record<string, any>): SewDrV3Mona
       || governance?.timelock?.executor !== null || governance?.governor?.votingDelayBlocks !== null
       || governance?.governor?.votingPeriodBlocks !== null || governance?.governor?.proposalThresholdWei !== null
       || governance?.governor?.absoluteQuorumWei !== null) errors.push('unapproved governance inputs were populated');
+  if (governance?.recommendedParameters?.status !== 'proposed-not-approved'
+      || governance?.recommendedParameters?.timelockMinimumDelaySeconds !== 172800
+      || governance?.recommendedParameters?.votingDelayBlocks !== 40
+      || governance?.recommendedParameters?.votingPeriodBlocks !== 2016000
+      || governance?.recommendedParameters?.proposalThresholdWei !== '500000000000000000000000'
+      || governance?.recommendedParameters?.absoluteQuorumWei !== '4000000000000000000000000'
+      || JSON.stringify(governance?.recommendedParameters?.initialNonCirculatingAddresses) !== '[]') {
+    errors.push('proposed governance parameters are missing or changed; keep them separate from unapproved constructor inputs');
+  }
 
   if (p.externalDependencies?.chainId !== 10143 || p.externalDependencies?.stableToken?.address !== null
       || p.externalDependencies?.stableToken?.runtimeCodeHash !== null

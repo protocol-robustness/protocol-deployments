@@ -35,6 +35,16 @@ unresolved. The SEW supply is pinned to 1 billion tokens. The profile cannot
 become executable until those authorities and values are approved and the new
 token demonstrates delegated voting liveness.
 
+The profile records proposed, unapproved governance defaults separately from
+the constructor fields. They preserve the existing 48-hour Timelock, 500,000
+SEW proposal threshold, and 4,000,000 SEW quorum. Monad documents 300 ms
+blocks, so 40 voting-delay blocks are about 12 seconds and 2,016,000 voting
+period blocks are about seven days. The existing 45,818-block period would be
+about 3.8 hours on that cadence. These values remain recommendations until
+governance parameters and authorities are approved; constructor inputs stay
+null in the blocked profile. The cadence is documented in the [Monad
+deployment summary](https://docs.monad.xyz/developer-essentials/summary).
+
 Reversal slashing remains disabled. The slashing contract rejects any nonzero
 reversal rate because vindication receivables have no funded redemption path.
 The deployment observer must read back `slashConfig().reversalSlashBps == 0`;
