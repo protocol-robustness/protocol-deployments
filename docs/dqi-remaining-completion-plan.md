@@ -85,7 +85,7 @@ The current review candidate is
    or an approved testnet trust decision. The earlier `b381ec0…` candidate is
 historical and superseded for release review.
 
-**Gate status snapshot (2026-12-08):** This checklist is reviewable, but it is
+**Gate status snapshot (2026-12-27):** This checklist is reviewable, but it is
 not complete for PRF release or Base Sepolia testnet trust selection. The
 status below distinguishes local evidence from decisions that only the relevant
 owners can make.
@@ -93,8 +93,8 @@ owners can make.
 | Step | Status | Evidence or remaining action |
 |---|---|---|
 | 1. Freeze review input | Frozen locally; release target pending | Candidate `a2cb887…`, parent `9c964eb…`, tree `c25506f…`, both changed files, and the JJ bookmark handoff are recorded in [review status](evidence/prf-dqi-review-2026-12-04/review-status.md). PRF maintainers still need to select the intended release target. |
-| 2. Review trust-boundary change | Consumer-side technical review complete; PRF owner review pending | The consumer review found no blocking defect in the narrow diff and reproduced the focused suites. PRF reviewers must record their identities, exact revision, findings, and disposition. Review is handed off through the JJ bookmark; no GitHub PR is required. |
-| 3. PRF-owned tests | Focused candidate tests passed; conformance workflow failed | Focused bundle/completeness suites passed 60 tests and 124 assertions. Conformance run [47309201918](https://github.com/protocol-robustness/protocol-robustness-framework/actions/runs/47309201918) failed because `prf-runner/artifact-lock.json` was missing. PRF maintainers must diagnose and resolve this before release acceptance. |
+| 2. Review trust-boundary change | Exact candidate technical review complete; release disposition held | Candidate `a2cb887…` was reviewed; focused bundle/completeness suites passed 60 tests and 124 assertions. No blocking code finding was identified. The review is handed off through the JJ bookmark; no GitHub PR is required. |
+| 3. PRF-owned tests | Integration-dev conformance passed; exact candidate target unresolved | Repair bookmark [codex/prf-conformance-repair-20261227](https://github.com/protocol-robustness/protocol-robustness-framework/tree/codex/prf-conformance-repair-20261227) passed run [52139741120](https://github.com/protocol-robustness/protocol-robustness-framework/actions/runs/52139741120), including 23-vector Rust/Clojure conformance. Candidate run [47309201918](https://github.com/protocol-robustness/protocol-robustness-framework/actions/runs/47309201918) remains failed on PRF `main`; maintainers must choose the release target and align the exact candidate workflow before release acceptance. |
 | 4. Consumer adapter integration | Passed against current candidate (2026-12-04) | Exact `a2cb887…` candidate: adapter integration 6/6, no skips; retained replay 5/5; full non-opt-in consumer suite 488 passed, 6 skipped. Logs are linked from [review status](evidence/prf-dqi-review-2026-12-04/review-status.md). This is candidate evidence, not release or pin approval. |
 | 5. PRF release | Blocked on PRF maintainers | No owner disposition, immutable release reference, or artifact/package provenance is recorded. |
 | 6. Consumer pin decision | Policy approved conditionally (2026-12-04); released pin pending | Protocol-deployments owner approved a separate Base Sepolia testnet pin to an immutable PRF release after PRF approval, provenance, and released-pin verification. No candidate or unreleased revision is approved or configured. |
@@ -630,10 +630,11 @@ the focused PRF test output is in
 
 ## Consumer review and conformance workflow update (2026-12-12)
 
-The consumer-side technical review of exact candidate `a2cb887…` found no
-blocking defect in the narrow diff and reproduced its focused bundle and
-completeness tests in a clean checkout: 60 tests, 124 assertions, 0 failures.
-This is not PRF owner disposition or release approval.
+The technical review of exact candidate `a2cb887…` inspected its two-file diff
+and reproduced the focused bundle and completeness suites in a clean JJ
+workspace: 60 tests, 124 assertions, 0 failures. No blocking code finding was
+identified. Release approval remains held pending a conformance run on the
+selected release target and recorded artifact provenance.
 
 The PRF conformance workflow [run 47309201918](https://github.com/protocol-robustness/protocol-robustness-framework/actions/runs/47309201918)
 failed in its Rust/Clojure/Forge job at the artifact check because the candidate
@@ -642,32 +643,37 @@ branch, based on PRF `main` at `9c964eb…`, has neither
 workflow expects that path. This is a branch/workflow mismatch outside the
 candidate's two-file diff.
 
-The repository default branch is `integration-dev`, currently at
-`1b78c9a1d18be920539a40eb10130a3428a66376`. Its [conformance run
-48857376146](https://github.com/protocol-robustness/protocol-robustness-framework/actions/runs/48857376146)
-failed at “Set deterministic distribution timestamp” because the workflow
-used the stale `prf-runner/artifact-lock.json` path; the lock is at
-`scripts/prf-runner/artifact-lock.json`. The local workflow and artifact-lock
-repair is preserved in [the PRF conformance repair packet](evidence/prf-dqi-review-2026-12-04/prf-conformance-repair/README.md).
-The GitHub branch-creation action was rejected by the active approval gate, so
-the repair is unpublished and has not had a remote rerun.
+The repository default branch advanced to `integration-dev` at
+`aa44b0516fd220edbfaae54b603d6a64b02bfdae`. The workflow and artifact-lock
+repair was pushed with JJ bookmark
+[`codex/prf-conformance-repair-20261227`](https://github.com/protocol-robustness/protocol-robustness-framework/tree/codex/prf-conformance-repair-20261227),
+tip `8a0bfd7ea887c82fa6c9c2be7e82434710c6ccab`. It fixes all three stale lock
+paths, pins the published coprocessor reconciliation revision
+`e6f056a4e8a6cc78b11dd4c87d07ec9679fbf20d`, and makes the embedded JAR build
+timestamp honor `SOURCE_DATE_EPOCH`.
 
-Full-history inspection confirms locked source commit
-`8b4ea276cee3395e95598f8aae3b155b60d104f9` **is an ancestor** of
-`integration-dev` at `1b78c9a…`; the earlier contrary statement came from a
-shallow checkout and was incorrect. After locally correcting the workflow and
-artifact lock, conformance exposed a cross-implementation mismatch: Rust
-accepted a stale committed result root while PRF rejected it. The Rust
-reconciliation and assertion-reason projection are repaired in the local
-packet. The allocation crate's 53 tests passed, coprocessor formatting,
-clippy, tests, and release build passed, and the conformance script matched
-**23/23 vectors**. These local results do not substitute for publishing the
-repair or a successful remote workflow run.
+The repair passed [PRF conformance run
+52139741120](https://github.com/protocol-robustness/protocol-robustness-framework/actions/runs/52139741120):
+Rust formatting, clippy, tests, release build, PRF JAR build, artifact and
+vector roots, Forge build/tests, and Rust/Clojure conformance. Local conformance
+also matched **23/23 vectors**. The CI runner's JAR root is locked to its
+observed deterministic output; the local GraalVM build emits a different root,
+while the vector-set root agrees. Full history confirms locked source commit
+`8b4ea276…` is an ancestor of the earlier `integration-dev` head; the contrary
+statement came from a shallow checkout and was incorrect.
+
+The successful run is on `integration-dev`. Candidate `a2cb887…` remains on
+the separate PRF `main` line, and its [workflow run
+47309201918](https://github.com/protocol-robustness/protocol-robustness-framework/actions/runs/47309201918)
+still fails because that branch lacks the runner tree expected by its workflow.
+PRF must choose the release target and align the exact candidate and workflow
+lineage before candidate release acceptance.
 
 The review is handed off through JJ bookmark
 `codex/dqi-attestation-projection-review-20261204`; no GitHub PR is expected.
-PRF owner disposition, intended release target, successful remote conformance
-rerun, release approval, and artifact provenance remain outstanding. The conditional
+PRF release disposition, intended release target, successful conformance run
+for the exact candidate on that target, release approval, and artifact
+provenance remain outstanding. The conditional
 consumer policy does not authorize pinning this candidate. Existing replay
 trust inputs remain unchanged, and verification against a released pin cannot
 begin until PRF release and the exact consumer decision exist. The Base executor
