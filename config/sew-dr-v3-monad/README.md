@@ -1,0 +1,63 @@
+# Sew DR v3 on Monad Testnet
+
+This is the separate full deployment profile for a fresh Sew governance stack,
+Full Appeal, resolver staking, resolver slashing, and the insurance pool. It
+does not reuse the narrower standalone Sew Core profile or the Full Appeal-only
+plan.
+
+The profile is currently **blocked and non-executable**. It is bound to
+`Sew-Protocol/sew-protocol` source revision
+`8d73e5befb6d90094419fdeb1c11d758ba5d0625` and the local deterministic
+`@sew/deployables@0.3.5` root
+`87256949ede8ce2f469e1ba67156360f598d1843c871858961faf8d8abac9a92`.
+Source-bound hosted CI, CodeQL, and the independent clean-checkout rebuild have
+passed. The rebuild ran as job `161330273083` in workflow `52171142448` and
+reproduced the DR v3 root above. Independent security review of that exact
+candidate remains pending. The CI-exported artifact archive SHA-256 is
+`d7f3400b9a44dbf101caae95ce2cecc5174f6b51b8f79105d5a61827d650be10`.
+
+## Graph
+
+The 25-artifact graph includes fresh `SewToken`, `TimelockController`, and
+`GovGovernor`; escrow and appeal contracts; BondLedger; the DRM; resolver
+staking; resolver slashing; and `InsurancePoolVault`. Kleros, yield/Aave, PRF,
+and pro-rata are excluded.
+
+Monad uses chain ID `10143`, a 131,072-byte runtime limit, and a 262,144-byte
+initcode limit in this profile. Deployment gas budgeting must account for
+Monad's gas-limit fee model.
+
+## Required policy and identity inputs
+
+The profile leaves the token owner, voting delegate, Timelock admin, delay,
+Governor voting parameters, and stable-token address/runtime/decimals
+unresolved. The SEW supply is pinned to 1 billion tokens. The profile cannot
+become executable until those authorities and values are approved and the new
+token demonstrates delegated voting liveness.
+
+Reversal slashing remains disabled. The slashing contract rejects any nonzero
+reversal rate because vindication receivables have no funded redemption path.
+The deployment observer must read back `slashConfig().reversalSlashBps == 0`;
+any slash-configuration change invalidates the runtime configuration root.
+
+## Qualification gates
+
+The source-bound full suite reports 1,607 passed, 0 failed, and 17 skipped
+across 152 suites. The exact skip identities and recorded reasons are pinned in
+`profile.v1.json` under `testEvidence.skippedTests`. The skipped cases include
+fresh-governance fork checks, pause checks, and a recovery-accounting
+placeholder. `RUN_PAUSE_TESTS` is false, and the recovery test documents that
+`recoverERC20` is absent; neither is accepted as passing launch evidence.
+
+1. Resolve or explicitly disposition the skipped fresh-governance, pause, and
+   recovery-accounting tests.
+2. Obtain independent security acceptance for the exact candidate.
+3. Integrate the graph with the deployment engine and verify all constructor
+   links, authorities, module snapshots, stable-token identity, and disabled
+   capabilities.
+4. Run a complete Monad-equivalent local rehearsal, including appeals, stake
+   assignment and unlock, slash appeal, insurance liabilities, and claims.
+5. Perform read-only Monad runtime, funding, nonce, and gas preflight.
+6. Obtain separate broadcast authorization.
+
+This file authorizes no signing or public-chain transaction.
