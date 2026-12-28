@@ -1,0 +1,1465 @@
+{
+  "schema": "protocol-deployments.sew-dr-v3-monad-local-execution-replay.v1",
+  "observedAt": "2026-12-28T12:40:10.875Z",
+  "status": "complete-local-monad-execution-only",
+  "source": {
+    "repository": "Sew-Protocol/sew-protocol",
+    "revision": "8d73e5befb6d90094419fdeb1c11d758ba5d0625",
+    "bundleRoot": "87256949ede8ce2f469e1ba67156360f598d1843c871858961faf8d8abac9a92",
+    "packageManifestSha256": "2876a4927d1771e3d0af1049a3a908f3155d3acf68c64d4df0afa0c932092521",
+    "deploymentJournalPath": "deployments/sew-dr-v3-candidate-values-local-r2.deployment.json",
+    "deploymentJournalSha256": "3c68be285c317885455b96f5ae86746dcd09afe8578a5eaf14075af6766b8d3e",
+    "deploymentSpecHash": "0xcc287fccb97824f54c9ec73da569c7e20cf49fbb663bbba2cd3c20779b7905c0"
+  },
+  "localNetwork": {
+    "clientVersion": "anvil/v1.8.0",
+    "executionNetwork": "Monad",
+    "chainId": 10143,
+    "blockGasLimit": "150000000",
+    "baseFeePerGasWei": "100000000000",
+    "maxFeePerGasWei": "102000000000",
+    "maxPriorityFeePerGasWei": "2000000000",
+    "rpcUrl": "loopback only",
+    "noPublicRpc": true,
+    "noBroadcast": true,
+    "localAccountsImpersonated": true
+  },
+  "result": {
+    "uniqueTransactions": 136,
+    "deploymentTransactions": 26,
+    "bootstrapTransactions": 110,
+    "allTransactionsSucceeded": true,
+    "allTransactionGasLimitsAtMost30M": true,
+    "allBlockGasLimitsAtMost150M": true,
+    "maxTransactionGasLimit": "12139876",
+    "maximumCreationInitcodeBytes": 41866,
+    "allCreationInitcodesAtMost256KiB": true,
+    "totalGasLimit": "87866687",
+    "totalGasUsed": "65874245",
+    "deploymentGasLimit": "75321878",
+    "deploymentGasUsed": "57066095",
+    "runtimeArtifactCount": 25,
+    "runtimeByteLengthsMatchArtifacts": true,
+    "allRuntimesAtMost128KiB": true,
+    "maximumRuntimeBytes": 38571,
+    "runtimeSizes": {
+      "SewToken": 7292,
+      "TimelockController": 5450,
+      "GovGovernor": 14097,
+      "SettingsValidationLibrary": 1777,
+      "EscrowCreationLogic": 4476,
+      "EscrowDisputeLogic": 3280,
+      "EscrowSettlementLogic": 2591,
+      "DisputeInitializationLibrary": 2501,
+      "DisputeRaiseLibrary": 588,
+      "StateManagementLibrary": 720,
+      "EscrowVaultAccountingLibrary": 391,
+      "ModuleSnapshotRegistry": 3598,
+      "EscrowCreationPolicy": 1889,
+      "BondCollector": 4057,
+      "DefaultReleaseStrategy": 803,
+      "PaymentCalculationLibrary": 2208,
+      "BondTokenRegistry": 3497,
+      "DRMAdminFacet": 23254,
+      "DecentralizedResolutionModule": 38571,
+      "BondLedger": 6997,
+      "ResolverIncentiveModuleV2BondLedger": 27723,
+      "EscrowVault": 37807,
+      "InsurancePoolVault": 5233,
+      "ResolverStakingModule": 19827,
+      "ResolverSlashingModule": 24006
+    },
+    "signerGasBudget": {
+      "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266": {
+        "localTransactions": 93,
+        "paddedGasLimit": "82766503",
+        "estimatedCostAt100GweiWei": "8276650300000000000",
+        "estimatedCostAt102GweiWei": "8442183306000000000",
+        "note": "local Anvil actor only; not a proposed or approved public authority assignment"
+      },
+      "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65": {
+        "localTransactions": 1,
+        "paddedGasLimit": "481662",
+        "estimatedCostAt100GweiWei": "48166200000000000",
+        "estimatedCostAt102GweiWei": "49129524000000000",
+        "note": "local Anvil actor only; not a proposed or approved public authority assignment"
+      },
+      "0x70997970c51812dc3a010c7d01b50e0d17dc79c8": {
+        "localTransactions": 42,
+        "paddedGasLimit": "4618522",
+        "estimatedCostAt100GweiWei": "461852200000000000",
+        "estimatedCostAt102GweiWei": "471089244000000000",
+        "note": "local Anvil actor only; not a proposed or approved public authority assignment"
+      }
+    }
+  },
+  "transactionReceipts": [
+    {
+      "id": "shared/governance-token",
+      "transactionHash": "0x18d011c1d84c204270ebff0b09d9f131185dd132a90519360ef90148de4ad318",
+      "recordedBlock": 1,
+      "localBlock": 1,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "2450099",
+      "gasUsed": "1861905"
+    },
+    {
+      "id": "sew/test-token",
+      "transactionHash": "0x194db928dd80a79b02cc66c368f5c49491ba52b7c302bfcf2fd4bed4ed8f2d59",
+      "recordedBlock": 2,
+      "localBlock": 2,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "708897",
+      "gasUsed": "516929"
+    },
+    {
+      "id": "shared/timelock",
+      "transactionHash": "0xec56d9829d5da8bc71fcd0a4781fd87a9f34e39f65941ddd1cc7297d296ee1f1",
+      "recordedBlock": 3,
+      "localBlock": 3,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "1835152",
+      "gasUsed": "1416519"
+    },
+    {
+      "id": "shared/governor",
+      "transactionHash": "0x3b417cb65e3b0c38036b61ab4c51ac4bc9942b4a9f96122068ed0ee5778d3438",
+      "recordedBlock": 4,
+      "localBlock": 4,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "4270211",
+      "gasUsed": "3239362"
+    },
+    {
+      "id": "sew/settings-validation-library",
+      "transactionHash": "0xb9124500a227080ca93e6ccaac9f3aac61e6b376690a63e9cea0f2732c532e97",
+      "recordedBlock": 5,
+      "localBlock": 5,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "607890",
+      "gasUsed": "437450"
+    },
+    {
+      "id": "sew/escrow-creation-logic",
+      "transactionHash": "0xa908631fe0e886512b7db31b945ecfe0eae33a2bf8725725181bd2fe4e451143",
+      "recordedBlock": 6,
+      "localBlock": 6,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "1366000",
+      "gasUsed": "1020369"
+    },
+    {
+      "id": "sew/escrow-dispute-logic",
+      "transactionHash": "0xa2b0cf9f754882702b8095a77596fff9112d4d9016d6b761fe6655b405f851eb",
+      "recordedBlock": 7,
+      "localBlock": 7,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "1030315",
+      "gasUsed": "762260"
+    },
+    {
+      "id": "sew/escrow-settlement-logic",
+      "transactionHash": "0xcd92404f022ef9849785a40944ec3a7a381bfa5a54ddf2adab4ce021bc6609d1",
+      "recordedBlock": 8,
+      "localBlock": 8,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "836293",
+      "gasUsed": "613075"
+    },
+    {
+      "id": "sew/dispute-initialization-library",
+      "transactionHash": "0xe883225224399cf047bec76029be6287223b180bbde94408a0510a81e0b7617c",
+      "recordedBlock": 9,
+      "localBlock": 9,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "810704",
+      "gasUsed": "593397"
+    },
+    {
+      "id": "sew/dispute-raise-library",
+      "transactionHash": "0x0c2ab9fb449c72e22b285daa5f65ccc764c8a6befb39de46f5f9ff78565195be",
+      "recordedBlock": 10,
+      "localBlock": 10,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "273143",
+      "gasUsed": "180051"
+    },
+    {
+      "id": "sew/state-management-library",
+      "transactionHash": "0x15d61a380d61821d560888ad578ebaa2bd337c8535aac2f2a3d6fc421ab88744",
+      "recordedBlock": 11,
+      "localBlock": 11,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "310391",
+      "gasUsed": "208693"
+    },
+    {
+      "id": "sew/escrow-vault-accounting-library",
+      "transactionHash": "0x456340726baad87007631cc3086e40ea61ad2f6d7f7afc6154e70d1c1bcfc7ea",
+      "recordedBlock": 12,
+      "localBlock": 12,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "218369",
+      "gasUsed": "137933"
+    },
+    {
+      "id": "sew/module-snapshot-registry",
+      "transactionHash": "0x25be4684e96cd97007ba0a7cd7f5b436012fa438992222435d02299c387ab9da",
+      "recordedBlock": 13,
+      "localBlock": 13,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "1194567",
+      "gasUsed": "900375"
+    },
+    {
+      "id": "sew/escrow-creation-policy",
+      "transactionHash": "0x91617646442d2dcad5f1a50ce9eb76b63eb05026198f1db68a26a960dbd625e8",
+      "recordedBlock": 14,
+      "localBlock": 14,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "742934",
+      "gasUsed": "559016"
+    },
+    {
+      "id": "sew/bond-collector",
+      "transactionHash": "0x87fac1ce2bd2cb05f5af258e53881e71fb4eb7d6df20144e78c9ba4598bf989f",
+      "recordedBlock": 15,
+      "localBlock": 15,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "1323419",
+      "gasUsed": "999450"
+    },
+    {
+      "id": "sew/default-release-strategy",
+      "transactionHash": "0x994c550f9879847306d3416f95d9ddaef07b20ded61f0e7f7fa54aa4e77f77c3",
+      "recordedBlock": 16,
+      "localBlock": 16,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "333801",
+      "gasUsed": "226694"
+    },
+    {
+      "id": "sew/payment-calculation-library",
+      "transactionHash": "0xfbfa4ffcb08435b24fddf967647fcecb26f55324584a87819eefc6450e734a63",
+      "recordedBlock": 17,
+      "localBlock": 17,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "728896",
+      "gasUsed": "530496"
+    },
+    {
+      "id": "sew/bond-token-registry",
+      "transactionHash": "0xbaaffcd51c82bc5696c037861ddfcc6eb94dbb65106ee48dc31acc2ada45e17a",
+      "recordedBlock": 18,
+      "localBlock": 18,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "1288246",
+      "gasUsed": "991142"
+    },
+    {
+      "id": "sew/drm-admin-facet",
+      "transactionHash": "0xcfca1c59adf11a0d874b721ae9234018a607963a9c683d0809474c28cc9ef219",
+      "recordedBlock": 19,
+      "localBlock": 19,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "6790272",
+      "gasUsed": "5176215"
+    },
+    {
+      "id": "sew/decentralized-resolution-module",
+      "transactionHash": "0x5cb46fb59e85ece2a8f71613ffcf643e15cd86435f0eb75dceb24e954dbd7671",
+      "recordedBlock": 20,
+      "localBlock": 20,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "12139876",
+      "gasUsed": "9161194"
+    },
+    {
+      "id": "sew/bond-ledger",
+      "transactionHash": "0x92357397157cbc96ca6a5d9ea4e8a7cb10824787cefdb5b5f0803d340678408a",
+      "recordedBlock": 21,
+      "localBlock": 21,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "2178551",
+      "gasUsed": "1662750"
+    },
+    {
+      "id": "sew/resolver-incentive-module",
+      "transactionHash": "0x66d8a56d7e6c7e7cd733a5e03f244dc51d4cf0f4c6259c5c938ea667a688301b",
+      "recordedBlock": 22,
+      "localBlock": 22,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "8157896",
+      "gasUsed": "6235472"
+    },
+    {
+      "id": "sew/escrow-vault",
+      "transactionHash": "0xe51bd9a4e0d1575fae182a2e06d450aead875270dd1592bdb40fcfeddfab1422",
+      "recordedBlock": 23,
+      "localBlock": 23,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "10973775",
+      "gasUsed": "8402425"
+    },
+    {
+      "id": "vault-grant-admin-contract-deployer",
+      "transactionHash": "0x61a637d55fdf2ba4a4097b6b62b85e34e01b2c96c81c22017462ac4ef8559908",
+      "recordedBlock": 24,
+      "localBlock": 24,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105954",
+      "gasUsed": "69395"
+    },
+    {
+      "id": "vault-set-policy",
+      "transactionHash": "0x900ac2ad40153ca9f1662d3f62bff10e77b3539b17abf40e8cd691c6191a31ad",
+      "recordedBlock": 25,
+      "localBlock": 25,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "102554",
+      "gasUsed": "60779"
+    },
+    {
+      "id": "vault-set-bond-collector",
+      "transactionHash": "0x3bdd55a6a2f169d7f5bd6fe35809a74e7c9d89d4a117c9479fa1c36598112e22",
+      "recordedBlock": 26,
+      "localBlock": 26,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "103354",
+      "gasUsed": "61395"
+    },
+    {
+      "id": "vault-set-resolution-module",
+      "transactionHash": "0x3375dd5f7a7884251ce2902818e868ea62c27ea87f42ccab7913b7db6e405341",
+      "recordedBlock": 27,
+      "localBlock": 27,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "106277",
+      "gasUsed": "71143"
+    },
+    {
+      "id": "vault-set-escrow-fee",
+      "transactionHash": "0x45448a9d081d4038fc1eb891b5f2bb4a921d9c23d0117d35a5e7f6c92f729686",
+      "recordedBlock": 28,
+      "localBlock": 28,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "75706",
+      "gasUsed": "39318"
+    },
+    {
+      "id": "vault-set-yield-fee-zero",
+      "transactionHash": "0x760585e437e02d7d3a77becc80f8323dd4996f310369588d64285efd36a52027",
+      "recordedBlock": 29,
+      "localBlock": 29,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "78956",
+      "gasUsed": "42712"
+    },
+    {
+      "id": "vault-set-appeal-bond-fee-zero",
+      "transactionHash": "0x3c0ac47e8c174f574bc1dd920e9ecab206046e8428766765613cc3a8d74a9464",
+      "recordedBlock": 30,
+      "localBlock": 30,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "76760",
+      "gasUsed": "40132"
+    },
+    {
+      "id": "vault-set-timeouts",
+      "transactionHash": "0x1e19e3b922de1609cf6774915b4460a599d41838b323b0f363d6514067d1d106",
+      "recordedBlock": 31,
+      "localBlock": 31,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "85005",
+      "gasUsed": "40960"
+    },
+    {
+      "id": "vault-set-min-dispute",
+      "transactionHash": "0x8d6f0385daf9c77d820cceb3809301501f4e7e44f574b82518e43f0e309f9f06",
+      "recordedBlock": 32,
+      "localBlock": 32,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "101673",
+      "gasUsed": "59990"
+    },
+    {
+      "id": "vault-set-rate-limit",
+      "transactionHash": "0x1ac9e06c45fe52942d1846f64795dab428f45f6d2a7af896ede94fcb9cfd84bd",
+      "recordedBlock": 33,
+      "localBlock": 33,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "101966",
+      "gasUsed": "60315"
+    },
+    {
+      "id": "vault-grant-guardian",
+      "transactionHash": "0xdd8c9d7c50517ffa9b29837ef7141d95a402c838a3e5295d937df7a9484bd7e3",
+      "recordedBlock": 34,
+      "localBlock": 34,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105939",
+      "gasUsed": "69383"
+    },
+    {
+      "id": "vault-grant-fee-recipient",
+      "transactionHash": "0x3df304bdb43c0898607cebaddcb08c8b83b83fea02f407253b07b9a1aa6ece2a",
+      "recordedBlock": 35,
+      "localBlock": 35,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105954",
+      "gasUsed": "69395"
+    },
+    {
+      "id": "drm-set-admin-facet",
+      "transactionHash": "0x75c6e2aab8a89051a9e8b0c5f2319db127045cc22e2d1457f569df71d3d2a1b6",
+      "recordedBlock": 36,
+      "localBlock": 36,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "138426",
+      "gasUsed": "90948"
+    },
+    {
+      "id": "drm-grant-timelock-deployer",
+      "transactionHash": "0x06e4221cea43c73859185fa7f36de24a88216ea7397b18973aa95aa9ecf9b05f",
+      "recordedBlock": 37,
+      "localBlock": 37,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105937",
+      "gasUsed": "69382"
+    },
+    {
+      "id": "drm-grant-guardian",
+      "transactionHash": "0xc0ec10ed66c8f0c542a6ed345ae3fa7429cd3af5f1dec034256328089b1bf7aa",
+      "recordedBlock": 38,
+      "localBlock": 38,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105922",
+      "gasUsed": "69370"
+    },
+    {
+      "id": "drm-appoint-senior",
+      "transactionHash": "0x8a87dbf0d85aa2ff12719f329206eb00a4486f0aa0770436459889c0e746dffb",
+      "recordedBlock": 39,
+      "localBlock": 39,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "484390",
+      "gasUsed": "398797"
+    },
+    {
+      "id": "drm-appoint-primary",
+      "transactionHash": "0x790d0b785319a5e6a4116842f12d31863b056192826941e6134ad3c4a302ead1",
+      "recordedBlock": 40,
+      "localBlock": 40,
+      "sender": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+      "deployment": false,
+      "gasLimit": "481662",
+      "gasUsed": "385913"
+    },
+    {
+      "id": "drm-register-vault",
+      "transactionHash": "0x0c248611d864911f4d2bab1e23d4b339be3ea46b6b6ecc4b8266648478003616",
+      "recordedBlock": 41,
+      "localBlock": 41,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "111739",
+      "gasUsed": "80936"
+    },
+    {
+      "id": "drm-set-bond-token-registry",
+      "transactionHash": "0x0f35071cfefcd48fcafdad62909c1457fab9b687dcaffa7a3f727058d688d7d3",
+      "recordedBlock": 42,
+      "localBlock": 42,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "112489",
+      "gasUsed": "73506"
+    },
+    {
+      "id": "incentive-grant-timelock-deployer",
+      "transactionHash": "0x4231a4d013ee47c5535e24996b028a20f2c5ce7f49ed7db59d8c8e3e0853649b",
+      "recordedBlock": 43,
+      "localBlock": 43,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "106009",
+      "gasUsed": "69437"
+    },
+    {
+      "id": "incentive-register-vault",
+      "transactionHash": "0x5c39d1197bcefa19f66d30ae9ceb41fa40d865414627b4a1751af63e2e5dd8e8",
+      "recordedBlock": 44,
+      "localBlock": 44,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "102144",
+      "gasUsed": "60464"
+    },
+    {
+      "id": "incentive-set-resolution-module",
+      "transactionHash": "0x3a58ac3afcfd8edbdeabab5bbb884e004ca312e255737a620a67aff3fe48a6c4",
+      "recordedBlock": 45,
+      "localBlock": 45,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "102872",
+      "gasUsed": "61024"
+    },
+    {
+      "id": "drm-set-incentive-module",
+      "transactionHash": "0x4c0c7a7e9ec998fb655611889afa40d30ee709f70bd62a24f26a78469fda1498",
+      "recordedBlock": 46,
+      "localBlock": 46,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "111050",
+      "gasUsed": "70387"
+    },
+    {
+      "id": "sew/insurance-pool-vault",
+      "transactionHash": "0xafebc31e3a7f8d90ed73b6ac441410766a8ca7d83718923245243894a77e1031",
+      "recordedBlock": 47,
+      "localBlock": 47,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "1650603",
+      "gasUsed": "1248909"
+    },
+    {
+      "id": "sew/resolver-staking-module",
+      "transactionHash": "0xd76b5cdb0d7451d9e9cc1b4890d9dea04cdfa6136cf684e473d1b483b7a74e10",
+      "recordedBlock": 48,
+      "localBlock": 48,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "5871586",
+      "gasUsed": "4497749"
+    },
+    {
+      "id": "drm-set-staking-module",
+      "transactionHash": "0x00eadee9b3fa48acd90c77fde6a3b6e39cc05524f8ac0bd8adfb334eacebadf3",
+      "recordedBlock": 49,
+      "localBlock": 49,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "116275",
+      "gasUsed": "74379"
+    },
+    {
+      "id": "sew/resolver-slashing-module",
+      "transactionHash": "0x89f935c1c1d1fd03aa9ca966e729384feb0cb77e0c99452043d3c93e1b639d0f",
+      "recordedBlock": 50,
+      "localBlock": 50,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": true,
+      "gasLimit": "7229992",
+      "gasUsed": "5486265"
+    },
+    {
+      "id": "drm-set-slashing-module",
+      "transactionHash": "0x7251a8ef3f322f0b7ad9320d25291b418bc35a024d27014ecff5caf91b4e916f",
+      "recordedBlock": 51,
+      "localBlock": 51,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "125753",
+      "gasUsed": "95032"
+    },
+    {
+      "id": "bond-ledger-authorize-facade",
+      "transactionHash": "0x5f285f3d0ee6f6232f0900c36df12a60260b7f568eeabb54e3df1772f47b06d9",
+      "recordedBlock": 52,
+      "localBlock": 52,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "101823",
+      "gasUsed": "60217"
+    },
+    {
+      "id": "bond-collector-register-vault",
+      "transactionHash": "0x0214abfd99a434385198792af551e5fd33ec75290cc9d3d391f17d77f9f948cd",
+      "recordedBlock": 53,
+      "localBlock": 53,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "101998",
+      "gasUsed": "60352"
+    },
+    {
+      "id": "module-registry-register-vault",
+      "transactionHash": "0x875eaf33c1ed170e93426c5278f721fbc9f5e70572ad98512f458d694ef8da10",
+      "recordedBlock": 54,
+      "localBlock": 54,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "102096",
+      "gasUsed": "60427"
+    },
+    {
+      "id": "module-registry-queue-release",
+      "transactionHash": "0xae87f23316c9f0e10e786fc0071f136eb5f3e0d400566b1934f5a1245d7133ff",
+      "recordedBlock": 55,
+      "localBlock": 55,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "112920",
+      "gasUsed": "88248"
+    },
+    {
+      "id": "module-registry-queue-resolution",
+      "transactionHash": "0x5bad9df7deb095eeafe725e894d6680cef9d5439e989f09d57a10e3191602264",
+      "recordedBlock": 56,
+      "localBlock": 56,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "112964",
+      "gasUsed": "88282"
+    },
+    {
+      "id": "module-registry-activate-release",
+      "transactionHash": "0xb7b5540cd21625c5292150e828e2b42fba5ff2691db6039cfc5c49363cdef950",
+      "recordedBlock": 58,
+      "localBlock": 57,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "108816",
+      "gasUsed": "71596"
+    },
+    {
+      "id": "module-registry-activate-resolution",
+      "transactionHash": "0x3befa85c2c948a1a42a6ac84f40f2b9d6c0c5795a0dcb9a1c6b1b43156716fc2",
+      "recordedBlock": 59,
+      "localBlock": 58,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "108860",
+      "gasUsed": "71630"
+    },
+    {
+      "id": "grant-sew-escrow-vault-default-admin",
+      "transactionHash": "0x7bab35fe8a77d06f40f863a1a8f7875c9c1bf6907ddce78433a5a1e83eebd5e1",
+      "recordedBlock": 60,
+      "localBlock": 59,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105455",
+      "gasUsed": "69011"
+    },
+    {
+      "id": "grant-sew-escrow-vault-timelock",
+      "transactionHash": "0x691980d9f2ae5436c6f996cb1a64f49304d20fe61c8525b85e87d17f3f169612",
+      "recordedBlock": 61,
+      "localBlock": 60,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105954",
+      "gasUsed": "69395"
+    },
+    {
+      "id": "grant-sew-escrow-vault-admin-contract",
+      "transactionHash": "0xf49f0a209f4bb6349d844915a67b0fa6d632fef306a2446911c0087d720eefcd",
+      "recordedBlock": 62,
+      "localBlock": 61,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105954",
+      "gasUsed": "69395"
+    },
+    {
+      "id": "grant-sew-module-snapshot-registry-default-admin",
+      "transactionHash": "0x0f1e45f3763515bbf8ac6b2d9ab1eb153c3a10c09fe0efa380ddc0db778f8cf2",
+      "recordedBlock": 63,
+      "localBlock": 62,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105003",
+      "gasUsed": "68663"
+    },
+    {
+      "id": "grant-sew-module-snapshot-registry-timelock",
+      "transactionHash": "0x0803b184f6281a82a6834a8e14d1a224d278ea2b53df97c6aca1bad940210c0c",
+      "recordedBlock": 64,
+      "localBlock": 63,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105502",
+      "gasUsed": "69047"
+    },
+    {
+      "id": "grant-sew-escrow-creation-policy-default-admin",
+      "transactionHash": "0x9a6a2f698e3dcbb410e18c7e743c66cbd8f5128a7a24cc38bb9b9432157db19d",
+      "recordedBlock": 65,
+      "localBlock": 64,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105039",
+      "gasUsed": "68691"
+    },
+    {
+      "id": "grant-sew-escrow-creation-policy-timelock",
+      "transactionHash": "0xe14b76207f2bb5f57abac39832cd905b7fe6ca30fb29ed2fb34d1c734b7538ce",
+      "recordedBlock": 66,
+      "localBlock": 65,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105538",
+      "gasUsed": "69075"
+    },
+    {
+      "id": "grant-sew-bond-collector-default-admin",
+      "transactionHash": "0x1032e2dd1c3e2824f9629b373c5a48179dc2414e233ff8a7a3177292d8f1db2e",
+      "recordedBlock": 67,
+      "localBlock": 66,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105089",
+      "gasUsed": "68729"
+    },
+    {
+      "id": "grant-sew-bond-collector-timelock",
+      "transactionHash": "0x6af6ad55aa0e009a122f9d68de1164d6989fefaba4c96b4ee7cb4d88ec0673f1",
+      "recordedBlock": 68,
+      "localBlock": 67,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105588",
+      "gasUsed": "69113"
+    },
+    {
+      "id": "grant-sew-bond-token-registry-default-admin",
+      "transactionHash": "0xd69d69cddfdc634c062754e048a1b2deff61466c7c177498e498e315db834f9e",
+      "recordedBlock": 69,
+      "localBlock": 68,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105060",
+      "gasUsed": "68707"
+    },
+    {
+      "id": "grant-sew-bond-token-registry-timelock",
+      "transactionHash": "0x1b753ea40bdbaf0f982c20e1b619e80e9438cbb5e78062fce319d30864c3d337",
+      "recordedBlock": 70,
+      "localBlock": 69,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105559",
+      "gasUsed": "69091"
+    },
+    {
+      "id": "grant-sew-decentralized-resolution-module-default-admin",
+      "transactionHash": "0x8103fb9ab34692143cd9e4d17c235185a8c7b59706bcea0871fc2b02c9d7e579",
+      "recordedBlock": 71,
+      "localBlock": 70,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105438",
+      "gasUsed": "68998"
+    },
+    {
+      "id": "grant-sew-decentralized-resolution-module-timelock",
+      "transactionHash": "0xb84585cb02ecce91802892ad3344e0c20ac5b7360b7ad0c40f5f53303469a48f",
+      "recordedBlock": 72,
+      "localBlock": 71,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105937",
+      "gasUsed": "69382"
+    },
+    {
+      "id": "grant-sew-bond-ledger-default-admin",
+      "transactionHash": "0x897f377b8632b064cb14cb01cf908fe87f097bd0e56008ee8321ec4115b4aed7",
+      "recordedBlock": 73,
+      "localBlock": 72,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105146",
+      "gasUsed": "68773"
+    },
+    {
+      "id": "grant-sew-bond-ledger-timelock",
+      "transactionHash": "0x50069658336608e9888aa180d4b2a384005fa26a133f6d0251910fd9c622e81a",
+      "recordedBlock": 74,
+      "localBlock": 73,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105645",
+      "gasUsed": "69157"
+    },
+    {
+      "id": "grant-sew-resolver-incentive-module-default-admin",
+      "transactionHash": "0xf4dfcd239f2b10e208affa14394712c52b3371b9a896c01c8c2d926c59bb25d5",
+      "recordedBlock": 75,
+      "localBlock": 74,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105510",
+      "gasUsed": "69053"
+    },
+    {
+      "id": "grant-sew-resolver-incentive-module-timelock",
+      "transactionHash": "0x836d95ac16a81099e383009126bcfe556c6e33b9a89cffe42c8ba3ff62983aa7",
+      "recordedBlock": 76,
+      "localBlock": 75,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "106009",
+      "gasUsed": "69437"
+    },
+    {
+      "id": "governance-liveness-schedule",
+      "transactionHash": "0xbfa6558aaacbbd27c3e417eda88f77241bdd97255b6f77ddc061381130f7381a",
+      "recordedBlock": 77,
+      "localBlock": 76,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "111258",
+      "gasUsed": "73428"
+    },
+    {
+      "id": "governance-liveness-execute",
+      "transactionHash": "0xa1325749caa66e5161caedd7f01c9c94e96d72b703f0d8756c614b74fd2cdf77",
+      "recordedBlock": 78,
+      "localBlock": 77,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "99942",
+      "gasUsed": "84208"
+    },
+    {
+      "id": "handoff-sew-escrow-vault-timelock-schedule",
+      "transactionHash": "0x62855c99d130edb666011930aa993d1de36c7b5969206c388167023ca12bf65b",
+      "recordedBlock": 79,
+      "localBlock": 78,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "112578",
+      "gasUsed": "74437"
+    },
+    {
+      "id": "handoff-sew-escrow-vault-timelock-execute",
+      "transactionHash": "0x91b74eadb512ad8ad116674cd1ba33b96b917c2b76bca86b15116ae30c6786d4",
+      "recordedBlock": 80,
+      "localBlock": 79,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "110055",
+      "gasUsed": "98094"
+    },
+    {
+      "id": "handoff-sew-escrow-vault-admin-contract-schedule",
+      "transactionHash": "0xaa2a615cffea59b59f16112b00da6962ce79e62b1b62c61dc25d38a2a3f3dd50",
+      "recordedBlock": 81,
+      "localBlock": 80,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "112578",
+      "gasUsed": "74437"
+    },
+    {
+      "id": "handoff-sew-escrow-vault-admin-contract-execute",
+      "transactionHash": "0xa49116a03933318683b7a3b87b3d61dbe1664c2cc0542af4414a8c977696e0b6",
+      "recordedBlock": 82,
+      "localBlock": 81,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "110055",
+      "gasUsed": "98094"
+    },
+    {
+      "id": "handoff-sew-escrow-vault-default-admin-schedule",
+      "transactionHash": "0x38a855e138c019650a14aba7e4cd579ddfda557191ffbeb6ce157ad3430461ae",
+      "recordedBlock": 83,
+      "localBlock": 82,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "112079",
+      "gasUsed": "74053"
+    },
+    {
+      "id": "handoff-sew-escrow-vault-default-admin-execute",
+      "transactionHash": "0xc8a93239df2b49640cc7c989d72b0b2ae3ee6cc6ee2a2de6028969be201b6579",
+      "recordedBlock": 84,
+      "localBlock": 83,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "109555",
+      "gasUsed": "97710"
+    },
+    {
+      "id": "handoff-sew-module-snapshot-registry-timelock-schedule",
+      "transactionHash": "0xf1f959f3f5c3b20d5bfb1b1af564fbd52be711abefe6d70521fa88f543499d49",
+      "recordedBlock": 85,
+      "localBlock": 84,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "112578",
+      "gasUsed": "74437"
+    },
+    {
+      "id": "handoff-sew-module-snapshot-registry-timelock-execute",
+      "transactionHash": "0x8d34a3406b383a11dd85e3f83e54df6a36ec3f0e6c7353809dda2c23b37d529d",
+      "recordedBlock": 86,
+      "localBlock": 85,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "108249",
+      "gasUsed": "96705"
+    },
+    {
+      "id": "handoff-sew-module-snapshot-registry-default-admin-schedule",
+      "transactionHash": "0x6a646a7801c11faed09deefc4b052b14df341abbe5065040691d707bf8e4d22d",
+      "recordedBlock": 87,
+      "localBlock": 86,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "112079",
+      "gasUsed": "74053"
+    },
+    {
+      "id": "handoff-sew-module-snapshot-registry-default-admin-execute",
+      "transactionHash": "0xdade4e794f3e9494628b8d7f995118290e2a1669c966386c33ef978270b8ee99",
+      "recordedBlock": 88,
+      "localBlock": 87,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "107750",
+      "gasUsed": "96321"
+    },
+    {
+      "id": "handoff-sew-escrow-creation-policy-timelock-schedule",
+      "transactionHash": "0xf7aac7752fb2316376f6ababf9b0b2e2123cc52a492a35778b7a1990d6da1d8d",
+      "recordedBlock": 89,
+      "localBlock": 88,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "112578",
+      "gasUsed": "74437"
+    },
+    {
+      "id": "handoff-sew-escrow-creation-policy-timelock-execute",
+      "transactionHash": "0x4ad743097a6e6c660e04a62e26160add6494f2d5a03fc663af06c3f1141c5692",
+      "recordedBlock": 90,
+      "localBlock": 89,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "108060",
+      "gasUsed": "96560"
+    },
+    {
+      "id": "handoff-sew-escrow-creation-policy-default-admin-schedule",
+      "transactionHash": "0xc05fe520e441c7fc9c5c6b54fde477fe69df9867731486f948728f322444dd69",
+      "recordedBlock": 91,
+      "localBlock": 90,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "112079",
+      "gasUsed": "74053"
+    },
+    {
+      "id": "handoff-sew-escrow-creation-policy-default-admin-execute",
+      "transactionHash": "0x16eed37322fd5b9f273e84f334a4d133b9eb1de963749090db747525b4bd5dc1",
+      "recordedBlock": 92,
+      "localBlock": 91,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "107561",
+      "gasUsed": "96176"
+    },
+    {
+      "id": "handoff-sew-bond-collector-timelock-schedule",
+      "transactionHash": "0xdd77f175bb1172275f901e31c1a3ea04ef5db24f80a76ccf9e365f1de5a0c7fb",
+      "recordedBlock": 93,
+      "localBlock": 92,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "112578",
+      "gasUsed": "74437"
+    },
+    {
+      "id": "handoff-sew-bond-collector-timelock-execute",
+      "transactionHash": "0xb81daf90ae99a92e02761e4f399590d32f61592a447c190a5fe5ef01f722829f",
+      "recordedBlock": 94,
+      "localBlock": 93,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "108106",
+      "gasUsed": "96595"
+    },
+    {
+      "id": "handoff-sew-bond-collector-default-admin-schedule",
+      "transactionHash": "0xb32d43db7d99f57e82f944c5034e1472d99403131a35abf706c9dd14e970cc44",
+      "recordedBlock": 95,
+      "localBlock": 94,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "112079",
+      "gasUsed": "74053"
+    },
+    {
+      "id": "handoff-sew-bond-collector-default-admin-execute",
+      "transactionHash": "0x441a154ceb1d2ca660ce29449d22ab42d731d7cb8f49ee411b557b46942e3666",
+      "recordedBlock": 96,
+      "localBlock": 95,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "107607",
+      "gasUsed": "96211"
+    },
+    {
+      "id": "handoff-sew-bond-token-registry-timelock-schedule",
+      "transactionHash": "0x0b4c40b932ca0b42a0ce58007f7126a07ddff5f00f9813b4ff893eaa3c7018e1",
+      "recordedBlock": 97,
+      "localBlock": 96,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "112578",
+      "gasUsed": "74437"
+    },
+    {
+      "id": "handoff-sew-bond-token-registry-timelock-execute",
+      "transactionHash": "0x243d967bc868b101d47fc29351a35e6c8ebc5a690d05e0e3eb562504a888d9ea",
+      "recordedBlock": 98,
+      "localBlock": 97,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "108196",
+      "gasUsed": "96664"
+    },
+    {
+      "id": "handoff-sew-bond-token-registry-default-admin-schedule",
+      "transactionHash": "0x2fb7c61c836a35397b78ba8096a7cacbab0e53603ef5f912f4f6ea54b93e5c94",
+      "recordedBlock": 99,
+      "localBlock": 98,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "112079",
+      "gasUsed": "74053"
+    },
+    {
+      "id": "handoff-sew-bond-token-registry-default-admin-execute",
+      "transactionHash": "0x0a8b56c13f4f10d198d43e3bbe35014a4924fb2b3abe63661d98e0892bd315f5",
+      "recordedBlock": 100,
+      "localBlock": 99,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "107696",
+      "gasUsed": "96280"
+    },
+    {
+      "id": "handoff-sew-decentralized-resolution-module-timelock-schedule",
+      "transactionHash": "0xef30f98f7d420abb18ce074742390891c31303f9f1afa58a4fa1b507ea0e73c4",
+      "recordedBlock": 101,
+      "localBlock": 100,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "112578",
+      "gasUsed": "74437"
+    },
+    {
+      "id": "handoff-sew-decentralized-resolution-module-timelock-execute",
+      "transactionHash": "0x39ed75b372b420f3a9f1f78c5264627a4ee5a947dabe339fa8be95c965781862",
+      "recordedBlock": 102,
+      "localBlock": 101,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "111300",
+      "gasUsed": "99052"
+    },
+    {
+      "id": "handoff-sew-decentralized-resolution-module-default-admin-schedule",
+      "transactionHash": "0x3d866518198ea672628324f81cd55503cfdeadd0cb13182645e26ff603d06ff2",
+      "recordedBlock": 103,
+      "localBlock": 102,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "112079",
+      "gasUsed": "74053"
+    },
+    {
+      "id": "handoff-sew-decentralized-resolution-module-default-admin-execute",
+      "transactionHash": "0x50a9f095b0574e2ced85bf3b8a67d00bd4c6d6a6b17bec06028064ee38b7ec32",
+      "recordedBlock": 104,
+      "localBlock": 103,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "110801",
+      "gasUsed": "98668"
+    },
+    {
+      "id": "handoff-sew-bond-ledger-timelock-schedule",
+      "transactionHash": "0x3ba6f601124a70ed087e95bb4c1a617271a7d44edf1756639062590265f97c5b",
+      "recordedBlock": 105,
+      "localBlock": 104,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "112578",
+      "gasUsed": "74437"
+    },
+    {
+      "id": "handoff-sew-bond-ledger-timelock-execute",
+      "transactionHash": "0xc50f56e4f12569b378327e9b4ed26741766351189eead2a8712d0fac8f57a3a1",
+      "recordedBlock": 106,
+      "localBlock": 105,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "108530",
+      "gasUsed": "96921"
+    },
+    {
+      "id": "handoff-sew-bond-ledger-default-admin-schedule",
+      "transactionHash": "0x015c77933f297f29be94b358af03ef8a4e30a263f60d64968ef275f489700502",
+      "recordedBlock": 107,
+      "localBlock": 106,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "112079",
+      "gasUsed": "74053"
+    },
+    {
+      "id": "handoff-sew-bond-ledger-default-admin-execute",
+      "transactionHash": "0x8263f153cd0f48d938082677f0bce1d7a70a94043b2b0c71021a3c74b65f1c75",
+      "recordedBlock": 108,
+      "localBlock": 107,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "108030",
+      "gasUsed": "96537"
+    },
+    {
+      "id": "handoff-sew-resolver-incentive-module-timelock-schedule",
+      "transactionHash": "0x96a727bb88f0ca82e7c3909974fc9b58f8f803fcb3c557f7e53ba8b4ba8e1bd0",
+      "recordedBlock": 109,
+      "localBlock": 108,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "112578",
+      "gasUsed": "74437"
+    },
+    {
+      "id": "handoff-sew-resolver-incentive-module-timelock-execute",
+      "transactionHash": "0x98cd54911c10816f619acb7f52d0dbcac6b94276e4ef2572f7ea046373633cd0",
+      "recordedBlock": 110,
+      "localBlock": 109,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "110056",
+      "gasUsed": "98095"
+    },
+    {
+      "id": "handoff-sew-resolver-incentive-module-default-admin-schedule",
+      "transactionHash": "0x210d4abe3d68b600713f1f8f3ac26932731e8d2123e1345fb97bee02e7a506cd",
+      "recordedBlock": 111,
+      "localBlock": 110,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "112079",
+      "gasUsed": "74053"
+    },
+    {
+      "id": "handoff-sew-resolver-incentive-module-default-admin-execute",
+      "transactionHash": "0xe7a5aabef6a7cefad95773fdfe044ab5f33e324ed33d8432691c568380d9535c",
+      "recordedBlock": 112,
+      "localBlock": 111,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "109557",
+      "gasUsed": "97711"
+    },
+    {
+      "id": "gov-token-delegate",
+      "transactionHash": "0xc1df0291b49687232f6003ac7823f7541027f75a9579660c2259fd5ddb43b9b2",
+      "recordedBlock": 113,
+      "localBlock": 112,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "163256",
+      "gasUsed": "119161"
+    },
+    {
+      "id": "staking-grant-admin-timelock",
+      "transactionHash": "0x309119f8c7e4f809649859eab4a9b91caffd48440e99993086a733f7f06571dc",
+      "recordedBlock": 114,
+      "localBlock": 113,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105395",
+      "gasUsed": "68965"
+    },
+    {
+      "id": "staking-grant-timelock-timelock",
+      "transactionHash": "0xcc50cae0b2865e69f8967e5c563f51c686f9d2a3c97f02b9c71fcfe54504a1d9",
+      "recordedBlock": 115,
+      "localBlock": 114,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105895",
+      "gasUsed": "69349"
+    },
+    {
+      "id": "staking-grant-timelock-deployer",
+      "transactionHash": "0xc135a0c3d9593f8155d67cc9f939670c0ecd2cb915806fbee6f608c4078d577e",
+      "recordedBlock": 116,
+      "localBlock": 115,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105895",
+      "gasUsed": "69349"
+    },
+    {
+      "id": "staking-set-resolution-module",
+      "transactionHash": "0x1fdd44e89c5bb7cb3952cc866cf3bcf65741318022e056e36959dbd07a28d8bd",
+      "recordedBlock": 117,
+      "localBlock": 116,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "135262",
+      "gasUsed": "89839"
+    },
+    {
+      "id": "staking-set-slashing-module",
+      "transactionHash": "0x40f3c4df4091a82781ba99e5217bf86a3da2ab616926811a6bcc5c2eec01f157",
+      "recordedBlock": 118,
+      "localBlock": 117,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "132741",
+      "gasUsed": "89900"
+    },
+    {
+      "id": "staking-revoke-timelock-deployer",
+      "transactionHash": "0x1605c8d3d8e48d82e36dd5f854e84e30168df9dbdffb32c4cc1f39d16bd1e9ca",
+      "recordedBlock": 119,
+      "localBlock": 118,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "85243",
+      "gasUsed": "53563"
+    },
+    {
+      "id": "staking-revoke-admin-deployer",
+      "transactionHash": "0xac6d4935a5109252dba0671291978bb92d579508766e43c95dab630f703adfa6",
+      "recordedBlock": 120,
+      "localBlock": 119,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "82144",
+      "gasUsed": "45179"
+    },
+    {
+      "id": "slashing-grant-admin-timelock",
+      "transactionHash": "0xa7fef21969e91f233bfe69bcf8a529e3dd7a36151609cbc2fbd5516b09b9be89",
+      "recordedBlock": 121,
+      "localBlock": 120,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105319",
+      "gasUsed": "68906"
+    },
+    {
+      "id": "slashing-grant-timelock",
+      "transactionHash": "0xf2118a89682e2a252d159ecbc43822684fcf0c8ad852d0ee0ac5dd5c21b83817",
+      "recordedBlock": 122,
+      "localBlock": 121,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105818",
+      "gasUsed": "69290"
+    },
+    {
+      "id": "slashing-grant-resolution-module",
+      "transactionHash": "0xf16822d495b3c6f7dab57387551f9ae6ca948b2fe8bd1d8d53d44af606e5294e",
+      "recordedBlock": 123,
+      "localBlock": 122,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105818",
+      "gasUsed": "69290"
+    },
+    {
+      "id": "slashing-revoke-admin-deployer",
+      "transactionHash": "0xe8e8e60be806591ee7132b0471a60ede0836e235191d2f7de1d87c3ea02773d4",
+      "recordedBlock": 124,
+      "localBlock": 123,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "82086",
+      "gasUsed": "45135"
+    },
+    {
+      "id": "insurance-grant-admin-timelock",
+      "transactionHash": "0x91066d393368d638f9f707572f8dca23ad8837a459b9bcf9a5f7cd82f4d7bd83",
+      "recordedBlock": 125,
+      "localBlock": 124,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105089",
+      "gasUsed": "68729"
+    },
+    {
+      "id": "insurance-grant-timelock",
+      "transactionHash": "0x137f555b6d64bc89e233f122cbfd0c351c09e6bced78a8c785ba7b6b6f1e2e4c",
+      "recordedBlock": 126,
+      "localBlock": 125,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105588",
+      "gasUsed": "69113"
+    },
+    {
+      "id": "insurance-grant-slashing-module",
+      "transactionHash": "0xdf1a3ab49084f14984979748cefb2a85cb1c55ce21d94a0dadbfc44b644ca4b3",
+      "recordedBlock": 127,
+      "localBlock": 126,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105588",
+      "gasUsed": "69113"
+    },
+    {
+      "id": "insurance-revoke-admin-deployer",
+      "transactionHash": "0xc28dc843a1b9a5309825f9b8e243c0af7733687cbda22ac2f7d84886e836977b",
+      "recordedBlock": 128,
+      "localBlock": 127,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "80741",
+      "gasUsed": "44100"
+    },
+    {
+      "id": "timelock-grant-governor-proposer",
+      "transactionHash": "0x8ac4673b74541eb6906af65134e4ab7148a07b33de0f8e88cd2e72bb3c5683a5",
+      "recordedBlock": 129,
+      "localBlock": 128,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105684",
+      "gasUsed": "69187"
+    },
+    {
+      "id": "timelock-grant-governor-canceller",
+      "transactionHash": "0x7f04c838ec9cd0a3a4bcfec5a838b4386ad977bfd0371040ec580cab55ab2b9a",
+      "recordedBlock": 130,
+      "localBlock": 129,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105684",
+      "gasUsed": "69187"
+    },
+    {
+      "id": "timelock-grant-open-executor",
+      "transactionHash": "0x817e0ced212162e930595728114709641725926c8dc8a6aaa6d28c4c42ccbdec",
+      "recordedBlock": 131,
+      "localBlock": 130,
+      "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "deployment": false,
+      "gasLimit": "105372",
+      "gasUsed": "68947"
+    },
+    {
+      "id": "timelock-schedule-revoke-local-proposer",
+      "transactionHash": "0x7f5c3eb37694c217b457bf4b967cb5fc5010be200bc9bab420a13118577cc205",
+      "recordedBlock": 132,
+      "localBlock": 131,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "113061",
+      "gasUsed": "74809"
+    },
+    {
+      "id": "timelock-schedule-revoke-local-executor",
+      "transactionHash": "0x9e5efda551b5586b71dbaf111f582bf45ccc7f993f04f741498103960c66b149",
+      "recordedBlock": 133,
+      "localBlock": 132,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "113061",
+      "gasUsed": "74809"
+    },
+    {
+      "id": "timelock-schedule-revoke-admin-deployer",
+      "transactionHash": "0xc12ebd9a1ab79499b48ebee7f16ffc47d503c0cf750f64c6d6764d2f18d19973",
+      "recordedBlock": 134,
+      "localBlock": 133,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "112562",
+      "gasUsed": "74425"
+    },
+    {
+      "id": "timelock-execute-revoke-local-proposer",
+      "transactionHash": "0x84f71e73a8568de9ed1ef90b699b00b1311928ae530279e703c4f3cc3cf253ba",
+      "recordedBlock": 135,
+      "localBlock": 134,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "102713",
+      "gasUsed": "78947"
+    },
+    {
+      "id": "timelock-execute-revoke-local-executor",
+      "transactionHash": "0xacdb29e9f8a47bd26d2bd50d64f8ed100becf063022341becd81d70933a7b0d7",
+      "recordedBlock": 136,
+      "localBlock": 135,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "102713",
+      "gasUsed": "78947"
+    },
+    {
+      "id": "timelock-execute-revoke-admin-deployer",
+      "transactionHash": "0x2d9914e52b7440b576ea29864cd8be9ba1a253e582a4910c0069d6ff061bce23",
+      "recordedBlock": 137,
+      "localBlock": 136,
+      "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "deployment": false,
+      "gasLimit": "102214",
+      "gasUsed": "78563"
+    }
+  ],
+  "limitations": [
+    "This is local Monad execution in Foundry Anvil v1.8.0, not a public Monad Testnet rehearsal.",
+    "The local deployment journal uses chain ID 31337. This replay runs with Monad chain ID 10143 and reconstructs calls through local account impersonation.",
+    "The 30% transaction gas-limit buffer is a rehearsal input over the retained engine journal estimates; production transaction limits and priority fees must be refreshed from the actual Monad RPC immediately before use.",
+    "Signer gas totals are grouped by local test actors and do not establish funding or authority assignments for the public launch.",
+    "No profile constructor or economic parameters were approved or changed by this replay."
+  ]
+}

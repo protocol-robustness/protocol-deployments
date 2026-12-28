@@ -82,6 +82,32 @@
     "status": "partial-local-only",
     "sourceRevision": "8d73e5befb6d90094419fdeb1c11d758ba5d0625",
     "bundleRoot": "87256949ede8ce2f469e1ba67156360f598d1843c871858961faf8d8abac9a92",
+    "monadExecutionReplay": {
+      "status": "passed-local-deployment-and-bootstrap-only",
+      "evidencePath": "config/sew-dr-v3-monad/observations/local-monad-execution-replay-20261228.json",
+      "evidenceSha256": "7ebdef21c823e36466ed592f3a09d8e0228180de5a9c89b3a73349824db03767",
+      "clientVersion": "anvil/v1.8.0",
+      "executionNetwork": "Monad",
+      "chainId": 10143,
+      "artifactBundleRoot": "87256949ede8ce2f469e1ba67156360f598d1843c871858961faf8d8abac9a92",
+      "uniqueTransactionsSucceeded": 136,
+      "deploymentTransactions": 26,
+      "deploymentBundleArtifacts": 25,
+      "bootstrapTransactions": 110,
+      "gasLimitBufferBps": 3000,
+      "maximumTransactionGasLimit": "12139876",
+      "maximumCreationInitcodeBytes": 41866,
+      "maximumRuntimeBytes": 38571,
+      "runtimeArtifactLengthsMatched": true,
+      "checkedLimits": {
+        "transactionGasAtMost": 30000000,
+        "blockGasAtMost": 150000000,
+        "runtimeBytesAtMost": 131072,
+        "initcodeBytesAtMost": 262144
+      },
+      "paddedLocalDeployerCostAt102GweiWei": "8442183306000000000",
+      "scope": "Fresh local Monad Anvil execution with chain ID 10143; retained 0.3.5 deployment and bootstrap journal replay; local six-decimal token fixture; local account impersonation only."
+    },
     "stakingLifecycle": {
       "deploymentKey": "sew-dr-v3-candidate-values-local-r2",
       "specHash": "0xcc287fccb97824f54c9ec73da569c7e20cf49fbb663bbba2cd3c20779b7905c0",
@@ -148,7 +174,7 @@
       }
     },
     "limitations": [
-      "This is local Anvil evidence, not Monad runtime, gas, signer, or broadcast qualification.",
+      "Earlier lifecycle rehearsals used standard Anvil. The Monad execution replay covers deployment and bootstrap, not lifecycle execution with final launch inputs.",
       "The local slashing runs cover upheld and rejected slash appeals, timeout slash execution, insurance custody and one delayed claim; they do not establish complete economic, adversarial, or Monad qualification.",
       "The test-only slash appeal bond was set to 100,000,000 raw units for a six-decimal fixture. The observed constructor default is 100e18, which is not usable as a 6-decimal USDC amount without an explicit governance change.",
       "The launch internal-appeal curve and slash appeal bond amounts still require policy approval and source-bound configuration in the selected token's raw units."
@@ -292,7 +318,7 @@
     "observe and pin the Monad stable token identity and decimals through independent providers",
     "approve and bind the internal appeal cost curve and slash-appeal bond in the selected token's raw units; verify both against the token's observed decimals",
     "integrate the profile with the deployment engine and verify every constructor binding and role assertion",
-    "rehearse the complete graph on a Monad-equivalent local chain with Monad runtime and gas accounting",
+    "rehearse deployment and the complete lifecycle with the selected token, approved authorities, and approved economic parameters under Monad execution; the saved replay covers deployment and bootstrap only",
     "reconcile appeal bonds, stake locks, slash appeals, insurance liabilities, and all terminal claims",
     "run a read-only Monad preflight for chain ID, runtimes, funding, nonce, and gas budget",
     "obtain separate explicit broadcast authorization"
@@ -306,8 +332,8 @@
   "limitations": [
     "This profile is a blocked deployment candidate, not independent security acceptance or broadcast approval.",
     "The CI and independent clean-checkout build reproduce the pinned artifact root; this is separate-runner provenance, not an auditor-controlled build.",
-    "A two-provider observation establishes the Circle USDC candidate's identity and six decimals at one Monad Testnet block; the token is not selected. A separate two-provider read and local key-address derivation confirm the user-approved deployer address has 10 MON, nonce zero, and no code; deployment gas budget is not calculated yet.",
-    "Local Anvil deployment and lifecycle rehearsals are retained under localRehearsalEvidence; they do not establish Monad execution or gas behavior, and no public transaction has been sent.",
+    "A two-provider observation establishes the Circle USDC candidate's identity and six decimals at one Monad Testnet block; the token is not selected. A separate two-provider read and local key-address derivation confirm the user-approved deployer address has 10 MON, nonce zero, and no code. The local replay estimates about 8.44 MON for its largest local actor at 102 gwei with a 30% gas-limit buffer; final public cost and signer mapping remain unqualified.",
+    "Foundry Anvil v1.8.0 Monad execution replayed the complete deployment/bootstrap journal locally and checked the Monad limits. Lifecycle rehearsal with final launch inputs, public runtime/gas/funding preflight, and broadcast remain open; no public transaction has been sent.",
     "The DR v3 profile does not claim funded vindication redemption; reversal slashing is prohibited by source and must read back as zero."
   ]
 }

@@ -35,7 +35,7 @@ const requiredGates = [
   'observe and pin the Monad stable token identity and decimals through independent providers',
   "approve and bind the internal appeal cost curve and slash-appeal bond in the selected token's raw units; verify both against the token's observed decimals",
   'integrate the profile with the deployment engine and verify every constructor binding and role assertion',
-  'rehearse the complete graph on a Monad-equivalent local chain with Monad runtime and gas accounting',
+  'rehearse deployment and the complete lifecycle with the selected token, approved authorities, and approved economic parameters under Monad execution; the saved replay covers deployment and bootstrap only',
   'reconcile appeal bonds, stake locks, slash appeals, insurance liabilities, and all terminal claims',
   'run a read-only Monad preflight for chain ID, runtimes, funding, nonce, and gas budget',
   'obtain separate explicit broadcast authorization',
