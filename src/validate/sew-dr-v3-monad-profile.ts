@@ -95,7 +95,7 @@ export function validateSewDrV3MonadProfile(p: Record<string, any>): SewDrV3Mona
       || p.deploymentSigner?.address !== '0xE6cCa71447dE25560a3Deea43b06Ab323d557423'
       || p.deploymentSigner?.keyEnvironmentVariable !== 'MONAD_DEPLOY_KEY'
       || p.deploymentSigner?.keyAddressMatch !== 'verified-locally'
-      || p.deploymentSigner?.observationPath !== 'config/sew-dr-v3-monad/observations/deployer-address-candidate-20261228.json') {
+      || p.deploymentSigner?.observationPath !== 'config/sew-dr-v3-monad/observations/deployer-address-preflight-20261228T125030Z.json') {
     errors.push('deployer identity must match the user-approved testnet signer observation');
   }
   if (p.testEvidence?.workflowRunId !== 52171142448 || p.testEvidence?.jobId !== 161326301405
@@ -150,7 +150,7 @@ export function validateSewDrV3MonadProfile(p: Record<string, any>): SewDrV3Mona
       || p.externalDependencies?.stableToken?.runtimeCodeHash !== null
       || p.externalDependencies?.stableToken?.decimals !== null
       || p.externalDependencies?.stableToken?.status !== 'observed-candidate-awaiting-user-selection'
-      || p.externalDependencies?.stableToken?.candidateObservationPath !== 'config/sew-dr-v3-monad/observations/circle-usdc-testnet-20261228.json') {
+      || p.externalDependencies?.stableToken?.candidateObservationPath !== 'config/sew-dr-v3-monad/observations/circle-usdc-testnet-preflight-20261228T125030Z.json') {
     errors.push('stable-token identity must remain unselected while retaining its observation candidate');
   }
   if (p.economicControls?.stakingStableOnlyCollateral !== true || p.economicControls?.sewCollateralBps !== 0

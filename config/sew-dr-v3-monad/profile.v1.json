@@ -36,7 +36,7 @@
     "address": "0xE6cCa71447dE25560a3Deea43b06Ab323d557423",
     "keyEnvironmentVariable": "MONAD_DEPLOY_KEY",
     "keyAddressMatch": "verified-locally",
-    "observationPath": "config/sew-dr-v3-monad/observations/deployer-address-candidate-20261228.json"
+    "observationPath": "config/sew-dr-v3-monad/observations/deployer-address-preflight-20261228T125030Z.json"
   },
   "testEvidence": {
     "workflowRunId": 52171142448,
@@ -287,7 +287,7 @@
       "runtimeCodeHash": null,
       "decimals": null,
       "status": "observed-candidate-awaiting-user-selection",
-      "candidateObservationPath": "config/sew-dr-v3-monad/observations/circle-usdc-testnet-20261228.json"
+      "candidateObservationPath": "config/sew-dr-v3-monad/observations/circle-usdc-testnet-preflight-20261228T125030Z.json"
     },
     "chainId": 10143
   },

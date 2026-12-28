@@ -1,0 +1,53 @@
+{
+  "schema": "protocol-deployments.external-token-observation.v1",
+  "purpose": "Fresh read-only identity check for the Circle Monad Testnet USDC candidate; not token selection or deployment approval.",
+  "observedAt": "2026-12-28T12:50:30.468Z",
+  "network": {
+    "chainId": 10143,
+    "blockNumber": "92081511",
+    "blockHash": "0x464b9b9109aa34d487a93ee0a4c09664ef4ed93ba1055094e09cb1586ed8548d"
+  },
+  "candidate": {
+    "issuer": "Circle",
+    "name": "USDC",
+    "address": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+    "decimals": 6,
+    "runtimeBytes": 1798,
+    "runtimeCodeHash": "0x96215e6049ed615cdc22fea7701e85458a8e51a2df3e7d45e8f9fa1d521b5a78"
+  },
+  "providers": [
+    {
+      "name": "Monad Foundation public testnet RPC",
+      "endpoint": "https://testnet-rpc.monad.xyz",
+      "chainId": 10143,
+      "head": "92081513",
+      "blockNumber": "92081511",
+      "blockHash": "0x464b9b9109aa34d487a93ee0a4c09664ef4ed93ba1055094e09cb1586ed8548d",
+      "runtimeBytes": 1798,
+      "runtimeCodeHash": "0x96215e6049ed615cdc22fea7701e85458a8e51a2df3e7d45e8f9fa1d521b5a78",
+      "decimals": 6,
+      "symbol": "USDC",
+      "name": "USDC"
+    },
+    {
+      "name": "Ankr Monad Testnet public RPC",
+      "endpoint": "https://rpc.ankr.com/monad_testnet",
+      "chainId": 10143,
+      "head": "92081513",
+      "blockNumber": "92081511",
+      "blockHash": "0x464b9b9109aa34d487a93ee0a4c09664ef4ed93ba1055094e09cb1586ed8548d",
+      "runtimeBytes": 1798,
+      "runtimeCodeHash": "0x96215e6049ed615cdc22fea7701e85458a8e51a2df3e7d45e8f9fa1d521b5a78",
+      "decimals": 6,
+      "symbol": "USDC",
+      "name": "USDC"
+    }
+  ],
+  "issuerSource": "https://www.circle.com/multi-chain-usdc/monad",
+  "issuerAddressPage": "https://testnet.monadvision.com/token/0x534b2f3A21130d7a60830c2Df862319e593943A3",
+  "decision": "candidate-observed-awaiting-user-selection",
+  "limitations": [
+    "Both providers returned the same block hash and token runtime identity at the pinned observation block; this does not establish consensus finality or provider independence.",
+    "This is a read-only observation. It does not select the token, establish token-owner custody, or authorize a transfer, approval, signing, or deployment."
+  ]
+}

@@ -102,14 +102,20 @@ deployer's final budget or authority mapping.
 
 The profile leaves the token owner, voting delegate, Timelock admin, delay,
 Governor voting parameters, and selected stable-token address/runtime/decimals
-unresolved. A two-provider read of Circle's published Monad Testnet USDC
-candidate is retained under `observations/`; the candidate is not selected in
-the profile until you approve the token. The SEW supply is pinned to 1 billion
-tokens. The profile cannot
+unresolved. A fresh two-provider read at block `92081511` is retained in
+`observations/circle-usdc-testnet-preflight-20261228T125030Z.json`; both
+providers agree on the candidate's 1,798-byte runtime, code hash, `USDC` symbol, and six decimals. The
+candidate remains unselected until you approve the token. The SEW supply is
+pinned to 1 billion tokens. The profile cannot
 become executable until those authorities and values are approved and the new
 token demonstrates delegated voting liveness.
 
-The profile records proposed, unapproved governance defaults separately from
+The deployer preflight was refreshed at the same block: both providers report
+10 MON, nonce zero, no runtime code, a 100 gwei base fee, and a 102 gwei gas
+price. This refresh does not rederive the local key address; that earlier
+check remains timestamped separately in
+`observations/deployer-address-preflight-20261228T125030Z.json`. The profile
+records proposed, unapproved governance defaults separately from
 the constructor fields. They preserve the existing 48-hour Timelock, 500,000
 SEW proposal threshold, and 4,000,000 SEW quorum. Monad documents 300 ms
 blocks, so 40 voting-delay blocks are about 12 seconds and 2,016,000 voting
