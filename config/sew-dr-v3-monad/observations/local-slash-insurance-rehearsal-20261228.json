@@ -1,0 +1,217 @@
+{
+  "schema": "protocol-deployments.sew-dr-v3-local-slash-insurance-rehearsal.v1",
+  "status": "passed-local-only",
+  "scope": "Anvil chain 31337; 0.3.5 artifact bundle; six-decimal fixture; test-only 100 USDC slash appeal bond; local impersonation of Governor and DRM identities; no public transactions",
+  "deploymentKey": "sew-dr-v3-candidate-values-local-r2",
+  "sourceRevision": "8d73e5befb6d90094419fdeb1c11d758ba5d0625",
+  "bundleRoot": "87256949ede8ce2f469e1ba67156360f598d1843c871858961faf8d8abac9a92",
+  "deploymentSpecHash": "0xcc287fccb97824f54c9ec73da569c7e20cf49fbb663bbba2cd3c20779b7905c0",
+  "chain": {
+    "chainId": 31337,
+    "fromBlock": "171",
+    "headNumber": "189",
+    "headHash": "0x507c8c5c7b13872590fa4038f069049716454a7dfee8aa6b57f195d1d05403bd",
+    "timestamp": "1800012039"
+  },
+  "priorFlow": {
+    "slashId": "1",
+    "workflowId": "4",
+    "appeal": "rejected",
+    "slashStatus": "executed",
+    "insurancePoolBeforePayout": "102500000"
+  },
+  "checks": [
+    {
+      "name": "chain id",
+      "actual": "31337",
+      "expected": "31337",
+      "passed": true
+    },
+    {
+      "name": "slash executed",
+      "actual": "2",
+      "expected": "2",
+      "passed": true
+    },
+    {
+      "name": "appeal resolved",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "appeal rejected",
+      "actual": "false",
+      "expected": "false",
+      "passed": true
+    },
+    {
+      "name": "pending slash count",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "insurance source ledger sums to total",
+      "actual": "102500000",
+      "expected": "102500000",
+      "passed": true
+    },
+    {
+      "name": "insurance custody matches ledger",
+      "actual": "102500000",
+      "expected": "102500000",
+      "passed": true
+    },
+    {
+      "name": "payout is pending",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "payout recipient",
+      "actual": "0x976ea74026e726554db657fa54763abd0c3a0aa9",
+      "expected": "0x976ea74026e726554db657fa54763abd0c3a0aa9",
+      "passed": true
+    },
+    {
+      "name": "payout amount",
+      "actual": "10000000",
+      "expected": "10000000",
+      "passed": true
+    },
+    {
+      "name": "payout delivered",
+      "actual": "10000000",
+      "expected": "10000000",
+      "passed": true
+    },
+    {
+      "name": "insurance liability reduced by payout",
+      "actual": "10000000",
+      "expected": "10000000",
+      "passed": true
+    },
+    {
+      "name": "insurance custody reconciles after payout",
+      "actual": "92500000",
+      "expected": "92500000",
+      "passed": true
+    }
+  ],
+  "transactions": [
+    {
+      "hash": "0x802050d46e928d72c9ecf0339fa5565e74c8509aa655b7b1126244f3f8e29ec7",
+      "from": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+      "to": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "blockNumber": "171"
+    },
+    {
+      "hash": "0x24b79d7d1568b5f4c1c5befb2efea55fbec09a63eaaa0af637c15b8d9f8a043d",
+      "from": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+      "to": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "blockNumber": "172"
+    },
+    {
+      "hash": "0x5c17d6dc3d6677248ff2b47ebc1f8984f31ba02632f45f09d4925864b046682d",
+      "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "blockNumber": "173"
+    },
+    {
+      "hash": "0x4b8ac09a4aad4a8f6a652ab16554165aaa75306b4bd1875a5234ef95ab91deef",
+      "from": "0x976ea74026e726554db657fa54763abd0c3a0aa9",
+      "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "blockNumber": "174"
+    },
+    {
+      "hash": "0x6dc52c6b8e9444bdd41de896985ed8d4cb5eb46e5ab3eca3c104e52b65a74387",
+      "from": "0x976ea74026e726554db657fa54763abd0c3a0aa9",
+      "to": "0x4ed7c70f96b99c776995fb64377f0d4ab3b0e1c1",
+      "blockNumber": "175"
+    },
+    {
+      "hash": "0xea035b33a9c8f0a80d7d95908ffb858f55c3d5b301416c7d144e70f2ac29d0cd",
+      "from": "0x976ea74026e726554db657fa54763abd0c3a0aa9",
+      "to": "0x4ed7c70f96b99c776995fb64377f0d4ab3b0e1c1",
+      "blockNumber": "176"
+    },
+    {
+      "hash": "0xfdb49505a7e0499da629639dc9bb90510fec2e40e763d8291ede75a78005f321",
+      "from": "0x3aa5ebb10dc797cac828524e59a333d0a371443c",
+      "to": "0x809d550fca64d94bd9f66e60752a544199cfac3d",
+      "blockNumber": "177"
+    },
+    {
+      "hash": "0x917ccde336595567d1292b7eb55c672faf3850ee18f29e351de18eb956a3eb5c",
+      "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "blockNumber": "178"
+    },
+    {
+      "hash": "0x4c9f18dfccff52ed47ae5845a8e1c6e65f553efc597de9496f5bbb782d77ddf9",
+      "from": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+      "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "blockNumber": "179"
+    },
+    {
+      "hash": "0x1b496e9ddec51a08aa82911017cca5776751a08826e38ef1ddeabe2ad89a4e28",
+      "from": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+      "to": "0x809d550fca64d94bd9f66e60752a544199cfac3d",
+      "blockNumber": "180"
+    },
+    {
+      "hash": "0x33c2c4fe85a2cecfd7a6549affdc7b6558ddc436979cbaff8443f680df051e5d",
+      "from": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+      "to": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "blockNumber": "181"
+    },
+    {
+      "hash": "0x535399dbec2c487cc7b6c6530b5b1daa81e2abe5b8bfd5e5371492832b653ed1",
+      "from": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+      "to": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "blockNumber": "182"
+    },
+    {
+      "hash": "0x28e87a0edda5cf914e32d6f1f18fb0882d8904fe978eff29026eb2ab84261c6c",
+      "from": "0x3aa5ebb10dc797cac828524e59a333d0a371443c",
+      "to": "0x809d550fca64d94bd9f66e60752a544199cfac3d",
+      "blockNumber": "184"
+    },
+    {
+      "hash": "0xdd04016a6481502a62214d90ae3b2ebb95eacd2a71dd188295de18264fa658b0",
+      "from": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+      "to": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "blockNumber": "185"
+    },
+    {
+      "hash": "0xaa52234f31dbeea497a2f42752e341756086acab9ceafb150dee4a6c6d87e83f",
+      "from": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+      "to": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "blockNumber": "186"
+    },
+    {
+      "hash": "0x73c092e41b905ece782648286f74b95ec4758d9e05240a925c59bca09d2143d9",
+      "from": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+      "to": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "blockNumber": "188"
+    },
+    {
+      "hash": "0x77e09437937bb0d6b792655a0eaebdefbe24d980fd51ae23c735c6121cfdc36e",
+      "from": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+      "to": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "blockNumber": "189"
+    }
+  ],
+  "configurationObservation": {
+    "tokenDecimals": 6,
+    "constructorDefaultRawUnits": "100000000000000000000",
+    "testOnlyRawUnits": "100000000",
+    "selectedForLaunch": false,
+    "appealBondUpdatedEvent": {
+      "transactionHash": "0x24b79d7d1568b5f4c1c5befb2efea55fbec09a63eaaa0af637c15b8d9f8a043d",
+      "blockNumber": "172"
+    }
+  }
+}

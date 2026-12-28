@@ -35,16 +35,21 @@ Monad's gas-limit fee model.
 
 ## Local rehearsal evidence
 
-Three local-only rehearsals now use the 0.3.5 artifact root. The staking run
+Five local-only rehearsals now use the 0.3.5 artifact root. The staking run
 passed 19 checks across 9 transactions; the appeal-bond run passed 66 checks
 across 20 transactions, covering upheld and reversed internal appeals and
 BondLedger claims; the fast-parameter governance run passed 11 checks across 4
-transactions, covering proposal, vote, queue, and Timelock execution. Exact
-deployment spec hashes and evidence digests are recorded in `profile.v1.json`
-and the `observations/local-*-rehearsal-20261228.json` files. The governance
-run used 2 voting-delay blocks and a 10-block voting period only to shorten the
-local test; it does not qualify the proposed launch values or public voting
-custody.
+transactions, covering proposal, vote, queue, and Timelock execution. Two
+additional slashing runs passed 13 checks across 17 transactions and 16 checks
+across 8 transactions. Together they cover an upheld and a rejected slash
+appeal, timeout slash execution, insurance custody reconciliation, and one
+delayed insurance payout. Exact deployment spec hashes and evidence digests are
+recorded in `profile.v1.json` and the `observations/local-*-rehearsal-20261228.json`
+files. The governance run used 2 voting-delay blocks and a 10-block voting
+period only to shorten the local test; it does not qualify the proposed launch
+values or public voting custody. The upheld slash-appeal run used a synthetic
+workflow ID and locally seeded stake, so it is component lifecycle evidence,
+not an end-to-end dispute run.
 
 The appeal rehearsal exposed an important input requirement: escalation bond
 amounts are raw token units. The candidate's inherited default is `1e16`, which
@@ -56,10 +61,17 @@ curve in the selected token's raw units and verify it against the observed
 token decimals before enabling appeals.
 
 The local appeal run impersonated the Governor contract only to exercise the
-Timelock boundary for the cost-configuration transition. It did not demonstrate
-Governor voting liveness. Neither local run qualifies Monad runtime or gas
-behavior. Slash execution and appeals, insurance liabilities and claims remain
-unqualified.
+Timelock boundary for the cost-configuration transition. The slash runs also
+used local contract impersonation for the DRM and Governor identities. These
+runs did not demonstrate public Governor liveness or qualify Monad runtime and
+gas behavior.
+
+The slash contract's observed constructor default for its appeal bond is
+`100e18` raw units. The local slashing runs changed it to `100000000` raw units
+for the six-decimal fixture. That test value is not approved for launch; the
+profile requires a separately approved slash-bond amount in the selected
+token's raw units. The slashing runs provide local lifecycle evidence but do
+not complete adversarial economic qualification or a Monad rehearsal.
 
 ## Required policy and identity inputs
 
@@ -102,9 +114,12 @@ placeholder. `RUN_PAUSE_TESTS` is false, and the recovery test documents that
 3. Integrate the graph with the deployment engine and verify all constructor
    links, authorities, module snapshots, stable-token identity, and disabled
    capabilities.
-4. Run a complete Monad-equivalent local rehearsal, including appeals, stake
-   assignment and unlock, slash appeal, insurance liabilities, and claims.
-5. Perform read-only Monad runtime, funding, nonce, and gas preflight.
-6. Obtain separate broadcast authorization.
+4. Approve and bind the internal appeal cost curve and slash-appeal bond in
+   the selected token's raw units, then rerun the complete local profile
+   rehearsal.
+5. Run a Monad-equivalent rehearsal, including appeals, stake assignment and
+   unlock, slash appeal, insurance liabilities, and claims.
+6. Perform read-only Monad runtime, funding, nonce, and gas preflight.
+7. Obtain separate broadcast authorization.
 
 This file authorizes no signing or public-chain transaction.

@@ -1,0 +1,164 @@
+{
+  "schema": "protocol-deployments.sew-dr-v3-local-upheld-slash-appeal.v1",
+  "status": "passed-local-only",
+  "scope": "Anvil chain 31337; 0.3.5 artifact bundle; six-decimal fixture; test-only 100 USDC appeal bond; test resolver funded and staked locally; local impersonation of Governor and DRM identities; synthetic workflow ID 9999; no public transactions",
+  "deploymentKey": "sew-dr-v3-candidate-values-local-r2",
+  "sourceRevision": "8d73e5befb6d90094419fdeb1c11d758ba5d0625",
+  "bundleRoot": "87256949ede8ce2f469e1ba67156360f598d1843c871858961faf8d8abac9a92",
+  "deploymentSpecHash": "0xcc287fccb97824f54c9ec73da569c7e20cf49fbb663bbba2cd3c20779b7905c0",
+  "chain": {
+    "chainId": 31337,
+    "fromBlock": "189",
+    "headNumber": "197",
+    "headHash": "0x1f5ec05e115862ac26a00eafdd3f2581c0ee6cc2ab80a70d071e3f506102e225",
+    "timestamp": "1800012221"
+  },
+  "checks": [
+    {
+      "name": "chain id",
+      "actual": "31337",
+      "expected": "31337",
+      "passed": true
+    },
+    {
+      "name": "reversal slashing disabled",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "slash status reversed",
+      "actual": "3",
+      "expected": "3",
+      "passed": true
+    },
+    {
+      "name": "synthetic workflow binding",
+      "actual": "9999",
+      "expected": "9999",
+      "passed": true
+    },
+    {
+      "name": "resolver identity",
+      "actual": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+      "expected": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+      "passed": true
+    },
+    {
+      "name": "slash amount nonzero",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "appeal resolved",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "appeal upheld",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "appeal appellant is resolver",
+      "actual": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+      "expected": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+      "passed": true
+    },
+    {
+      "name": "appeal bond held cleared",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "pending slash count cleared",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "resolver stake remains custody backed",
+      "actual": "250000000000000000000",
+      "expected": "250000000000000000000",
+      "passed": true
+    },
+    {
+      "name": "resolver stake unlocked after reversal",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "resolver bond returned to pre-appeal balance",
+      "actual": "100000000",
+      "expected": "100000000",
+      "passed": true
+    },
+    {
+      "name": "insurance unchanged by upheld appeal",
+      "actual": "92500000",
+      "expected": "92500000",
+      "passed": true
+    },
+    {
+      "name": "insurance custody reconciles",
+      "actual": "92500000",
+      "expected": "92500000",
+      "passed": true
+    }
+  ],
+  "transactions": [
+    {
+      "hash": "0x0b293723eb6c6e1afbdbfd29a86ba3ffa1dd405eaa263e8fa51e22f25af22c30",
+      "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "blockNumber": "190"
+    },
+    {
+      "hash": "0xa4b2d6985d0bfca61a00b8f179f30c3dd830738f2edadd117df88a990dd3d420",
+      "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+      "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "blockNumber": "191"
+    },
+    {
+      "hash": "0xad12ad9eaf1bf47431610eae303c2a0210681b5f6085892b7a338223c334aa74",
+      "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+      "to": "0x5eb3bc0a489c5a8288765d2336659ebca68fcd00",
+      "blockNumber": "192"
+    },
+    {
+      "hash": "0x588b76714698ef8b8561f44dc632d5383a9f948ffc54db6c143cf0467551d369",
+      "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+      "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "blockNumber": "193"
+    },
+    {
+      "hash": "0x1d47fc03779b3a45a3cd77ac3f6a08a64085ef43f510a799f79d444a6c243241",
+      "from": "0x3aa5ebb10dc797cac828524e59a333d0a371443c",
+      "to": "0x809d550fca64d94bd9f66e60752a544199cfac3d",
+      "blockNumber": "194"
+    },
+    {
+      "hash": "0xaf95936d0bf0fbf267edb75beefb8fae185e96929788fa1e421df95de177d736",
+      "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+      "to": "0x809d550fca64d94bd9f66e60752a544199cfac3d",
+      "blockNumber": "195"
+    },
+    {
+      "hash": "0xc5eded003c1802308cde8b2b9539a097900bd4718175be6ad920fc2c49a9124c",
+      "from": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+      "to": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "blockNumber": "196"
+    },
+    {
+      "hash": "0x21f12703aa80692b48b78dac806e4f6be5c6738c61cdcc528bc13bb468597d2f",
+      "from": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+      "to": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "blockNumber": "197"
+    }
+  ]
+}

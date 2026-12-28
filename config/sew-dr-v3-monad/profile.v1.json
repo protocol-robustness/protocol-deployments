@@ -116,10 +116,35 @@
       "transactionsSucceeded": 4,
       "scope": "Local-only Governor proposal, vote, queue and Timelock execution with a test-only 2-block voting delay and 10-block voting period; does not establish public voting custody or approve production parameters."
     },
+    "slashingAndInsurance": {
+      "deploymentKey": "sew-dr-v3-candidate-values-local-r2",
+      "specHash": "0xcc287fccb97824f54c9ec73da569c7e20cf49fbb663bbba2cd3c20779b7905c0",
+      "rejectedSlashAppealAndInsurancePayout": {
+        "evidencePath": "config/sew-dr-v3-monad/observations/local-slash-insurance-rehearsal-20261228.json",
+        "evidenceSha256": "51138ce948ec70da90dd4304c11bff4b5af9200257a4d495cf9741d0518dd141",
+        "checksPassed": 13,
+        "transactionsSucceeded": 17,
+        "scope": "Local timeout slash, rejected resolver appeal, slash execution, insurance custody reconciliation, and delayed insurance payout; test-only 100 USDC slash appeal bond; Anvil only."
+      },
+      "upheldSlashAppeal": {
+        "evidencePath": "config/sew-dr-v3-monad/observations/local-upheld-slash-appeal-rehearsal-20261228.json",
+        "evidenceSha256": "1d1d647c5f7747cf969b702d00d1ec45d07d9e5c46e1c601606580e0abd51b55",
+        "checksPassed": 16,
+        "transactionsSucceeded": 8,
+        "scope": "Locally funded and staked resolver, upheld timeout-slash appeal, bond return and liability reconciliation; synthetic workflow ID 9999; Anvil only."
+      },
+      "slashAppealBondRawUnits": {
+        "constructorDefaultObserved": "100000000000000000000",
+        "testOnlySixDecimalValue": "100000000",
+        "tokenDecimals": 6,
+        "selectedForLaunch": false
+      }
+    },
     "limitations": [
       "This is local Anvil evidence, not Monad runtime, gas, signer, or broadcast qualification.",
-      "Slash execution, slash appeals, insurance liabilities and insurance claims remain unqualified by these rehearsals.",
-      "The launch appeal-bond curve and raw-unit amounts still require explicit policy approval and source-bound configuration."
+      "The local slashing runs cover upheld and rejected slash appeals, timeout slash execution, insurance custody and one delayed claim; they do not establish complete economic, adversarial, or Monad qualification.",
+      "The test-only slash appeal bond was set to 100,000,000 raw units for a six-decimal fixture. The observed constructor default is 100e18, which is not usable as a 6-decimal USDC amount without an explicit governance change.",
+      "The launch internal-appeal curve and slash appeal bond amounts still require policy approval and source-bound configuration in the selected token's raw units."
     ]
   },
   "artifactBundle": {
@@ -258,7 +283,7 @@
     "independent security review accepts the exact source revision and bundle root",
     "approve governance constructor parameters, initial authorities, and token delegation/liveness",
     "observe and pin the Monad stable token identity and decimals through independent providers",
-    "approve and bind the appeal-bond cost curve in the selected token's raw units; verify it against the token's observed decimals",
+    "approve and bind the internal appeal cost curve and slash-appeal bond in the selected token's raw units; verify both against the token's observed decimals",
     "integrate the profile with the deployment engine and verify every constructor binding and role assertion",
     "rehearse the complete graph on a Monad-equivalent local chain with Monad runtime and gas accounting",
     "reconcile appeal bonds, stake locks, slash appeals, insurance liabilities, and all terminal claims",

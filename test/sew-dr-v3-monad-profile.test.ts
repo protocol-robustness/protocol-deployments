@@ -93,15 +93,25 @@ describe('Sew DR v3 Monad candidate profile', () => {
     expect(rehearsal.stakingLifecycle.checksPassed).toBe(19);
     expect(rehearsal.appealBondLifecycle.checksPassed).toBe(66);
     expect(rehearsal.governanceFastTest.checksPassed).toBe(11);
+    expect(rehearsal.slashingAndInsurance.rejectedSlashAppealAndInsurancePayout.checksPassed).toBe(13);
+    expect(rehearsal.slashingAndInsurance.upheldSlashAppeal.checksPassed).toBe(16);
+    expect(rehearsal.slashingAndInsurance.slashAppealBondRawUnits.selectedForLaunch).toBe(false);
+    expect(rehearsal.slashingAndInsurance.slashAppealBondRawUnits.constructorDefaultObserved).toBe('100000000000000000000');
     expect(rehearsal.appealBondLifecycle.testOnlyEscalationCostConfig.selectedForLaunch).toBe(false);
     expect(profile.requiredQualification).toContain(
-      "approve and bind the appeal-bond cost curve in the selected token's raw units; verify it against the token's observed decimals",
+      "approve and bind the internal appeal cost curve and slash-appeal bond in the selected token's raw units; verify both against the token's observed decimals",
     );
 
-    for (const key of ['stakingLifecycle', 'appealBondLifecycle', 'governanceFastTest']) {
-      const evidence = rehearsal[key];
-      const evidencePath = path.resolve(__dirname, '..', evidence.evidencePath);
-      expect(crypto.createHash('sha256').update(fs.readFileSync(evidencePath)).digest('hex')).toBe(evidence.evidenceSha256);
+    const evidence = [
+      rehearsal.stakingLifecycle,
+      rehearsal.appealBondLifecycle,
+      rehearsal.governanceFastTest,
+      rehearsal.slashingAndInsurance.rejectedSlashAppealAndInsurancePayout,
+      rehearsal.slashingAndInsurance.upheldSlashAppeal,
+    ];
+    for (const item of evidence) {
+      const evidencePath = path.resolve(__dirname, '..', item.evidencePath);
+      expect(crypto.createHash('sha256').update(fs.readFileSync(evidencePath)).digest('hex')).toBe(item.evidenceSha256);
       const packet = JSON.parse(fs.readFileSync(evidencePath, 'utf8'));
       expect(packet.status ?? packet.result).toBe('passed-local-only');
     }
