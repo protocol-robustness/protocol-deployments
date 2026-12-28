@@ -34,6 +34,10 @@ describe('Sew DR v3 Monad candidate profile', () => {
     const reversalEnabled = structuredClone(profile);
     reversalEnabled.economicControls.reversalSlashBps = 100;
     expect(validateSewDrV3MonadProfile(reversalEnabled).valid).toBe(false);
+
+    const slashBondApproved = structuredClone(profile);
+    slashBondApproved.localRehearsalEvidence.slashingAndInsurance.slashAppealBondRawUnits.selectedForLaunch = true;
+    expect(validateSewDrV3MonadProfile(slashBondApproved).valid).toBe(false);
   });
 
   it('rejects artifact and source pin drift', () => {

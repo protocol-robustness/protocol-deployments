@@ -149,6 +149,12 @@ export function validateSewDrV3MonadProfile(p: Record<string, any>): SewDrV3Mona
   if (p.economicControls?.stakingStableOnlyCollateral !== true || p.economicControls?.sewCollateralBps !== 0
       || p.economicControls?.reversalSlashBps !== 0 || p.economicControls?.nonzeroReversalSlashSetterAllowed !== false
       || p.economicControls?.vindicationReceivableRedeemable !== false) errors.push('DR v3 economic containment policy mismatch');
+  const slashAppealBond = p.localRehearsalEvidence?.slashingAndInsurance?.slashAppealBondRawUnits;
+  if (slashAppealBond?.constructorDefaultObserved !== '100000000000000000000'
+      || slashAppealBond?.testOnlySixDecimalValue !== '100000000'
+      || slashAppealBond?.tokenDecimals !== 6 || slashAppealBond?.selectedForLaunch !== false) {
+    errors.push('slash appeal bond raw-unit mismatch must remain an explicit unapproved launch gate');
+  }
   if (p.runtimeConfiguration?.configurationRootRequired !== true
       || p.runtimeConfiguration?.includeStakingAndSlashingParameters !== true
       || p.runtimeConfiguration?.invalidateOnSlashConfigUpdated !== true
