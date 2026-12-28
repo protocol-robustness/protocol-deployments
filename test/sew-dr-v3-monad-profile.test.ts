@@ -105,13 +105,13 @@ describe('Sew DR v3 Monad candidate profile', () => {
     expect(observation.localSignerCheck.signingAttempted).toBe(false);
     expect(observation.network.chainId).toBe(10143);
     expect(observation.providers).toHaveLength(2);
-    const publicReads = observation.providers.map(({ chainId, blockNumber, blockHash, balanceWei, confirmedNonce, pendingNonce, runtimeCode }: Record<string, unknown>) => ({
-      chainId, blockNumber, blockHash, balanceWei, confirmedNonce, pendingNonce, runtimeCode,
+    const publicReads = observation.providers.map(({ chainId, blockNumber, blockHash, baseFeePerGas, balanceWei, confirmedNonce, pendingNonce, runtimeCode, gasPriceWei }: Record<string, unknown>) => ({
+      chainId, blockNumber, blockHash, baseFeePerGas, balanceWei, confirmedNonce, pendingNonce, runtimeCode, gasPriceWei,
     }));
-    expect(publicReads).toEqual([
-      { chainId: 10143, blockNumber: '92069254', blockHash: '0xf0697456a7eaa9bd01c540f7b711aa46f5807fc61bf78de75ed40360b305c0ed', balanceWei: '10000000000000000000', confirmedNonce: 0, pendingNonce: 0, runtimeCode: '0x' },
-      { chainId: 10143, blockNumber: '92069254', blockHash: '0xf0697456a7eaa9bd01c540f7b711aa46f5807fc61bf78de75ed40360b305c0ed', balanceWei: '10000000000000000000', confirmedNonce: 0, pendingNonce: 0, runtimeCode: '0x' },
-    ]);
+    expect(publicReads[0]).toEqual(publicReads[1]);
+    expect(publicReads[0]).toMatchObject({ chainId: 10143, baseFeePerGas: '100000000000', balanceWei: '10000000000000000000', confirmedNonce: 0, pendingNonce: 0, runtimeCode: '0x', gasPriceWei: '102000000000' });
+    expect(observation.network.blockNumber).toBe(publicReads[0].blockNumber);
+    expect(observation.network.blockHash).toBe(publicReads[0].blockHash);
     expect(profile.transactionPolicy.signing).toBe('not-authorized-by-this-profile');
     expect(profile.transactionPolicy.broadcast).toBe('not-authorized-by-this-profile');
   });
