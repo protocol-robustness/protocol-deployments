@@ -1,11 +1,11 @@
 {
   "schema": "protocol-deployments.external-token-observation.v1",
   "purpose": "Fresh read-only identity check for the Circle Monad Testnet USDC candidate; not token selection or deployment approval.",
-  "observedAt": "2026-12-28T10:27:36.781Z",
+  "observedAt": "2026-12-28T11:40:22.000Z",
   "network": {
     "chainId": 10143,
-    "blockNumber": "92053377",
-    "blockHash": "0xc1689853c8500fe0e80ab46f8a4180a523234affbadf66b3e665a85934e70532"
+    "blockNumber": "92067844",
+    "blockHash": "0x19ebe2426d148c1a8c4fb7ecee39d41c06cfc8b237059bb71f53b07ea5c17018"
   },
   "candidate": {
     "issuer": "Circle",
@@ -18,25 +18,25 @@
   "providers": [
     {
       "name": "Monad Foundation public testnet RPC",
-      "endpoint": "https://testnet-rpc.monad.xyz",
       "chainId": 10143,
-      "head": "92053379",
-      "blockNumber": "92053377",
-      "blockHash": "0xc1689853c8500fe0e80ab46f8a4180a523234affbadf66b3e665a85934e70532",
+      "blockNumber": "92067844",
+      "blockHash": "0x19ebe2426d148c1a8c4fb7ecee39d41c06cfc8b237059bb71f53b07ea5c17018",
       "runtimeBytes": 1798,
       "runtimeCodeHash": "0x96215e6049ed615cdc22fea7701e85458a8e51a2df3e7d45e8f9fa1d521b5a78",
-      "decimals": 6
+      "decimals": 6,
+      "endpoint": "https://testnet-rpc.monad.xyz",
+      "head": "92067844"
     },
     {
       "name": "Ankr Monad Testnet public RPC",
-      "endpoint": "https://rpc.ankr.com/monad_testnet",
       "chainId": 10143,
-      "head": "92053379",
-      "blockNumber": "92053377",
-      "blockHash": "0xc1689853c8500fe0e80ab46f8a4180a523234affbadf66b3e665a85934e70532",
+      "blockNumber": "92067844",
+      "blockHash": "0x19ebe2426d148c1a8c4fb7ecee39d41c06cfc8b237059bb71f53b07ea5c17018",
       "runtimeBytes": 1798,
       "runtimeCodeHash": "0x96215e6049ed615cdc22fea7701e85458a8e51a2df3e7d45e8f9fa1d521b5a78",
-      "decimals": 6
+      "decimals": 6,
+      "endpoint": "https://rpc.ankr.com/monad_testnet",
+      "head": "92067857"
     }
   ],
   "issuerSource": "https://www.circle.com/multi-chain-usdc/monad",
