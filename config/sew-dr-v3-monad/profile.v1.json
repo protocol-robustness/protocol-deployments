@@ -31,6 +31,13 @@
     "independentBuildBundleRoot": "87256949ede8ce2f469e1ba67156360f598d1843c871858961faf8d8abac9a92",
     "independentSecurityReview": "pending"
   },
+  "deploymentSigner": {
+    "status": "user-approved-testnet-deployer",
+    "address": "0xE6cCa71447dE25560a3Deea43b06Ab323d557423",
+    "keyEnvironmentVariable": "MONAD_DEPLOY_KEY",
+    "keyAddressMatch": "verified-locally",
+    "observationPath": "config/sew-dr-v3-monad/observations/deployer-address-candidate-20261228.json"
+  },
   "testEvidence": {
     "workflowRunId": 52171142448,
     "jobId": 161326301405,
@@ -299,7 +306,7 @@
   "limitations": [
     "This profile is a blocked deployment candidate, not independent security acceptance or broadcast approval.",
     "The CI and independent clean-checkout build reproduce the pinned artifact root; this is separate-runner provenance, not an auditor-controlled build.",
-    "A two-provider observation establishes the Circle USDC candidate's identity and six decimals at one Monad Testnet block; the token is not selected, and no deployment signer, funding, nonce, or gas preflight has been completed.",
+    "A two-provider observation establishes the Circle USDC candidate's identity and six decimals at one Monad Testnet block; the token is not selected. A separate two-provider read and local key-address derivation confirm the user-approved deployer address has 10 MON, nonce zero, and no code; deployment gas budget is not calculated yet.",
     "Local Anvil deployment and lifecycle rehearsals are retained under localRehearsalEvidence; they do not establish Monad execution or gas behavior, and no public transaction has been sent.",
     "The DR v3 profile does not claim funded vindication redemption; reversal slashing is prohibited by source and must read back as zero."
   ]

@@ -91,6 +91,13 @@ export function validateSewDrV3MonadProfile(p: Record<string, any>): SewDrV3Mona
       || source?.independentBuildJobId !== 161330273083
       || source?.independentBuildBundleRoot !== bundle?.bundleRoot
       || source?.independentSecurityReview !== 'pending') errors.push('pending independent gates were overstated');
+  if (p.deploymentSigner?.status !== 'user-approved-testnet-deployer'
+      || p.deploymentSigner?.address !== '0xE6cCa71447dE25560a3Deea43b06Ab323d557423'
+      || p.deploymentSigner?.keyEnvironmentVariable !== 'MONAD_DEPLOY_KEY'
+      || p.deploymentSigner?.keyAddressMatch !== 'verified-locally'
+      || p.deploymentSigner?.observationPath !== 'config/sew-dr-v3-monad/observations/deployer-address-candidate-20261228.json') {
+    errors.push('deployer identity must match the user-approved testnet signer observation');
+  }
   if (p.testEvidence?.workflowRunId !== 52171142448 || p.testEvidence?.jobId !== 161326301405
       || p.testEvidence?.forgeSuites !== 152 || p.testEvidence?.passed !== 1607
       || p.testEvidence?.failed !== 0 || p.testEvidence?.skipped !== 17 || p.testEvidence?.total !== 1624

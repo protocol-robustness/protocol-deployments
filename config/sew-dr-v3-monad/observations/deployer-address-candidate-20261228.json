@@ -1,0 +1,45 @@
+{
+  "schema": "protocol-deployments.monad-testnet-deployer-candidate-observation.v1",
+  "purpose": "Two-provider public preflight and local address-derivation check for the user-approved testnet deployer; no transaction was signed or broadcast.",
+  "observedAt": "2026-12-28T11:47:00.000Z",
+  "network": {
+    "chainId": 10143,
+    "blockNumber": "92069254",
+    "blockHash": "0xf0697456a7eaa9bd01c540f7b711aa46f5807fc61bf78de75ed40360b305c0ed"
+  },
+  "candidateAddress": "0xE6cCa71447dE25560a3Deea43b06Ab323d557423",
+  "localSignerCheck": {
+    "checkedAt": "2026-12-28T12:04:33Z",
+    "environmentVariable": "MONAD_DEPLOY_KEY",
+    "derivedAddress": "0xE6cCa71447dE25560a3Deea43b06Ab323d557423",
+    "matchesCandidate": true,
+    "privateKeyRecorded": false,
+    "signingAttempted": false
+  },
+  "providers": [
+    {
+      "name": "Monad Foundation public testnet RPC",
+      "endpoint": "https://testnet-rpc.monad.xyz",
+      "chainId": 10143,
+      "head": 92069254,
+      "blockNumber": "92069254",
+      "blockHash": "0xf0697456a7eaa9bd01c540f7b711aa46f5807fc61bf78de75ed40360b305c0ed",
+      "balanceWei": "10000000000000000000",
+      "confirmedNonce": 0,
+      "pendingNonce": 0,
+      "runtimeCode": "0x"
+    },
+    {
+      "name": "Ankr Monad Testnet public RPC",
+      "endpoint": "https://rpc.ankr.com/monad_testnet",
+      "chainId": 10143,
+      "head": 92069254,
+      "blockNumber": "92069254",
+      "blockHash": "0xf0697456a7eaa9bd01c540f7b711aa46f5807fc61bf78de75ed40360b305c0ed",
+      "balanceWei": "10000000000000000000",
+      "confirmedNonce": 0,
+      "pendingNonce": 0,
+      "runtimeCode": "0x"
+    }
+  ]
+}

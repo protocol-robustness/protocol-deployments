@@ -38,6 +38,10 @@ describe('Sew DR v3 Monad candidate profile', () => {
     const slashBondApproved = structuredClone(profile);
     slashBondApproved.localRehearsalEvidence.slashingAndInsurance.slashAppealBondRawUnits.selectedForLaunch = true;
     expect(validateSewDrV3MonadProfile(slashBondApproved).valid).toBe(false);
+
+    const mismatchedSigner = structuredClone(profile);
+    mismatchedSigner.deploymentSigner.address = '0x0000000000000000000000000000000000000001';
+    expect(validateSewDrV3MonadProfile(mismatchedSigner).valid).toBe(false);
   });
 
   it('rejects artifact and source pin drift', () => {
@@ -87,6 +91,29 @@ describe('Sew DR v3 Monad candidate profile', () => {
     expect(observation.providers[0].chainId).toBe(10143);
     expect(observation.providers[0].blockNumber).toBe(observation.providers[1].blockNumber);
     expect(observation.providers[0].runtimeCodeHash).toBe(observation.providers[1].runtimeCodeHash);
+  });
+
+  it('records the user-approved deployer identity without authorizing signing or broadcast', () => {
+    const observationPath = path.resolve(__dirname, '..', profile.deploymentSigner.observationPath);
+    const observation = JSON.parse(fs.readFileSync(observationPath, 'utf8'));
+    expect(profile.deploymentSigner.status).toBe('user-approved-testnet-deployer');
+    expect(profile.deploymentSigner.address).toBe(observation.candidateAddress);
+    expect(profile.deploymentSigner.keyEnvironmentVariable).toBe('MONAD_DEPLOY_KEY');
+    expect(observation.localSignerCheck.derivedAddress).toBe(observation.candidateAddress);
+    expect(observation.localSignerCheck.matchesCandidate).toBe(true);
+    expect(observation.localSignerCheck.privateKeyRecorded).toBe(false);
+    expect(observation.localSignerCheck.signingAttempted).toBe(false);
+    expect(observation.network.chainId).toBe(10143);
+    expect(observation.providers).toHaveLength(2);
+    const publicReads = observation.providers.map(({ chainId, blockNumber, blockHash, balanceWei, confirmedNonce, pendingNonce, runtimeCode }: Record<string, unknown>) => ({
+      chainId, blockNumber, blockHash, balanceWei, confirmedNonce, pendingNonce, runtimeCode,
+    }));
+    expect(publicReads).toEqual([
+      { chainId: 10143, blockNumber: '92069254', blockHash: '0xf0697456a7eaa9bd01c540f7b711aa46f5807fc61bf78de75ed40360b305c0ed', balanceWei: '10000000000000000000', confirmedNonce: 0, pendingNonce: 0, runtimeCode: '0x' },
+      { chainId: 10143, blockNumber: '92069254', blockHash: '0xf0697456a7eaa9bd01c540f7b711aa46f5807fc61bf78de75ed40360b305c0ed', balanceWei: '10000000000000000000', confirmedNonce: 0, pendingNonce: 0, runtimeCode: '0x' },
+    ]);
+    expect(profile.transactionPolicy.signing).toBe('not-authorized-by-this-profile');
+    expect(profile.transactionPolicy.broadcast).toBe('not-authorized-by-this-profile');
   });
 
   it('pins local rehearsal evidence and leaves six-decimal appeal economics unapproved', () => {
