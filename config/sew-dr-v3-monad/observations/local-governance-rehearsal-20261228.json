@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "scope": "Local-only Governor -> Timelock proposal, vote, queue and execution with a deliberately short 2-block delay/10-block voting period. Does not qualify the proposed production delay/period, public voting custody, Monad, or broadcast.",
+  "deploymentKey": "sew-dr-v3-governor-fast-local-r3",
+  "deploymentId": "ed394efc-8559-443a-9f18-e03748f90cf2",
+  "specHash": "0xbf7a926b70b813a347af03cf9aba23c8eb7d6682567427ab42323b16e03f289a",
+  "chainId": 31337,
+  "addresses": {
+    "governor": "0x19ceccd6942ad38562ee10bafd44776ceb67e923",
+    "token": "0xb0f05d25e41fbc2b52013099ed9616f1206ae21b",
+    "timelock": "0x976fcd02f7c4773dd89c309fbf55d5923b4c98a1",
+    "vault": "0x870526b7973b56163a6997bb7c886f5e4ea53638"
+  },
+  "proposer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "transactions": [
+    {
+      "functionName": "propose",
+      "hash": "0x2db2ceba9f0e5a0b039c1202a2ebc3566f64477494cbbb50b77ff87c37e9ffc1",
+      "blockNumber": "321",
+      "blockHash": "0xff8b69a24a4c8ad7287e95b3a42357457481803a63c55d4a4c84a6cd820505d6"
+    },
+    {
+      "functionName": "castVote",
+      "hash": "0x871f7ad88d5067c704e412d5279b4ed6be799fa028f81163b9e081440b9777d3",
+      "blockNumber": "326",
+      "blockHash": "0x9c3be61ee3479a8e0a10078ef700077575f07ff781770db8f2d7e3c7998c5f5e"
+    },
+    {
+      "functionName": "queue",
+      "hash": "0x9fbcafdd2261c8044688a3ebe227cb703900518921dbce4da24224231632d267",
+      "blockNumber": "335",
+      "blockHash": "0x94c4dd8702a101bf99ad35539ce11d39c8e5e6defb47376e4f17649268681e55"
+    },
+    {
+      "functionName": "execute",
+      "hash": "0xad709365005ce246af00bc87f112772d37563a72a6a600fae6e93106a5713567",
+      "blockNumber": "336",
+      "blockHash": "0x1c5c98cd9e75a7a1d0645202a60566ffab375a40b6e72afd1f79bc81d604de24"
+    }
+  ],
+  "checks": [
+    {
+      "name": "local chain id",
+      "actual": "31337",
+      "expected": "31337",
+      "passed": true
+    },
+    {
+      "name": "Governor token binding",
+      "actual": "0xB0f05d25e41FbC2b52013099ED9616f1206Ae21B",
+      "expected": "0xb0f05d25e41fbc2b52013099ed9616f1206ae21b",
+      "passed": true
+    },
+    {
+      "name": "Governor Timelock binding",
+      "actual": "0x976fcd02f7C4773dd89C309fBF55D5923B4c98a1",
+      "expected": "0x976fcd02f7c4773dd89c309fbf55d5923b4c98a1",
+      "passed": true
+    },
+    {
+      "name": "voter meets proposal threshold",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "voter meets absolute quorum",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "proposal active before vote",
+      "actual": "1",
+      "expected": "1",
+      "passed": true
+    },
+    {
+      "name": "voter cast affirmative vote",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "proposal succeeded after voting period",
+      "actual": "4",
+      "expected": "4",
+      "passed": true
+    },
+    {
+      "name": "proposal queued",
+      "actual": "5",
+      "expected": "5",
+      "passed": true
+    },
+    {
+      "name": "proposal executed",
+      "actual": "7",
+      "expected": "7",
+      "passed": true
+    },
+    {
+      "name": "Timelock-executed Sew setting changed",
+      "actual": "11",
+      "expected": "11",
+      "passed": true
+    }
+  ],
+  "parameters": {
+    "votingDelayBlocks": "2",
+    "votingPeriodBlocks": "10",
+    "proposalThreshold": "500000000000000000000000",
+    "absoluteQuorum": "4000000000000000000000000",
+    "voterVotes": "1000000000000000000000000000"
+  },
+  "proposal": {
+    "id": "4196698644100688280592570875796839582333070438867275660793431001359843056707",
+    "description": "Sew DR v3 local governance rehearsal sew-dr-v3-governor-fast-local-r3 at 320",
+    "snapshot": "323",
+    "deadline": "333",
+    "beforeValue": "10",
+    "afterValue": "11"
+  },
+  "completedAt": "2026-12-28T09:54:17.129Z",
+  "status": "passed-local-only",
+  "sourceRevision": "8d73e5befb6d90094419fdeb1c11d758ba5d0625",
+  "bundleRoot": "87256949ede8ce2f469e1ba67156360f598d1843c871858961faf8d8abac9a92",
+  "testOnlyGovernanceParameters": {
+    "votingDelayBlocks": 2,
+    "votingPeriodBlocks": 10,
+    "proposalThresholdWei": "500000000000000000000000",
+    "absoluteQuorumWei": "4000000000000000000000000"
+  }
+}

@@ -92,12 +92,13 @@ describe('Sew DR v3 Monad candidate profile', () => {
     expect(rehearsal.bundleRoot).toBe(profile.artifactBundle.bundleRoot);
     expect(rehearsal.stakingLifecycle.checksPassed).toBe(19);
     expect(rehearsal.appealBondLifecycle.checksPassed).toBe(66);
+    expect(rehearsal.governanceFastTest.checksPassed).toBe(11);
     expect(rehearsal.appealBondLifecycle.testOnlyEscalationCostConfig.selectedForLaunch).toBe(false);
     expect(profile.requiredQualification).toContain(
       "approve and bind the appeal-bond cost curve in the selected token's raw units; verify it against the token's observed decimals",
     );
 
-    for (const key of ['stakingLifecycle', 'appealBondLifecycle']) {
+    for (const key of ['stakingLifecycle', 'appealBondLifecycle', 'governanceFastTest']) {
       const evidence = rehearsal[key];
       const evidencePath = path.resolve(__dirname, '..', evidence.evidencePath);
       expect(crypto.createHash('sha256').update(fs.readFileSync(evidencePath)).digest('hex')).toBe(evidence.evidenceSha256);

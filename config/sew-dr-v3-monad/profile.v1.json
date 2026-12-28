@@ -107,6 +107,15 @@
       },
       "governanceSimulation": "Local Timelock role impersonation exercised the configured Timelock boundary; this is not Governor voting-liveness evidence."
     },
+    "governanceFastTest": {
+      "deploymentKey": "sew-dr-v3-governor-fast-local-r3",
+      "specHash": "0xbf7a926b70b813a347af03cf9aba23c8eb7d6682567427ab42323b16e03f289a",
+      "evidencePath": "config/sew-dr-v3-monad/observations/local-governance-rehearsal-20261228.json",
+      "evidenceSha256": "79b42a4cd5b9a82119416421e01c022f8c752d162fb2720b6925e9fd2dfd3684",
+      "checksPassed": 11,
+      "transactionsSucceeded": 4,
+      "scope": "Local-only Governor proposal, vote, queue and Timelock execution with a test-only 2-block voting delay and 10-block voting period; does not establish public voting custody or approve production parameters."
+    },
     "limitations": [
       "This is local Anvil evidence, not Monad runtime, gas, signer, or broadcast qualification.",
       "Slash execution, slash appeals, insurance liabilities and insurance claims remain unqualified by these rehearsals.",

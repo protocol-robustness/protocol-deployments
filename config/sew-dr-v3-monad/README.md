@@ -35,12 +35,16 @@ Monad's gas-limit fee model.
 
 ## Local rehearsal evidence
 
-Two local-only rehearsals now use the 0.3.5 artifact root and a six-decimal
-stable-token fixture. The staking run passed 19 checks across 9 transactions;
-the appeal-bond run passed 66 checks across 20 transactions, covering upheld
-and reversed internal appeals and BondLedger claims. Their exact deployment
-spec hashes and evidence digests are recorded in `profile.v1.json` and the
-`observations/local-*-rehearsal-20261228.json` files.
+Three local-only rehearsals now use the 0.3.5 artifact root. The staking run
+passed 19 checks across 9 transactions; the appeal-bond run passed 66 checks
+across 20 transactions, covering upheld and reversed internal appeals and
+BondLedger claims; the fast-parameter governance run passed 11 checks across 4
+transactions, covering proposal, vote, queue, and Timelock execution. Exact
+deployment spec hashes and evidence digests are recorded in `profile.v1.json`
+and the `observations/local-*-rehearsal-20261228.json` files. The governance
+run used 2 voting-delay blocks and a 10-block voting period only to shorten the
+local test; it does not qualify the proposed launch values or public voting
+custody.
 
 The appeal rehearsal exposed an important input requirement: escalation bond
 amounts are raw token units. The candidate's inherited default is `1e16`, which
