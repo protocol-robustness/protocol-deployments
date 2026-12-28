@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import * as fs from 'fs';
 import * as path from 'path';
+import * as crypto from 'crypto';
 import { validateSewDrV3MonadProfile } from '../src/validate/sew-dr-v3-monad-profile';
 
 const file = path.resolve(__dirname, '../config/sew-dr-v3-monad/profile.v1.json');
@@ -45,5 +46,29 @@ describe('Sew DR v3 Monad candidate profile', () => {
     const changed = structuredClone(profile);
     changed.sourceEvidence.independentBuildBundleRoot = '0'.repeat(64);
     expect(validateSewDrV3MonadProfile(changed).valid).toBe(false);
+  });
+
+  it('keeps the CI artifact fixture source-bound and verifies every artifact file hash', () => {
+    const fixtureRoot = path.resolve(__dirname, '..', profile.artifactBundle.engineFixturePath);
+    const manifest = JSON.parse(fs.readFileSync(path.join(fixtureRoot, 'manifest.json'), 'utf8'));
+    const provenance = JSON.parse(fs.readFileSync(path.join(fixtureRoot, 'build-info/provenance.json'), 'utf8'));
+    const artifacts = Object.values(manifest.artifacts) as Array<{ artifactFile: string; fileSha256: string }>;
+
+    expect(manifest.packageName).toBe(profile.artifactBundle.packageName);
+    expect(manifest.bundleVersion).toBe(profile.artifactBundle.version);
+    expect(manifest.bundleRoot).toBe(profile.artifactBundle.bundleRoot);
+    expect(artifacts).toHaveLength(profile.artifactBundle.artifactCount);
+    expect(provenance.source.repository).toBe(profile.sourceEvidence.repository);
+    expect(provenance.source.commit).toBe(profile.sourceEvidence.revision);
+    expect(provenance.source.dirty).toBe(false);
+    expect(provenance.build.profile).toBe(profile.artifactBundle.buildProfile);
+    expect(provenance.build.compiler.version).toBe('0.8.37+commit.f401782d');
+    expect(provenance.build.settings.evmVersion).toBe('osaka');
+    expect(provenance.build.settings.viaIR).toBe(true);
+
+    for (const artifact of artifacts) {
+      const bytes = fs.readFileSync(path.join(fixtureRoot, artifact.artifactFile));
+      expect(crypto.createHash('sha256').update(bytes).digest('hex')).toBe(artifact.fileSha256);
+    }
   });
 });

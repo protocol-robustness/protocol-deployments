@@ -79,6 +79,7 @@
     "artifactCount": 25,
     "sourceRevision": "8d73e5befb6d90094419fdeb1c11d758ba5d0625",
     "localDeterministicExport": true,
+    "engineFixturePath": "fixtures/releases/sew-dr-v3-0.3.5/packages/@sew/deployables",
     "ciArtifactArchive": "sew-dr-v3-8d73e5befb6d90094419fdeb1c11d758ba5d0625",
     "ciArtifactArchiveSha256": "d7f3400b9a44dbf101caae95ce2cecc5174f6b51b8f79105d5a61827d650be10"
   },

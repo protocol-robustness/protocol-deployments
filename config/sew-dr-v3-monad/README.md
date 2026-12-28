@@ -15,6 +15,9 @@ passed. The rebuild ran as job `161330273083` in workflow `52171142448` and
 reproduced the DR v3 root above. Independent security review of that exact
 candidate remains pending. The CI-exported artifact archive SHA-256 is
 `d7f3400b9a44dbf101caae95ce2cecc5174f6b51b8f79105d5a61827d650be10`.
+The extracted CI package is retained at
+`fixtures/releases/sew-dr-v3-0.3.5/packages/@sew/deployables`; the profile test
+checks its provenance and all 25 artifact file hashes.
 
 ## Graph
 

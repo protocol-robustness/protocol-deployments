@@ -80,7 +80,8 @@ export function validateSewDrV3MonadProfile(p: Record<string, any>): SewDrV3Mona
   const bundle = p.artifactBundle;
   if (bundle?.packageName !== '@sew/deployables' || bundle?.version !== '0.3.5'
       || bundle?.buildProfile !== 'sew-dr-v3' || bundle?.bundleRoot !== '87256949ede8ce2f469e1ba67156360f598d1843c871858961faf8d8abac9a92'
-      || bundle?.artifactCount !== 25 || bundle?.sourceRevision !== source?.revision) {
+      || bundle?.artifactCount !== 25 || bundle?.sourceRevision !== source?.revision
+      || bundle?.engineFixturePath !== 'fixtures/releases/sew-dr-v3-0.3.5/packages/@sew/deployables') {
     errors.push('artifact identity is not bound to the source candidate');
   }
   if (source?.hostedCi !== 'success' || source?.hostedCiRunId !== 52171142448
