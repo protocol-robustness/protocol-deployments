@@ -84,4 +84,25 @@ describe('Sew DR v3 Monad candidate profile', () => {
     expect(observation.providers[0].blockNumber).toBe(observation.providers[1].blockNumber);
     expect(observation.providers[0].runtimeCodeHash).toBe(observation.providers[1].runtimeCodeHash);
   });
+
+  it('pins local rehearsal evidence and leaves six-decimal appeal economics unapproved', () => {
+    const rehearsal = profile.localRehearsalEvidence;
+    expect(rehearsal.status).toBe('partial-local-only');
+    expect(rehearsal.sourceRevision).toBe(profile.sourceEvidence.revision);
+    expect(rehearsal.bundleRoot).toBe(profile.artifactBundle.bundleRoot);
+    expect(rehearsal.stakingLifecycle.checksPassed).toBe(19);
+    expect(rehearsal.appealBondLifecycle.checksPassed).toBe(66);
+    expect(rehearsal.appealBondLifecycle.testOnlyEscalationCostConfig.selectedForLaunch).toBe(false);
+    expect(profile.requiredQualification).toContain(
+      "approve and bind the appeal-bond cost curve in the selected token's raw units; verify it against the token's observed decimals",
+    );
+
+    for (const key of ['stakingLifecycle', 'appealBondLifecycle']) {
+      const evidence = rehearsal[key];
+      const evidencePath = path.resolve(__dirname, '..', evidence.evidencePath);
+      expect(crypto.createHash('sha256').update(fs.readFileSync(evidencePath)).digest('hex')).toBe(evidence.evidenceSha256);
+      const packet = JSON.parse(fs.readFileSync(evidencePath, 'utf8'));
+      expect(packet.status ?? packet.result).toBe('passed-local-only');
+    }
+  });
 });

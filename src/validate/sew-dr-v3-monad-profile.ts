@@ -33,6 +33,7 @@ const requiredGates = [
   'independent security review accepts the exact source revision and bundle root',
   'approve governance constructor parameters, initial authorities, and token delegation/liveness',
   'observe and pin the Monad stable token identity and decimals through independent providers',
+  "approve and bind the appeal-bond cost curve in the selected token's raw units; verify it against the token's observed decimals",
   'integrate the profile with the deployment engine and verify every constructor binding and role assertion',
   'rehearse the complete graph on a Monad-equivalent local chain with Monad runtime and gas accounting',
   'reconcile appeal bonds, stake locks, slash appeals, insurance liabilities, and all terminal claims',

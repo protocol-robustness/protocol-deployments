@@ -1,4 +1,5 @@
 node_modules/
+node_modules
 dist/
 cache/
 artifacts/
@@ -12,6 +13,10 @@ artifacts/
 coverage/
 lib
 /test/fixtures/dqi-circle-proxy/out/
+
+# Local-only six-decimal fixture compiler output; the committed release artifact
+# under fixtures/releases is the reproducible input consumed by the runner.
+/fixtures/local-stable6/out/
 
 # Local deployment records and ledger state are never committed. Use
 # `deployments/*` (not `deployments/`) so the README can still be re-included:

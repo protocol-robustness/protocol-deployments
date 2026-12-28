@@ -71,6 +71,48 @@
     ],
     "notes": "The pause tests are disabled by TestConfig.RUN_PAUSE_TESTS=false; test_recovery_accounting is a placeholder skipped because EscrowVault has no recoverERC20 method. Governance fork tests lack configured deployments/proposals. These skipped cases are not accepted as deployment evidence."
   },
+  "localRehearsalEvidence": {
+    "status": "partial-local-only",
+    "sourceRevision": "8d73e5befb6d90094419fdeb1c11d758ba5d0625",
+    "bundleRoot": "87256949ede8ce2f469e1ba67156360f598d1843c871858961faf8d8abac9a92",
+    "stakingLifecycle": {
+      "deploymentKey": "sew-dr-v3-candidate-values-local-r2",
+      "specHash": "0xcc287fccb97824f54c9ec73da569c7e20cf49fbb663bbba2cd3c20779b7905c0",
+      "evidencePath": "config/sew-dr-v3-monad/observations/local-staking-rehearsal-20261228.json",
+      "evidenceSha256": "f82fa1463b18392c212c24c56ca8af30e6de626c8626904e667b345a63fbbf98",
+      "checksPassed": 19,
+      "transactionsSucceeded": 9,
+      "scope": "Anvil chain 31337; six-decimal fixture; stake assignment, lock through pending settlement, finalization and unlock; reversal slashing remains disabled"
+    },
+    "appealBondLifecycle": {
+      "deploymentKey": "sew-dr-v3-candidate-values-local-r5",
+      "specHash": "0x8152de5f82ab63b99aa5d396280a654f61fc87556922780cfa23285265087310",
+      "evidencePath": "config/sew-dr-v3-monad/observations/local-appeal-bond-rehearsal-20261228.json",
+      "evidenceSha256": "4c8c50f704ba22fb470f58c114fb3a5473e1055ebfa587d27ace339477f16339",
+      "checksPassed": 66,
+      "transactionsSucceeded": 20,
+      "scope": "Anvil chain 31337; six-decimal fixture; both upheld and reversed internal appeals, BondLedger disposition and claims",
+      "testOnlyEscalationCostConfig": {
+        "curveType": 1,
+        "baseCostRawTokenUnits": "10000",
+        "stepSizeRawTokenUnits": "10000",
+        "tokenDecimals": 6,
+        "selectedForLaunch": false
+      },
+      "initialDefaultObservation": {
+        "baseCostRawTokenUnits": "10000000000000000",
+        "tokenDecimals": 6,
+        "observedAppealQuoteBondAmount": "10000000000000000",
+        "result": "local ERC20 transfer reverted for insufficient balance under the inherited default"
+      },
+      "governanceSimulation": "Local Timelock role impersonation exercised the configured Timelock boundary; this is not Governor voting-liveness evidence."
+    },
+    "limitations": [
+      "This is local Anvil evidence, not Monad runtime, gas, signer, or broadcast qualification.",
+      "Slash execution, slash appeals, insurance liabilities and insurance claims remain unqualified by these rehearsals.",
+      "The launch appeal-bond curve and raw-unit amounts still require explicit policy approval and source-bound configuration."
+    ]
+  },
   "artifactBundle": {
     "packageName": "@sew/deployables",
     "version": "0.3.5",
@@ -207,6 +249,7 @@
     "independent security review accepts the exact source revision and bundle root",
     "approve governance constructor parameters, initial authorities, and token delegation/liveness",
     "observe and pin the Monad stable token identity and decimals through independent providers",
+    "approve and bind the appeal-bond cost curve in the selected token's raw units; verify it against the token's observed decimals",
     "integrate the profile with the deployment engine and verify every constructor binding and role assertion",
     "rehearse the complete graph on a Monad-equivalent local chain with Monad runtime and gas accounting",
     "reconcile appeal bonds, stake locks, slash appeals, insurance liabilities, and all terminal claims",
@@ -222,7 +265,8 @@
   "limitations": [
     "This profile is a blocked deployment candidate, not independent security acceptance or broadcast approval.",
     "The CI and independent clean-checkout build reproduce the pinned artifact root; this is separate-runner provenance, not an auditor-controlled build.",
-    "No Monad chain observation, gas preflight, deployment rehearsal, signature, or public transaction is established by this file.",
+    "A two-provider observation establishes the Circle USDC candidate's identity and six decimals at one Monad Testnet block; the token is not selected, and no deployment signer, funding, nonce, or gas preflight has been completed.",
+    "Local Anvil deployment and lifecycle rehearsals are retained under localRehearsalEvidence; they do not establish Monad execution or gas behavior, and no public transaction has been sent.",
     "The DR v3 profile does not claim funded vindication redemption; reversal slashing is prohibited by source and must read back as zero."
   ]
 }

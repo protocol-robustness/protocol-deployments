@@ -1,10 +1,11 @@
 {
   "schema": "protocol-deployments.external-token-observation.v1",
-  "purpose": "Read-only identity check for a possible Monad Testnet stable-token dependency; not token selection or deployment approval.",
-  "observedAt": "2026-12-28T07:53:43Z",
+  "purpose": "Fresh read-only identity check for the Circle Monad Testnet USDC candidate; not token selection or deployment approval.",
+  "observedAt": "2026-12-28T10:27:36.781Z",
   "network": {
     "chainId": 10143,
-    "blockNumber": 92023037
+    "blockNumber": "92053377",
+    "blockHash": "0xc1689853c8500fe0e80ab46f8a4180a523234affbadf66b3e665a85934e70532"
   },
   "candidate": {
     "issuer": "Circle",
@@ -19,7 +20,9 @@
       "name": "Monad Foundation public testnet RPC",
       "endpoint": "https://testnet-rpc.monad.xyz",
       "chainId": 10143,
-      "blockNumber": 92023037,
+      "head": "92053379",
+      "blockNumber": "92053377",
+      "blockHash": "0xc1689853c8500fe0e80ab46f8a4180a523234affbadf66b3e665a85934e70532",
       "runtimeBytes": 1798,
       "runtimeCodeHash": "0x96215e6049ed615cdc22fea7701e85458a8e51a2df3e7d45e8f9fa1d521b5a78",
       "decimals": 6
@@ -28,7 +31,9 @@
       "name": "Ankr Monad Testnet public RPC",
       "endpoint": "https://rpc.ankr.com/monad_testnet",
       "chainId": 10143,
-      "blockNumber": 92023037,
+      "head": "92053379",
+      "blockNumber": "92053377",
+      "blockHash": "0xc1689853c8500fe0e80ab46f8a4180a523234affbadf66b3e665a85934e70532",
       "runtimeBytes": 1798,
       "runtimeCodeHash": "0x96215e6049ed615cdc22fea7701e85458a8e51a2df3e7d45e8f9fa1d521b5a78",
       "decimals": 6

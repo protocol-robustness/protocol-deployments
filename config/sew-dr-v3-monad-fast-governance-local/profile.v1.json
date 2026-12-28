@@ -1,0 +1,228 @@
+{
+  "schema": "protocol-deployments.sew-dr-v3-monad-profile.v1",
+  "profileId": "sew/dr-v3/local-governor-transition-rehearsal",
+  "classification": "testnet-candidate-security-acceptance-pending",
+  "purpose": "Local-only rehearsal of Governor-to-Timelock-to-Sew execution with shortened voting windows; not a Monad deployment candidate.",
+  "network": {
+    "name": "Monad Testnet",
+    "chainId": 10143,
+    "kind": "testnet",
+    "runtimeLimitBytes": 131072,
+    "initcodeLimitBytes": 262144,
+    "runtimeFeeBasis": "gas-limit"
+  },
+  "readiness": {
+    "status": "blocked",
+    "deploymentEnabled": false,
+    "operationEnabled": false,
+    "broadcastAllowed": false,
+    "qualification": "source-profile-gate-hosted-ci-and-independent-build-passed-independent-security-review-pending"
+  },
+  "sourceEvidence": {
+    "repository": "Sew-Protocol/sew-protocol",
+    "revision": "8d73e5befb6d90094419fdeb1c11d758ba5d0625",
+    "sourceTreeClean": true,
+    "localProfileGate": "sew-protocol scripts/test-sew-dr-v3-deployables.ts; source-bound; 25 artifacts; deterministic export",
+    "hostedCi": "success",
+    "hostedCiRunId": 52171142448,
+    "independentCleanRebuild": "success",
+    "independentBuildRunId": 52171142448,
+    "independentBuildJobId": 161330273083,
+    "independentBuildBundleRoot": "87256949ede8ce2f469e1ba67156360f598d1843c871858961faf8d8abac9a92",
+    "independentSecurityReview": "pending"
+  },
+  "testEvidence": {
+    "workflowRunId": 52171142448,
+    "jobId": 161326301405,
+    "forgeSuites": 152,
+    "passed": 1607,
+    "failed": 0,
+    "skipped": 17,
+    "total": 1624,
+    "skippedTests": [
+      "test/foundry/modules/AaveYieldModuleForkTest.sol:AaveYieldModuleForkTest.setUp()",
+      "test/foundry/modules/AaveYieldModuleForkTestExpanded.sol:AaveYieldModuleForkTestExpanded.setUp()",
+      "test/foundry/modules/AaveYieldModuleForkTestExpanded.sol:AaveYieldModuleForkTestPinned.setUp()",
+      "test/foundry/governance/GovForkSim.t.sol:GovForkSim.testForkInvariants() — ESCROWABLE_ERC20_ADDRESS is not configured",
+      "test/foundry/governance/GovForkSim.t.sol:GovForkSim.testForkProposalExecute() — GOVERNOR_ADDRESS and TIMELOCK_ADDRESS are required",
+      "test/foundry/governance/GovForkSim.t.sol:GovForkSim.testForkProposalExecution() — GOVERNOR_ADDRESS is not configured",
+      "test/foundry/governance/GovForkSim.t.sol:GovForkSim.testForkProposalQueue() — GOVERNOR_ADDRESS and TIMELOCK_ADDRESS are required",
+      "test/foundry/governance/GovForkSim.t.sol:GovForkSim.testReadProposalArtifact() — proposal JSON artifacts are not loaded by this placeholder suite",
+      "test/foundry/modules/AaveYieldModuleMainnetAccrualE2E.t.sol:AaveYieldModuleMainnetAccrualE2ETest.setUp()",
+      "test/foundry/modules/AaveYieldModuleMainnetForkTest.sol:AaveYieldModuleMainnetForkTest.setUp()",
+      "test/foundry/governance/EmergencyRecoveryProposal.t.sol:EmergencyRecoveryProposalTest.setUp()",
+      "test/foundry/testnet/Phase0BaseSepoliaFork.t.sol:Phase0BaseSepoliaForkTest.setUp()",
+      "test/foundry/testnet/Phase1CoreJourneysBaseSepoliaFork.t.sol:Phase1CoreJourneysBaseSepoliaForkTest.setUp()",
+      "test/foundry/core/EscrowLifecycle.t.sol:EscrowLifecycleTest.test_PauseUnpause_AccessControl()",
+      "test/foundry/core/EscrowVaultAccounting.t.sol:EscrowVaultAccountingTest.test_recovery_accounting() — recoverERC20 method does not exist in EscrowVault",
+      "test/foundry/core/PauseLocking.t.sol:PauseLocking.setUp()",
+      "test/foundry/testnet/SecurityAttackSimBaseSepoliaFork.t.sol:SecurityAttackSimBaseSepoliaForkTest.setUp() — missing deployment artifacts for base-sepolia network"
+    ],
+    "deploymentRelevantSkippedTests": [
+      "test/foundry/governance/GovForkSim.t.sol:GovForkSim.testForkInvariants()",
+      "test/foundry/governance/GovForkSim.t.sol:GovForkSim.testForkProposalExecute()",
+      "test/foundry/governance/GovForkSim.t.sol:GovForkSim.testForkProposalExecution()",
+      "test/foundry/governance/GovForkSim.t.sol:GovForkSim.testForkProposalQueue()",
+      "test/foundry/governance/GovForkSim.t.sol:GovForkSim.testReadProposalArtifact()",
+      "test/foundry/governance/EmergencyRecoveryProposal.t.sol:EmergencyRecoveryProposalTest.setUp()",
+      "test/foundry/core/EscrowLifecycle.t.sol:EscrowLifecycleTest.test_PauseUnpause_AccessControl()",
+      "test/foundry/core/EscrowVaultAccounting.t.sol:EscrowVaultAccountingTest.test_recovery_accounting()",
+      "test/foundry/core/PauseLocking.t.sol:PauseLocking.setUp()"
+    ],
+    "notes": "The pause tests are disabled by TestConfig.RUN_PAUSE_TESTS=false; test_recovery_accounting is a placeholder skipped because EscrowVault has no recoverERC20 method. Governance fork tests lack configured deployments/proposals. These skipped cases are not accepted as deployment evidence."
+  },
+  "artifactBundle": {
+    "packageName": "@sew/deployables",
+    "version": "0.3.5",
+    "buildProfile": "sew-dr-v3",
+    "bundleRoot": "87256949ede8ce2f469e1ba67156360f598d1843c871858961faf8d8abac9a92",
+    "artifactCount": 25,
+    "sourceRevision": "8d73e5befb6d90094419fdeb1c11d758ba5d0625",
+    "localDeterministicExport": true,
+    "engineFixturePath": "fixtures/releases/sew-dr-v3-0.3.5/packages/@sew/deployables",
+    "ciArtifactArchive": "sew-dr-v3-8d73e5befb6d90094419fdeb1c11d758ba5d0625",
+    "ciArtifactArchiveSha256": "d7f3400b9a44dbf101caae95ce2cecc5174f6b51b8f79105d5a61827d650be10"
+  },
+  "scope": {
+    "includedCapabilities": [
+      "fresh-sew-token-governance",
+      "fresh-timelock-and-governor",
+      "escrow-core-and-withdrawals",
+      "internal-resolver-appeals",
+      "bond-ledger-custody",
+      "dr-v3-staking-stable-only",
+      "dr-v3-slashing-with-reversal-disabled",
+      "insurance-pool"
+    ],
+    "excludedCapabilities": [
+      "kleros-external-arbitration",
+      "yield-and-aave-custody",
+      "prf-adjudication",
+      "pro-rata"
+    ],
+    "artifacts": [
+      "TimelockController",
+      "SewToken",
+      "GovGovernor",
+      "SettingsValidationLibrary",
+      "EscrowCreationLogic",
+      "EscrowDisputeLogic",
+      "EscrowSettlementLogic",
+      "DisputeInitializationLibrary",
+      "DisputeRaiseLibrary",
+      "StateManagementLibrary",
+      "EscrowVaultAccountingLibrary",
+      "ModuleSnapshotRegistry",
+      "EscrowCreationPolicy",
+      "BondCollector",
+      "DefaultReleaseStrategy",
+      "PaymentCalculationLibrary",
+      "BondTokenRegistry",
+      "DRMAdminFacet",
+      "DecentralizedResolutionModule",
+      "BondLedger",
+      "ResolverIncentiveModuleV2BondLedger",
+      "EscrowVault",
+      "ResolverStakingModule",
+      "ResolverSlashingModule",
+      "InsurancePoolVault"
+    ]
+  },
+  "governance": {
+    "mode": "fresh-deployment",
+    "token": {
+      "artifact": "SewToken",
+      "initialSupplyWei": "1000000000000000000000000000",
+      "initialOwner": null,
+      "votingDelegate": null
+    },
+    "timelock": {
+      "artifact": "TimelockController",
+      "initialAdmin": null,
+      "minimumDelaySeconds": null,
+      "proposer": "GovGovernor",
+      "canceller": "GovGovernor",
+      "executor": null
+    },
+    "governor": {
+      "artifact": "GovGovernor",
+      "token": "SewToken",
+      "timelock": "TimelockController",
+      "votingDelayBlocks": null,
+      "votingPeriodBlocks": null,
+      "proposalThresholdWei": null,
+      "absoluteQuorumWei": null
+    },
+    "recommendedParameters": {
+      "status": "proposed-not-approved",
+      "timelockMinimumDelaySeconds": 172800,
+      "votingDelayBlocks": 40,
+      "votingPeriodBlocks": 2016000,
+      "proposalThresholdWei": "500000000000000000000000",
+      "absoluteQuorumWei": "4000000000000000000000000",
+      "initialNonCirculatingAddresses": [],
+      "rationale": {
+        "timelockMinimumDelaySeconds": "Preserves the existing 48-hour governance delay.",
+        "votingDelayBlocks": "Approximately 12 seconds at Monad's documented 300 ms block cadence, matching the existing one-block Ethereum delay.",
+        "votingPeriodBlocks": "Approximately seven days at Monad's documented 300 ms block cadence; the existing 45,818-block setting would be about 3.8 hours.",
+        "proposalThresholdWei": "Preserves the current 500,000 SEW threshold (0.05% of the 1 billion SEW supply).",
+        "absoluteQuorumWei": "Preserves the current 4,000,000 SEW absolute quorum (0.4% of the 1 billion SEW supply).",
+        "initialNonCirculatingAddresses": "No addresses are approved for this classification yet."
+      }
+    },
+    "status": "blocked-until-parameters-and-authorities-are-approved"
+  },
+  "externalDependencies": {
+    "stableToken": {
+      "address": null,
+      "runtimeCodeHash": null,
+      "decimals": null,
+      "status": "observed-candidate-awaiting-user-selection",
+      "candidateObservationPath": "config/sew-dr-v3-monad/observations/circle-usdc-testnet-20261228.json"
+    },
+    "chainId": 10143
+  },
+  "economicControls": {
+    "stakingStableOnlyCollateral": true,
+    "sewCollateralBps": 0,
+    "reversalSlashBps": 0,
+    "nonzeroReversalSlashSetterAllowed": false,
+    "vindicationReceivableRedeemable": false,
+    "forfeitedBondReservePolicy": "unresolved; testnet rehearsal only"
+  },
+  "runtimeConfiguration": {
+    "configurationRootRequired": true,
+    "includeAllSelectableResolutionConfigs": true,
+    "includeContractRuntimeCodeHashes": true,
+    "includeGovernanceAuthorities": true,
+    "includeStakingAndSlashingParameters": true,
+    "includeExternalTokenIdentity": true,
+    "invalidateOnSlashConfigUpdated": true,
+    "reversalSlashReadbackRequired": 0
+  },
+  "requiredQualification": [
+    "source-bound hosted CI succeeds for the exact source revision",
+    "clean independent artifact rebuild reproduces the exact 0.3.5 bundle root",
+    "resolve or explicitly disposition the skipped fresh-governance, pause, and recovery-accounting tests",
+    "independent security review accepts the exact source revision and bundle root",
+    "approve governance constructor parameters, initial authorities, and token delegation/liveness",
+    "observe and pin the Monad stable token identity and decimals through independent providers",
+    "integrate the profile with the deployment engine and verify every constructor binding and role assertion",
+    "rehearse the complete graph on a Monad-equivalent local chain with Monad runtime and gas accounting",
+    "reconcile appeal bonds, stake locks, slash appeals, insurance liabilities, and all terminal claims",
+    "run a read-only Monad preflight for chain ID, runtimes, funding, nonce, and gas budget",
+    "obtain separate explicit broadcast authorization"
+  ],
+  "transactionPolicy": {
+    "signing": "not-authorized-by-this-profile",
+    "broadcast": "not-authorized-by-this-profile",
+    "transactionCountMaximum": null,
+    "gasSpendCapWei": null
+  },
+  "limitations": [
+    "This profile is a blocked deployment candidate, not independent security acceptance or broadcast approval.",
+    "The CI and independent clean-checkout build reproduce the pinned artifact root; this is separate-runner provenance, not an auditor-controlled build.",
+    "No Monad chain observation, gas preflight, deployment rehearsal, signature, or public transaction is established by this file.",
+    "The DR v3 profile does not claim funded vindication redemption; reversal slashing is prohibited by source and must read back as zero."
+  ]
+}

@@ -1,0 +1,629 @@
+{
+  "schema": "protocol-deployments.sew-dr-v3-local-appeal-rehearsal.v1",
+  "result": "passed-local-only",
+  "scope": "local chain 31337; six-decimal fixture; no public transactions; test-only 0.01-token base/step appeal bond config; any governance actions were executed via local Timelock role impersonation, not governance voting",
+  "deploymentKey": "sew-dr-v3-candidate-values-local-r5",
+  "deploymentSpecHash": "0x8152de5f82ab63b99aa5d396280a654f61fc87556922780cfa23285265087310",
+  "chain": {
+    "chainId": 31337,
+    "headNumber": "212",
+    "headHash": "0xaad3e9e12d0040b55b7174c849ab2f0e3928b105dee248aa5ade75427fdfa374"
+  },
+  "appealCostConfig": {
+    "curveType": "1",
+    "baseCost": "10000",
+    "stepSize": "10000",
+    "multiplier": "0",
+    "bondToken": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+    "enabled": true
+  },
+  "checks": [
+    {
+      "name": "local chain id",
+      "actual": "31337",
+      "expected": "31337",
+      "passed": true
+    },
+    {
+      "name": "active appeal bond base is 10000 six-decimal units",
+      "actual": "10000",
+      "expected": "10000",
+      "passed": true
+    },
+    {
+      "name": "active appeal bond step is 10000 six-decimal units",
+      "actual": "10000",
+      "expected": "10000",
+      "passed": true
+    },
+    {
+      "name": "active appeal bond asset is the six-decimal fixture",
+      "actual": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "expected": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "passed": true
+    },
+    {
+      "name": "resolver 3 has at least $250 stable collateral",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "resolver 4 has at least $250 stable collateral",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "escrow count increments",
+      "actual": "6",
+      "expected": "6",
+      "passed": true
+    },
+    {
+      "name": "escrow 5 held principal",
+      "actual": "100000000",
+      "expected": "100000000",
+      "passed": true
+    },
+    {
+      "name": "vault custody after create 5",
+      "actual": "100000000",
+      "expected": "100000000",
+      "passed": true
+    },
+    {
+      "name": "primary resolver authorized for escrow 5",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "appeal available for escrow 5",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "appeal asset for escrow 5",
+      "actual": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "expected": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "passed": true
+    },
+    {
+      "name": "appeal bond nonzero for escrow 5",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "senior resolver selected for escrow 5",
+      "actual": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "expected": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "passed": true
+    },
+    {
+      "name": "pending settlement exists before appeal 5",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "appeal clears stale pending settlement 5",
+      "actual": "false",
+      "expected": "false",
+      "passed": true
+    },
+    {
+      "name": "bond posted from appellant 5",
+      "actual": "10000",
+      "expected": "10000",
+      "passed": true
+    },
+    {
+      "name": "senior resolver authorized after escalation 5",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "BondLedger principal 5",
+      "actual": "10000",
+      "expected": "10000",
+      "passed": true
+    },
+    {
+      "name": "BondLedger asset 5",
+      "actual": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "expected": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "passed": true
+    },
+    {
+      "name": "BondLedger terms hash 5",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "BondLedger pending status 5",
+      "actual": "1",
+      "expected": "1",
+      "passed": true
+    },
+    {
+      "name": "BondLedger custody after posting 5",
+      "actual": "10000",
+      "expected": "10000",
+      "passed": true
+    },
+    {
+      "name": "BondLedger operator liability after posting 5",
+      "actual": "1",
+      "expected": "1",
+      "passed": true
+    },
+    {
+      "name": "BondLedger settled status 5",
+      "actual": "2",
+      "expected": "2",
+      "passed": true
+    },
+    {
+      "name": "BondLedger operator liability settled 5",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "successful appeal refund liability 5",
+      "actual": "10000",
+      "expected": "10000",
+      "passed": true
+    },
+    {
+      "name": "successful appeal refund paid 5",
+      "actual": "10000",
+      "expected": "10000",
+      "passed": true
+    },
+    {
+      "name": "BondLedger custody after claim 5",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "escrow settlement entitlement 5",
+      "actual": "100000000",
+      "expected": "100000000",
+      "passed": true
+    },
+    {
+      "name": "escrow held principal settled 5",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "escrow principal delivered 5",
+      "actual": "100000000",
+      "expected": "100000000",
+      "passed": true
+    },
+    {
+      "name": "vault token balance after escrow withdrawal 5",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "vault fee liability remains zero 5",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "successful appeal net buyer change 5",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "successful appeal seller unchanged 5",
+      "actual": "129900000",
+      "expected": "129900000",
+      "passed": true
+    },
+    {
+      "name": "escrow count increments",
+      "actual": "7",
+      "expected": "7",
+      "passed": true
+    },
+    {
+      "name": "escrow 6 held principal",
+      "actual": "100000000",
+      "expected": "100000000",
+      "passed": true
+    },
+    {
+      "name": "vault custody after create 6",
+      "actual": "100000000",
+      "expected": "100000000",
+      "passed": true
+    },
+    {
+      "name": "primary resolver authorized for escrow 6",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "appeal available for escrow 6",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "appeal asset for escrow 6",
+      "actual": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "expected": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "passed": true
+    },
+    {
+      "name": "appeal bond nonzero for escrow 6",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "senior resolver selected for escrow 6",
+      "actual": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "expected": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "passed": true
+    },
+    {
+      "name": "pending settlement exists before appeal 6",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "appeal clears stale pending settlement 6",
+      "actual": "false",
+      "expected": "false",
+      "passed": true
+    },
+    {
+      "name": "bond posted from appellant 6",
+      "actual": "11000",
+      "expected": "11000",
+      "passed": true
+    },
+    {
+      "name": "senior resolver authorized after escalation 6",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "BondLedger principal 6",
+      "actual": "11000",
+      "expected": "11000",
+      "passed": true
+    },
+    {
+      "name": "BondLedger asset 6",
+      "actual": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "expected": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "passed": true
+    },
+    {
+      "name": "BondLedger terms hash 6",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "BondLedger pending status 6",
+      "actual": "1",
+      "expected": "1",
+      "passed": true
+    },
+    {
+      "name": "BondLedger custody after posting 6",
+      "actual": "11000",
+      "expected": "11000",
+      "passed": true
+    },
+    {
+      "name": "BondLedger operator liability after posting 6",
+      "actual": "1",
+      "expected": "1",
+      "passed": true
+    },
+    {
+      "name": "BondLedger settled status 6",
+      "actual": "2",
+      "expected": "2",
+      "passed": true
+    },
+    {
+      "name": "BondLedger operator liability settled 6",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "failed appeal resolver payout liability 6",
+      "actual": "11000",
+      "expected": "11000",
+      "passed": true
+    },
+    {
+      "name": "failed appeal resolver payment 6",
+      "actual": "11000",
+      "expected": "11000",
+      "passed": true
+    },
+    {
+      "name": "BondLedger custody after claim 6",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "escrow settlement entitlement 6",
+      "actual": "100000000",
+      "expected": "100000000",
+      "passed": true
+    },
+    {
+      "name": "escrow held principal settled 6",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "escrow principal delivered 6",
+      "actual": "100000000",
+      "expected": "100000000",
+      "passed": true
+    },
+    {
+      "name": "vault token balance after escrow withdrawal 6",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "vault fee liability remains zero 6",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "failed appeal buyer escrow and bond outflow 6",
+      "actual": "100011000",
+      "expected": "100011000",
+      "passed": true
+    },
+    {
+      "name": "failed appeal seller receives escrow 6",
+      "actual": "100000000",
+      "expected": "100000000",
+      "passed": true
+    }
+  ],
+  "transactions": [
+    {
+      "hash": "0x8349b012ee772ed186c8c247f2088daaedcd6e21a96a9feb97594bb24d3afffa",
+      "blockNumber": "191",
+      "blockHash": "0x253e61623037f3fb1faaafd9854af829a9e50ae9898c75894958423f769c9606",
+      "from": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+      "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "functionName": "approve",
+      "status": "success"
+    },
+    {
+      "hash": "0x37b7054abffc1ee8029441c02518d653927de61128fe4ccceec9dcb20a002c58",
+      "blockNumber": "192",
+      "blockHash": "0xe9d5ec38d09e06ad4a15126250a8a15e3ec337ffbcbc86878329f705ee2ff7cc",
+      "from": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+      "to": "0x4ed7c70f96b99c776995fb64377f0d4ab3b0e1c1",
+      "functionName": "createEscrow",
+      "status": "success"
+    },
+    {
+      "hash": "0x09c6783cf99ff1c8b8636a49d0c6db0e4b1b9d61c87a14f072e2773ad962f5b4",
+      "blockNumber": "193",
+      "blockHash": "0xa4954a344fba8da8ecec441b93af4237cab0518ddc61c41eeb116cb43c016a2e",
+      "from": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+      "to": "0x4ed7c70f96b99c776995fb64377f0d4ab3b0e1c1",
+      "functionName": "raiseDispute",
+      "status": "success"
+    },
+    {
+      "hash": "0x9eb840f76b6ba7efbe3bf4c5b4be2cf7b1e9db5129e1583c3a138bd0771c9ae6",
+      "blockNumber": "194",
+      "blockHash": "0x93cdadf9ff5f9fede6a430749eca04cf58bfe3fc7e61a04788154ec96a8978c3",
+      "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "to": "0x4ed7c70f96b99c776995fb64377f0d4ab3b0e1c1",
+      "functionName": "releaseAsDisputeResolver",
+      "status": "success"
+    },
+    {
+      "hash": "0x6e524c4f266763f836b4a33fe8c5baee7ee1967f249e7aa2ab8966856613d035",
+      "blockNumber": "195",
+      "blockHash": "0x42293506d7c6a565f86893b231ad7185c5643ac83a7d719289570726a54df3fc",
+      "from": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+      "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "functionName": "approve",
+      "status": "success"
+    },
+    {
+      "hash": "0x33214f1669b87d004cf53b3b716b243b53bcb68f0e0864e953c5a9d0fbbd3ebb",
+      "blockNumber": "196",
+      "blockHash": "0x8ebc88a59521fe38ca1c6617bb00e6928f072576c4a901f6ea931f11748da495",
+      "from": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+      "to": "0x4ed7c70f96b99c776995fb64377f0d4ab3b0e1c1",
+      "functionName": "escalateDispute",
+      "status": "success"
+    },
+    {
+      "hash": "0x86929cce8000126762b2176fef7e119f2c09d0d806071b1b17b443714a8f36a9",
+      "blockNumber": "197",
+      "blockHash": "0xf07ddb6aa75bb5f16eb9c19643e4bc41047c197de59b31de4b3b03b6533f2980",
+      "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "to": "0x4ed7c70f96b99c776995fb64377f0d4ab3b0e1c1",
+      "functionName": "cancelAsDisputeResolver",
+      "status": "success"
+    },
+    {
+      "hash": "0x6f4e82af69e447bc13687256f74609e046d8086b0b85ccf2d54ce1613edadfe4",
+      "blockNumber": "198",
+      "blockHash": "0x16cde67add10b187dcaafc63e7d9872636c53a20cfcaf91ade7cafd4c54fd166",
+      "from": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+      "to": "0x59b670e9fa9d0a427751af201d676719a970857b",
+      "functionName": "claimBondRefundLedger",
+      "status": "success"
+    },
+    {
+      "hash": "0x2f8c714647b3bd10ce15d98a50a99fdb98fffea412796e9371c126af620c77d1",
+      "blockNumber": "200",
+      "blockHash": "0xc2193877d2690781f5d5bd5f3f358fa7c9f000bc5ab3f2fc418176aa7f0b4432",
+      "from": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+      "to": "0x4ed7c70f96b99c776995fb64377f0d4ab3b0e1c1",
+      "functionName": "executePendingSettlement",
+      "status": "success"
+    },
+    {
+      "hash": "0x99313e1cbf1597656a602f17f43a07c4089c401fc67b81e79fdbc4a4fd5e9427",
+      "blockNumber": "201",
+      "blockHash": "0xaf52ef4848bf7a7610461e8444963a739da112b3a6b53b7f76540b90a08af0d3",
+      "from": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+      "to": "0x4ed7c70f96b99c776995fb64377f0d4ab3b0e1c1",
+      "functionName": "withdrawEscrow",
+      "status": "success"
+    },
+    {
+      "hash": "0x586295c15c12a40fd7ef460d21411f2218d36c8631d94a9fb7834bb3e9825f24",
+      "blockNumber": "202",
+      "blockHash": "0x64e6e31cf9cdd47e07cac380e69570f24dc14faad97e55e02cf1351e98416eeb",
+      "from": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+      "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "functionName": "approve",
+      "status": "success"
+    },
+    {
+      "hash": "0xd5406b48386ba0cfd36a3f97b70904139dbe931d0f46e3548dfc095bb587490f",
+      "blockNumber": "203",
+      "blockHash": "0xbd54da1b47bb9b3f5ca73daaf69a3648bff0d9fcca9d9c447a945a3a1158fdf8",
+      "from": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+      "to": "0x4ed7c70f96b99c776995fb64377f0d4ab3b0e1c1",
+      "functionName": "createEscrow",
+      "status": "success"
+    },
+    {
+      "hash": "0x6489d6fa94ab21b94fe62e98926cbcd09b1c0810ab02e45fa0242aa676933c61",
+      "blockNumber": "204",
+      "blockHash": "0x21556a4205496e3f304a81da92bcd02358dfd30607d8299fbfaf2b0e1abcd641",
+      "from": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+      "to": "0x4ed7c70f96b99c776995fb64377f0d4ab3b0e1c1",
+      "functionName": "raiseDispute",
+      "status": "success"
+    },
+    {
+      "hash": "0x947a939ab6e278a42302fbdf81efe751317b677f3c6a44b9d7cc79ee2591179c",
+      "blockNumber": "205",
+      "blockHash": "0x2421f69013874da80e1b34b24f353664a8dab062ee8661fc7c6d18e1e678ebff",
+      "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "to": "0x4ed7c70f96b99c776995fb64377f0d4ab3b0e1c1",
+      "functionName": "releaseAsDisputeResolver",
+      "status": "success"
+    },
+    {
+      "hash": "0x7944678dd6dfbcc224d29743b95be3e64f6fc04213ca20f6d64b9ad13d5502cc",
+      "blockNumber": "206",
+      "blockHash": "0x1a2bb476f14e9e0660d34849ad649187b28186b8c537d4c2cfbfc9035766622c",
+      "from": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+      "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "functionName": "approve",
+      "status": "success"
+    },
+    {
+      "hash": "0x1f04a184748be2fc413bcd873f39d91d8e3d24fe182daa14b1cf637f699a0d9d",
+      "blockNumber": "207",
+      "blockHash": "0x28544f24b5cbc6e1bcdda3b0d4cead3936eaff8acf474b0eab3e69b6bc64b815",
+      "from": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+      "to": "0x4ed7c70f96b99c776995fb64377f0d4ab3b0e1c1",
+      "functionName": "escalateDispute",
+      "status": "success"
+    },
+    {
+      "hash": "0x204b36e6b846655baf342151dde451c01d1f3ade7552268a5fec2fce6f0a5151",
+      "blockNumber": "208",
+      "blockHash": "0xd6fb79c1e073465550a351825069dc6396dd87961029df83a7690bf995ec1a87",
+      "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "to": "0x4ed7c70f96b99c776995fb64377f0d4ab3b0e1c1",
+      "functionName": "releaseAsDisputeResolver",
+      "status": "success"
+    },
+    {
+      "hash": "0x846cd76bbc58a97fab34a2724999269614d576259ca580321d4c9060f27aed20",
+      "blockNumber": "209",
+      "blockHash": "0xcedd14cbde9c88cbc5370dad8f058265f97a8120f655f864063896014fe26190",
+      "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "to": "0x59b670e9fa9d0a427751af201d676719a970857b",
+      "functionName": "claimPaymentLedger",
+      "status": "success"
+    },
+    {
+      "hash": "0x3cf897ee07406cd7ee690f45f93ac8db391c09a8ff7d3f2411d470c485b527d4",
+      "blockNumber": "211",
+      "blockHash": "0x0430366510b096745bb38abcb52581a8db2332e7090fea8200cb71b076aca613",
+      "from": "0x14dC79964da2C08b23698B3D3cc7Ca32193d9955",
+      "to": "0x4ed7c70f96b99c776995fb64377f0d4ab3b0e1c1",
+      "functionName": "executePendingSettlement",
+      "status": "success"
+    },
+    {
+      "hash": "0xd8785aaf329fa60088b39355059df9ddcc61820aad3a648ef552ec6f420a858a",
+      "blockNumber": "212",
+      "blockHash": "0xaad3e9e12d0040b55b7174c849ab2f0e3928b105dee248aa5ade75427fdfa374",
+      "from": "0x14dC79964da2C08b23698B3D3cc7Ca32193d9955",
+      "to": "0x4ed7c70f96b99c776995fb64377f0d4ab3b0e1c1",
+      "functionName": "withdrawEscrow",
+      "status": "success"
+    }
+  ],
+  "sourceRevision": "8d73e5befb6d90094419fdeb1c11d758ba5d0625",
+  "bundleRoot": "87256949ede8ce2f469e1ba67156360f598d1843c871858961faf8d8abac9a92",
+  "initialDefaultObservation": {
+    "curveType": 1,
+    "baseCostRawTokenUnits": "10000000000000000",
+    "stepSizeRawTokenUnits": "10000000000000000",
+    "tokenDecimals": 6,
+    "observedAppealQuoteBondAmount": "10000000000000000",
+    "reproduction": "The local appeal transfer reverted with ERC20: insufficient balance when using the inherited default raw-unit values. This is a configuration/denomination finding for the six-decimal profile."
+  },
+  "configurationTransition": {
+    "queued": {
+      "transactionHash": "0x9455fb22d7e7d231ffb4ebf1cd145e116e38a1c7ea8a05aecd254d949b97240e",
+      "blockNumber": "186"
+    },
+    "queueExecuted": {
+      "transactionHash": "0xae2db5c5ceaf9abe0fe0be6da6443ce601ee62f03d9e212ea92702c858f82fe2",
+      "blockNumber": "187"
+    },
+    "activationScheduled": {
+      "transactionHash": "0x84fdf6896993efbb371d05fcd0dcadf72e638410f67f0ef2c2fb79d3e9738810",
+      "blockNumber": "189"
+    },
+    "activationExecuted": {
+      "transactionHash": "0x06a8c4f59e171f628c1cefccf355ff359420ee2abd67eb76bc8c2dfef40675dd",
+      "blockNumber": "190"
+    },
+    "localGovernorImpersonation": true
+  }
+}

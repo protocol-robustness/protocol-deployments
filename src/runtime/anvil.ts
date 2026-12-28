@@ -7,6 +7,8 @@ import { ConfigError } from '../errors';
 export interface AnvilOptions {
   port: number;
   chainId?: number;
+  /** Optional Anvil override for a target EVM's maximum runtime code size. */
+  codeSizeLimitBytes?: number;
   /** Persisted-state file (anvil --state): loaded if present, dumped on exit. */
   stateFile?: string;
   /** Periodic persisted-state interval in seconds. */
@@ -143,6 +145,7 @@ export class AnvilRuntime {
 
     const args = ['--port', String(this.opts.port), '--host', '127.0.0.1'];
     if (this.opts.chainId !== undefined) args.push('--chain-id', String(this.opts.chainId));
+    if (this.opts.codeSizeLimitBytes !== undefined) args.push('--code-size-limit', String(this.opts.codeSizeLimitBytes));
     if (this.opts.forkUrl) {
       args.push('--fork-url', this.opts.forkUrl);
       if (this.opts.forkBlock !== undefined) args.push('--fork-block-number', String(this.opts.forkBlock));

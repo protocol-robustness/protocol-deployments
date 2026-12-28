@@ -302,6 +302,8 @@ export const runtimeSchema = z
     // anvil / anvil-fork
     rpcUrl: z.string().optional(),
     port: z.number().int().optional(),
+    /** Anvil runtime byte limit for networks whose EVM permits larger contracts. */
+    codeSizeLimitBytes: z.number().int().positive().optional(),
     stateInterval: z.number().int().positive().optional(),
     preserveHistoricalStates: z.boolean().optional(),
     // external

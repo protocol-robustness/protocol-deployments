@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "packageName": "@sew/local-fixtures-6dec",
+  "bundleVersion": "0.1.0",
+  "source": {
+    "repository": "Sew-Protocol/protocol-deployments",
+    "commit": "local-source-candidate",
+    "commitSource": "local-fixture",
+    "commitOverride": false,
+    "dirty": true
+  },
+  "build": {
+    "artifactSource": "forge",
+    "profile": "default",
+    "compiler": {
+      "name": "solc",
+      "version": "0.8.37+commit.f401782d"
+    },
+    "settings": {
+      "evmVersion": "osaka",
+      "optimizerRuns": 200,
+      "viaIR": true
+    }
+  },
+  "artifacts": {
+    "StableToken6": {
+      "contractName": "StableToken6",
+      "fullyQualifiedName": "fixtures/local-stable6/StableToken6.sol:StableToken6",
+      "sourcePath": "fixtures/local-stable6/StableToken6.sol",
+      "origin": "local-fixture",
+      "scopeHint": "sew",
+      "category": "local-fixture",
+      "artifactFile": "artifacts/StableToken6.json",
+      "abiSha256": "f8923dfc5fd7fe1f740a001b587ae604ea3fe48770fa8c7ba1b883ea945bcd11",
+      "creationBytecodeSha256": "807e039432fef16eeb0087b013a8e3c8575810e641f6f3ed60ca782785cb9f90",
+      "runtimeBytecodeSha256": "8be94fa2faca2d9392c374ea34be18d83002febe84f5a97813646e0d9f35431e",
+      "fileSha256": "8835e966e53239b7340ecd4d3125fdd78b4725943eb8a128d0fcfccc7f97d644",
+      "hasLinkReferences": false,
+      "hasDeployedLinkReferences": false
+    }
+  },
+  "bundleRoot": "d66a7fd460fc24d5fd8e8b07f091a0ce80c4f36ba5d83c5926622f4f4db7abfc"
+}

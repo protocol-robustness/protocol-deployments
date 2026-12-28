@@ -22,6 +22,7 @@ describe('runtime / environment separation', () => {
        :deploymentOrder []}`);
     write('runtime/local.edn', `{:schemaVersion 1 :provider :anvil
        :rpcUrl "http://127.0.0.1:8545"
+       :codeSizeLimitBytes 131072
        :preserveHistoricalStates true
        :signer {:type :deterministic-local}}`);
     const env = loadEnvironment(path.join(root, 'config'), 'local');
@@ -29,6 +30,7 @@ describe('runtime / environment separation', () => {
     expect('network' in env.chain).toBe(false);
     const rt = loadRuntime(path.join(root, 'config'), 'local');
     expect(rt.provider).toBe('anvil');
+    expect(rt.codeSizeLimitBytes).toBe(131072);
     expect(rt.preserveHistoricalStates).toBe(true);
     expect(rt.signer.type).toBe('deterministic-local');
   });

@@ -85,6 +85,7 @@ export class DevnetManager {
     return new AnvilRuntime({
       port: runtime.port ?? 8545,
       chainId,
+      codeSizeLimitBytes: runtime.codeSizeLimitBytes,
       stateFile: this.stateFile(env),
       pidFile: this.pidFile(env),
       stateInterval: runtime.stateInterval,

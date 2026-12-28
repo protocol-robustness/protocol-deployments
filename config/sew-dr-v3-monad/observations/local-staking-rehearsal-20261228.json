@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "status": "passed-local-only",
+  "scope": "local-only DR v3 staking lifecycle; not target-chain or economic acceptance",
+  "deploymentKey": "sew-dr-v3-candidate-values-local-r2",
+  "deploymentId": "d6431924-5e48-431d-96b3-b6fad608f5db",
+  "specHash": "0xcc287fccb97824f54c9ec73da569c7e20cf49fbb663bbba2cd3c20779b7905c0",
+  "sourceRevision": "8d73e5befb6d90094419fdeb1c11d758ba5d0625",
+  "artifactBundle": {
+    "version": "0.3.5",
+    "root": "87256949ede8ce2f469e1ba67156360f598d1843c871858961faf8d8abac9a92",
+    "artifacts": 25
+  },
+  "localFixtureBundle": {
+    "version": "0.1.0",
+    "root": "d66a7fd460fc24d5fd8e8b07f091a0ce80c4f36ba5d83c5926622f4f4db7abfc",
+    "artifacts": 1
+  },
+  "chainId": 31337,
+  "checks": [
+    {
+      "name": "local chain",
+      "actual": "31337",
+      "expected": "31337",
+      "passed": true
+    },
+    {
+      "name": "stable token decimals",
+      "actual": "6",
+      "expected": "6",
+      "passed": true
+    },
+    {
+      "name": "DRM points to staking module",
+      "actual": "0x5eb3Bc0a489C5A8288765d2336659EbCA68FCd00",
+      "expected": "0x5eb3bc0a489c5a8288765d2336659ebca68fcd00",
+      "passed": true
+    },
+    {
+      "name": "DRM points to slashing module",
+      "actual": "0x809d550fca64d94Bd9F66E60752A544199cfAC3D",
+      "expected": "0x809d550fca64d94bd9f66e60752a544199cfac3d",
+      "passed": true
+    },
+    {
+      "name": "staking points to slashing module",
+      "actual": "0x809d550fca64d94Bd9F66E60752A544199cfAC3D",
+      "expected": "0x809d550fca64d94bd9f66e60752a544199cfac3d",
+      "passed": true
+    },
+    {
+      "name": "slashing points to staking module",
+      "actual": "0x5eb3Bc0a489C5A8288765d2336659EbCA68FCd00",
+      "expected": "0x5eb3bc0a489c5a8288765d2336659ebca68fcd00",
+      "passed": true
+    },
+    {
+      "name": "configured resolver approved",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "reversal slashing disabled",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "Timelock-authorized nonzero reversal rate is blocked",
+      "actual": "ReversalSlashingRequiresFundedRedemption",
+      "expected": "ReversalSlashingRequiresFundedRedemption",
+      "passed": true
+    },
+    {
+      "name": "stable collateral deposited",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "SEW collateral remains zero",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "fresh local deployment has no existing escrows",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "dispute creates active resolver stake assignment",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "dispute locks resolver stake",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "aggregate locked stake equals case lock",
+      "actual": "2500000000000000000",
+      "expected": "2500000000000000000",
+      "passed": true
+    },
+    {
+      "name": "assignment remains locked while appeal settlement is pending",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "finalization clears active assignment",
+      "actual": "false",
+      "expected": "false",
+      "passed": true
+    },
+    {
+      "name": "finalization releases case lock",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "finalization leaves no aggregate lock",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    }
+  ],
+  "transactions": [
+    {
+      "functionName": "transfer",
+      "hash": "0x38299ae1d220ece4ce31d6422bd6a85d1635e3f05c2c697664c41cbc189b0d8f",
+      "blockNumber": "138",
+      "blockHash": "0xdcaf3c359a4e6b67586377a1d7109dc1c90a44360dc25ca6b92ead8e9cb96d13"
+    },
+    {
+      "functionName": "approve",
+      "hash": "0xa3b1896be5d0fb44c7ef2a145adf4ae8899520e10fc0953eebe10f46b9f7afe0",
+      "blockNumber": "139",
+      "blockHash": "0xefc84f968154a3bbbeeacef159325e65621c55005c42fb24ba86fbc892b65ec6"
+    },
+    {
+      "functionName": "stakeWithMix",
+      "hash": "0x37508fce5ffd67d16c4d1cedad9a9520f93f1177a5ead85f22034e31febe105a",
+      "blockNumber": "140",
+      "blockHash": "0x9c705db2ca43f37a0c12d7d780e7fb36475a15b01d1fb09bcf47144738ea5a4c"
+    },
+    {
+      "functionName": "transfer",
+      "hash": "0xf20dd615d0b0d00c8490a52502f63d218fac5d22706cd271c33e6f65e76557f1",
+      "blockNumber": "141",
+      "blockHash": "0x116a71bcaf698a4bed962671e296e6ebd21bd3a3d10f35d6667f181dd5fa75d7"
+    },
+    {
+      "functionName": "approve",
+      "hash": "0x9c1b8c317eac30333f93e7398212b2ddef4de55427d31f9ee008b5bb40b41c09",
+      "blockNumber": "142",
+      "blockHash": "0xa7f1d42aeca4089a1fe7c9886cbb04190a95113b7f93b906421401f6a00ac171"
+    },
+    {
+      "functionName": "createEscrow",
+      "hash": "0x1a587ff53dda8b9411f457ff2b59155324b57a40ece4439ac3126a50db853765",
+      "blockNumber": "143",
+      "blockHash": "0x54feacd4ed93592b98033b27cd40b73318bbb439fa50e12a417c8cfd04b22c48"
+    },
+    {
+      "functionName": "raiseDispute",
+      "hash": "0x648d2e116e03795fc1f56ad76daea66d87d7d0a6fc3bd5e793a4575cbd885090",
+      "blockNumber": "144",
+      "blockHash": "0x60c6414cede5e1426fd74fb2dc3e37329b82d07568eb74c6aa3eaf0bc027698e"
+    },
+    {
+      "functionName": "releaseAsDisputeResolver",
+      "hash": "0x45f240cce16fbfb02a942f9eb3f2b1740552e86df9263fbd896196fa36a52f84",
+      "blockNumber": "145",
+      "blockHash": "0x45795aa9e1bb82b1f0f53ce2fa9950e69bed0d1ed81656083f2a1a60a7856de1"
+    },
+    {
+      "functionName": "executePendingSettlement",
+      "hash": "0x7e2bd3a7abddebac01cb4aa28c13c1ccf1931e8d617198eb25f41d38cc909941",
+      "blockNumber": "147",
+      "blockHash": "0x4a6929d06c7022e35193c11887d49628aca98052f004c59c76ff1c56fe605925"
+    }
+  ],
+  "slashPolicy": {
+    "timeoutSlashBps": "200",
+    "reversalSlashBps": "0",
+    "fraudSlashBps": "0",
+    "maxSlashPerPeriod": "10000",
+    "slashPeriod": "2592000",
+    "appealWindow": "259200",
+    "appealBond": "100000000000000000000",
+    "appealResolutionTimeout": "604800"
+  },
+  "workflowId": "0",
+  "resolver": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+  "lockedBeforeFinalization": "2500000000000000000",
+  "completedAt": "2026-12-28T10:47:07.337Z"
+}

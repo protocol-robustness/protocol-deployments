@@ -1,0 +1,7 @@
+{:schemaVersion 1
+ :provider :anvil
+ :rpcUrl "http://127.0.0.1:8546"
+ :port 8546
+ :codeSizeLimitBytes 131072
+ :stateInterval 10
+ :signer {:type :deterministic-local}}

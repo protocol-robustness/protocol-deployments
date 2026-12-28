@@ -1,0 +1,4 @@
+{:schemaVersion 1
+ :environment :local-monad-candidate-values-r2
+ :chain {:logicalRole :local :chainId 31337 :kind :local}
+ :deploymentOrder []}

@@ -30,6 +30,30 @@ Monad uses chain ID `10143`, a 131,072-byte runtime limit, and a 262,144-byte
 initcode limit in this profile. Deployment gas budgeting must account for
 Monad's gas-limit fee model.
 
+## Local rehearsal evidence
+
+Two local-only rehearsals now use the 0.3.5 artifact root and a six-decimal
+stable-token fixture. The staking run passed 19 checks across 9 transactions;
+the appeal-bond run passed 66 checks across 20 transactions, covering upheld
+and reversed internal appeals and BondLedger claims. Their exact deployment
+spec hashes and evidence digests are recorded in `profile.v1.json` and the
+`observations/local-*-rehearsal-20261228.json` files.
+
+The appeal rehearsal exposed an important input requirement: escalation bond
+amounts are raw token units. The candidate's inherited default is `1e16`, which
+is suitable for an 18-decimal token amount but not a six-decimal USDC amount.
+The rehearsal therefore used a **test-only**, locally governed configuration
+of 10,000 base units for both `baseCost` and `stepSize` (0.01 USDC each). That
+value is not approved for launch. The launch profile must bind an approved cost
+curve in the selected token's raw units and verify it against the observed
+token decimals before enabling appeals.
+
+The local appeal run impersonated the Governor contract only to exercise the
+Timelock boundary for the cost-configuration transition. It did not demonstrate
+Governor voting liveness. Neither local run qualifies Monad runtime or gas
+behavior. Slash execution and appeals, insurance liabilities and claims remain
+unqualified.
+
 ## Required policy and identity inputs
 
 The profile leaves the token owner, voting delegate, Timelock admin, delay,
