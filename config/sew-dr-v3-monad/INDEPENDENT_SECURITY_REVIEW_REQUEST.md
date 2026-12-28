@@ -26,8 +26,11 @@ it has not been selected. The inherited escalation-cost default is `1e16`
 raw token units. A local six-decimal rehearsal confirmed that this default
 cannot fund the quoted appeal bond. The successful local appeal test used a
 test-only curve of 10,000 base units and 10,000 step units; this is not an
-approved launch setting. Review the token-decimal and economic-policy binding
-as an explicit deployment gate.
+approved launch setting. The observed constructor default for the slash appeal
+bond is `100e18` raw units. The local slashing runs changed it to 100,000,000
+raw units for the six-decimal fixture; this test value is also not approved for
+launch. Review both token-decimal and economic-policy bindings as explicit
+deployment gates.
 
 ## Retained qualification evidence
 
@@ -40,11 +43,18 @@ as an explicit deployment gate.
 - Local six-decimal stake lifecycle: 19 checks and 9 successful transactions.
 - Local upheld/reversed appeal and BondLedger lifecycle: 66 checks and 20
   successful transactions, under the test-only cost configuration above.
+- Local rejected slash appeal, slash execution, insurance custody reconciliation,
+  and delayed payout: 13 checks and 17 successful transactions. The retained
+  event shows the slash-bond change from `100e18` to `100000000` raw units.
+- Local upheld slash appeal, bond return, and liability reconciliation: 16
+  checks and 8 successful transactions. It uses a synthetic workflow ID and
+  locally seeded stake; it is not an end-to-end dispute rehearsal.
 
 Local evidence is not Monad runtime or gas qualification. The local Timelock
 test used impersonation to exercise its role boundary and does not prove
-Governor voting liveness. Slash execution/appeal and insurance liability/claim
-rehearsals remain outstanding.
+Governor voting liveness. These slash and insurance runs add component-level
+local evidence but do not complete adversarial economic qualification or a
+Monad rehearsal.
 
 ## Requested disposition
 
