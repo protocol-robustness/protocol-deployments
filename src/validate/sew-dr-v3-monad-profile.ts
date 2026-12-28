@@ -140,7 +140,11 @@ export function validateSewDrV3MonadProfile(p: Record<string, any>): SewDrV3Mona
 
   if (p.externalDependencies?.chainId !== 10143 || p.externalDependencies?.stableToken?.address !== null
       || p.externalDependencies?.stableToken?.runtimeCodeHash !== null
-      || p.externalDependencies?.stableToken?.decimals !== null) errors.push('stable-token identity must remain unresolved');
+      || p.externalDependencies?.stableToken?.decimals !== null
+      || p.externalDependencies?.stableToken?.status !== 'observed-candidate-awaiting-user-selection'
+      || p.externalDependencies?.stableToken?.candidateObservationPath !== 'config/sew-dr-v3-monad/observations/circle-usdc-testnet-20261228.json') {
+    errors.push('stable-token identity must remain unselected while retaining its observation candidate');
+  }
   if (p.economicControls?.stakingStableOnlyCollateral !== true || p.economicControls?.sewCollateralBps !== 0
       || p.economicControls?.reversalSlashBps !== 0 || p.economicControls?.nonzeroReversalSlashSetterAllowed !== false
       || p.economicControls?.vindicationReceivableRedeemable !== false) errors.push('DR v3 economic containment policy mismatch');

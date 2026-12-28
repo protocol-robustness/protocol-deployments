@@ -71,4 +71,17 @@ describe('Sew DR v3 Monad candidate profile', () => {
       expect(crypto.createHash('sha256').update(bytes).digest('hex')).toBe(artifact.fileSha256);
     }
   });
+
+  it('records but does not select the two-provider Circle USDC candidate', () => {
+    const observationPath = path.resolve(__dirname, '..', profile.externalDependencies.stableToken.candidateObservationPath);
+    const observation = JSON.parse(fs.readFileSync(observationPath, 'utf8'));
+    expect(profile.externalDependencies.stableToken.address).toBeNull();
+    expect(observation.candidate.address).toBe('0x534b2f3A21130d7a60830c2Df862319e593943A3');
+    expect(observation.candidate.decimals).toBe(6);
+    expect(observation.candidate.runtimeCodeHash).toBe('0x96215e6049ed615cdc22fea7701e85458a8e51a2df3e7d45e8f9fa1d521b5a78');
+    expect(observation.providers).toHaveLength(2);
+    expect(observation.providers[0].chainId).toBe(10143);
+    expect(observation.providers[0].blockNumber).toBe(observation.providers[1].blockNumber);
+    expect(observation.providers[0].runtimeCodeHash).toBe(observation.providers[1].runtimeCodeHash);
+  });
 });

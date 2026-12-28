@@ -33,8 +33,11 @@ Monad's gas-limit fee model.
 ## Required policy and identity inputs
 
 The profile leaves the token owner, voting delegate, Timelock admin, delay,
-Governor voting parameters, and stable-token address/runtime/decimals
-unresolved. The SEW supply is pinned to 1 billion tokens. The profile cannot
+Governor voting parameters, and selected stable-token address/runtime/decimals
+unresolved. A two-provider read of Circle's published Monad Testnet USDC
+candidate is retained under `observations/`; the candidate is not selected in
+the profile until you approve the token. The SEW supply is pinned to 1 billion
+tokens. The profile cannot
 become executable until those authorities and values are approved and the new
 token demonstrates delegated voting liveness.
 

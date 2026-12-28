@@ -177,7 +177,8 @@
       "address": null,
       "runtimeCodeHash": null,
       "decimals": null,
-      "status": "unselected-unapproved"
+      "status": "observed-candidate-awaiting-user-selection",
+      "candidateObservationPath": "config/sew-dr-v3-monad/observations/circle-usdc-testnet-20261228.json"
     },
     "chainId": 10143
   },
