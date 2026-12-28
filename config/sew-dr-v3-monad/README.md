@@ -19,6 +19,9 @@ The extracted CI package is retained at
 `fixtures/releases/sew-dr-v3-0.3.5/packages/@sew/deployables`; the profile test
 checks its provenance and all 25 artifact file hashes.
 
+The exact-source review brief is in
+[`INDEPENDENT_SECURITY_REVIEW_REQUEST.md`](INDEPENDENT_SECURITY_REVIEW_REQUEST.md).
+
 ## Graph
 
 The 25-artifact graph includes fresh `SewToken`, `TimelockController`, and
